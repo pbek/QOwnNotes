@@ -4,6 +4,7 @@
 #include <QHash>
 #include <QMultiHash>
 #include <QString>
+#include <QVector>
 
 using LangData = QMultiHash<char, QLatin1String>;
 
@@ -23,8 +24,6 @@ using StringView = const QStringRef &;
 #endif
 
 class CodeToHtmlConverter {
-    enum Format { Type, Keyword, Literal, String, Comment, Builtin, Other, ConsolePrompt };
-
     enum Lang {
         Invalid,
         CodeCpp,
@@ -60,10 +59,20 @@ class CodeToHtmlConverter {
     };
 
    public:
+    enum Format { Type, Keyword, Literal, String, Comment, Builtin, Other, ConsolePrompt };
+    struct HighlightRange {
+        int start;
+        int length;
+        Format format;
+    };
+
     CodeToHtmlConverter(const QString &lang) Q_DECL_NOTHROW;
+    Q_REQUIRED_RESULT static QString fenceLanguage(QString info);
     Q_REQUIRED_RESULT QString process(StringView input) const;
+    Q_REQUIRED_RESULT QVector<HighlightRange> reactHighlights(const QString &input) const;
 
    private:
+    struct Output;
     struct CodeData {
         LangData types, keywords, builtin, literals, others;
     };
@@ -77,21 +86,21 @@ class CodeToHtmlConverter {
     Q_REQUIRED_RESULT static QString setFormat(const QString &str, Format format);
     static void initCodeLangs() Q_DECL_NOTHROW;
 
-    int highlightCode(StringView input, QString &output, const CodeData &data, QChar comment,
+    int highlightCode(StringView input, Output &output, const CodeData &data, QChar comment,
                       qint64 &jsxBudget, int start = 0, int jsxDepth = 0) const;
-    Q_REQUIRED_RESULT int highlightJsxElement(StringView input, QString &output,
+    Q_REQUIRED_RESULT int highlightJsxElement(StringView input, Output &output,
                                               const CodeData &data, qint64 &budget, int start,
                                               int depth) const;
-    Q_REQUIRED_RESULT int highlightJsxExpression(StringView input, QString &output,
+    Q_REQUIRED_RESULT int highlightJsxExpression(StringView input, Output &output,
                                                  const CodeData &data, qint64 &budget, int start,
                                                  int depth) const;
-    Q_REQUIRED_RESULT int highlightNumericLit(StringView input, QString &output, int i) const;
+    Q_REQUIRED_RESULT int highlightNumericLit(StringView input, Output &output, int i) const;
     Q_REQUIRED_RESULT static int highlightStringLiterals(StringView input, QChar strType,
-                                                         QString &output, int i);
-    Q_REQUIRED_RESULT static int highlightComment(StringView input, QString &output, int i,
+                                                         Output &output, int i);
+    Q_REQUIRED_RESULT static int highlightComment(StringView input, Output &output, int i,
                                                   bool isSingleLine = true);
     Q_REQUIRED_RESULT static int highlightWord(int i, const LangData &data, StringView input,
-                                               QString &output, Format f);
+                                               Output &output, Format f);
     Q_REQUIRED_RESULT QString xmlHighlighter(StringView input) const;
     Q_REQUIRED_RESULT QString consoleHighlighter(StringView input) const;
     Q_REQUIRED_RESULT QString cssHighlighter(StringView input, const LangData &types,

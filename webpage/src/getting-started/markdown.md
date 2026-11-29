@@ -308,8 +308,8 @@ Currently, supported languages (and code block identifiers) are:
 - YAML, `yml`
 - YAML, `yaml`
 
-The Markdown preview also highlights React tags and attributes in `jsx` and
-`react` code blocks, and in TypeScript blocks marked `tsx`.
+The editor and Markdown preview also highlight React tags and attributes in
+`jsx` and `react` code blocks, and in TypeScript blocks marked `tsx`.
 
 ## Tables
 

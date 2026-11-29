@@ -5,6 +5,7 @@
 #include <QTextLayout>
 #include <QtTest>
 
+#include "helpers/reactmarkdownhighlighter.h"
 #include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "services/settingsservice.h"
 #include "utils/gui.h"
@@ -26,6 +27,88 @@ QTextCharFormat formatAt(const QTextBlock &block, int position) {
     return {};
 }
 }    // namespace
+
+void TestQMarkdownTextEdit::testReactCodeBlockHighlighting_data() {
+    QTest::addColumn<QString>("fence");
+    QTest::addColumn<QString>("language");
+    QTest::addColumn<QString>("declaration");
+    QTest::newRow("jsx") << QStringLiteral("```") << QStringLiteral("jsx")
+                         << QStringLiteral("const view = <Card");
+    QTest::newRow("react") << QStringLiteral("~~~") << QStringLiteral("react")
+                           << QStringLiteral("const view = <Card");
+    QTest::newRow("react-with-info") << QStringLiteral("```") << QStringLiteral("react example")
+                                     << QStringLiteral("const view = <Card");
+    QTest::newRow("tsx") << QStringLiteral("```") << QStringLiteral("tsx")
+                         << QStringLiteral("const view: number = <Card");
+    QTest::newRow("tsx-attribute") << QStringLiteral("```") << QStringLiteral("{.tsx}")
+                                   << QStringLiteral("const view: number = <Card");
+}
+
+void TestQMarkdownTextEdit::testReactCodeBlockHighlighting() {
+    QFETCH(QString, fence);
+    QFETCH(QString, language);
+    QFETCH(QString, declaration);
+
+    QTextDocument document(QStringLiteral("%1%2\n"
+                                          "%3\n"
+                                          "  data-name=\"hello\" disabled={false}>\n"
+                                          "  It's true {/*\n"
+                                          "  comment */}<Icon />\n"
+                                          "</Card>;\n"
+                                          "%1\n"
+                                          "```js\n"
+                                          "const plain = <Card />;\n"
+                                          "```\n")
+                               .arg(fence, language, declaration));
+    ReactMarkdownHighlighter highlighter(&document);
+    highlighter.rehighlight();
+    const auto colorAt = [&](int line, const QString &token) {
+        const auto block = document.findBlockByNumber(line);
+        return formatAt(block, block.text().indexOf(token)).foreground().color();
+    };
+
+    const auto tagColor = colorAt(1, QStringLiteral("Card"));
+    const auto textColor = colorAt(3, QStringLiteral("true"));
+    QVERIFY(tagColor != textColor);
+    QCOMPARE(colorAt(4, QStringLiteral("Icon")), tagColor);
+    QCOMPARE(colorAt(5, QStringLiteral("Card")), tagColor);
+    QCOMPARE(colorAt(8, QStringLiteral("Card")), textColor);
+    QCOMPARE(colorAt(2, QStringLiteral("disabled")), colorAt(2, QStringLiteral("data-name")));
+    QVERIFY(colorAt(2, QStringLiteral("data-name")) != textColor);
+    QVERIFY(colorAt(2, QStringLiteral("hello")) != textColor);
+    QVERIFY(colorAt(2, QStringLiteral("false")) != textColor);
+    QCOMPARE(colorAt(3, QStringLiteral("/*")), colorAt(4, QStringLiteral("comment")));
+    QVERIFY(colorAt(4, QStringLiteral("comment")) != textColor);
+    if (declaration.contains(QLatin1String("number"))) {
+        QCOMPARE(colorAt(1, QStringLiteral("number")), tagColor);
+    }
+}
+
+void TestQMarkdownTextEdit::testReactCodeBlockRehighlightsEarlierLines() {
+    QPlainTextEdit editor;
+    editor.setPlainText(
+        QStringLiteral("```react\n"
+                       "const view = <Card>\n"
+                       "  Text\n"
+                       "</Broken>;\n"
+                       "```\n"));
+    auto *document = editor.document();
+    ReactMarkdownHighlighter highlighter(document);
+    highlighter.rehighlight();
+    const auto firstLine = document->findBlockByNumber(1);
+    const auto cardColor = [&]() { return formatAt(firstLine, 14).foreground().color(); };
+    const auto plainColor = cardColor();
+
+    const auto closingLine = document->findBlockByNumber(3);
+    QTextCursor cursor(closingLine);
+    cursor.setPosition(closingLine.position() + 2);
+    cursor.setPosition(cursor.position() + 6, QTextCursor::KeepAnchor);
+    cursor.insertText(QStringLiteral("Card"));
+    QTRY_VERIFY(cardColor() != plainColor);
+
+    editor.undo();
+    QTRY_COMPARE(cardColor(), plainColor);
+}
 
 void TestQMarkdownTextEdit::testEditorFontLigatures() {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)

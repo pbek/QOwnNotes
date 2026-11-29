@@ -15,6 +15,9 @@ class TestQMarkdownTextEdit : public QObject {
     void testHangingIndentLinkHitTesting();
     void testToPlainTextPreservesNoBreakSpaces();
     void testRCodeBlockHighlighting();
+    void testReactCodeBlockHighlighting_data();
+    void testReactCodeBlockHighlighting();
+    void testReactCodeBlockRehighlightsEarlierLines();
     void testCodeBlockLanguageAliases_data();
     void testCodeBlockLanguageAliases();
     void testCodeBlockInfoStrings();

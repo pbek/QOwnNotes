@@ -2,8 +2,8 @@
 
 ## 26.11.17
 
-- Added React syntax highlighting in the Markdown preview for `jsx`, `react`,
-  and `tsx` code blocks (for [#2542](https://github.com/pbek/QOwnNotes/issues/2542))
+- Added React syntax highlighting in the note editor and Markdown preview for
+  `jsx`, `react`, and `tsx` code blocks (for [#2542](https://github.com/pbek/QOwnNotes/issues/2542))
 - Added a searchable **Open note tabs…** picker to the note tab bar and the
   **Navigation** menu, so you can switch to tabs that are out of view
   (for [#2594](https://github.com/pbek/QOwnNotes/issues/2594))

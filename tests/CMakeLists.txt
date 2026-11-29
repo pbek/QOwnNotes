@@ -216,6 +216,8 @@ set(APP_SOURCE_FILES
     helpers/flowlayout.cpp
     helpers/flowlayout.h
     helpers/codetohtmlconverter.h
+    helpers/reactmarkdownhighlighter.cpp
+    helpers/reactmarkdownhighlighter.h
     helpers/htmlentities.cpp
     helpers/htmlentities.h
     helpers/nomenuiconstyle.cpp

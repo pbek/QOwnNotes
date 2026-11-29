@@ -1826,6 +1826,8 @@ void TestNotes::testMarkdownReactCodeFenceToHtml_data() {
     QTest::addColumn<QString>("language");
     QTest::newRow("jsx") << QStringLiteral("```") << QStringLiteral("jsx");
     QTest::newRow("react") << QStringLiteral("~~~") << QStringLiteral("react");
+    QTest::newRow("react-with-info") << QStringLiteral("```") << QStringLiteral("react example");
+    QTest::newRow("tsx-attribute") << QStringLiteral("```") << QStringLiteral("{.tsx}");
     QTest::newRow("tsx") << QStringLiteral("```") << QStringLiteral("tsx");
 }
 

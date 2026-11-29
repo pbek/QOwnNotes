@@ -3,16 +3,62 @@
 #include <QDebug>
 #include <QStringBuilder>
 #include <QtCore/QRegularExpression>
+#include <algorithm>
+#include <utility>
 
 #include "libraries/qmarkdowntextedit/qownlanguagedata.h"
 
 QHash<QString, CodeToHtmlConverter::Lang> CodeToHtmlConverter::_langStringToEnum;
 
+// Send the same tokens to the preview renderer or to the editor as source ranges.
+struct CodeToHtmlConverter::Output {
+    explicit Output(QString *target = nullptr) : html(target) {}
+
+    QString *html;
+    QVector<HighlightRange> ranges;
+
+    void plain(QChar c) {
+        if (html) *html += escape(c);
+    }
+
+    void plain(StringView input, int start, int length) {
+        if (html) *html += escapeString(input.mid(start, length));
+    }
+
+    void token(StringView input, int start, int length, Format format) {
+        if (html) {
+            *html += setFormat(input.mid(start, length), format);
+        } else if (length > 0) {
+            ranges.append({start, length, format});
+        }
+    }
+
+    qsizetype size() const { return html ? html->size() : ranges.size(); }
+
+    void truncate(qsizetype size) {
+        if (html) {
+            html->truncate(size);
+        } else {
+            ranges.resize(size);
+        }
+    }
+};
+
 CodeToHtmlConverter::CodeToHtmlConverter(const QString &lang) Q_DECL_NOTHROW {
     if (_langStringToEnum.isEmpty()) initCodeLangs();
 
-    _currentLang = _langStringToEnum.value(lang.trimmed().toLower());
+    _currentLang = _langStringToEnum.value(fenceLanguage(lang));
     qDebug() << "Code block of lang detected:" << lang << _currentLang;
+}
+
+QString CodeToHtmlConverter::fenceLanguage(QString info) {
+    info = info.trimmed().toLower();
+    const bool hasAttributes = info.startsWith(QLatin1String("{."));
+    if (hasAttributes) info.remove(0, 2);
+    const auto end = std::find_if(info.cbegin(), info.cend(), [hasAttributes](QChar c) {
+        return c.isSpace() || (hasAttributes && c == QLatin1Char('}'));
+    });
+    return info.left(end - info.cbegin());
 }
 
 void CodeToHtmlConverter::initCodeLangs() Q_DECL_NOTHROW {
@@ -206,12 +252,34 @@ QString CodeToHtmlConverter::process(StringView input) const {
     output.reserve(input.size() + 100);
     // Bound speculative work when malformed JSX falls back to plain JavaScript or TypeScript.
     qint64 jsxBudget = qint64(input.size()) * 4;
-    highlightCode(input, output, data, comment, jsxBudget);
+    Output sink(&output);
+    highlightCode(input, sink, data, comment, jsxBudget);
     output.squeeze();
     return output;
 }
 
-int CodeToHtmlConverter::highlightCode(StringView input, QString &output, const CodeData &data,
+QVector<CodeToHtmlConverter::HighlightRange> CodeToHtmlConverter::reactHighlights(
+    const QString &input) const {
+    CodeData data;
+    if (_currentLang == CodeJsx) {
+        loadJSData(data.types, data.keywords, data.builtin, data.literals, data.others);
+    } else if (_currentLang == CodeTsx) {
+        loadTypescriptData(data.types, data.keywords, data.builtin, data.literals, data.others);
+    } else {
+        return {};
+    }
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 2)
+    const QStringView view(input);
+#else
+    const QStringRef view(&input);
+#endif
+    Output sink;
+    qint64 jsxBudget = qint64(input.size()) * 4;
+    highlightCode(view, sink, data, QChar(), jsxBudget);
+    return std::move(sink.ranges);
+}
+
+int CodeToHtmlConverter::highlightCode(StringView input, Output &output, const CodeData &data,
                                        QChar comment, qint64 &jsxBudget, int start,
                                        int jsxDepth) const {
     const bool jsx = _currentLang == CodeJsx || _currentLang == CodeTsx;
@@ -236,7 +304,7 @@ int CodeToHtmlConverter::highlightCode(StringView input, QString &output, const 
                 continue;
             }
             output.truncate(outputSize);
-            output += escape(c);
+            output.plain(c);
         } else if (c == QLatin1Char('\'') || c == QLatin1Char('"') ||
                    (jsx && c == QLatin1Char('`'))) {
             i = highlightStringLiterals(input, c, output, i);
@@ -248,7 +316,7 @@ int CodeToHtmlConverter::highlightCode(StringView input, QString &output, const 
             } else if (input.at(i + 1) == QLatin1Char('*')) {
                 i = highlightComment(input, output, i, false);
             } else {
-                output += escape(c);
+                output.plain(c);
             }
         } else if (c == comment) {
             i = highlightComment(input, output, i);
@@ -260,20 +328,20 @@ int CodeToHtmlConverter::highlightCode(StringView input, QString &output, const 
             if (i == startWord) i = highlightWord(i, data.builtin, input, output, Format::Builtin);
             if (i == startWord) i = highlightWord(i, data.others, input, output, Format::Other);
             if (i == startWord) {
-                while (i < textLen && input.at(i).isLetter()) output += input.at(i++);
+                while (i < textLen && input.at(i).isLetter()) ++i;
+                output.plain(input, startWord, i - startWord);
             }
             --i;
         } else {
-            output += escape(c);
+            output.plain(c);
         }
         if (jsxDepth > 0) jsxBudget -= i - tokenStart;
     }
     return textLen;
 }
 
-int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
-                                             const CodeData &data, qint64 &budget, int start,
-                                             int depth) const {
+int CodeToHtmlConverter::highlightJsxElement(StringView input, Output &output, const CodeData &data,
+                                             qint64 &budget, int start, int depth) const {
     // Bound recursion for nested elements and elements inside expressions.
     if (depth > 32 || --budget < 0) return -1;
 
@@ -284,32 +352,33 @@ int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
         return c.isLetter() || c == QLatin1Char('_') || c == QLatin1Char('$');
     };
     const auto scanName = [&]() {
-        const int begin = i++;
+        ++i;
         while (isNameStart(at()) || at().isDigit() || at() == QLatin1Char('-') ||
                at() == QLatin1Char('.') || at() == QLatin1Char(':')) {
             ++i;
         }
-        return input.mid(begin, i - begin);
     };
     const auto skipSpace = [&]() {
         const int begin = i;
         while (at().isSpace()) ++i;
-        output += input.mid(begin, i - begin);
+        output.plain(input, begin, i - begin);
     };
 
     const bool fragment = at() == QLatin1Char('>');
     if (!fragment && !isNameStart(at())) return -1;
-    output += QStringLiteral("&lt;");
-    const auto name = fragment ? input.mid(i, 0) : scanName();
+    output.plain(input, start, 1);
+    const int nameStart = i;
+    if (!fragment) scanName();
+    const int nameLength = i - nameStart;
     if (!fragment) {
-        output += setFormat(name, Format::Builtin);
+        output.token(input, nameStart, nameLength, Format::Builtin);
         for (;;) {
             if (--budget < 0) return -1;
             const int beforeSpace = i;
             skipSpace();
             if (at() == QLatin1Char('>')) break;
             if (input.mid(i, 2) == QLatin1String("/>")) {
-                output += QStringLiteral("&#47;&gt;");
+                output.plain(input, i, 2);
                 return i + 2;
             }
             if (at() == QLatin1Char('{')) {
@@ -318,20 +387,22 @@ int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
                 continue;
             }
             if (i == beforeSpace || !isNameStart(at())) return -1;
-            output += setFormat(scanName(), Format::Other);
+            const int attrStart = i;
+            scanName();
+            output.token(input, attrStart, i - attrStart, Format::Other);
             const int afterName = i;
             while (at().isSpace()) ++i;
             const QChar delimiter = at();
             i = afterName;
             if (delimiter != QLatin1Char('=')) continue;
             skipSpace();
-            output += QLatin1Char('=');
+            output.plain(at());
             ++i;
             skipSpace();
             if (at() == QLatin1Char('\'') || at() == QLatin1Char('"')) {
                 const int end = input.indexOf(at(), i + 1);
                 if (end == -1) return -1;
-                output += setFormat(input.mid(i, end + 1 - i), Format::String);
+                output.token(input, i, end + 1 - i, Format::String);
                 i = end + 1;
             } else if (at() == QLatin1Char('{')) {
                 i = highlightJsxExpression(input, output, data, budget, i, depth);
@@ -341,12 +412,12 @@ int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
             }
         }
     }
-    output += QStringLiteral("&gt;");
+    output.plain(at());
     ++i;
 
     // Require a matching closing tag before committing to JSX. TypeScript generics
     // and less-than comparisons can also look like opening tags.
-    const QString close = QStringLiteral("</") + name.toString();
+    const QString close = QStringLiteral("</") + input.mid(nameStart, nameLength).toString();
     while (i < size) {
         if (--budget < 0) return -1;
         if (at() == QLatin1Char('<')) {
@@ -354,12 +425,12 @@ int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
                 const int endName = i + close.size();
                 if (endName < size &&
                     (input.at(endName) == QLatin1Char('>') || input.at(endName).isSpace())) {
-                    output += QStringLiteral("&lt;&#47;");
-                    if (!fragment) output += setFormat(name, Format::Builtin);
+                    output.plain(input, i, 2);
+                    if (!fragment) output.token(input, i + 2, nameLength, Format::Builtin);
                     i = endName;
                     skipSpace();
                     if (at() != QLatin1Char('>')) return -1;
-                    output += QStringLiteral("&gt;");
+                    output.plain(at());
                     return i + 1;
                 }
             }
@@ -369,23 +440,23 @@ int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
             i = highlightJsxExpression(input, output, data, budget, i, depth);
             if (i == -1) return -1;
         } else {
-            output += escape(input.at(i++));
+            output.plain(input.at(i++));
         }
     }
     return -1;
 }
 
-int CodeToHtmlConverter::highlightJsxExpression(StringView input, QString &output,
+int CodeToHtmlConverter::highlightJsxExpression(StringView input, Output &output,
                                                 const CodeData &data, qint64 &budget, int start,
                                                 int depth) const {
-    output += QLatin1Char('{');
+    output.plain(input.at(start));
     const int end = highlightCode(input, output, data, QChar(), budget, start + 1, depth);
     if (end == -1 || end == input.size()) return -1;
-    output += QLatin1Char('}');
+    output.plain(input.at(end));
     return end + 1;
 }
 
-int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, int i) const {
+int CodeToHtmlConverter::highlightNumericLit(StringView input, Output &output, int i) const {
     bool isPreAllowed = false;
     if (i == 0)
         isPreAllowed = true;
@@ -417,14 +488,14 @@ int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, 
     }
 
     if (!isPreAllowed) {
-        output += escape(input.at(i));
+        output.plain(input.at(i));
         return i;
     }
 
     int start = i;
 
     if ((i + 1) >= input.length()) {
-        output += setFormat(input.mid(i, 1), Format::Literal);
+        output.token(input, i, 1, Format::Literal);
         return ++i;
     }
 
@@ -491,7 +562,7 @@ int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, 
     }
     if (isPostAllowed) {
         const int end = ++i;
-        output += setFormat(input.mid(start, end - start), Format::Literal);
+        output.token(input, start, end - start, Format::Literal);
         return --i;
     }
     // this is not a number, add this to the output but no formatting
@@ -499,7 +570,7 @@ int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, 
     else {
         // inc to capture full number
         ++i;
-        output += input.mid(start, i - start);
+        output.plain(input, start, i - start);
         // decrement, so that the current index can be used in the main loop.
         // otherwise it will be skipped. We can add it to output right here
         // but in some cases like px or em after a number 100px, p will be added
@@ -509,7 +580,7 @@ int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, 
     }
 }
 
-int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType, QString &output,
+int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType, Output &output,
                                                  int i) {
     int start = i;
     ++i;
@@ -585,9 +656,9 @@ int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType
             }
 
             // first highlight everything till this point as string
-            output += setFormat(input.mid(start, i - start), Format::String);
+            output.token(input, start, i - start, Format::String);
             // then highlight the escape sequence
-            output += setFormat(input.mid(i, len), Format::Literal);
+            output.token(input, i, len, Format::Literal);
             i += len;
             // set start to current pos
             start = i;
@@ -603,7 +674,7 @@ int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType
         // should be after
         i--;
     }
-    output += setFormat(input.mid(start, i - start), Format::String);
+    output.token(input, start, i - start, Format::String);
 
     // decrement i, this ensures that
     // - if current pos wasn't a string we are back to the string start char
@@ -614,7 +685,7 @@ int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType
     return i;
 }
 
-int CodeToHtmlConverter::highlightComment(StringView input, QString &output, int i,
+int CodeToHtmlConverter::highlightComment(StringView input, Output &output, int i,
                                           bool isSingleLine) {
     int endPos;
     if (isSingleLine) {
@@ -627,12 +698,12 @@ int CodeToHtmlConverter::highlightComment(StringView input, QString &output, int
         endPos = input.size();
         if (input.at(endPos - 1) == QLatin1Char('\n')) --endPos;
     }
-    output += setFormat(input.mid(i, endPos - i), Format::Comment);
+    output.token(input, i, endPos - i, Format::Comment);
     return endPos - 1;
 }
 
 int CodeToHtmlConverter::highlightWord(int i, const LangData &data, StringView input,
-                                       QString &output, CodeToHtmlConverter::Format f) {
+                                       Output &output, CodeToHtmlConverter::Format f) {
     if (data.isEmpty()) return i;
     // check if we are at the beginning OR if this is the start of a word
     // AND the current char is present in the data structure
@@ -644,7 +715,7 @@ int CodeToHtmlConverter::highlightWord(int i, const LangData &data, StringView i
                 // word
                 if (i + word.size() == input.length() ||
                     !input.at(i + word.size()).isLetterOrNumber()) {
-                    output += setFormat(input.mid(i, word.size()), f);
+                    output.token(input, i, word.size(), f);
                     i += word.size();
                 }
             }
@@ -795,6 +866,7 @@ QString CodeToHtmlConverter::cssHighlighter(StringView input, const LangData &ty
     QString output = QLatin1String("");
     // reserve extra space
     output.reserve(textLen + 100);
+    Output sink(&output);
 
     for (int i = 0; i < textLen; ++i) {
         if (input.at(i) == QLatin1Char(' ')) {
@@ -812,17 +884,17 @@ QString CodeToHtmlConverter::cssHighlighter(StringView input, const LangData &ty
             i = bracketOpen;
             output += input.at(i);
         } else if (input.at(i) == QLatin1Char('\'') || input.at(i) == QLatin1Char('"')) {
-            i = highlightStringLiterals(input, input.at(i), output, i);
+            i = highlightStringLiterals(input, input.at(i), sink, i);
             // escape text at i, otherwise it gets skipped and won't be present
             // in output
             if (i < textLen) output += escape(input.at(i));
         } else if (input.at(i).isDigit()) {
-            i = highlightNumericLit(input, output, i);
+            i = highlightNumericLit(input, sink, i);
         } else if (input.at(i) == QLatin1Char('/')) {
             if (input.at(i + 1) == QLatin1Char('/'))
-                i = highlightComment(input, output, i);
+                i = highlightComment(input, sink, i);
             else if (input.at(i + 1) == QLatin1Char('*'))
-                i = highlightComment(input, output, i, false);
+                i = highlightComment(input, sink, i, false);
             else
                 output += escape(input.at(i));
         } else if (input.at(i) == QLatin1Char('<') || input.at(i) == QLatin1Char('>') ||
@@ -830,13 +902,13 @@ QString CodeToHtmlConverter::cssHighlighter(StringView input, const LangData &ty
             output += escape(input.at(i));
         } else if (input.at(i).isLetter()) {
             int pos = i;
-            i = highlightWord(i, types, input, output, Format::Type);
+            i = highlightWord(i, types, input, sink, Format::Type);
             if (i < textLen && !input.at(i).isLetter()) {
                 output += escape(input.at(i));
                 continue;
             }
 
-            i = highlightWord(i, keywords, input, output, Format::Keyword);
+            i = highlightWord(i, keywords, input, sink, Format::Keyword);
             if (i < textLen && !input.at(i).isLetter()) {
                 output += escape(input.at(i));
                 continue;
@@ -871,13 +943,14 @@ QString CodeToHtmlConverter::ymlHighlighter(StringView input) const {
 
     QString output = QLatin1String("");
     output.reserve(textLen + 100);
+    Output sink(&output);
 
     for (int i = 0; i < textLen; ++i) {
         // we found a string literal
         if (input.at(i) == QLatin1Char('"') || input.at(i) == QLatin1Char('\'')) {
-            i = highlightStringLiterals(input, input.at(i), output, i);
+            i = highlightStringLiterals(input, input.at(i), sink, i);
         } else if (input.at(i) == QLatin1Char('#')) {
-            i = highlightComment(input, output, i);
+            i = highlightComment(input, sink, i);
             if (i + 1 < textLen && input.at(i + 1) == QLatin1Char('\n')) {
                 output += input.at(++i);
             }

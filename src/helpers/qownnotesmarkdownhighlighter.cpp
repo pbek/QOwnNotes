@@ -40,7 +40,7 @@ constexpr qreal ENCRYPTED_TEXT_FONT_SCALE = 1.5;
 
 QOwnNotesMarkdownHighlighter::QOwnNotesMarkdownHighlighter(QTextDocument *parent,
                                                            HighlightingOptions highlightingOptions)
-    : MarkdownHighlighter(parent, highlightingOptions) {
+    : ReactMarkdownHighlighter(parent, highlightingOptions) {
     _defaultNoteFileExt = Note::defaultNoteFileExtension();
     connect(MainWindow::instance(), &MainWindow::settingsChanged, this, [this]() {
         _defaultNoteFileExt = Note::defaultNoteFileExtension();
@@ -96,6 +96,7 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
         // do the Markdown highlighting before the spellcheck highlighting
         // if we do it afterward, it overwrites the spellcheck highlighting
         highlightMarkdown(text);
+        highlightReactCode(text);
     }
 
     if (!_highlightEncrypted) {
