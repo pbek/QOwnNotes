@@ -19,6 +19,7 @@
 class MainWindow;
 class Note;
 class QPoint;
+class QToolButton;
 
 namespace Ui {
 class MainWindow;
@@ -30,6 +31,7 @@ class NoteTabManager : public QObject {
    public:
     explicit NoteTabManager(MainWindow *mainWindow, Ui::MainWindow *ui, QObject *parent = nullptr);
 
+    void setupTabPicker();
     void updateCurrentTabData(const Note &note) const;
     void closeOrphanedTabs() const;
     bool jumpToTab(const Note &note) const;
@@ -53,8 +55,11 @@ class NoteTabManager : public QObject {
     void showNoteEditTabWidgetContextMenu(const QPoint &point);
 
    private:
+    void showTabPicker();
+
     MainWindow *_mainWindow;
     Ui::MainWindow *_ui;
+    QToolButton *_tabPickerButton = nullptr;
     int _lastNoteId = 0;
 
     friend class MainWindow;

@@ -977,6 +977,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <addaction name="actionNext_note"/>
       <addaction name="actionPrevious_note_tab"/>
       <addaction name="actionNext_note_tab"/>
+      <addaction name="actionOpen_note_tabs"/>
       <addaction name="actionMove_up_in_subfolder_list"/>
       <addaction name="actionMove_down_in_subfolder_list"/>
       <addaction name="actionMove_up_in_tag_list"/>
@@ -2919,6 +2920,14 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="shortcut">
     <string notr="true">Alt+PgDown</string>
+   </property>
+  </action>
+  <action name="actionOpen_note_tabs">
+   <property name="text">
+    <string>Open note tabs…</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+J</string>
    </property>
   </action>
   <action name="actionClose_current_note_tab">

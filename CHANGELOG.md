@@ -2,6 +2,9 @@
 
 ## 26.11.17
 
+- Added a searchable **Open note tabs…** picker to the note tab bar and the
+  **Navigation** menu, so you can switch to tabs that are out of view
+  (for [#2594](https://github.com/pbek/QOwnNotes/issues/2594))
 - **Nextcloud Deck** lists are now read-only in the **Todo** window. A notice
   explains where to edit cards, and controls that would change them are disabled
   (for [#3826](https://github.com/pbek/QOwnNotes/issues/3826))

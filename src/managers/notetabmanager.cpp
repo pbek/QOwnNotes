@@ -18,16 +18,212 @@
 #include <services/settingsservice.h>
 #include <utils/gui.h>
 
+#include <QFrame>
+#include <QGuiApplication>
+#include <QHash>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
 #include <QMenu>
+#include <QPointer>
+#include <QScreen>
+#include <QShortcut>
 #include <QTabBar>
+#include <QToolButton>
 #include <QTreeWidget>
 #include <QVBoxLayout>
+#include <QWindow>
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+namespace {
+class TabPickerButton : public QToolButton {
+   public:
+    using QToolButton::QToolButton;
+
+   protected:
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        // A QTabWidget does not automatically hide its corner widget along with the tab bar.
+        if (event->type() == QEvent::ShowToParent || event->type() == QEvent::HideToParent) {
+            setVisible(event->type() == QEvent::ShowToParent);
+        }
+
+        return QToolButton::eventFilter(watched, event);
+    }
+};
+}    // namespace
+
 NoteTabManager::NoteTabManager(MainWindow *mainWindow, Ui::MainWindow *ui, QObject *parent)
     : QObject(parent), _mainWindow(mainWindow), _ui(ui) {}
+
+void NoteTabManager::setupTabPicker() {
+    auto *tabs = _ui->noteEditTabWidget;
+    // In document mode Qt paints the native tab-bar base in the tab strip and under its
+    // corner button. Suppress it so it doesn't leave bright lines in the dark theme.
+    tabs->tabBar()->setDrawBase(false);
+
+    _tabPickerButton = new TabPickerButton(tabs);
+    _tabPickerButton->setObjectName(QStringLiteral("openNoteTabsButton"));
+    _tabPickerButton->setArrowType(Qt::DownArrow);
+    _tabPickerButton->setAutoRaise(true);
+    _tabPickerButton->setToolTip(_ui->actionOpen_note_tabs->text());
+    _tabPickerButton->setAccessibleName(_ui->actionOpen_note_tabs->text());
+    tabs->setCornerWidget(_tabPickerButton, Qt::TopRightCorner);
+    _tabPickerButton->setVisible(!tabs->tabBar()->isHidden());
+    tabs->tabBar()->installEventFilter(_tabPickerButton);
+
+    connect(_tabPickerButton, &QToolButton::clicked, this, &NoteTabManager::showTabPicker);
+    connect(_ui->actionOpen_note_tabs, &QAction::triggered, this, &NoteTabManager::showTabPicker);
+}
+
+void NoteTabManager::showTabPicker() {
+    auto *tabs = _ui->noteEditTabWidget;
+    auto *popup = new QFrame(_mainWindow, Qt::Popup);
+    popup->setObjectName(QStringLiteral("openNoteTabsPopup"));
+    popup->setAttribute(Qt::WA_DeleteOnClose);
+    popup->setFrameShape(QFrame::StyledPanel);
+    popup->setFrameShadow(QFrame::Raised);
+    popup->setWindowTitle(tr("Open note tabs"));
+
+    auto *layout = new QVBoxLayout(popup);
+    auto *search = new QLineEdit(popup);
+    search->setPlaceholderText(tr("Filter open note tabs…"));
+    search->setAccessibleName(search->placeholderText());
+    search->setClearButtonEnabled(true);
+    layout->addWidget(search);
+
+    auto *list = new QListWidget(popup);
+    list->setAccessibleName(popup->windowTitle());
+    list->setUniformItemSizes(true);
+    list->setTextElideMode(Qt::ElideMiddle);
+    layout->addWidget(list);
+
+    auto *emptyLabel = new QLabel(popup);
+    emptyLabel->setAlignment(Qt::AlignCenter);
+    emptyLabel->setWordWrap(true);
+    layout->addWidget(emptyLabel);
+
+    QList<QPointer<QWidget>> pages;
+    QHash<QString, int> titleCounts;
+    for (int i = 0; i < tabs->count(); ++i) {
+        auto *page = tabs->widget(i);
+        if (page->property("note-id").toInt() > 0) {
+            pages.append(QPointer<QWidget>(page));
+            ++titleCounts[page->property("note-name").toString()];
+        }
+    }
+
+    // Track pages rather than note IDs or tab indexes: a note can have multiple tabs.
+    const auto updateList = [tabs, search, list, emptyLabel, pages, titleCounts]() {
+        list->clear();
+        QListWidgetItem *currentItem = nullptr;
+        const QString filter = search->text().trimmed();
+        for (int i = 0; i < pages.size(); ++i) {
+            auto *page = pages.at(i).data();
+            if (page == nullptr || tabs->indexOf(page) < 0) {
+                continue;
+            }
+
+            const QString title = page->property("note-name").toString();
+            const QString folder = page->property("note-subfolder-path-data")
+                                       .toString()
+                                       .replace(QLatin1Char('\n'), QLatin1Char('/'));
+            if (!title.contains(filter, Qt::CaseInsensitive) &&
+                !folder.contains(filter, Qt::CaseInsensitive)) {
+                continue;
+            }
+
+            QString label = title;
+            if (titleCounts.value(title) > 1) {
+                label = tr("%1 — %2").arg(title, folder.isEmpty() ? tr("Note folder") : folder);
+            }
+            const bool isCurrent = page == tabs->currentWidget();
+            auto *item =
+                new QListWidgetItem(isCurrent ? QStringLiteral("✓ %1").arg(label) : label, list);
+            item->setToolTip(QStringLiteral("<qt>%1</qt>").arg(label.toHtmlEscaped()));
+            item->setData(Qt::UserRole, i);
+            if (isCurrent) {
+                currentItem = item;
+            }
+        }
+
+        const bool hasResults = list->count() > 0;
+        list->setVisible(hasResults);
+        emptyLabel->setText(pages.isEmpty() ? tr("No open note tabs")
+                                            : tr("No matching note tabs"));
+        emptyLabel->setVisible(!hasResults);
+        if (hasResults) {
+            list->setCurrentItem(currentItem != nullptr ? currentItem : list->item(0));
+        }
+    };
+
+    const auto activate = [this, tabs, popup, pages](QListWidgetItem *item) {
+        if (item == nullptr || !popup->isVisible()) {
+            return;
+        }
+
+        const auto page = pages.at(item->data(Qt::UserRole).toInt());
+        const int index = page ? tabs->indexOf(page.data()) : -1;
+        if (index >= 0) {
+            popup->close();
+            tabs->setCurrentIndex(index);
+            _mainWindow->focusNoteTextEdit();
+        }
+    };
+
+    connect(search, &QLineEdit::textChanged, popup, updateList);
+    connect(search, &QLineEdit::returnPressed, popup,
+            [list, activate]() { activate(list->currentItem()); });
+    connect(list, &QListWidget::itemClicked, popup, activate);
+    connect(list, &QListWidget::itemActivated, popup, activate);
+    auto *cancel = new QShortcut(QKeySequence(Qt::Key_Escape), popup);
+    cancel->setContext(Qt::WidgetWithChildrenShortcut);
+    connect(cancel, &QShortcut::activated, popup, &QWidget::close);
+
+    // Browse results without moving keyboard focus out of the filter field.
+    for (const auto key : {Qt::Key_Up, Qt::Key_Down}) {
+        auto *shortcut = new QShortcut(QKeySequence(key), search);
+        shortcut->setContext(Qt::WidgetShortcut);
+        connect(shortcut, &QShortcut::activated, popup, [list, key]() {
+            const int row = list->currentRow() + (key == Qt::Key_Up ? -1 : 1);
+            if (row >= 0 && row < list->count()) {
+                list->setCurrentRow(row);
+            }
+        });
+    }
+
+    updateList();
+
+    // Anchor below the corner button, or to the editor when the tab bar is hidden.
+    const QWidget *anchor = _mainWindow;
+    if (_tabPickerButton->isVisible()) {
+        anchor = _tabPickerButton;
+    } else if (tabs->isVisible()) {
+        anchor = tabs;
+    }
+    const QPoint topRight = anchor->mapToGlobal(QPoint(anchor->width(), 0));
+    const int offset = anchor == _tabPickerButton ? anchor->height() : 0;
+    const QPoint bottomRight = topRight + QPoint(0, offset);
+    QScreen *screen = QGuiApplication::screenAt(topRight - QPoint(1, 0));
+    if (screen == nullptr && _mainWindow->windowHandle() != nullptr) {
+        screen = _mainWindow->windowHandle()->screen();
+    }
+    if (screen == nullptr) {
+        screen = QGuiApplication::primaryScreen();
+    }
+    const QRect available = screen->availableGeometry();
+    const int preferredWidth = qMax(320, popup->fontMetrics().averageCharWidth() * 50);
+    const int width = qMin(available.width(), preferredWidth);
+    const int height = qMin(available.height(), 280);
+    popup->resize(width, height);
+    const int y = bottomRight.y() + height <= available.bottom() + 1 ? bottomRight.y()
+                                                                     : topRight.y() - height;
+    popup->move(qBound(available.left(), bottomRight.x() - width, available.right() + 1 - width),
+                qBound(available.top(), y, available.bottom() + 1 - height));
+    search->setFocus();
+    popup->show();
+}
 
 void NoteTabManager::updateCurrentTabData(const Note &note) const {
     Utils::Gui::updateTabWidgetTabData(_ui->noteEditTabWidget,
