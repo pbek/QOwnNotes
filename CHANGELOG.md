@@ -2,6 +2,8 @@
 
 ## 26.11.17
 
+- **Shortcuts…** next to **Search scripts** in **Settings → Scripting** opens the custom
+  actions section of the shortcut editor (for [#2664](https://github.com/pbek/QOwnNotes/issues/2664)).
 - Filtering by tag in the note tree now hides folders without matching notes.
   Parent folders of matches stay visible, and selecting **All notes** restores
   the full tree (for [#3127](https://github.com/pbek/QOwnNotes/issues/3127))

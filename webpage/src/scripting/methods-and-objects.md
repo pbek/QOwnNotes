@@ -302,7 +302,8 @@ void ScriptingService::registerCustomAction(QString identifier,
 
 ::: tip
 You can also assign local and global shortcuts to your custom actions
-in the _Shortcuts settings_.
+in the _Shortcuts settings_. To jump to the custom actions section, select
+**Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: warning

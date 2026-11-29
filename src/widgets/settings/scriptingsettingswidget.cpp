@@ -33,9 +33,20 @@
 ScriptingSettingsWidget::ScriptingSettingsWidget(QWidget *parent)
     : QWidget(parent), ui(new Ui::ScriptingSettingsWidget) {
     ui->setupUi(this);
+    connect(ui->configureScriptShortcutsButton, &QPushButton::clicked, this,
+            &ScriptingSettingsWidget::configureScriptShortcutsRequested);
 }
 
 ScriptingSettingsWidget::~ScriptingSettingsWidget() { delete ui; }
+
+void ScriptingSettingsWidget::setScriptShortcutsAvailable(bool available) {
+    auto *button = ui->configureScriptShortcutsButton;
+    const QString description = available ? tr("Configure script shortcuts…")
+                                          : tr("No loaded scripts have registered custom actions.");
+    button->setEnabled(available);
+    button->setToolTip(description);
+    button->setAccessibleDescription(description);
+}
 
 /**
  * Sets up the scripting page and prepares the add-script button menu

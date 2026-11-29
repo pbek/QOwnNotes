@@ -135,9 +135,11 @@
            </widget>
           </item>
           <item row="0" column="0">
-           <widget class="QLineEdit" name="scriptSearchLineEdit">
-            <property name="styleSheet">
-             <string notr="true">QLineEdit {
+           <layout class="QHBoxLayout" name="scriptSearchLayout" stretch="1,0">
+            <item>
+             <widget class="QLineEdit" name="scriptSearchLineEdit">
+              <property name="styleSheet">
+               <string notr="true">QLineEdit {
 	border: none;
 	padding: 2px 5px 2px 27px;
 	background-image: url(:/images/search-notes.svg);
@@ -146,14 +148,33 @@
 	margin-right: 0px;
 }
 </string>
-            </property>
-            <property name="placeholderText">
-             <string>Search scripts</string>
-            </property>
-            <property name="clearButtonEnabled">
-             <bool>true</bool>
-            </property>
-           </widget>
+              </property>
+              <property name="placeholderText">
+               <string>Search scripts</string>
+              </property>
+              <property name="clearButtonEnabled">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="configureScriptShortcutsButton">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="text">
+               <string>Shortcuts…</string>
+              </property>
+              <property name="icon">
+               <iconset theme="configure-shortcuts" resource="../../breeze-qownnotes.qrc">
+                <normaloff>:/icons/breeze-qownnotes/16x16/configure-shortcuts.svg</normaloff>:/icons/breeze-qownnotes/16x16/configure-shortcuts.svg</iconset>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
           </item>
          </layout>
         </widget>

@@ -22,6 +22,7 @@
 #include <QClipboard>
 #include <QDebug>
 #include <QDesktopServices>
+#include <QEvent>
 #include <QFileDialog>
 #include <QFontDatabase>
 #include <QFontDialog>
@@ -41,6 +42,7 @@
 #include <QStatusBar>
 #include <QTextBrowser>
 #include <QToolBar>
+#include <QTreeWidgetItemIterator>
 #include <QUrlQuery>
 #include <QVBoxLayout>
 #include <utility>
@@ -80,6 +82,8 @@
 #include "widgets/settings/webcompanionsettingswidget.h"
 
 namespace {
+const auto scriptActionsMenuName = QStringLiteral("menuCustom_actions");
+
 QKeySequence shortcutFromSettings(const QString &shortcut) {
     if (shortcut.isEmpty()) {
         return QKeySequence();
@@ -131,6 +135,17 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
     bool fromWelcomeDialog = parent->objectName() == QLatin1String("WelcomeDialog");
 
     MainWindow *mainWindow = MainWindow::instance();
+
+    connect(ui->scriptingSettingsWidget,
+            &ScriptingSettingsWidget::configureScriptShortcutsRequested, this,
+            &SettingsDialog::showScriptShortcuts);
+    if (mainWindow != nullptr) {
+        _scriptActionsMenu = mainWindow->menuBar()->findChild<QMenu *>(scriptActionsMenuName);
+        if (_scriptActionsMenu) {
+            _scriptActionsMenu->installEventFilter(this);
+        }
+    }
+    updateScriptShortcutsAvailability();
 
 #ifdef Q_OS_LINUX
     auto *plasmaActivitiesPage = new QWidget(ui->settingsStackedWidget);
@@ -285,6 +300,48 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 
 void SettingsDialog::searchScriptInRepository() {
     ui->scriptingSettingsWidget->searchScriptInRepository();
+}
+
+bool SettingsDialog::eventFilter(QObject *watched, QEvent *event) {
+    if (watched == _scriptActionsMenu) {
+        if (event->type() == QEvent::ActionAdded || event->type() == QEvent::ActionRemoved) {
+            _shortcutSettingsDirty = true;
+            updateScriptShortcutsAvailability();
+        }
+        return false;
+    }
+    return MasterDialog::eventFilter(watched, event);
+}
+
+void SettingsDialog::updateScriptShortcutsAvailability() {
+    const bool available = _scriptActionsMenu && !_scriptActionsMenu->actions().isEmpty();
+    ui->scriptingSettingsWidget->setScriptShortcutsAvailable(available);
+}
+
+void SettingsDialog::showScriptShortcuts() {
+    auto *shortcutPageItem = findSettingsTreeWidgetItemByPage(ShortcutPage);
+    if (shortcutPageItem == nullptr) {
+        return;
+    }
+
+    ui->searchLineEdit->clear();
+    ui->shortcutSearchLineEdit->clear();
+    ui->settingsTreeWidget->setCurrentItem(shortcutPageItem);
+
+    auto *tree = ui->shortcutTreeWidget;
+    for (QTreeWidgetItemIterator it(tree); *it; ++it) {
+        auto *item = *it;
+        if (item->data(0, Qt::UserRole).toString() != scriptActionsMenuName) {
+            continue;
+        }
+        for (auto *group = item; group != nullptr; group = group->parent()) {
+            group->setExpanded(true);
+        }
+        tree->setCurrentItem(item);
+        tree->scrollToItem(item, QAbstractItemView::PositionAtTop);
+        tree->setFocus();
+        break;
+    }
 }
 
 /**
@@ -475,7 +532,7 @@ void SettingsDialog::loadShortcutSettings() {
     QColor shortcutButtonActiveColor = darkMode ? Qt::white : palette.color(QPalette::ButtonText);
     QColor shortcutButtonInactiveColor = darkMode ? Qt::darkGray : palette.color(QPalette::Mid);
 
-    ui->shortcutSearchLineEdit->clear();
+    _shortcutSettingsDirty = false;
     ui->shortcutTreeWidget->clear();
     ui->shortcutTreeWidget->setColumnCount(3);
 
@@ -517,8 +574,13 @@ void SettingsDialog::loadShortcutSettings() {
 
     ui->shortcutLoadingProgressBar->setVisible(false);
 
-    Utils::Gui::initTreeWidgetHeaderOrderPersistence(
-        ui->shortcutTreeWidget, QStringLiteral("SettingsDialog/shortcutTreeWidgetHeaderOrder"));
+    if (!_pageInitialized.value(ShortcutPage)) {
+        Utils::Gui::initTreeWidgetHeaderOrderPersistence(
+            ui->shortcutTreeWidget, QStringLiteral("SettingsDialog/shortcutTreeWidgetHeaderOrder"));
+    }
+    if (!ui->shortcutSearchLineEdit->text().isEmpty()) {
+        on_shortcutSearchLineEdit_textChanged(ui->shortcutSearchLineEdit->text());
+    }
 }
 
 /**
@@ -544,6 +606,7 @@ void SettingsDialog::buildShortcutTreeForMenu(
     auto *menuItem = new QTreeWidgetItem();
     menuItem->setText(0, menu->title().remove(QStringLiteral("&")));
     menuItem->setToolTip(0, menu->objectName());
+    menuItem->setData(0, Qt::UserRole, menu->objectName());
 
     if (parentItem == nullptr) {
         ui->shortcutTreeWidget->addTopLevelItem(menuItem);
@@ -599,15 +662,20 @@ void SettingsDialog::buildShortcutTreeForMenu(
         keyWidget->setToolTip(tr("Assign a new shortcut"), tr("Reset to default shortcut"));
         keyWidget->setDefaultKeySequence(action->data().toString());
 
-        const QString &shortcutSettingKey =
-            QStringLiteral("Shortcuts/MainWindow-") + action->objectName();
-        const bool settingFound = settings.contains(shortcutSettingKey);
-
-        // try to load the key sequence from the settings, because
-        // action->shortcut() is empty if menubar was disabled!
-        keyWidget->setKeySequence(
-            settingFound ? shortcutFromSettings(settings.value(shortcutSettingKey).toString())
-                         : QKeySequence(action->data().toString()));
+        const QString shortcutSettingKey =
+            QStringLiteral("Shortcuts/MainWindow-") + actionObjectName;
+        QKeySequence localShortcut = keyWidget->defaultKeySequence();
+        // Preserve pending edits when a script reload causes the tree to be rebuilt.
+        // QAction::shortcut() may be empty when the menu bar is hidden.
+        if (!_pendingLocalShortcutRemovals.contains(shortcutSettingKey)) {
+            if (_pendingLocalShortcutValues.contains(shortcutSettingKey)) {
+                localShortcut =
+                    shortcutFromSettings(_pendingLocalShortcutValues.value(shortcutSettingKey));
+            } else if (settings.contains(shortcutSettingKey)) {
+                localShortcut = shortcutFromSettings(settings.value(shortcutSettingKey).toString());
+            }
+        }
+        keyWidget->setKeySequence(localShortcut);
 
         auto updatePendingLocalShortcut = [this, actionObjectName,
                                            keyWidget](const QKeySequence &keySequence) {
@@ -665,9 +733,13 @@ void SettingsDialog::buildShortcutTreeForMenu(
         globalShortcutKeyWidget->setShortcutButtonInactiveColor(shortcutButtonInactiveColor);
         globalShortcutKeyWidget->setToolTip(tr("Assign a new shortcut"),
                                             tr("Reset to default shortcut"));
-        globalShortcutKeyWidget->setKeySequence(shortcutFromSettings(
-            settings.value(QStringLiteral("GlobalShortcuts/MainWindow-") + actionObjectName)
-                .toString()));
+        const QString globalShortcutSettingKey =
+            QStringLiteral("GlobalShortcuts/MainWindow-") + actionObjectName;
+        if (!_pendingGlobalShortcutRemovals.contains(globalShortcutSettingKey)) {
+            const QString globalShortcut = _pendingGlobalShortcutValues.value(
+                globalShortcutSettingKey, settings.value(globalShortcutSettingKey).toString());
+            globalShortcutKeyWidget->setKeySequence(shortcutFromSettings(globalShortcut));
+        }
         connect(globalShortcutKeyWidget, &QKeySequenceWidget::keySequenceAccepted, this,
                 [this, actionObjectName](const QKeySequence &keySequence) {
                     const QString settingsKey =
@@ -1206,7 +1278,7 @@ void SettingsDialog::on_settingsTreeWidget_currentItemChanged(QTreeWidgetItem *c
 }
 
 bool SettingsDialog::initializePage(int index) {
-    if (_pageInitialized[index]) {
+    if (_pageInitialized[index] && (index != ShortcutPage || !_shortcutSettingsDirty)) {
         return false;
     }
 
@@ -1279,8 +1351,7 @@ bool SettingsDialog::initializePage(int index) {
             ui->scriptingSettingsWidget->initialize();
         } break;
         case SettingsPages::ShortcutPage: {
-            // Lazy-load the shortcut settings tree only when the user navigates
-            // to the Shortcut page for the first time, not at every dialog open
+            // Load on first visit, or refresh if the registered script actions changed.
             loadShortcutSettings();
         } break;
         case SettingsPages::CloudPage: {

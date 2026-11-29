@@ -33,6 +33,10 @@ class ScriptingSettingsWidget : public QWidget {
     void initialize();
     void storeSettings();
     void searchScriptInRepository(bool checkForUpdates = false);
+    void setScriptShortcutsAvailable(bool available);
+
+   Q_SIGNALS:
+    void configureScriptShortcutsRequested();
 
    private slots:
     void on_scriptSearchLineEdit_textChanged(const QString &arg1);

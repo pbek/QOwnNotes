@@ -4,6 +4,7 @@
 #include <entities/notefolder.h>
 #include <enums/oklabelstatus.h>
 
+#include <QPointer>
 #include <QSet>
 
 #include "masterdialog.h"
@@ -108,6 +109,7 @@ class SettingsDialog : public MasterDialog {
 
    protected:
     void closeEvent(QCloseEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
    private slots:
 
@@ -136,6 +138,8 @@ class SettingsDialog : public MasterDialog {
     static const int _defaultMarkdownHighlightingInterval = 200;
     QSplitter *_mainSplitter;
     QHash<int, bool> _pageInitialized;
+    QPointer<QMenu> _scriptActionsMenu;
+    bool _shortcutSettingsDirty = false;
     QHash<QString, QString> _pendingLocalShortcutValues;
     QHash<QString, QString> _pendingGlobalShortcutValues;
     QSet<QString> _pendingLocalShortcutRemovals;
@@ -163,6 +167,8 @@ class SettingsDialog : public MasterDialog {
 
     static QString getSelectedListWidgetValue(QListWidget *listWidget);
 
+    void showScriptShortcuts();
+    void updateScriptShortcutsAvailability();
     void loadShortcutSettings();
 
     void buildShortcutTreeForMenu(
