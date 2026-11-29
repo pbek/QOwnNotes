@@ -30,6 +30,7 @@
 #include <QHash>
 #include <QHeaderView>
 #include <QHelpEvent>
+#include <QHoverEvent>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QLocale>
@@ -37,6 +38,7 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPlainTextEdit>
+#include <QPointer>
 #include <QProcess>
 #include <QPushButton>
 #include <QScrollBar>
@@ -53,6 +55,7 @@
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QTimer>
+#include <QToolButton>
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 #include <QVBoxLayout>
@@ -1379,6 +1382,200 @@ class NoteTabToolTipFilter : public QObject {
 
     QTabWidget *_tabs;
 };
+
+class NoteHoverOutline : public QWidget {
+   public:
+    explicit NoteHoverOutline(QWidget *parent) : QWidget(parent) {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setObjectName(QStringLiteral("noteTabHoverOutline"));
+    }
+
+    void showAt(const QRect &area) {
+        if (area.isEmpty()) {
+            hide();
+        } else if (isHidden() || geometry() != area) {
+            setGeometry(area);
+            raise();
+            show();
+        }
+    }
+
+   protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(QPen(palette().color(QPalette::Highlight), 2));
+        painter.drawRoundedRect(rect().adjusted(1, 1, -2, -2), 3, 3);
+    }
+};
+
+class NoteTabHoverHighlight : public QObject {
+   public:
+    NoteTabHoverHighlight(QTabWidget *tabs, QTreeWidget *tree, int noteItemType)
+        : QObject(tabs),
+          _tabs(tabs),
+          _bar(tabs->tabBar()),
+          _tree(tree),
+          _viewport(tree->viewport()),
+          _tabOutline(new NoteHoverOutline(_bar)),
+          _rowOutline(new NoteHoverOutline(_viewport)),
+          _noteItemType(noteItemType),
+          _barWasHoverEnabled(_bar->testAttribute(Qt::WA_Hover)),
+          _viewportWasHoverEnabled(_viewport->testAttribute(Qt::WA_Hover)) {
+        _bar->setAttribute(Qt::WA_Hover);
+        _viewport->setAttribute(Qt::WA_Hover);
+        for (auto *widget : {static_cast<QWidget *>(tabs), static_cast<QWidget *>(_bar.data()),
+                             _viewport.data()}) {
+            widget->installEventFilter(this);
+        }
+
+        // Clear outlines when their geometry or identity may have changed without mouse movement.
+        auto *model = tree->model();
+        connect(model, &QAbstractItemModel::modelAboutToBeReset, this,
+                &NoteTabHoverHighlight::clear);
+        connect(model, &QAbstractItemModel::layoutAboutToBeChanged, this,
+                &NoteTabHoverHighlight::clear);
+        connect(model, &QAbstractItemModel::rowsAboutToBeRemoved, this,
+                &NoteTabHoverHighlight::clear);
+        connect(model, &QAbstractItemModel::rowsInserted, this, &NoteTabHoverHighlight::clear);
+        connect(model, &QAbstractItemModel::dataChanged, this, &NoteTabHoverHighlight::clear);
+        connect(tree, &QTreeWidget::itemCollapsed, this, &NoteTabHoverHighlight::clear);
+        connect(tree, &QTreeWidget::itemExpanded, this, &NoteTabHoverHighlight::clear);
+        for (auto *scrollBar : {tree->verticalScrollBar(), tree->horizontalScrollBar()}) {
+            connect(scrollBar, &QScrollBar::valueChanged, this, &NoteTabHoverHighlight::clear);
+        }
+        connect(_bar.data(), &QTabBar::tabMoved, this, &NoteTabHoverHighlight::clear);
+        connect(tabs, &QTabWidget::currentChanged, this, &NoteTabHoverHighlight::clear);
+        for (auto *button :
+             _bar->findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly)) {
+            connect(button, &QToolButton::pressed, this, &NoteTabHoverHighlight::clear);
+        }
+    }
+
+    ~NoteTabHoverHighlight() override {
+        if (_bar) {
+            _bar->setAttribute(Qt::WA_Hover, _barWasHoverEnabled);
+        }
+        if (_viewport) {
+            _viewport->setAttribute(Qt::WA_Hover, _viewportWasHoverEnabled);
+        }
+        delete _tabOutline.data();
+        delete _rowOutline.data();
+    }
+
+   protected:
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        switch (event->type()) {
+            case QEvent::HoverEnter:
+            case QEvent::HoverMove:
+                if ((watched == _bar.data() || watched == _viewport.data()) && _bar && _tree &&
+                    _tabOutline && _rowOutline && QGuiApplication::mouseButtons() == Qt::NoButton) {
+                    const auto *hover = static_cast<QHoverEvent *>(event);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+                    const QPoint pos = hover->position().toPoint();
+#else
+                    const QPoint pos = hover->pos();
+#endif
+                    if (watched == _bar.data()) {
+                        _tabOutline->hide();
+                        const int index = _bar->tabAt(pos);
+                        const int id = visibleTabRect(index).contains(pos)
+                                           ? Utils::Gui::getTabWidgetNoteId(_tabs, index)
+                                           : 0;
+                        _rowOutline->showAt(visibleNoteRect(id));
+                    } else {
+                        _rowOutline->hide();
+                        const int id = noteId(_tree->indexAt(pos));
+                        QRect rect;
+                        for (int i = 0; id > 0 && i < _tabs->count() && rect.isEmpty(); ++i) {
+                            if (Utils::Gui::getTabWidgetNoteId(_tabs, i) == id) {
+                                rect = visibleTabRect(i);
+                            }
+                        }
+                        _tabOutline->showAt(rect);
+                    }
+                }
+                break;
+            case QEvent::HoverLeave:
+            case QEvent::Leave:
+            case QEvent::Hide:
+            case QEvent::Resize:
+            case QEvent::LayoutRequest:
+            case QEvent::MouseButtonPress:
+            case QEvent::Wheel:
+                clear();
+                break;
+            default:
+                break;
+        }
+        return QObject::eventFilter(watched, event);
+    }
+
+   private:
+    void clear() {
+        if (_tabOutline) {
+            _tabOutline->hide();
+        }
+        if (_rowOutline) {
+            _rowOutline->hide();
+        }
+    }
+
+    int noteId(const QModelIndex &index) const {
+        return index.data(Qt::UserRole + 1).toInt() == _noteItemType
+                   ? index.data(Qt::UserRole).toInt()
+                   : 0;
+    }
+
+    QRect visibleNoteRect(int id) const {
+        if (id <= 0 || !_viewport->isVisible()) {
+            return {};
+        }
+        // Walk only the visible rows; hovering never expands a folder or scrolls to a note.
+        const QRect area = _viewport->rect();
+        for (auto index = _tree->indexAt(area.topLeft()); index.isValid();
+             index = _tree->indexBelow(index)) {
+            const QRect row = _tree->visualRect(index);
+            if (row.top() > area.bottom()) {
+                break;
+            }
+            if (noteId(index) == id) {
+                return QRect(0, row.top(), area.width(), row.height()).intersected(area);
+            }
+        }
+        return {};
+    }
+
+    QRect visibleTabRect(int index) const {
+        if (index < 0 || !_bar->isVisible()) {
+            return {};
+        }
+        const QRect rect = _bar->tabRect(index);
+        if (rect.isEmpty() || !_bar->rect().contains(rect)) {
+            return {};
+        }
+        // Qt can lay out a tab underneath the scroll arrows; don't paint over those controls.
+        for (auto *button :
+             _bar->findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly)) {
+            if (button->isVisible() && button != _bar->tabButton(index, QTabBar::LeftSide) &&
+                button != _bar->tabButton(index, QTabBar::RightSide) &&
+                rect.intersects(button->geometry())) {
+                return {};
+            }
+        }
+        return rect;
+    }
+
+    QTabWidget *_tabs;
+    QPointer<QTabBar> _bar;
+    QPointer<QTreeWidget> _tree;
+    QPointer<QWidget> _viewport;
+    QPointer<NoteHoverOutline> _tabOutline;
+    QPointer<NoteHoverOutline> _rowOutline;
+    int _noteItemType;
+    bool _barWasHoverEnabled;
+    bool _viewportWasHoverEnabled;
+};
 }    // namespace
 
 void Utils::Gui::installNoteTabToolTips(QTabWidget *tabWidget) {
@@ -1415,6 +1612,18 @@ void Utils::Gui::refreshNoteTabTagColors(QTabWidget *tabWidget) {
             colors.insert(noteId, noteTagColor(Note::fetch(noteId)));
         }
         setNoteTabTagColor(tabWidget, i, colors.value(noteId));
+    }
+}
+
+void Utils::Gui::setNoteTabHoverHighlightEnabled(QTabWidget *tabs, QTreeWidget *tree,
+                                                 int noteItemType, bool enabled) {
+    const QString name = QStringLiteral("noteTabHoverHighlight");
+    auto *filter = tabs->findChild<QObject *>(name, Qt::FindDirectChildrenOnly);
+    if (enabled && filter == nullptr) {
+        filter = new NoteTabHoverHighlight(tabs, tree, noteItemType);
+        filter->setObjectName(name);
+    } else if (!enabled) {
+        delete filter;
     }
 }
 

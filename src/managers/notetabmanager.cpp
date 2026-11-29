@@ -80,9 +80,12 @@ void NoteTabManager::setupTabPicker() {
 }
 
 void NoteTabManager::applySettings() {
+    const SettingsService settings;
     Utils::Gui::setNoteTabTagColorsEnabled(
-        _ui->noteEditTabWidget,
-        SettingsService().value(QStringLiteral("showNoteTabTagColors")).toBool());
+        _ui->noteEditTabWidget, settings.value(QStringLiteral("showNoteTabTagColors")).toBool());
+    Utils::Gui::setNoteTabHoverHighlightEnabled(
+        _ui->noteEditTabWidget, _ui->noteTreeWidget, MainWindow::NoteType,
+        settings.value(QStringLiteral("highlightNoteTabsOnHover")).toBool());
 }
 
 void NoteTabManager::scheduleTagColorRefresh() {

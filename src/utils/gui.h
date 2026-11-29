@@ -161,6 +161,8 @@ void reloadNoteTabs(QTabWidget *tabWidget);
 void setNoteTabTagColorsEnabled(QTabWidget *tabWidget, bool enabled);
 bool noteTabTagColorsEnabled(const QTabWidget *tabWidget);
 void refreshNoteTabTagColors(QTabWidget *tabWidget);
+void setNoteTabHoverHighlightEnabled(QTabWidget *tabs, QTreeWidget *tree, int noteItemType,
+                                     bool enabled);
 void setTreeWidgetItemToolTipForNote(QTreeWidgetItem *item, const Note &note,
                                      QDateTime *overrideFileLastModified = nullptr,
                                      const QString *subfolderPath = nullptr);

@@ -11,6 +11,7 @@
 #include <QFileInfo>
 #include <QFont>
 #include <QHelpEvent>
+#include <QHoverEvent>
 #include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -1116,6 +1117,85 @@ void TestNotes::testNoteTabTagColors() {
     Utils::Gui::setNoteTabTagColorsEnabled(&tabs, false);
     QVERIFY(tabs.tabIcon(0).isNull());
     QVERIFY(tabs.tabIcon(1).isNull());
+}
+
+void TestNotes::testNoteTabHoverHighlight() {
+    QTabWidget tabs;
+    for (int noteId : {1, 2}) {
+        auto *page = new QWidget;
+        page->setProperty("note-id", noteId);
+        tabs.addTab(page, QString::number(noteId));
+    }
+    tabs.resize(400, 160);
+    tabs.show();
+
+    QTreeWidget tree;
+    tree.setHeaderHidden(true);
+    auto *first = new QTreeWidgetItem(&tree, {QStringLiteral("First note")});
+    first->setData(0, Qt::UserRole, 1);
+    first->setData(0, Qt::UserRole + 1, MainWindow::NoteType);
+    auto *folder = new QTreeWidgetItem(&tree, {QStringLiteral("Folder")});
+    folder->setData(0, Qt::UserRole, 2);
+    folder->setData(0, Qt::UserRole + 1, MainWindow::FolderType);
+    auto *second = new QTreeWidgetItem(folder, {QStringLiteral("Second note")});
+    second->setData(0, Qt::UserRole, 2);
+    second->setData(0, Qt::UserRole + 1, MainWindow::NoteType);
+    folder->setExpanded(true);
+    tree.setCurrentItem(first);
+    tree.resize(320, 200);
+    tree.show();
+    QCoreApplication::processEvents();
+
+    auto *bar = tabs.tabBar();
+    auto *viewport = tree.viewport();
+    const QString outlineName = QStringLiteral("noteTabHoverOutline");
+    Utils::Gui::setNoteTabHoverHighlightEnabled(&tabs, &tree, MainWindow::NoteType, false);
+    QVERIFY(bar->findChild<QWidget *>(outlineName) == nullptr);
+
+    const bool barHadHover = bar->testAttribute(Qt::WA_Hover);
+    const bool viewportHadHover = viewport->testAttribute(Qt::WA_Hover);
+    Utils::Gui::setNoteTabHoverHighlightEnabled(&tabs, &tree, MainWindow::NoteType, true);
+    auto *tabOutline = bar->findChild<QWidget *>(outlineName);
+    auto *rowOutline = viewport->findChild<QWidget *>(outlineName);
+    QVERIFY(tabOutline != nullptr);
+    QVERIFY(rowOutline != nullptr);
+    QVERIFY(rowOutline->testAttribute(Qt::WA_TransparentForMouseEvents));
+
+    const auto hover = [](QWidget *widget, const QPoint &pos) {
+        QHoverEvent event(QEvent::HoverMove, pos, widget->mapToGlobal(pos), QPointF(-1, -1));
+        QCoreApplication::sendEvent(widget, &event);
+    };
+    QSignalSpy tabChanges(&tabs, &QTabWidget::currentChanged);
+    QSignalSpy selectionChanges(&tree, &QTreeWidget::itemSelectionChanged);
+
+    hover(bar, bar->tabRect(1).center());
+    QVERIFY(rowOutline->isVisible());
+    QCOMPARE(rowOutline->geometry().top(), tree.visualItemRect(second).top());
+    folder->setExpanded(false);
+    QVERIFY(!rowOutline->isVisible());
+    hover(bar, bar->tabRect(1).center());
+    QVERIFY(!rowOutline->isVisible());
+    hover(viewport, tree.visualItemRect(folder).center());
+    QVERIFY(!tabOutline->isVisible());
+
+    folder->setExpanded(true);
+    const QPoint secondRow = tree.visualItemRect(second).center();
+    hover(viewport, secondRow);
+    QVERIFY(tabOutline->isVisible());
+    QCOMPARE(tabOutline->geometry(), bar->tabRect(1));
+    QEvent leave(QEvent::Leave);
+    QCoreApplication::sendEvent(viewport, &leave);
+    QVERIFY(!tabOutline->isVisible());
+
+    QCOMPARE(tabChanges.count(), 0);
+    QCOMPARE(selectionChanges.count(), 0);
+    QCOMPARE(tabs.currentIndex(), 0);
+    QCOMPARE(tree.currentItem(), first);
+    Utils::Gui::setNoteTabHoverHighlightEnabled(&tabs, &tree, MainWindow::NoteType, false);
+    QVERIFY(bar->findChild<QWidget *>(outlineName) == nullptr);
+    QVERIFY(viewport->findChild<QWidget *>(outlineName) == nullptr);
+    QCOMPARE(bar->testAttribute(Qt::WA_Hover), barHadHover);
+    QCOMPARE(viewport->testAttribute(Qt::WA_Hover), viewportHadHover);
 }
 
 Note TestNotes::createTestNote(const QString &name, int noteSubFolderId,
