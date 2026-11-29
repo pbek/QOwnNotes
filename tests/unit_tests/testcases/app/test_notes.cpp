@@ -1821,6 +1821,30 @@ void TestNotes::testMarkdownBacktickCodeFenceToHtml() {
     QVERIFY(result.contains(expected));
 }
 
+void TestNotes::testMarkdownReactCodeFenceToHtml_data() {
+    QTest::addColumn<QString>("fence");
+    QTest::addColumn<QString>("language");
+    QTest::newRow("jsx") << QStringLiteral("```") << QStringLiteral("jsx");
+    QTest::newRow("react") << QStringLiteral("~~~") << QStringLiteral("react");
+    QTest::newRow("tsx") << QStringLiteral("```") << QStringLiteral("tsx");
+}
+
+void TestNotes::testMarkdownReactCodeFenceToHtml() {
+    QFETCH(QString, fence);
+    QFETCH(QString, language);
+
+    Note note;
+    note.setNoteText(
+        QStringLiteral("%1%2\nreturn <Card title=\"Hello\" />;\n%1\n").arg(fence, language));
+    const QString html = note.toMarkdownHtml(QString(), 980, true);
+    const QString expected = QStringLiteral(
+        "<span class=\"code-keyword\">return</span> "
+        "&lt;<span class=\"code-builtin\">Card</span> "
+        "<span class=\"code-other\">title</span>="
+        "<span class=\"code-string\">&quot;Hello&quot;</span> &#47;&gt;;");
+    QVERIFY2(html.contains(expected), qPrintable(html));
+}
+
 void TestNotes::testMarkdownCodeBlockPreviewPadding() {
     Note note;
     note.setNoteText(
@@ -1868,6 +1892,56 @@ void TestNotes::testCodeToHtmlConversionR() {
         "class=\"code-comment\"># result</span>\n");
 
     QCOMPARE(converter.process(rCode), expected);
+}
+
+void TestNotes::testCodeToHtmlConversionJsx() {
+    const CodeToHtmlConverter jsx(QStringLiteral("jsx"));
+    const CodeToHtmlConverter tsx(QStringLiteral("tsx"));
+    const CodeToHtmlConverter js(QStringLiteral("js"));
+    const QString input = QStringLiteral(
+        "const view = <>\n"
+        "  <UI.Card\n"
+        "    data-name='a > b' {...props} value={{ count: 2 }}>\n"
+        "    It's true &amp; fine {/* hidden */}{ready ? <Icon /> : null}\n"
+        "  </UI.Card>\n"
+        "</>;");
+    const QString expected = QStringLiteral(
+        "<span class=\"code-keyword\">const</span> view = &lt;&gt;\n"
+        "  &lt;<span class=\"code-builtin\">UI.Card</span>\n"
+        "    <span class=\"code-other\">data-name</span>="
+        "<span class=\"code-string\">&#39;a &gt; b&#39;</span> "
+        "{...props} <span class=\"code-other\">value</span>={{ count: "
+        "<span class=\"code-literal\">2</span> }}&gt;\n"
+        "    It&#39;s true &amp;amp; fine {<span class=\"code-comment\">&#47;* hidden "
+        "*&#47;</span>}"
+        "{ready ? &lt;<span class=\"code-builtin\">Icon</span> &#47;&gt; : "
+        "<span class=\"code-literal\">null</span>}\n"
+        "  &lt;&#47;<span class=\"code-builtin\">UI.Card</span>&gt;\n"
+        "&lt;&#47;&gt;;");
+    QCOMPARE(jsx.process(input), expected);
+
+    const QString typescript = QStringLiteral(
+        "function identity<T>(value: T): T { return value; }\n"
+        "const count: number = 1;\n"
+        "const view = count<limit ? <Card /> : null;");
+    const QString output = tsx.process(typescript);
+    QVERIFY(output.contains(QStringLiteral("identity&lt;T&gt;")));
+    QVERIFY(output.contains(QStringLiteral("<span class=\"code-builtin\">number</span>")));
+    QVERIFY(
+        output.contains(QStringLiteral("count&lt;limit ? &lt;<span "
+                                       "class=\"code-builtin\">Card</span> &#47;&gt;")));
+
+    const QString jsOnly = QStringLiteral(
+        "const text = '<Fake />';\n"
+        "const template = `<Fake />`;\n"
+        "/* <Fake /> */const open = <Unclosed>\n"
+        "// <Fake />");
+    const QString jsOutput = jsx.process(jsOnly);
+    QVERIFY(!jsOutput.contains(QStringLiteral("class=\"code-builtin\"")));
+    QVERIFY(jsOutput.contains(QStringLiteral("*&#47;</span><span class=\"code-keyword\">const")));
+    QVERIFY(jsOutput.endsWith(QStringLiteral("&#47;&#47; &lt;Fake &#47;&gt;</span>")));
+    QCOMPARE(jsx.process(QStringLiteral("a<b>c")), js.process(QStringLiteral("a<b>c")));
+    QCOMPARE(js.process(QStringLiteral("<Card />")), QStringLiteral("&lt;Card &#47;&gt;"));
 }
 
 void TestNotes::testCodeToHtmlConversionHashComment() {

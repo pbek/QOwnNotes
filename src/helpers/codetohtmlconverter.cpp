@@ -46,8 +46,9 @@ void CodeToHtmlConverter::initCodeLangs() Q_DECL_NOTHROW {
         {QStringLiteral("java"), CodeToHtmlConverter::CodeJava},
         {QStringLiteral("javascript"), CodeToHtmlConverter::CodeJs},
         {QStringLiteral("js"), CodeToHtmlConverter::CodeJs},
-        {QStringLiteral("jsx"), CodeToHtmlConverter::CodeJs},
+        {QStringLiteral("jsx"), CodeToHtmlConverter::CodeJsx},
         {QStringLiteral("node"), CodeToHtmlConverter::CodeJs},
+        {QStringLiteral("react"), CodeToHtmlConverter::CodeJsx},
         {QStringLiteral("json"), CodeToHtmlConverter::CodeJSON},
         {QStringLiteral("jsonc"), CodeToHtmlConverter::CodeJSON},
         {QStringLiteral("make"), CodeToHtmlConverter::CodeMake},
@@ -65,7 +66,7 @@ void CodeToHtmlConverter::initCodeLangs() Q_DECL_NOTHROW {
         {QStringLiteral("shell-session"), CodeToHtmlConverter::CodeConsole},
         {QStringLiteral("sql"), CodeToHtmlConverter::CodeSQL},
         {QStringLiteral("ts"), CodeToHtmlConverter::CodeTypeScript},
-        {QStringLiteral("tsx"), CodeToHtmlConverter::CodeTypeScript},
+        {QStringLiteral("tsx"), CodeToHtmlConverter::CodeTsx},
         {QStringLiteral("typescript"), CodeToHtmlConverter::CodeTypeScript},
         {QStringLiteral("v"), CodeToHtmlConverter::CodeV},
         {QStringLiteral("vex"), CodeToHtmlConverter::CodeVex},
@@ -95,11 +96,12 @@ QString CodeToHtmlConverter::process(StringView input) const {
         return QLatin1String("");
     }
 
-    LangData keywords;
-    LangData others;
-    LangData types;
-    LangData builtin;
-    LangData literals;
+    CodeData data;
+    auto &types = data.types;
+    auto &keywords = data.keywords;
+    auto &builtin = data.builtin;
+    auto &literals = data.literals;
+    auto &others = data.others;
 
     QChar comment;
     QString output = QLatin1String("");
@@ -109,6 +111,7 @@ QString CodeToHtmlConverter::process(StringView input) const {
             loadCppData(types, keywords, builtin, literals, others);
             break;
         case CodeJs:
+        case CodeJsx:
             loadJSData(types, keywords, builtin, literals, others);
             break;
         case CodeC:
@@ -164,6 +167,7 @@ QString CodeToHtmlConverter::process(StringView input) const {
             loadCSSData(types, keywords, builtin, literals, others);
             return cssHighlighter(input, types, keywords);
         case CodeTypeScript:
+        case CodeTsx:
             loadTypescriptData(types, keywords, builtin, literals, others);
             break;
         case CodeYAML:
@@ -199,78 +203,186 @@ QString CodeToHtmlConverter::process(StringView input) const {
             return output;
     }
 
-    const auto textLen = input.length();
-    // reserve extra space
     output.reserve(input.size() + 100);
-
-    for (int i = 0; i < textLen; ++i) {
-        if (input.at(i) == QLatin1Char(' ')) {
-            output += (QLatin1Char(' '));
-        } else if (input.at(i) == QLatin1Char('\'') || input.at(i) == QLatin1Char('"')) {
-            i = highlightStringLiterals(input, input.at(i), output, i);
-        } else if (input.at(i).isDigit()) {
-            i = highlightNumericLit(input, output, i);
-        } else if (comment.isNull() && input.at(i) == QLatin1Char('/')) {
-            if (input.at(i + 1) == QLatin1Char('/')) i = highlightComment(input, output, i);
-            // Multiline comment i.e /* */
-            else if (input.at(i + 1) == QLatin1Char('*'))
-                i = highlightComment(input, output, i, false);
-            else
-                output += escape(input.at(i));
-        } else if (input.at(i) == comment) {
-            i = highlightComment(input, output, i);
-        } else if (input.at(i) == QLatin1Char('<') || input.at(i) == QLatin1Char('>') ||
-                   input.at(i) == QLatin1Char('&')) {
-            output += escape(input.at(i));
-        } else if (input.at(i).isLetter()) {
-            int pos = i;
-            i = highlightWord(i, types, input, output, Format::Type);
-            if (i < textLen && !input.at(i).isLetter()) {
-                output += escape(input.at(i));
-                continue;
-            }
-
-            i = highlightWord(i, keywords, input, output, Format::Keyword);
-            if (i < textLen && !input.at(i).isLetter()) {
-                output += escape(input.at(i));
-                continue;
-            }
-
-            i = highlightWord(i, literals, input, output, Format::Literal);
-            if (i < textLen && !input.at(i).isLetter()) {
-                output += escape(input.at(i));
-                continue;
-            }
-
-            i = highlightWord(i, builtin, input, output, Format::Builtin);
-            if (i < textLen && !input.at(i).isLetter()) {
-                output += escape(input.at(i));
-                continue;
-            }
-
-            i = highlightWord(i, others, input, output, Format::Other);
-            if (i < textLen && !input.at(i).isLetter()) {
-                output += escape(input.at(i));
-                continue;
-            }
-
-            if (pos == i) {
-                int cnt = i;
-                while (cnt < textLen) {
-                    if (!input.at(cnt).isLetter()) break;
-                    output += input.at(cnt);
-                    ++cnt;
-                }
-                i = cnt;
-                i--;
-            }
-        } else {
-            output += escape(input.at(i));
-        }
-    }
-    // release extra memory
+    // Bound speculative work when malformed JSX falls back to plain JavaScript or TypeScript.
+    qint64 jsxBudget = qint64(input.size()) * 4;
+    highlightCode(input, output, data, comment, jsxBudget);
     output.squeeze();
     return output;
+}
+
+int CodeToHtmlConverter::highlightCode(StringView input, QString &output, const CodeData &data,
+                                       QChar comment, qint64 &jsxBudget, int start,
+                                       int jsxDepth) const {
+    const bool jsx = _currentLang == CodeJsx || _currentLang == CodeTsx;
+    const auto textLen = input.length();
+    int braces = 0;
+    for (int i = start; i < textLen; ++i) {
+        if (jsxDepth > 0 && --jsxBudget < 0) return -1;
+        const int tokenStart = i;
+        const QChar c = input.at(i);
+        if (jsxDepth > 0 && c == QLatin1Char('}') && braces == 0) {
+            return i;
+        }
+        if (jsxDepth > 0) {
+            if (c == QLatin1Char('{')) ++braces;
+            if (c == QLatin1Char('}')) --braces;
+        }
+        if (jsx && c == QLatin1Char('<') && jsxBudget > 0) {
+            const auto outputSize = output.size();
+            const int end = highlightJsxElement(input, output, data, jsxBudget, i, jsxDepth + 1);
+            if (end != -1) {
+                i = end - 1;
+                continue;
+            }
+            output.truncate(outputSize);
+            output += escape(c);
+        } else if (c == QLatin1Char('\'') || c == QLatin1Char('"') ||
+                   (jsx && c == QLatin1Char('`'))) {
+            i = highlightStringLiterals(input, c, output, i);
+        } else if (c.isDigit()) {
+            i = highlightNumericLit(input, output, i);
+        } else if (comment.isNull() && c == QLatin1Char('/') && i + 1 < textLen) {
+            if (input.at(i + 1) == QLatin1Char('/')) {
+                i = highlightComment(input, output, i);
+            } else if (input.at(i + 1) == QLatin1Char('*')) {
+                i = highlightComment(input, output, i, false);
+            } else {
+                output += escape(c);
+            }
+        } else if (c == comment) {
+            i = highlightComment(input, output, i);
+        } else if (c.isLetter()) {
+            const int startWord = i;
+            i = highlightWord(startWord, data.types, input, output, Format::Type);
+            if (i == startWord) i = highlightWord(i, data.keywords, input, output, Format::Keyword);
+            if (i == startWord) i = highlightWord(i, data.literals, input, output, Format::Literal);
+            if (i == startWord) i = highlightWord(i, data.builtin, input, output, Format::Builtin);
+            if (i == startWord) i = highlightWord(i, data.others, input, output, Format::Other);
+            if (i == startWord) {
+                while (i < textLen && input.at(i).isLetter()) output += input.at(i++);
+            }
+            --i;
+        } else {
+            output += escape(c);
+        }
+        if (jsxDepth > 0) jsxBudget -= i - tokenStart;
+    }
+    return textLen;
+}
+
+int CodeToHtmlConverter::highlightJsxElement(StringView input, QString &output,
+                                             const CodeData &data, qint64 &budget, int start,
+                                             int depth) const {
+    // Bound recursion for nested elements and elements inside expressions.
+    if (depth > 32 || --budget < 0) return -1;
+
+    const auto size = input.size();
+    int i = start + 1;
+    const auto at = [&]() { return i < size ? input.at(i) : QChar(); };
+    const auto isNameStart = [](QChar c) {
+        return c.isLetter() || c == QLatin1Char('_') || c == QLatin1Char('$');
+    };
+    const auto scanName = [&]() {
+        const int begin = i++;
+        while (isNameStart(at()) || at().isDigit() || at() == QLatin1Char('-') ||
+               at() == QLatin1Char('.') || at() == QLatin1Char(':')) {
+            ++i;
+        }
+        return input.mid(begin, i - begin);
+    };
+    const auto skipSpace = [&]() {
+        const int begin = i;
+        while (at().isSpace()) ++i;
+        output += input.mid(begin, i - begin);
+    };
+
+    const bool fragment = at() == QLatin1Char('>');
+    if (!fragment && !isNameStart(at())) return -1;
+    output += QStringLiteral("&lt;");
+    const auto name = fragment ? input.mid(i, 0) : scanName();
+    if (!fragment) {
+        output += setFormat(name, Format::Builtin);
+        for (;;) {
+            if (--budget < 0) return -1;
+            const int beforeSpace = i;
+            skipSpace();
+            if (at() == QLatin1Char('>')) break;
+            if (input.mid(i, 2) == QLatin1String("/>")) {
+                output += QStringLiteral("&#47;&gt;");
+                return i + 2;
+            }
+            if (at() == QLatin1Char('{')) {
+                i = highlightJsxExpression(input, output, data, budget, i, depth);
+                if (i == -1) return -1;
+                continue;
+            }
+            if (i == beforeSpace || !isNameStart(at())) return -1;
+            output += setFormat(scanName(), Format::Other);
+            const int afterName = i;
+            while (at().isSpace()) ++i;
+            const QChar delimiter = at();
+            i = afterName;
+            if (delimiter != QLatin1Char('=')) continue;
+            skipSpace();
+            output += QLatin1Char('=');
+            ++i;
+            skipSpace();
+            if (at() == QLatin1Char('\'') || at() == QLatin1Char('"')) {
+                const int end = input.indexOf(at(), i + 1);
+                if (end == -1) return -1;
+                output += setFormat(input.mid(i, end + 1 - i), Format::String);
+                i = end + 1;
+            } else if (at() == QLatin1Char('{')) {
+                i = highlightJsxExpression(input, output, data, budget, i, depth);
+                if (i == -1) return -1;
+            } else {
+                return -1;
+            }
+        }
+    }
+    output += QStringLiteral("&gt;");
+    ++i;
+
+    // Require a matching closing tag before committing to JSX. TypeScript generics
+    // and less-than comparisons can also look like opening tags.
+    const QString close = QStringLiteral("</") + name.toString();
+    while (i < size) {
+        if (--budget < 0) return -1;
+        if (at() == QLatin1Char('<')) {
+            if (input.mid(i, close.size()) == close) {
+                const int endName = i + close.size();
+                if (endName < size &&
+                    (input.at(endName) == QLatin1Char('>') || input.at(endName).isSpace())) {
+                    output += QStringLiteral("&lt;&#47;");
+                    if (!fragment) output += setFormat(name, Format::Builtin);
+                    i = endName;
+                    skipSpace();
+                    if (at() != QLatin1Char('>')) return -1;
+                    output += QStringLiteral("&gt;");
+                    return i + 1;
+                }
+            }
+            i = highlightJsxElement(input, output, data, budget, i, depth + 1);
+            if (i == -1) return -1;
+        } else if (at() == QLatin1Char('{')) {
+            i = highlightJsxExpression(input, output, data, budget, i, depth);
+            if (i == -1) return -1;
+        } else {
+            output += escape(input.at(i++));
+        }
+    }
+    return -1;
+}
+
+int CodeToHtmlConverter::highlightJsxExpression(StringView input, QString &output,
+                                                const CodeData &data, qint64 &budget, int start,
+                                                int depth) const {
+    output += QLatin1Char('{');
+    const int end = highlightCode(input, output, data, QChar(), budget, start + 1, depth);
+    if (end == -1 || end == input.size()) return -1;
+    output += QLatin1Char('}');
+    return end + 1;
 }
 
 int CodeToHtmlConverter::highlightNumericLit(StringView input, QString &output, int i) const {
@@ -504,34 +616,19 @@ int CodeToHtmlConverter::highlightStringLiterals(StringView input, QChar strType
 
 int CodeToHtmlConverter::highlightComment(StringView input, QString &output, int i,
                                           bool isSingleLine) {
-    int endPos = -1;
+    int endPos;
     if (isSingleLine) {
         endPos = input.indexOf(QLatin1Char('\n'), i);
     } else {
-        endPos = input.indexOf(QLatin1String("*/"), i);
-        if (endPos == -1) {
-            // look for the last endline
-            endPos = input.lastIndexOf(QLatin1Char('\n'));
-        } else {
-            endPos += 2;
-        }
+        endPos = input.indexOf(QLatin1String("*/"), i + 2);
+        if (endPos >= 0) endPos += 2;
     }
-
-    auto commentEndPos = endPos - i;
-    if (commentEndPos >= 0) {
-        output += setFormat(input.mid(i, commentEndPos), Format::Comment);
-    } else {
-        // Emergency escape, if someone enters a misplaced comment marker
-        // directly before the closing mark of the code block
-        // See: https://github.com/pbek/QOwnNotes/issues/2959
-        return i;
-    };
-
-    i = endPos;
-    // escape the endline
-    if (endPos < input.length()) output += escape(input.at(endPos));
-
-    return i;
+    if (endPos == -1) {
+        endPos = input.size();
+        if (input.at(endPos - 1) == QLatin1Char('\n')) --endPos;
+    }
+    output += setFormat(input.mid(i, endPos - i), Format::Comment);
+    return endPos - 1;
 }
 
 int CodeToHtmlConverter::highlightWord(int i, const LangData &data, StringView input,
@@ -781,6 +878,9 @@ QString CodeToHtmlConverter::ymlHighlighter(StringView input) const {
             i = highlightStringLiterals(input, input.at(i), output, i);
         } else if (input.at(i) == QLatin1Char('#')) {
             i = highlightComment(input, output, i);
+            if (i + 1 < textLen && input.at(i + 1) == QLatin1Char('\n')) {
+                output += input.at(++i);
+            }
         } else {
             const int colon = input.indexOf(QLatin1Char(':'), i);
             if (colon > 0) {

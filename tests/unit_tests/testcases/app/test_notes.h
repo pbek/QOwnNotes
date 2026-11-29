@@ -78,9 +78,12 @@ class TestNotes : public QObject {
     /* Preview Syntax Highlighter Tests */
     void testMarkdownTildeCodeFenceToHtml();
     void testMarkdownBacktickCodeFenceToHtml();
+    void testMarkdownReactCodeFenceToHtml_data();
+    void testMarkdownReactCodeFenceToHtml();
     void testMarkdownCodeBlockPreviewPadding();
     void testCodeToHtmlConversionPython();
     void testCodeToHtmlConversionR();
+    void testCodeToHtmlConversionJsx();
     void testCodeToHtmlConversionHashComment();
     void testCodeToHtmlConversionConsole();
     void testCodeToHtmlConversionSingleLineComment();

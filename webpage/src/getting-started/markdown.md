@@ -308,6 +308,9 @@ Currently, supported languages (and code block identifiers) are:
 - YAML, `yml`
 - YAML, `yaml`
 
+The Markdown preview also highlights React tags and attributes in `jsx` and
+`react` code blocks, and in TypeScript blocks marked `tsx`.
+
 ## Tables
 
 Tables aren't part of the core Markdown spec, but the QOwnNotes preview supports them.

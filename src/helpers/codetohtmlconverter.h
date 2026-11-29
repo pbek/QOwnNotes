@@ -29,6 +29,7 @@ class CodeToHtmlConverter {
         Invalid,
         CodeCpp,
         CodeJs,
+        CodeJsx,
         CodeC,
         CodeBash,
         CodePHP,
@@ -44,6 +45,7 @@ class CodeToHtmlConverter {
         CodeXML,
         CodeCSS,
         CodeTypeScript,
+        CodeTsx,
         CodeYAML,
         CodeINI,
         CodeVex,
@@ -62,6 +64,10 @@ class CodeToHtmlConverter {
     Q_REQUIRED_RESULT QString process(StringView input) const;
 
    private:
+    struct CodeData {
+        LangData types, keywords, builtin, literals, others;
+    };
+
     Lang _currentLang;
 
     Q_REQUIRED_RESULT static QString escape(QChar c);
@@ -71,6 +77,14 @@ class CodeToHtmlConverter {
     Q_REQUIRED_RESULT static QString setFormat(const QString &str, Format format);
     static void initCodeLangs() Q_DECL_NOTHROW;
 
+    int highlightCode(StringView input, QString &output, const CodeData &data, QChar comment,
+                      qint64 &jsxBudget, int start = 0, int jsxDepth = 0) const;
+    Q_REQUIRED_RESULT int highlightJsxElement(StringView input, QString &output,
+                                              const CodeData &data, qint64 &budget, int start,
+                                              int depth) const;
+    Q_REQUIRED_RESULT int highlightJsxExpression(StringView input, QString &output,
+                                                 const CodeData &data, qint64 &budget, int start,
+                                                 int depth) const;
     Q_REQUIRED_RESULT int highlightNumericLit(StringView input, QString &output, int i) const;
     Q_REQUIRED_RESULT static int highlightStringLiterals(StringView input, QChar strType,
                                                          QString &output, int i);
