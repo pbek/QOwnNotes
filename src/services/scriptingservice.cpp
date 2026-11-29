@@ -45,6 +45,7 @@ QT_WARNING_DISABLE_GCC("-Wmismatched-new-delete")
 
 #ifndef INTEGRATION_TESTS
 #include <mainwindow.h>
+#include <managers/tagmanager.h>
 #include <utils/gui.h>
 
 #include <QInputDialog>
@@ -1832,11 +1833,14 @@ void ScriptingService::regenerateNotePreview() const {
  *                            custom action toolbar (default: false)
  * @param useInNoteListContextMenu if true use the action in the note list
  *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the tag list
+ *                                context menu (default: false)
  */
 void ScriptingService::registerCustomAction(const QString &identifier, const QString &menuText,
                                             const QString &buttonText, const QString &icon,
                                             bool useInNoteEditContextMenu, bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu) {
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu) {
 #ifndef INTEGRATION_TESTS
     MainWindow *mainWindow = MainWindow::instance();
 
@@ -1846,7 +1850,7 @@ void ScriptingService::registerCustomAction(const QString &identifier, const QSt
 
         mainWindow->addCustomAction(identifier, menuText, buttonText, icon,
                                     useInNoteEditContextMenu, hideButtonInToolbar,
-                                    useInNoteListContextMenu);
+                                    useInNoteListContextMenu, useInTagListContextMenu);
     }
 #else
     Q_UNUSED(identifier)
@@ -1856,6 +1860,7 @@ void ScriptingService::registerCustomAction(const QString &identifier, const QSt
     Q_UNUSED(useInNoteEditContextMenu)
     Q_UNUSED(hideButtonInToolbar)
     Q_UNUSED(useInNoteListContextMenu)
+    Q_UNUSED(useInTagListContextMenu)
 #endif
 }
 
@@ -2345,6 +2350,23 @@ QList<int> ScriptingService::selectedNotesIds() const {
 }
 
 /**
+ * Returns the ids of the real tags selected in the tag tree.
+ */
+QList<int> ScriptingService::selectedTagIds() const {
+    MetricsService::instance()->sendVisitIfEnabled(QStringLiteral("scripting/") %
+                                                   QString(__func__));
+
+#ifndef INTEGRATION_TESTS
+    const MainWindow *mainWindow = MainWindow::instance();
+    if (mainWindow != nullptr) {
+        return mainWindow->tagManager()->selectedTagIds();
+    }
+#endif
+
+    return {};
+}
+
+/**
  * Returns a list of note ids of all notes with a certain text in the note text
  *
  * Unfortunately there is no easy way to use a QList<NoteApi*> in QML, so we
@@ -2597,6 +2619,23 @@ TagApi *ScriptingService::getTagByNameBreadcrumbList(const QStringList &nameList
     Tag tag = Tag::getTagByNameBreadcrumbList(nameList, createMissing);
     auto *tagApi = TagApi::fromTag(tag);
 
+    return tagApi;
+}
+
+/**
+ * Fetches a tag by its id, or returns nullptr if the tag does not exist.
+ */
+TagApi *ScriptingService::fetchTagById(int id) const {
+    MetricsService::instance()->sendVisitIfEnabled(QStringLiteral("scripting/") %
+                                                   QString(__func__));
+
+    const Tag tag = Tag::fetch(id);
+    if (!tag.isFetched()) {
+        return nullptr;
+    }
+
+    auto *tagApi = new TagApi();
+    tagApi->copy(tag);
     return tagApi;
 }
 

@@ -6,11 +6,16 @@
 #include <QJsonObject>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QQmlEngine>
+#include <QQmlExpression>
 #include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTest>
 
+#include "entities/notefolder.h"
 #include "entities/script.h"
+#include "entities/tag.h"
+#include "services/databaseservice.h"
 #include "services/scriptingservice.h"
 #include "services/settingsservice.h"
 #include "widgets/settings/scriptingsettingswidget.h"
@@ -240,4 +245,62 @@ QtObject {
     QVERIFY(reload2);
     reload2->click();
     QCOMPARE(title(), QStringLiteral("Second edit: updated"));
+}
+
+void TestScript::testTagActionsApi() {
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    NoteFolder folder;
+    folder.setName(QStringLiteral("Tag action test folder"));
+    folder.setLocalPath(directory.path());
+    QVERIFY(folder.store());
+
+    SettingsService settings;
+    const QString folderKey = QStringLiteral("currentNoteFolderId");
+    const QVariant previousFolder = settings.value(folderKey);
+    const auto cleanup = qScopeGuard([&]() {
+        QSqlDatabase::removeDatabase(QStringLiteral("note_folder"));
+        if (previousFolder.isValid()) {
+            settings.setValue(folderKey, previousFolder);
+        } else {
+            settings.remove(folderKey);
+        }
+        folder.remove();
+    });
+    settings.setValue(folderKey, folder.getId());
+    QVERIFY(DatabaseService::createNoteFolderConnection());
+    QVERIFY(DatabaseService::setupNoteFolderTables());
+
+    const Tag first = Tag::getTagByNameBreadcrumbList(
+        {QStringLiteral("First branch"), QStringLiteral("Shared tag")}, true);
+    const Tag second = Tag::getTagByNameBreadcrumbList(
+        {QStringLiteral("Second branch"), QStringLiteral("Shared tag")}, true);
+    QVERIFY(first.isFetched());
+    QVERIFY(second.isFetched());
+    QVERIFY(first.getId() != second.getId());
+    QVERIFY(first.getParentId() != second.getParentId());
+
+    const QString source = QStringLiteral(R"(
+            (function() {
+                script.registerCustomAction("minimal", "Minimal action");
+                script.registerCustomAction("legacy", "Note-list action",
+                                            "", "", false, true, true);
+                script.registerCustomAction("tag", "Tag-list action",
+                                            "", "", false, true, false, true);
+                const first = script.fetchTagById(%1);
+                const second = script.fetchTagById(%2);
+                return script.selectedTagIds().length === 0 &&
+                       first.id === %1 && second.id === %2 &&
+                       first.name === second.name && first.parentId !== second.parentId &&
+                       script.fetchTagById(-1) === null;
+            })()
+        )")
+                               .arg(first.getId())
+                               .arg(second.getId());
+    QQmlExpression expression(ScriptingService::instance()->engine()->rootContext(), nullptr,
+                              source);
+
+    const QVariant result = expression.evaluate();
+    QVERIFY2(!expression.hasError(), qPrintable(expression.error().toString()));
+    QVERIFY(result.toBool());
 }

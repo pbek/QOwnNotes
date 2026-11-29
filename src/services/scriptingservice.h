@@ -88,7 +88,8 @@ class ScriptingService : public QObject {
                                           const QString &icon = QString(),
                                           bool useInNoteEditContextMenu = false,
                                           bool hideButtonInToolbar = false,
-                                          bool useInNoteListContextMenu = false);
+                                          bool useInNoteListContextMenu = false,
+                                          bool useInTagListContextMenu = false);
     Q_INVOKABLE void createNote(QString text);
     Q_INVOKABLE QString clipboard(bool asHtml = false);
     Q_INVOKABLE void noteTextEditWrite(const QString &text);
@@ -207,9 +208,12 @@ class ScriptingService : public QObject {
     Q_INVOKABLE TagApi *getTagByNameBreadcrumbList(const QStringList &nameList,
                                                    bool createMissing = true) const;
 
+    Q_INVOKABLE TagApi *fetchTagById(int id) const;
+
     Q_INVOKABLE void regenerateNotePreview() const;
 
     Q_INVOKABLE QList<int> selectedNotesIds() const;
+    Q_INVOKABLE QList<int> selectedTagIds() const;
 
     Q_INVOKABLE bool writeToFile(const QString &filePath, const QString &data,
                                  const bool createParentDirs = false) const;

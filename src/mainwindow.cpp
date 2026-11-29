@@ -6973,6 +6973,7 @@ void MainWindow::preReloadScriptingEngine() {
     //    _customActionToolbar->hide();
     _noteTextEditContextMenuActions.clear();
     _noteListContextMenuActions.clear();
+    _tagListContextMenuActions.clear();
 
     // hide the scripting dock widget and remove all registered labels
     _scriptingDockWidget->hide();
@@ -7381,7 +7382,7 @@ void MainWindow::on_actionSplit_note_at_cursor_position_triggered() {
 void MainWindow::addCustomAction(const QString &identifier, const QString &menuText,
                                  const QString &buttonText, const QString &icon,
                                  bool useInNoteEditContextMenu, bool hideButtonInToolbar,
-                                 bool useInNoteListContextMenu) {
+                                 bool useInNoteListContextMenu, bool useInTagListContextMenu) {
     //    ui->menuCustom_actions->show();
     QAction *action = ui->menuCustom_actions->addAction(menuText);
     action->setObjectName(QStringLiteral("customAction_") + identifier);
@@ -7434,6 +7435,10 @@ void MainWindow::addCustomAction(const QString &identifier, const QString &menuT
     // add the custom action to the note list context menu later
     if (useInNoteListContextMenu) {
         _noteListContextMenuActions.append(action);
+    }
+
+    if (useInTagListContextMenu) {
+        _tagListContextMenuActions.append(action);
     }
 }
 

@@ -2,6 +2,9 @@
 
 ## 26.11.17
 
+- Scripts can add custom actions to the **Tags** context menu and work with the
+  [selected tags](https://www.qownnotes.org/scripting/methods-and-objects.html#getting-the-selected-tag-ids)
+  (for [#2663](https://github.com/pbek/QOwnNotes/issues/2663))
 - **Shortcuts…** next to **Search scripts** in **Settings → Scripting** opens the custom
   actions section of the shortcut editor (for [#2664](https://github.com/pbek/QOwnNotes/issues/2664)).
 - Filtering by tag in the note tree now hides folders without matching notes.

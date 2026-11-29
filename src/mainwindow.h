@@ -224,7 +224,8 @@ class MainWindow : public QMainWindow {
     void addCustomAction(const QString &identifier, const QString &menuText,
                          const QString &buttonText, const QString &icon,
                          bool useInNoteEditContextMenu = false, bool hideButtonInToolbar = false,
-                         bool useInNoteListContextMenu = false);
+                         bool useInNoteListContextMenu = false,
+                         bool useInTagListContextMenu = false);
 
     void addScriptingLabel(const QString &identifier, const QString &text = QString());
 
@@ -1045,6 +1046,7 @@ class MainWindow : public QMainWindow {
     bool _noteExternallyRemovedCheckEnabled;
     QList<QAction *> _noteTextEditContextMenuActions;
     QList<QAction *> _noteListContextMenuActions;
+    QList<QAction *> _tagListContextMenuActions;
     QString _notePreviewHash;
     int _gitCommitInterval;
     bool _noteEditIsCentralWidget;

@@ -15,6 +15,7 @@ class TestScript : public QObject {
     void testSnapRepositoryPathUsesCurrentRevision();
     void testRepositoryPathsRejectUnsafeNames();
     void testApplySettingsAndReloadEngine();
+    void testTagActionsApi();
 };
 
 #endif    // TESTSCRIPT_H

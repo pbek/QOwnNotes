@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <QList>
 #include <QObject>
 #include <QPoint>
 
@@ -43,6 +44,7 @@ class TagManager : public QObject {
     void highlightCurrentNoteTagsInTagTree();
     void tagSelectedNotes(const Tag &tag);
     void removeTagFromSelectedNotes(const Tag &tag);
+    QList<int> selectedTagIds() const;
     void removeSelectedTags();
     void linkTagNameToCurrentNote(const QString &tagName, bool linkToSelectedNotes = false);
     void linkTagToCurrentNote(const Tag &tag, bool linkToSelectedNotes = false);

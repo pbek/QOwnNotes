@@ -957,6 +957,19 @@ void TagManager::on_tagTreeWidget_itemSelectionChanged() {
     _mainWindow->filterNotes();
 }
 
+QList<int> TagManager::selectedTagIds() const {
+    QList<int> ids;
+    const auto selectedItems = _ui->tagTreeWidget->selectedItems();
+    for (const QTreeWidgetItem *item : selectedItems) {
+        const int id = item->data(0, Qt::UserRole).toInt();
+        // All notes and Untagged notes are filters, not tags.
+        if (id > 0) {
+            ids.append(id);
+        }
+    }
+    return ids;
+}
+
 /**
  * Creates a context menu for the tag tree widget
  */
@@ -983,6 +996,12 @@ void TagManager::on_tagTreeWidget_customContextMenuRequested(const QPoint pos) {
         // build the tag moving menu
         QMenu *moveMenu = menu.addMenu(tr("&Move tags to…"));
         buildTagMoveMenuTree(moveMenu);
+    }
+
+    const auto &customActions = _mainWindow->_tagListContextMenuActions;
+    if (!customActions.isEmpty() && !selectedTagIds().isEmpty()) {
+        menu.addSeparator();
+        menu.addActions(customActions);
     }
 
     QAction *selectedItem = menu.exec(globalPos);
@@ -1042,8 +1061,9 @@ void TagManager::on_tagTreeWidget_customContextMenuRequested(const QPoint pos) {
         return;
     }
 
-    // don't allow clicking on non-tag items for removing, editing and colors
-    if (item->data(0, Qt::UserRole).toInt() <= 0) {
+    // Custom actions and move actions are handled by their triggered signals.
+    if ((selectedItem != removeAction && selectedItem != renameAction) || item == nullptr ||
+        item->data(0, Qt::UserRole).toInt() <= 0) {
         return;
     }
 
