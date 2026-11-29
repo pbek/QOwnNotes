@@ -1163,7 +1163,11 @@ void TestNotes::testNoteTabHoverHighlight() {
     QVERIFY(rowOutline->testAttribute(Qt::WA_TransparentForMouseEvents));
 
     const auto hover = [](QWidget *widget, const QPoint &pos) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
         QHoverEvent event(QEvent::HoverMove, pos, widget->mapToGlobal(pos), QPointF(-1, -1));
+#else
+        QHoverEvent event(QEvent::HoverMove, pos, QPointF(-1, -1));
+#endif
         QCoreApplication::sendEvent(widget, &event);
     };
     QSignalSpy tabChanges(&tabs, &QTabWidget::currentChanged);
