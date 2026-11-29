@@ -235,11 +235,26 @@ src-clean:
 # Run the built application
 [group('src-build')]
 src-run:
-    @if [ "$(uname)" = "Darwin" ]; then \
-        ./{{ sourceBuildDir }}/QOwnNotes.app/Contents/MacOS/QOwnNotes; \
-    else \
-        ./{{ sourceBuildDir }}/QOwnNotes; \
+    #!/usr/bin/env bash
+    set -e
+    platform=$(uname)
+    if [[ "$platform" == Darwin ]]; then
+        exec ./{{ sourceBuildDir }}/QOwnNotes.app/Contents/MacOS/QOwnNotes
     fi
+    # On Nix, Qt SVG plugins live outside QtBase and the desktop's Qt may be newer.
+    if [[ "$platform" == Linux ]] && qt_version=$(qmake -query QT_VERSION 2>/dev/null) &&
+        svg_prefix=$(pkg-config --variable=prefix "Qt${qt_version%%.*}Svg" 2>/dev/null) &&
+        [[ -n "$svg_prefix" ]]; then
+        qt_prefix=$(qmake -query QT_INSTALL_PREFIX)
+        qt_plugins=$(qmake -query QT_INSTALL_PLUGINS)
+        if [[ "$qt_plugins" == "$qt_prefix/"* ]]; then
+            svg_plugins="$svg_prefix/${qt_plugins#"$qt_prefix"/}"
+            if [[ -f "$svg_plugins/iconengines/libqsvgicon.so" ]]; then
+                export QT_PLUGIN_PATH="$svg_plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+            fi
+        fi
+    fi
+    exec ./{{ sourceBuildDir }}/QOwnNotes
 
 # Build and run the application
 [group('src-build')]
