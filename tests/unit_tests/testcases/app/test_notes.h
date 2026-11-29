@@ -41,6 +41,7 @@ class TestNotes : public QObject {
     void testNoteCreating();
     void testTagColorWithCachedSubfolderPath();
     void testNoteTabToolTips();
+    void testNoteTabTagColors();
     void testEmojiDisplayName_data();
     void testEmojiDisplayName();
     void testResourceFileNames_data();

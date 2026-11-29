@@ -264,12 +264,19 @@
        </widget>
       </item>
        <item row="1" column="1" colspan="2">
-       <widget class="QCheckBox" name="hideTabCloseButtonCheckBox">
-        <property name="text">
-         <string>Hide tab close button</string>
-        </property>
-       </widget>
-      </item>
+        <widget class="QCheckBox" name="hideTabCloseButtonCheckBox">
+         <property name="text">
+          <string>Hide tab close button</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1" colspan="2">
+        <widget class="QCheckBox" name="showNoteTabTagColorsCheckBox">
+         <property name="text">
+          <string>Show tag colors on note tabs</string>
+         </property>
+        </widget>
+       </item>
      </layout>
     </widget>
    </item>

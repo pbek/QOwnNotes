@@ -1074,6 +1074,50 @@ void TestNotes::testNoteTabToolTips() {
     QCOMPARE(currentChanged.count(), 0);
 }
 
+void TestNotes::testNoteTabTagColors() {
+    QVERIFY(DatabaseService::setupNoteFolderTables());
+    Note note = createTestNote(uniqueTestName(QStringLiteral("Colored tab")));
+    const auto cleanupNote = qScopeGuard([&] { note.remove(false); });
+    Tag tag;
+    tag.setName(uniqueTestName(QStringLiteral("Tab color")));
+    tag.setColor(Qt::red);
+    QVERIFY(tag.store());
+    const auto cleanupTag = qScopeGuard([&] { tag.remove(); });
+    QVERIFY(tag.linkToNote(note));
+
+    QTabWidget tabs;
+    tabs.addTab(new QWidget, QString());
+    tabs.addTab(new QWidget, QString());
+    Utils::Gui::updateTabWidgetTabData(&tabs, 0, note);
+    Utils::Gui::refreshNoteTabTagColors(&tabs);
+    QVERIFY(tabs.tabIcon(0).isNull());
+    Utils::Gui::setNoteTabTagColorsEnabled(&tabs, true);
+    const auto originalIcon = tabs.tabIcon(0);
+    QVERIFY(!originalIcon.isNull());
+    QVERIFY(tabs.tabIcon(1).isNull());
+    Utils::Gui::updateTabWidgetTabData(&tabs, 1, note);
+    QVERIFY(!tabs.tabIcon(1).isNull());
+
+    tag.setColor(Qt::blue);
+    QVERIFY(tag.store());
+    Utils::Gui::refreshNoteTabTagColors(&tabs);
+    QVERIFY(!tabs.tabIcon(0).isNull());
+    QVERIFY(tabs.tabIcon(0).cacheKey() != originalIcon.cacheKey());
+    tag.setColor(QColor());
+    QVERIFY(tag.store());
+    Utils::Gui::refreshNoteTabTagColors(&tabs);
+    QVERIFY(tabs.tabIcon(0).isNull());
+    QVERIFY(tabs.tabIcon(1).isNull());
+
+    tag.setColor(Qt::red);
+    QVERIFY(tag.store());
+    Utils::Gui::refreshNoteTabTagColors(&tabs);
+    QVERIFY(!tabs.tabIcon(0).isNull());
+    Utils::Gui::setNoteTabTagColorsEnabled(&tabs, false);
+    QVERIFY(tabs.tabIcon(0).isNull());
+    QVERIFY(tabs.tabIcon(1).isNull());
+}
+
 Note TestNotes::createTestNote(const QString &name, int noteSubFolderId,
                                const QString &text) const {
     const QString filePath = Note::getFullFilePathForFile(

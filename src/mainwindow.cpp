@@ -303,6 +303,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
             &NoteTabManager::showNoteEditTabWidgetContextMenu);
     Utils::Gui::installNoteTabToolTips(ui->noteEditTabWidget);
     _noteTabManager->setupTabPicker();
+    _noteTabManager->applySettings();
+    connect(this, &MainWindow::settingsChanged, _noteTabManager, &NoteTabManager::applySettings);
+    connect(_tagManager, &TagManager::noteTagColorsMayHaveChanged, _noteTabManager,
+            &NoteTabManager::scheduleTagColorRefresh);
 
     // Set the two shortcuts for the "increase note text size" action
     const QList<QKeySequence> shortcuts = {QKeySequence(Qt::CTRL | Qt::Key_Plus),

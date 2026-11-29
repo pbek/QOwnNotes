@@ -6,6 +6,8 @@
   while keeping the double-click pinning hint (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
 - The **Open note tabs…** picker shows a dot for notes with a colored tag,
   matching the color used in the note list (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
+- **Settings → Panels → Note edit panel** can also show tag-color dots on the
+  tabs themselves (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
 - Scripts can add custom actions to the **Tags** context menu and work with the
   [selected tags](https://www.qownnotes.org/scripting/methods-and-objects.html#getting-the-selected-tag-ids)
   (for [#2663](https://github.com/pbek/QOwnNotes/issues/2663))

@@ -69,6 +69,9 @@ class TagManager : public QObject {
     void storeTagTreeWidgetExpandState() const;
     void clearTagFilteringColumn();
 
+   signals:
+    void noteTagColorsMayHaveChanged();
+
    public slots:
     void on_tagLineEdit_returnPressed();
     void on_tagLineEdit_textChanged(const QString &arg1);

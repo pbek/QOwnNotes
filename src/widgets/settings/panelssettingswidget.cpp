@@ -171,6 +171,8 @@ void PanelsSettingsWidget::readSettings() {
         settings.value(QStringLiteral("restoreNoteTabs"), true).toBool());
     ui->hideTabCloseButtonCheckBox->setChecked(
         settings.value(QStringLiteral("hideTabCloseButton")).toBool());
+    ui->showNoteTabTagColorsCheckBox->setChecked(
+        settings.value(QStringLiteral("showNoteTabTagColors")).toBool());
     ui->noteFolderButtonsCheckBox->setChecked(
         settings.value(QStringLiteral("useNoteFolderButtons")).toBool());
 }
@@ -270,6 +272,8 @@ void PanelsSettingsWidget::storeSettings() {
     settings.setValue(QStringLiteral("restoreNoteTabs"), ui->restoreNoteTabsCheckBox->isChecked());
     settings.setValue(QStringLiteral("hideTabCloseButton"),
                       ui->hideTabCloseButtonCheckBox->isChecked());
+    settings.setValue(QStringLiteral("showNoteTabTagColors"),
+                      ui->showNoteTabTagColorsCheckBox->isChecked());
     settings.setValue(QStringLiteral("useNoteFolderButtons"),
                       ui->noteFolderButtonsCheckBox->isChecked());
 }

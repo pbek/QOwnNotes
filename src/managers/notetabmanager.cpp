@@ -30,6 +30,7 @@
 #include <QScreen>
 #include <QShortcut>
 #include <QTabBar>
+#include <QTimer>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QVBoxLayout>
@@ -76,6 +77,23 @@ void NoteTabManager::setupTabPicker() {
 
     connect(_tabPickerButton, &QToolButton::clicked, this, &NoteTabManager::showTabPicker);
     connect(_ui->actionOpen_note_tabs, &QAction::triggered, this, &NoteTabManager::showTabPicker);
+}
+
+void NoteTabManager::applySettings() {
+    Utils::Gui::setNoteTabTagColorsEnabled(
+        _ui->noteEditTabWidget,
+        SettingsService().value(QStringLiteral("showNoteTabTagColors")).toBool());
+}
+
+void NoteTabManager::scheduleTagColorRefresh() {
+    if (_tagColorRefreshPending || !Utils::Gui::noteTabTagColorsEnabled(_ui->noteEditTabWidget)) {
+        return;
+    }
+    _tagColorRefreshPending = true;
+    QTimer::singleShot(0, this, [this]() {
+        _tagColorRefreshPending = false;
+        Utils::Gui::refreshNoteTabTagColors(_ui->noteEditTabWidget);
+    });
 }
 
 void NoteTabManager::showTabPicker() {

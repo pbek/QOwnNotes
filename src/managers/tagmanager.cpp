@@ -90,6 +90,7 @@ void TagManager::reloadTagTree() {
         Tag::removeBrokenLinks();
         _mainWindow->_brokenTagNoteLinksRemoved = true;
     }
+    Q_EMIT noteTagColorsMayHaveChanged();
 
     _ui->tagTreeWidget->clear();
 
@@ -1105,6 +1106,7 @@ void TagManager::assignColorToTagItem(QTreeWidgetItem *item) {
 
         // reload the notes in the note tree widget to update the colors
         _mainWindow->loadNoteDirectoryList();
+        Q_EMIT noteTagColorsMayHaveChanged();
     }
 }
 
@@ -1158,6 +1160,7 @@ void TagManager::assignColorToSelectedTagItems() {
             // set the color of the tag tree widget item
             Utils::Gui::handleTreeWidgetItemTagColor(item, tag);
         }
+        Q_EMIT noteTagColorsMayHaveChanged();
     }
 
     // reload the notes in the note tree widget to update the colors
@@ -1182,6 +1185,7 @@ void TagManager::disableColorOfTagItem(QTreeWidgetItem *item) {
 
     // set the color of the tag tree widget item
     Utils::Gui::handleTreeWidgetItemTagColor(item, tag);
+    Q_EMIT noteTagColorsMayHaveChanged();
 }
 
 /**

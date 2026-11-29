@@ -27,6 +27,7 @@
 #include <QDebug>
 #include <QDialogButtonBox>
 #include <QDockWidget>
+#include <QHash>
 #include <QHeaderView>
 #include <QHelpEvent>
 #include <QLineEdit>
@@ -1306,6 +1307,20 @@ Note Utils::Gui::getTabWidgetNote(QTabWidget *tabWidget, int index, bool fetchBy
 }
 
 namespace {
+constexpr auto noteTabTagColorsProperty = "show-note-tag-colors";
+
+QColor noteTagColor(const Note &note) {
+    return note.isFetched() ? Tag::fetchOneOfNoteWithColor(note).getColor() : QColor();
+}
+
+void setNoteTabTagColor(QTabWidget *tabs, int index, const QColor &color) {
+    auto *page = tabs->widget(index);
+    if (page != nullptr && qvariant_cast<QColor>(page->property("note-tag-color")) != color) {
+        page->setProperty("note-tag-color", color);
+        tabs->setTabIcon(index, Utils::Gui::tagColorDotIcon(color));
+    }
+}
+
 QString noteTabPinHint(bool sticky) {
     return sticky ? QObject::tr("Double-click to unpin note from tab")
                   : QObject::tr("Double-click to pin note to tab");
@@ -1369,6 +1384,38 @@ class NoteTabToolTipFilter : public QObject {
 void Utils::Gui::installNoteTabToolTips(QTabWidget *tabWidget) {
     // Read metadata on demand so inactive tabs stay current without work during tab updates.
     tabWidget->tabBar()->installEventFilter(new NoteTabToolTipFilter(tabWidget));
+}
+
+bool Utils::Gui::noteTabTagColorsEnabled(const QTabWidget *tabWidget) {
+    return tabWidget->property(noteTabTagColorsProperty).toBool();
+}
+
+void Utils::Gui::setNoteTabTagColorsEnabled(QTabWidget *tabWidget, bool enabled) {
+    if (noteTabTagColorsEnabled(tabWidget) == enabled) {
+        return;
+    }
+    tabWidget->setProperty(noteTabTagColorsProperty, enabled);
+    if (enabled) {
+        refreshNoteTabTagColors(tabWidget);
+    } else {
+        for (int i = 0; i < tabWidget->count(); ++i) {
+            setNoteTabTagColor(tabWidget, i, QColor());
+        }
+    }
+}
+
+void Utils::Gui::refreshNoteTabTagColors(QTabWidget *tabWidget) {
+    if (!noteTabTagColorsEnabled(tabWidget)) {
+        return;
+    }
+    QHash<int, QColor> colors;
+    for (int i = 0; i < tabWidget->count(); ++i) {
+        const int noteId = getTabWidgetNoteId(tabWidget, i);
+        if (noteId > 0 && !colors.contains(noteId)) {
+            colors.insert(noteId, noteTagColor(Note::fetch(noteId)));
+        }
+        setNoteTabTagColor(tabWidget, i, colors.value(noteId));
+    }
 }
 
 void Utils::Gui::storeNoteTabs(QTabWidget *tabWidget) {
@@ -1497,6 +1544,9 @@ void Utils::Gui::updateTabWidgetTabData(QTabWidget *tabWidget, int index, const 
     tabWidget->setTabText(index, text.replace("&", "&&"));
 
     tabWidget->setTabToolTip(index, noteTabPinHint(isSticky));
+    if (noteTabTagColorsEnabled(tabWidget)) {
+        setNoteTabTagColor(tabWidget, index, noteTagColor(note));
+    }
 }
 
 void Utils::Gui::setTabWidgetTabSticky(QTabWidget *tabWidget, int index, bool sticky) {
