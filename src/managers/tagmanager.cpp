@@ -140,10 +140,9 @@ void TagManager::reloadTagTree() {
     }
 
     // create an item to view all notes
-    int linkCount =
-        _mainWindow->_showNotesFromAllNoteSubFolders || !NoteFolder::isCurrentShowSubfolders()
-            ? Note::countAll()
-            : noteIdList.count();
+    const bool showNotesFromAllSubFolders =
+        _mainWindow->_showNotesFromAllNoteSubFolders || !NoteFolder::isCurrentShowSubfolders();
+    int linkCount = showNotesFromAllSubFolders ? Note::countAll() : noteIdList.count();
     QString toolTip = tr("Show all notes (%1)").arg(QString::number(linkCount));
 
     auto *allItem = new QTreeWidgetItem();
@@ -169,8 +168,7 @@ void TagManager::reloadTagTree() {
     _ui->tagTreeWidget->insertTopLevelItem(0, allItem);
 
     // add an item to view untagged notes if there are any
-    linkCount = _mainWindow->_showNotesFromAllNoteSubFolders ? Note::countAllNotTagged()
-                                                             : untaggedNoteCount;
+    linkCount = showNotesFromAllSubFolders ? Note::countAllNotTagged() : untaggedNoteCount;
 
     if (linkCount > 0) {
         toolTip = tr("show all untagged notes (%1)").arg(QString::number(linkCount));
@@ -260,11 +258,13 @@ QTreeWidgetItem *TagManager::addTagToTagTreeWidget(QTreeWidgetItem *parent, cons
                                                   : QVector<int>{tag._id};
         isMultipleTags = tagIdListToCount.count() > 1;
         const auto selectedSubFolderItems = _ui->noteSubFolderTreeWidget->selectedItems();
-        const bool showNotesFromAllSubFolders = _mainWindow->_showNotesFromAllNoteSubFolders;
+        const bool noteTreeEnabled = NoteFolder::isCurrentNoteTreeEnabled();
+        const bool showNotesFromAllSubFolders =
+            noteTreeEnabled || _mainWindow->_showNotesFromAllNoteSubFolders;
         const bool isShowNotesRecursively =
             NoteSubFolder::isNoteSubfoldersPanelShowNotesRecursively();
 
-        if (selectedSubFolderItems.count() > 1) {
+        if (!noteTreeEnabled && selectedSubFolderItems.count() > 1) {
             linkedNoteIds.reserve(tagIdListToCount.size());
 
             for (const int tagIdToCount : tagIdListToCount) {

@@ -1196,8 +1196,6 @@ class MainWindow : public QMainWindow {
 
     void highlightCurrentNoteTagsInTagTree();
 
-    void filterNotesBySearchLineEditText(bool searchInNote = true);
-
     bool isTagsEnabled();
 
     void initStyling();

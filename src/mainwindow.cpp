@@ -5086,13 +5086,6 @@ bool MainWindow::isNoteEditPaneEnabled() {
 }
 
 /**
- * Does the note filtering by text in the search line edit
- */
-void MainWindow::filterNotesBySearchLineEditText(bool searchInNote) {
-    _searchFilterManager->filterNotesBySearchLineEditText(searchInNote);
-}
-
-/**
  * Opens the search widget in the current note and searches for all
  * occurrences of the words in the search text
  *
@@ -5103,9 +5096,16 @@ void MainWindow::doSearchInNote(QString searchText) {
 }
 
 /**
- * Does the note filtering by tags
+ * Applies tag filtering when tag links change or the tag panel becomes available at startup
  */
-void MainWindow::filterNotesByTag() { _searchFilterManager->filterNotesByTag(); }
+void MainWindow::filterNotesByTag() {
+    if (NoteFolder::isCurrentNoteTreeEnabled()) {
+        // Reset visibility before applying the tag filter again.
+        filterNotes(false);
+    } else {
+        _searchFilterManager->filterNotesByTag();
+    }
+}
 
 /**
  * Does the note filtering by note sub folders
@@ -7088,10 +7088,11 @@ void MainWindow::on_noteTreeWidget_itemChanged(QTreeWidgetItem *item, int /*colu
 
 void MainWindow::onCurrentSubFolderChanged() {
     if (NoteFolder::isCurrentNoteTreeEnabled()) {
-        filterNotesBySearchLineEditText(false);
-    } else {
-        filterNotes();
+        // Selecting a folder in the note tree does not change the scope of the filters.
+        return;
     }
+
+    filterNotes();
 
     if (isTagsEnabled()) {
         reloadTagTree();

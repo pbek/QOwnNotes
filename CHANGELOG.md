@@ -2,6 +2,9 @@
 
 ## 26.11.17
 
+- Filtering by tag in the note tree now hides folders without matching notes.
+  Parent folders of matches stay visible, and selecting **All notes** restores
+  the full tree (for [#3127](https://github.com/pbek/QOwnNotes/issues/3127))
 - Added React syntax highlighting in the note editor and Markdown preview for
   `jsx`, `react`, and `tsx` code blocks (for [#2542](https://github.com/pbek/QOwnNotes/issues/2542))
 - Added a searchable **Open note tabs…** picker to the note tab bar and the

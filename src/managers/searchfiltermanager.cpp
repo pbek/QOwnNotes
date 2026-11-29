@@ -37,6 +37,38 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+namespace {
+template <typename FolderMatches>
+void filterNoteTreeFolders(QTreeWidget *tree, FolderMatches folderMatches, bool expandMatches) {
+    QVector<QTreeWidgetItem *> folders;
+    for (QTreeWidgetItemIterator it(tree); *it; ++it) {
+        if ((*it)->data(0, Qt::UserRole + 1) == MainWindow::FolderType) {
+            folders.append(*it);
+        }
+    }
+
+    // Filter children first so a visible descendant keeps all its ancestors visible.
+    for (auto it = folders.crbegin(); it != folders.crend(); ++it) {
+        auto *folder = *it;
+        bool shouldShow = false;
+
+        for (int i = 0; i < folder->childCount(); ++i) {
+            if (!folder->child(i)->isHidden()) {
+                shouldShow = true;
+                break;
+            }
+        }
+
+        shouldShow = shouldShow || folderMatches(folder->text(0));
+        folder->setHidden(!shouldShow);
+
+        if (shouldShow && expandMatches) {
+            folder->setExpanded(true);
+        }
+    }
+}
+}    // namespace
+
 SearchFilterManager::SearchFilterManager(MainWindow *mainWindow, Ui::MainWindow *ui,
                                          QObject *parent)
     : QObject(parent), _mainWindow(mainWindow), _ui(ui) {}
@@ -55,8 +87,6 @@ void SearchFilterManager::filterNotes(bool searchForText) {
         filterNotesByNoteSubFolders();
     }
 
-    // moved condition whether to filter notes by tag at all into
-    // filterNotesByTag() -- it can now be used as a slot at startup
     filterNotesByTag();
 
     if (searchForText) {
@@ -162,36 +192,7 @@ void SearchFilterManager::filterNotesBySearchLineEditText(bool searchInNote) {
         }
 
         if (NoteFolder::isCurrentNoteTreeEnabled()) {
-            QVector<QTreeWidgetItem *> folderItems;
-            QTreeWidgetItemIterator folderIt(_ui->noteTreeWidget);
-
-            while (*folderIt) {
-                if ((*folderIt)->data(0, Qt::UserRole + 1) == MainWindow::FolderType) {
-                    folderItems << *folderIt;
-                }
-
-                ++folderIt;
-            }
-
-            for (int i = folderItems.count() - 1; i >= 0; --i) {
-                auto *folderItem = folderItems.at(i);
-                bool hasVisibleChildren = false;
-
-                for (int childIndex = 0; childIndex < folderItem->childCount(); ++childIndex) {
-                    if (!folderItem->child(childIndex)->isHidden()) {
-                        hasVisibleChildren = true;
-                        break;
-                    }
-                }
-
-                const bool shouldShow =
-                    hasVisibleChildren || folderMatchesSearch(folderItem->text(0));
-                folderItem->setHidden(!shouldShow);
-
-                if (shouldShow) {
-                    folderItem->setExpanded(true);
-                }
-            }
+            filterNoteTreeFolders(_ui->noteTreeWidget, folderMatchesSearch, true);
         }
 
         // resize the column 0, so we can see the search counts
@@ -252,12 +253,14 @@ void SearchFilterManager::filterNotesByTag() {
     }
 
     const int tagId = Tag::activeTagId();
+    if (tagId == Tag::AllNotesId) {
+        return;
+    }
+
+    const bool noteTreeEnabled = NoteFolder::isCurrentNoteTreeEnabled();
     QVector<int> noteIdList;
 
     switch (tagId) {
-        case Tag::AllNotesId:
-            // don't do any additional filtering here
-            return;
         case Tag::AllUntaggedNotesId:
             // get all note names that are not tagged
             noteIdList = Note::fetchAllNotTaggedIds();
@@ -298,9 +301,9 @@ void SearchFilterManager::filterNotesByTag() {
             const auto selectedFolderItems = _ui->noteSubFolderTreeWidget->selectedItems();
 
             const bool showNotesFromAllNoteSubFolders =
-                _mainWindow->_showNotesFromAllNoteSubFolders;
+                noteTreeEnabled || _mainWindow->_showNotesFromAllNoteSubFolders;
             noteIdList.reserve(tagIdList.count() * 2);
-            if (selectedFolderItems.count() > 1) {
+            if (!noteTreeEnabled && selectedFolderItems.count() > 1) {
                 for (const int tagId_ : Utils::asConst(tagIdList)) {
                     for (const QTreeWidgetItem *i : selectedFolderItems) {
                         const int id = i->data(0, Qt::UserRole).toInt();
@@ -324,22 +327,22 @@ void SearchFilterManager::filterNotesByTag() {
     // omit the already hidden notes
     QTreeWidgetItemIterator it(_ui->noteTreeWidget, QTreeWidgetItemIterator::NotHidden);
 
-    // loop through all visible notes
+    // Only hide notes that passed the other filters.
     while (*it) {
         if ((*it)->data(0, Qt::UserRole + 1) != MainWindow::NoteType) {
             ++it;
             continue;
         }
 
-        // hide all notes that are not linked to the active tag
-        // note subfolder are not taken into account here (note names are now
-        // not unique), but it should be ok because they are filtered by
-        // filterNotesByNoteSubFolders
         if (!noteIdList.contains((*it)->data(0, Qt::UserRole).toInt())) {
             (*it)->setHidden(true);
         }
 
         ++it;
+    }
+
+    if (noteTreeEnabled) {
+        filterNoteTreeFolders(_ui->noteTreeWidget, [](const QString &) { return false; }, false);
     }
 }
 

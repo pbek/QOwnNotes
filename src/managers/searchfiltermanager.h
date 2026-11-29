@@ -30,7 +30,6 @@ class SearchFilterManager : public QObject {
                                  QObject *parent = nullptr);
 
     void filterNotes(bool searchForText = true);
-    void filterNotesBySearchLineEditText(bool searchInNote = true);
     void filterNotesByTag();
     void filterNotesByNoteSubFolders();
     void searchInNoteTextEdit(QString str);
@@ -49,6 +48,8 @@ class SearchFilterManager : public QObject {
     void on_action_Find_text_in_note_triggered();
 
    private:
+    void filterNotesBySearchLineEditText(bool searchInNote);
+
     MainWindow *_mainWindow;
     Ui::MainWindow *_ui;
 };
