@@ -15,6 +15,7 @@
 #include "notetabmanager.h"
 
 #include <entities/note.h>
+#include <entities/tag.h>
 #include <services/settingsservice.h>
 #include <utils/gui.h>
 
@@ -97,6 +98,7 @@ void NoteTabManager::showTabPicker() {
     list->setAccessibleName(popup->windowTitle());
     list->setUniformItemSizes(true);
     list->setTextElideMode(Qt::ElideMiddle);
+    list->setIconSize(QSize(12, 12));
     layout->addWidget(list);
 
     auto *emptyLabel = new QLabel(popup);
@@ -104,12 +106,25 @@ void NoteTabManager::showTabPicker() {
     emptyLabel->setWordWrap(true);
     layout->addWidget(emptyLabel);
 
-    QList<QPointer<QWidget>> pages;
+    struct TabEntry {
+        QPointer<QWidget> page;
+        QIcon colorIcon;
+    };
+    QList<TabEntry> pages;
     QHash<QString, int> titleCounts;
+    QHash<int, QIcon> colorIcons;
     for (int i = 0; i < tabs->count(); ++i) {
         auto *page = tabs->widget(i);
-        if (page->property("note-id").toInt() > 0) {
-            pages.append(QPointer<QWidget>(page));
+        const int noteId = Utils::Gui::getTabWidgetNoteId(tabs, i);
+        if (noteId > 0) {
+            // Look up tag colors once when opening the picker, not while typing its filter.
+            if (!colorIcons.contains(noteId)) {
+                const Note note = Note::fetch(noteId);
+                const QColor color =
+                    note.isFetched() ? Tag::fetchOneOfNoteWithColor(note).getColor() : QColor();
+                colorIcons.insert(noteId, Utils::Gui::tagColorDotIcon(color));
+            }
+            pages.append(TabEntry{QPointer<QWidget>(page), colorIcons.value(noteId)});
             ++titleCounts[page->property("note-name").toString()];
         }
     }
@@ -120,7 +135,8 @@ void NoteTabManager::showTabPicker() {
         QListWidgetItem *currentItem = nullptr;
         const QString filter = search->text().trimmed();
         for (int i = 0; i < pages.size(); ++i) {
-            auto *page = pages.at(i).data();
+            const auto &entry = pages.at(i);
+            auto *page = entry.page.data();
             if (page == nullptr || tabs->indexOf(page) < 0) {
                 continue;
             }
@@ -139,8 +155,8 @@ void NoteTabManager::showTabPicker() {
                 label = tr("%1 — %2").arg(title, folder.isEmpty() ? tr("Note folder") : folder);
             }
             const bool isCurrent = page == tabs->currentWidget();
-            auto *item =
-                new QListWidgetItem(isCurrent ? QStringLiteral("✓ %1").arg(label) : label, list);
+            auto *item = new QListWidgetItem(
+                entry.colorIcon, isCurrent ? QStringLiteral("✓ %1").arg(label) : label, list);
             item->setToolTip(QStringLiteral("<qt>%1</qt>").arg(label.toHtmlEscaped()));
             item->setData(Qt::UserRole, i);
             if (isCurrent) {
@@ -163,7 +179,7 @@ void NoteTabManager::showTabPicker() {
             return;
         }
 
-        const auto page = pages.at(item->data(Qt::UserRole).toInt());
+        const auto &page = pages.at(item->data(Qt::UserRole).toInt()).page;
         const int index = page ? tabs->indexOf(page.data()) : -1;
         if (index >= 0) {
             popup->close();

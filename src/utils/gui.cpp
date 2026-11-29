@@ -1781,6 +1781,23 @@ QIcon Utils::Gui::emojiIcon(const QString &emoji, int size) {
     return QIcon(pixmap);
 }
 
+QIcon Utils::Gui::tagColorDotIcon(const QColor &color) {
+    if (!color.isValid()) {
+        return {};
+    }
+
+    QPixmap pixmap(24, 24);
+    pixmap.setDevicePixelRatio(2);
+    pixmap.fill(Qt::transparent);
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(QColor(127, 127, 127, 180));
+    painter.setBrush(color);
+    painter.drawEllipse(QRectF(1.5, 1.5, 9, 9));
+    painter.end();
+    return QIcon(pixmap);
+}
+
 void Utils::Gui::handleTreeWidgetItemTagColor(QTreeWidgetItem *item, const Tag &tag) {
     if (item == nullptr) {
         qWarning() << "Unexpected null item in handleTreeWidgetItemTagColor";
