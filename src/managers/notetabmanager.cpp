@@ -16,6 +16,7 @@
 
 #include <entities/note.h>
 #include <entities/tag.h>
+#include <helpers/notetabmenu.h>
 #include <services/settingsservice.h>
 #include <utils/gui.h>
 
@@ -519,37 +520,49 @@ void NoteTabManager::on_noteEditTabWidget_tabBarClicked(int index) {
  * Note tab context menu
  */
 void NoteTabManager::showNoteEditTabWidgetContextMenu(const QPoint &point) {
-    if (point.isNull()) {
+    auto *tabs = _ui->noteEditTabWidget;
+    auto *bar = tabs->tabBar();
+    const int index = bar->tabAt(point);
+    const int noteId = Utils::Gui::getTabWidgetNoteId(tabs, index);
+    if (noteId <= 0) {
         return;
     }
 
-    int tabIndex = _ui->noteEditTabWidget->tabBar()->tabAt(point);
-    auto *menu = new QMenu();
+    const SettingsService settings;
+    const auto ids =
+        NoteTabMenu::visibleActions(settings.value(NoteTabMenu::orderSetting()).toStringList(),
+                                    settings.value(NoteTabMenu::hiddenSetting()).toStringList());
+    if (ids.isEmpty()) {
+        return;
+    }
 
-    // Toggle note pinning
-    auto *stickAction = menu->addAction(tr("Toggle note pinning"));
-    connect(stickAction, &QAction::triggered, this,
-            [this, tabIndex]() { on_noteEditTabWidget_tabBarDoubleClicked(tabIndex); });
+    QMenu menu;
+    for (const auto &id : ids) {
+        menu.addAction(NoteTabMenu::label(id))->setData(id);
+    }
+    const QPointer<QWidget> page(tabs->widget(index));
+    const QPointer<QTabWidget> tabsGuard(tabs);
+    const auto *selected = menu.exec(bar->mapToGlobal(point));
+    if (selected == nullptr || !tabsGuard || !page) {
+        return;
+    }
 
-    // Close other note tabs
-    auto *closeOtherAction = menu->addAction(tr("Close other note tabs"));
-    connect(closeOtherAction, &QAction::triggered, this, [this, tabIndex]() {
-        const int maxIndex = _ui->noteEditTabWidget->count() - 1;
-        const int keepNoteId = Utils::Gui::getTabWidgetNoteId(_ui->noteEditTabWidget, tabIndex);
+    // The tab may have moved, been closed, or changed notes while the menu was open.
+    const int tabIndex = tabs->indexOf(page.data());
+    if (Utils::Gui::getTabWidgetNoteId(tabs, tabIndex) != noteId) {
+        return;
+    }
 
-        for (int i = maxIndex; i >= 0; i--) {
-            const int noteId = Utils::Gui::getTabWidgetNoteId(_ui->noteEditTabWidget, i);
-
-            if (noteId != keepNoteId) {
+    const QString id = selected->data().toString();
+    if (id == NoteTabMenu::togglePinId()) {
+        on_noteEditTabWidget_tabBarDoubleClicked(tabIndex);
+    } else if (id == NoteTabMenu::closeOthersId()) {
+        for (int i = tabs->count() - 1; i >= 0; --i) {
+            if (Utils::Gui::getTabWidgetNoteId(tabs, i) != noteId) {
                 removeNoteTab(i);
             }
         }
-    });
-
-    // Close note tab
-    auto *closeAction = menu->addAction(tr("Close note tab"));
-    connect(closeAction, &QAction::triggered, this,
-            [this, tabIndex]() { removeNoteTab(tabIndex); });
-
-    menu->exec(_ui->noteEditTabWidget->tabBar()->mapToGlobal(point));
+    } else if (id == NoteTabMenu::closeTabId()) {
+        removeNoteTab(tabIndex);
+    }
 }

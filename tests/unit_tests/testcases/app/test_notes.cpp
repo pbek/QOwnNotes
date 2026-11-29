@@ -45,6 +45,7 @@
 #include "entities/notesubfolder.h"
 #include "entities/tag.h"
 #include "entities/trashitem.h"
+#include "helpers/notetabmenu.h"
 #include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "libraries/qmarkdowntextedit/qplaintexteditsearchwidget.h"
 #include "mainwindow.h"
@@ -1196,6 +1197,22 @@ void TestNotes::testNoteTabHoverHighlight() {
     QVERIFY(viewport->findChild<QWidget *>(outlineName) == nullptr);
     QCOMPARE(bar->testAttribute(Qt::WA_Hover), barHadHover);
     QCOMPARE(viewport->testAttribute(Qt::WA_Hover), viewportHadHover);
+}
+
+void TestNotes::testNoteTabMenuActions() {
+    const QStringList defaults{NoteTabMenu::togglePinId(), NoteTabMenu::closeOthersId(),
+                               NoteTabMenu::closeTabId()};
+    QCOMPARE(NoteTabMenu::visibleActions({}, {}), defaults);
+
+    const QString close = NoteTabMenu::closeTabId();
+    const QString pin = NoteTabMenu::togglePinId();
+    const QString others = NoteTabMenu::closeOthersId();
+    const QStringList storedOrder{close, QStringLiteral("retired"), pin, close};
+    const QStringList expectedOrder{close, pin, others};
+    QCOMPARE(NoteTabMenu::orderedActions(storedOrder), expectedOrder);
+    QCOMPARE(NoteTabMenu::visibleActions(storedOrder, {pin, QStringLiteral("retired")}),
+             (QStringList{close, others}));
+    QVERIFY(NoteTabMenu::visibleActions(storedOrder, defaults).isEmpty());
 }
 
 Note TestNotes::createTestNote(const QString &name, int noteSubFolderId,

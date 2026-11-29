@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <QStringList>
 #include <QWidget>
 
 namespace Ui {
@@ -36,7 +37,10 @@ class PanelsSettingsWidget : public QWidget {
 
    private slots:
     void on_ignoreNoteSubFoldersResetButton_clicked();
+    void on_customizeNoteTabMenuButton_clicked();
 
    private:
     Ui::PanelsSettingsWidget *ui;
+    QStringList _noteTabMenuOrder;
+    QStringList _hiddenNoteTabMenuActions;
 };

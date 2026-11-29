@@ -14,7 +14,16 @@
 
 #include "panelssettingswidget.h"
 
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QListWidget>
+#include <QPushButton>
+#include <QVBoxLayout>
+
 #include "entities/notesubfolder.h"
+#include "helpers/notetabmenu.h"
 #include "mainwindow.h"
 #include "services/settingsservice.h"
 #include "ui_panelssettingswidget.h"
@@ -175,6 +184,9 @@ void PanelsSettingsWidget::readSettings() {
         settings.value(QStringLiteral("showNoteTabTagColors")).toBool());
     ui->highlightNoteTabsOnHoverCheckBox->setChecked(
         settings.value(QStringLiteral("highlightNoteTabsOnHover")).toBool());
+    _noteTabMenuOrder =
+        NoteTabMenu::orderedActions(settings.value(NoteTabMenu::orderSetting()).toStringList());
+    _hiddenNoteTabMenuActions = settings.value(NoteTabMenu::hiddenSetting()).toStringList();
     ui->noteFolderButtonsCheckBox->setChecked(
         settings.value(QStringLiteral("useNoteFolderButtons")).toBool());
 }
@@ -278,10 +290,91 @@ void PanelsSettingsWidget::storeSettings() {
                       ui->showNoteTabTagColorsCheckBox->isChecked());
     settings.setValue(QStringLiteral("highlightNoteTabsOnHover"),
                       ui->highlightNoteTabsOnHoverCheckBox->isChecked());
+    if (_noteTabMenuOrder.isEmpty() || _noteTabMenuOrder == NoteTabMenu::defaultOrder()) {
+        settings.remove(NoteTabMenu::orderSetting());
+    } else {
+        settings.setValue(NoteTabMenu::orderSetting(), _noteTabMenuOrder);
+    }
+    if (_hiddenNoteTabMenuActions.isEmpty()) {
+        settings.remove(NoteTabMenu::hiddenSetting());
+    } else {
+        settings.setValue(NoteTabMenu::hiddenSetting(), _hiddenNoteTabMenuActions);
+    }
     settings.setValue(QStringLiteral("useNoteFolderButtons"),
                       ui->noteFolderButtonsCheckBox->isChecked());
 }
 
 void PanelsSettingsWidget::on_ignoreNoteSubFoldersResetButton_clicked() {
     ui->ignoreNoteSubFoldersLineEdit->setText(IGNORED_NOTE_SUBFOLDERS_DEFAULT);
+}
+
+void PanelsSettingsWidget::on_customizeNoteTabMenuButton_clicked() {
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Customize tab menu"));
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *label =
+        new QLabel(tr("Choose which actions appear in the note tab context menu."), &dialog);
+    label->setWordWrap(true);
+    layout->addWidget(label);
+
+    auto *list = new QListWidget(&dialog);
+    list->setAccessibleName(tr("Note tab menu actions"));
+    layout->addWidget(list);
+    const auto populate = [list](const QStringList &order, const QStringList &hidden) {
+        list->clear();
+        for (const auto &id : order) {
+            auto *item = new QListWidgetItem(NoteTabMenu::label(id), list);
+            item->setData(Qt::UserRole, id);
+            item->setCheckState(hidden.contains(id) ? Qt::Unchecked : Qt::Checked);
+        }
+        list->setCurrentRow(0);
+    };
+
+    auto *controls = new QHBoxLayout;
+    auto *up = new QPushButton(tr("Move up"), &dialog);
+    auto *down = new QPushButton(tr("Move down"), &dialog);
+    controls->addWidget(up);
+    controls->addWidget(down);
+    controls->addStretch();
+    layout->addLayout(controls);
+    const auto move = [list](int offset) {
+        const int from = list->currentRow();
+        const int to = from + offset;
+        if (from >= 0 && to >= 0 && to < list->count()) {
+            list->insertItem(to, list->takeItem(from));
+            list->setCurrentRow(to);
+        }
+    };
+    connect(up, &QPushButton::clicked, &dialog, [move]() { move(-1); });
+    connect(down, &QPushButton::clicked, &dialog, [move]() { move(1); });
+    connect(list, &QListWidget::currentRowChanged, &dialog, [list, up, down](int row) {
+        up->setEnabled(row > 0);
+        down->setEnabled(row >= 0 && row < list->count() - 1);
+    });
+    populate(NoteTabMenu::orderedActions(_noteTabMenuOrder), _hiddenNoteTabMenuActions);
+
+    auto *buttons = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::RestoreDefaults,
+        &dialog);
+    layout->addWidget(buttons);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    connect(buttons->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, &dialog,
+            [populate]() { populate(NoteTabMenu::defaultOrder(), {}); });
+    buttons->button(QDialogButtonBox::Ok)->setDefault(true);
+    list->setFocus();
+
+    if (dialog.exec() == QDialog::Accepted) {
+        // Keep changes local until the outer Settings dialog is accepted.
+        _noteTabMenuOrder.clear();
+        _hiddenNoteTabMenuActions.clear();
+        for (int row = 0; row < list->count(); ++row) {
+            const auto *item = list->item(row);
+            const QString id = item->data(Qt::UserRole).toString();
+            _noteTabMenuOrder.append(id);
+            if (item->checkState() == Qt::Unchecked) {
+                _hiddenNoteTabMenuActions.append(id);
+            }
+        }
+    }
 }

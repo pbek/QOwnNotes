@@ -43,6 +43,7 @@ class TestNotes : public QObject {
     void testNoteTabToolTips();
     void testNoteTabTagColors();
     void testNoteTabHoverHighlight();
+    void testNoteTabMenuActions();
     void testEmojiDisplayName_data();
     void testEmojiDisplayName();
     void testResourceFileNames_data();

@@ -215,6 +215,7 @@ set(APP_SOURCE_FILES
     helpers/codetohtmlconverter.cpp
     helpers/flowlayout.cpp
     helpers/flowlayout.h
+    helpers/notetabmenu.h
     helpers/codetohtmlconverter.h
     helpers/reactmarkdownhighlighter.cpp
     helpers/reactmarkdownhighlighter.h

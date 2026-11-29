@@ -320,6 +320,7 @@ SOURCES += main.cpp\
 
 HEADERS  += mainwindow.h \
     helpers/nomenuiconstyle.h \
+    helpers/notetabmenu.h \
     build_number.h \
     dialogs/attachmentdialog.h \
     dialogs/nextclouddeckdialog.h \

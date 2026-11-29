@@ -456,6 +456,7 @@ set(SOURCE_FILES
     entities/script.h
     helpers/flowlayout.cpp
     helpers/flowlayout.h
+    helpers/notetabmenu.h
     helpers/htmlentities.cpp
     helpers/htmlentities.h
     helpers/clientproxy.cpp

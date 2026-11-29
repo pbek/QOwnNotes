@@ -10,6 +10,8 @@
   tabs themselves (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
 - An optional hover highlight links visible note tabs and note-list rows without
   changing the selection (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
+- **Customize tab menu…** in **Settings → Panels → Note edit panel** lets you
+  hide or reorder the tab context-menu actions (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
 - Scripts can add custom actions to the **Tags** context menu and work with the
   [selected tags](https://www.qownnotes.org/scripting/methods-and-objects.html#getting-the-selected-tag-ids)
   (for [#2663](https://github.com/pbek/QOwnNotes/issues/2663))
