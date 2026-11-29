@@ -1338,6 +1338,10 @@ class NoteTabToolTipFilter : public QObject {
 
         QStringList lines{
             QStringLiteral("<strong>%1</strong>").arg(note.getName().toHtmlEscaped())};
+        const QString subfolder = note.relativeNoteSubFolderPath();
+        if (!subfolder.isEmpty()) {
+            lines << QObject::tr("Subfolder: %1").arg(subfolder.toHtmlEscaped());
+        }
         const QStringList tags = Tag::fetchAllNamesOfNote(note);
         if (!tags.isEmpty()) {
             lines << QObject::tr("Tags: %1").arg(tags.join(QStringLiteral(", ")).toHtmlEscaped());

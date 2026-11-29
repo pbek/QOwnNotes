@@ -1006,8 +1006,11 @@ void TestNotes::testTagColorWithCachedSubfolderPath() {
 
 void TestNotes::testNoteTabToolTips() {
     QVERIFY(DatabaseService::setupNoteFolderTables());
+    NoteSubFolder subfolder =
+        createTestNoteSubFolder(uniqueTestName(QStringLiteral("Sub & folder")));
+    const auto cleanupSubfolder = qScopeGuard([&] { subfolder.remove(); });
     Note first = createTestNote(uniqueTestName(QStringLiteral("First tab")));
-    Note second = createTestNote(uniqueTestName(QStringLiteral("Second tab")));
+    Note second = createTestNote(first.getName(), subfolder.getId());
     const auto cleanupNotes = qScopeGuard([&] {
         first.remove(false);
         second.remove(false);
@@ -1042,6 +1045,7 @@ void TestNotes::testNoteTabToolTips() {
     const QString firstTip = requestToolTip(0);
     QCOMPARE(QToolTip::text(), firstTip);
     QVERIFY(firstTip.contains(first.getName()));
+    QVERIFY(!firstTip.contains(QStringLiteral("Subfolder:")));
     QVERIFY(!firstTip.contains(QStringLiteral("Tags:")));
     QVERIFY(firstTip.contains(QStringLiteral("Double-click to pin note to tab")));
 
@@ -1051,6 +1055,8 @@ void TestNotes::testNoteTabToolTips() {
     QSignalSpy currentChanged(&tabs, &QTabWidget::currentChanged);
     const QString secondTip = requestToolTip(0);
     QVERIFY(secondTip.contains(second.getName()));
+    QVERIFY(
+        secondTip.contains(QStringLiteral("Subfolder: ") + subfolder.getName().toHtmlEscaped()));
     QVERIFY(secondTip.contains(tag.getName().toHtmlEscaped()));
     QVERIFY(!secondTip.contains(tag.getName()));
     QVERIFY(second.getFileLastModified().isValid());
