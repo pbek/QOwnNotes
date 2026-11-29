@@ -4,6 +4,11 @@
 #if defined __cplusplus
 /* Add C++ includes here */
 
+#if defined(HAVE_LIBSECRET)
+// Include GLib through libsecret before Qt defines its signals macro.
+#include <libsecret/secret.h>
+#endif
+
 #include <QDateTime>
 #include <QDebug>
 #include <QDialog>
