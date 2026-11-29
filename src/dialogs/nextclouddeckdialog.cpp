@@ -1077,6 +1077,9 @@ void NextcloudDeckDialog::updateEditState() {
 
     // Deck doesn't allow creating cards that are already done
     ui->doneCheckBox->setEnabled(isExistingCard && _currentCard.supportsDone);
+    ui->markCardDoneButton->setVisible(isExistingCard);
+    ui->markCardDoneButton->setEnabled(isExistingCard && _currentCard.supportsDone &&
+                                       !_currentCard.isDone());
     if (isExistingCard && !_currentCard.supportsDone) {
         ui->doneCheckBox->setToolTip(
             tr("Your version of Nextcloud Deck doesn't support marking cards as done"));
@@ -1087,6 +1090,10 @@ void NextcloudDeckDialog::updateEditState() {
     } else {
         ui->doneCheckBox->setToolTip(tr("Cards can be marked as done after they were created"));
     }
+    ui->markCardDoneButton->setToolTip(
+        isExistingCard && (!_currentCard.supportsDone || _currentCard.isDone())
+            ? ui->doneCheckBox->toolTip()
+            : tr("Mark the current card as done without saving other edits"));
 
     // Existing cards can be linked from the context menu of the card list
     ui->createAndInsertLinkButton->setVisible(!isExistingCard);
@@ -1268,6 +1275,13 @@ void NextcloudDeckDialog::on_newItemEdit_returnPressed() {
     // Keep an already entered due date, otherwise default to one hour from now
     setDueDateTime(keepDueDate ? currentDueDateTime : QDateTime::currentDateTime().addSecs(3600));
     ui->dueDateTimeCheckBox->setChecked(keepDueDate ? dueDateEnabled : true);
+}
+
+void NextcloudDeckDialog::on_markCardDoneButton_clicked() {
+    if (_mode == Mode::Manage && _currentCard.id > 0 && _currentCard.supportsDone &&
+        !_currentCard.isDone()) {
+        setCardsDone({_currentCard.id}, true);
+    }
 }
 
 void NextcloudDeckDialog::on_deleteCardButton_clicked() {

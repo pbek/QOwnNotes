@@ -9,11 +9,13 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMenu>
+#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QSignalSpy>
 #include <QSplitter>
+#include <QTimer>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QtTest>
@@ -53,6 +55,8 @@ void TestNextcloudDeckDialog::testModes() {
 
     NextcloudDeckDialog picker(nullptr, NextcloudDeckDialog::Mode::InsertLinks);
     QVERIFY(picker.findChild<QFrame *>(QStringLiteral("editFrame"))->isHidden());
+    auto *markDone = picker.findChild<QPushButton *>(QStringLiteral("markCardDoneButton"));
+    QVERIFY(!markDone->isVisibleTo(&picker));
     QVERIFY(picker.findChild<QPushButton *>(QStringLiteral("saveButton"))->shortcut().isEmpty());
     QVERIFY(picker.findChild<QPushButton *>(QStringLiteral("createAndInsertLinkButton"))
                 ->shortcut()
@@ -267,6 +271,7 @@ void TestNextcloudDeckDialog::testNewCardButtons() {
     QVERIFY(createAndInsert->isVisible());
     QVERIFY(save->isEnabled());
     QVERIFY(createAndInsert->isEnabled());
+    QVERIFY(dialog.findChild<QPushButton *>(QStringLiteral("markCardDoneButton"))->isHidden());
 
     // Creating and inserting a link keeps the established Ctrl+S shortcut
     QCOMPARE(createAndInsert->shortcut(), QKeySequence(QStringLiteral("Ctrl+S")));
@@ -307,6 +312,62 @@ void TestNextcloudDeckDialog::testLabelsEditor() {
         }
     }
     QCOMPARE(colors, NextcloudDeckService::defaultLabelColors());
+}
+
+void TestNextcloudDeckDialog::testMarkCardDoneButton() {
+    NextcloudDeckDialog dialog;
+    auto *tree = populatePicker(dialog);
+    auto *button = dialog.findChild<QPushButton *>(QStringLiteral("markCardDoneButton"));
+    QVERIFY(button);
+    QVERIFY(button->isHidden());
+    QVERIFY(!button->isEnabled());
+    QVERIFY(!button->autoDefault());
+
+    NextcloudDeckService::Card card{};
+    card.id = 56;
+    card.title = QStringLiteral("Card 1");
+    card.supportsDone = true;
+    dialog._cards.insert(card.id, card);
+
+    card.id = 57;
+    card.done = QDateTime::currentDateTimeUtc();
+    dialog._cards.insert(card.id, card);
+
+    card.id = 58;
+    card.done = {};
+    card.supportsDone = false;
+    dialog._cards.insert(card.id, card);
+
+    tree->setCurrentItem(tree->topLevelItem(0));
+    QVERIFY(!button->isHidden());
+    QVERIFY(button->isEnabled());
+
+    // Completing a card must not silently save or discard other edits.
+    auto *title = dialog.findChild<QLineEdit *>(QStringLiteral("titleLineEdit"));
+    title->setText(QStringLiteral("Unsaved title"));
+    bool prompted = false;
+    QTimer::singleShot(0, &dialog, [&]() {
+        if (auto *message = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+            prompted = true;
+            message->button(QMessageBox::Cancel)->click();
+        }
+    });
+    button->click();
+    QVERIFY(prompted);
+    QCOMPARE(title->text(), QStringLiteral("Unsaved title"));
+    QVERIFY(button->isEnabled());
+
+    tree->setCurrentItem(tree->topLevelItem(1));
+    QVERIFY(!button->isHidden());
+    QVERIFY(!button->isEnabled());
+    QCOMPARE(button->toolTip(), NextcloudDeckDialog::doneDateText(dialog._currentCard));
+
+    tree->setCurrentItem(tree->topLevelItem(2));
+    QVERIFY(!button->isHidden());
+    QVERIFY(!button->isEnabled());
+
+    tree->setCurrentItem(nullptr);
+    QVERIFY(button->isHidden());
 }
 
 void TestNextcloudDeckDialog::testSearchCardsByTag() {

@@ -15,6 +15,7 @@ class TestNextcloudDeckDialog : public QObject {
     void testInsertLinks();
     void testPickerDoesNotCreateOrDeleteCards();
     void testNewCardButtons();
+    void testMarkCardDoneButton();
     void testLabelsEditor();
     void testSearchCardsByTag();
     void testDueDateButtons();

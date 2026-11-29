@@ -68,6 +68,8 @@ class NextcloudDeckDialog : public MasterDialog {
 
     void on_newItemEdit_returnPressed();
 
+    void on_markCardDoneButton_clicked();
+
     void on_deleteCardButton_clicked();
 
     void on_archiveCardButton_clicked();
@@ -91,6 +93,8 @@ class NextcloudDeckDialog : public MasterDialog {
     void showEvent(QShowEvent *event) override;
 
    private:
+    friend class TestNextcloudDeckDialog;
+
     bool _initialLoadPending = false;
     bool _initialLoadScheduled = false;
     int _pendingCardId = -1;

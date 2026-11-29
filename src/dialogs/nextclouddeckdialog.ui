@@ -397,6 +397,20 @@
           <number>0</number>
          </property>
          <item>
+          <widget class="QPushButton" name="markCardDoneButton">
+           <property name="text">
+            <string>Mark as done</string>
+           </property>
+           <property name="icon">
+            <iconset theme="dialog-ok-apply" resource="../breeze-qownnotes.qrc">
+             <normaloff>:/icons/breeze-qownnotes/16x16/dialog-ok-apply.svg</normaloff>:/icons/breeze-qownnotes/16x16/dialog-ok-apply.svg</iconset>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QPushButton" name="moveCardButton">
            <property name="toolTip">
             <string>Move card to another board or stack</string>
@@ -695,6 +709,7 @@
   <tabstop>dueDateTomorrowButton</tabstop>
   <tabstop>dueDateNextWeekButton</tabstop>
   <tabstop>descriptionTextEdit</tabstop>
+  <tabstop>markCardDoneButton</tabstop>
   <tabstop>moveCardButton</tabstop>
   <tabstop>archiveCardButton</tabstop>
   <tabstop>deleteCardButton</tabstop>

@@ -2,6 +2,9 @@
 
 ## 26.11.17
 
+- The **Nextcloud Deck** dialog now has a **Mark as done** button beside the other
+  card actions, so you can complete the current card without clicking **Save**
+  (for [#3827](https://github.com/pbek/QOwnNotes/issues/3827))
 - Updated the Spanish, Polish, Russian, German, Italian, Brazilian Portuguese,
   Simplified Chinese, and French translations (thank you, pbek, jd-develop, AlejandroMoc)
 
