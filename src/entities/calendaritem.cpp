@@ -1133,10 +1133,21 @@ QString CalendarItem::getCurrentCalendarUrl() {
     if (index >= 0) {
         QStringList todoCalendarEnabledUrlList =
             settings.value(QStringLiteral("ownCloud/todoCalendarEnabledUrlList")).toStringList();
-        return todoCalendarEnabledUrlList.at(index);
+        return todoCalendarEnabledUrlList.value(index);
     }
 
     return QString();
+}
+
+bool CalendarItem::isNextcloudDeckCalendar(const QUrl &url) {
+    // Nextcloud identifies Deck collections by their generated URI, not their display name.
+    QString path = url.path(QUrl::FullyEncoded);
+    while (path.endsWith(QLatin1Char('/'))) {
+        path.chop(1);
+    }
+    const QString collection = path.mid(path.lastIndexOf(QLatin1Char('/')) + 1);
+    const auto prefix = QLatin1String("app-generated--deck--");
+    return collection.startsWith(prefix) && collection.size() > prefix.size();
 }
 
 /**

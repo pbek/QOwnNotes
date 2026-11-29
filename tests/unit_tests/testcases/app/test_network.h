@@ -9,6 +9,8 @@ class TestNetwork : public QObject {
     void initTestCase();
     void testQOwnNotesApiDiscovery();
     void testNextcloudServerStatus();
+    void testNextcloudDeckCalendarUrl_data();
+    void testNextcloudDeckCalendarUrl();
     void testCalendarWrite_data();
     void testCalendarWrite();
     void testCalendarReadFailurePreservesICS();

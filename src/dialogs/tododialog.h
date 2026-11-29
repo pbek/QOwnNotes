@@ -12,6 +12,7 @@ namespace Ui {
 class TodoDialog;
 }
 
+class QAction;
 class MainWindow;
 class QSplitter;
 class QListWidgetItem;
@@ -63,10 +64,12 @@ class TodoDialog : public MasterDialog {
     CalendarItem currentCalendarItem;
     CalendarItem lastCreatedCalendarItem;
     QString _jumpToCalendarItemUid;
-    bool _setFocusToDescriptionEdit;
+    bool _setFocusToDescriptionEdit = false;
     QStringList _todoTagsList;
     QScrollArea *_todoTagsScrollArea;
-    QTreeWidgetItem *firstVisibleTodoItemTreeItem;
+    QTreeWidgetItem *firstVisibleTodoItemTreeItem = nullptr;
+    QAction *_saveAndInsertAction = nullptr;
+    bool _deckListReadOnly = false;
     void setupMainSplitter();
     void storeSettings();
     void loadTodoListData();

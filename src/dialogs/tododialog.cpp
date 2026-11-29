@@ -15,6 +15,7 @@
 #include <QPointer>
 #include <QShortcut>
 #include <QSplitter>
+#include <QStyle>
 #include <QTimer>
 #include <QTreeWidgetItemIterator>
 
@@ -38,6 +39,15 @@ TodoDialog::TodoDialog(const QString &taskUid, QWidget *parent)
     // init the description edit search frame
     ui->descriptionEdit->initSearchFrame(ui->descriptionEditSearchFrame);
 
+    _todoTagsScrollArea = new QScrollArea(this);
+    _todoTagsScrollArea->setWidget(ui->tagsFrame);
+    _todoTagsScrollArea->setMaximumHeight(80);
+    ui->tagCloudLayout->setSizeConstraint(QLayout::SetFixedSize);
+    ui->tagsLayout->addWidget(_todoTagsScrollArea);
+    _todoTagsScrollArea->setVisible(false);
+    ui->editFrame->setEnabled(false);
+    refreshUi();
+
     QString selectedText =
         MainWindow::instance()->activeNoteTextEdit()->textCursor().selectedText();
 
@@ -50,18 +60,13 @@ TodoDialog::TodoDialog(const QString &taskUid, QWidget *parent)
     if (!taskUid.isEmpty()) {
         jumpToTask(taskUid);
     }
-
-    _todoTagsScrollArea = new QScrollArea(this);
-    _todoTagsScrollArea->setWidget(ui->tagsFrame);
-    _todoTagsScrollArea->setMaximumHeight(80);
-    ui->tagCloudLayout->setSizeConstraint(QLayout::SetFixedSize);
-    ui->tagsLayout->addWidget(_todoTagsScrollArea);
-    _todoTagsScrollArea->setVisible(false);
-    ui->editFrame->setEnabled(false);
-    updateEditState();
 }
 
 void TodoDialog::updateCalendarItem(CalendarItem item) {
+    if (_deckListReadOnly || item.getCalendar() != ui->todoListSelector->currentText()) {
+        return;
+    }
+
     CloudService *cloud = CloudService::instance();
     bool result = cloud->updateICSDataOfCalendarItem(&item);
 
@@ -115,7 +120,6 @@ TodoDialog::~TodoDialog() { delete ui; }
 
 void TodoDialog::setupUi() {
     setupMainSplitter();
-    refreshUi();
     Utils::Gui::initTreeWidgetHeaderOrderPersistence(
         ui->todoItemTreeWidget, QStringLiteral("TodoDialog/todoItemTreeWidgetHeaderOrder"));
 
@@ -133,6 +137,13 @@ void TodoDialog::setupUi() {
     Utils::Gui::setMutedTextColor(ui->editHintLabel);
     Utils::Gui::setMutedTextColor(ui->todoItemCountLabel);
 
+    const int iconSize = style()->pixelMetric(QStyle::PM_SmallIconSize, nullptr, this);
+    ui->deckReadOnlyIcon->setPixmap(
+        QIcon::fromTheme(
+            QStringLiteral("dialog-information"),
+            QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/dialog-information.svg")))
+            .pixmap(iconSize));
+
     // adding shortcuts, that weren't working when defined in the ui file
     auto *shortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+S")), this);
     QObject::connect(shortcut, SIGNAL(activated()), this, SLOT(on_saveButton_clicked()));
@@ -146,13 +157,14 @@ void TodoDialog::setupUi() {
      */
     auto *noteMenu = new QMenu(this);
 
-    QAction *insertAction = noteMenu->addAction(tr("Save and insert into note"));
-    insertAction->setIcon(QIcon::fromTheme(
+    _saveAndInsertAction = noteMenu->addAction(tr("Save and insert into note"));
+    _saveAndInsertAction->setIcon(QIcon::fromTheme(
         QStringLiteral("document-save"), QIcon(":icons/breeze-qownnotes/16x16/document-save.svg")));
-    insertAction->setToolTip(
+    _saveAndInsertAction->setToolTip(
         tr("Save the current todo item and insert a link"
            " to it into the current note"));
-    connect(insertAction, SIGNAL(triggered()), this, SLOT(onSaveAndInsertButtonClicked()));
+    connect(_saveAndInsertAction, &QAction::triggered, this,
+            &TodoDialog::onSaveAndInsertButtonClicked);
 
     QAction *importAction = noteMenu->addAction(tr("Import as note"));
     importAction->setIcon(
@@ -192,6 +204,7 @@ void TodoDialog::setupUi() {
  * Refreshes the UI
  */
 void TodoDialog::refreshUi() {
+    const QString previousCalendar = ui->todoListSelector->currentText();
     loadTodoListData();
 
     ui->todoItemLoadingProgressBar->hide();
@@ -228,6 +241,10 @@ void TodoDialog::refreshUi() {
     // Disable the reminder date time select until a reminder is set
     ui->reminderDateTimeEdit->setEnabled(false);
 
+    if (previousCalendar != ui->todoListSelector->currentText()) {
+        clearTodoList();
+    }
+
     // now load the task list items
     reloadTodoList();
 }
@@ -247,7 +264,7 @@ void TodoDialog::setupMainSplitter() {
         this->mainSplitter->setStretchFactor(1, 2);
     }
 
-    ui->gridLayout->layout()->addWidget(this->mainSplitter);
+    ui->contentLayout->addWidget(this->mainSplitter, 1);
 }
 
 /**
@@ -267,6 +284,15 @@ void TodoDialog::loadTodoListData() {
  * @brief Fetches the items of the current task list from ownCloud
  */
 void TodoDialog::reloadTodoList() {
+    _deckListReadOnly =
+        CalendarItem::isNextcloudDeckCalendar(QUrl(CalendarItem::getCurrentCalendarUrl()));
+    ui->deckReadOnlyNotice->setVisible(_deckListReadOnly);
+    ui->newItemEdit->setPlaceholderText(_deckListReadOnly ? tr("Search todo items")
+                                                          : tr("Search or create todo item"));
+    ui->todoItemTreeWidget->setDragDropMode(_deckListReadOnly ? QAbstractItemView::NoDragDrop
+                                                              : QAbstractItemView::InternalMove);
+    updateEditState();
+
     ui->todoItemLoadingProgressBar->setValue(0);
     ui->todoItemLoadingProgressBar->show();
     CloudService *cloud = CloudService::instance();
@@ -343,8 +369,11 @@ void TodoDialog::reloadTodoListItems() {
             item->setCheckState(0, calItem.isCompleted() ? Qt::Checked : Qt::Unchecked);
             item->setText(1, calItem.getAlarmDate().toString());
             item->setData(1, Qt::DisplayRole, calItem.getAlarmDate());
-            item->setFlags(Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | Qt::ItemIsEnabled |
-                           Qt::ItemIsUserCheckable | Qt::ItemIsSelectable);
+            Qt::ItemFlags flags = Qt::ItemIsEnabled | Qt::ItemIsSelectable;
+            if (!_deckListReadOnly) {
+                flags |= Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | Qt::ItemIsUserCheckable;
+            }
+            item->setFlags(flags);
 
             const QDateTime alarmDate = calItem.getAlarmDate();
 
@@ -483,9 +512,6 @@ void TodoDialog::resetEditFrameControls() {
     ui->reminderCheckBox->setChecked(false);
     ui->reminderDateTimeEdit->clear();
     ui->reminderDateTimeEdit->setEnabled(false);
-    ui->saveButton->setEnabled(false);
-    ui->noteButton->setEnabled(false);
-    ui->removeButton->setEnabled(false);
     currentCalendarItem = CalendarItem();
     updateEditState();
 }
@@ -544,7 +570,7 @@ void TodoDialog::on_todoListSelector_currentIndexChanged(int index) {
 
     ui->newItemEdit->clear();
 
-    resetEditFrameControls();
+    clearTodoList();
 
     // store the todoListSelectorSelectedItem
     storeSettings();
@@ -589,6 +615,10 @@ void TodoDialog::on_showCompletedItemsCheckBox_clicked() {
 void TodoDialog::on_saveButton_clicked() { saveCurrentTask(false); }
 
 void TodoDialog::saveCurrentTask(bool insertLink) {
+    if (!ui->saveButton->isEnabled()) {
+        return;
+    }
+
     MetricsService::instance()->sendVisitIfEnabled(QStringLiteral("todo/item/stored"));
 
     updateCurrentCalendarItemWithFormData();
@@ -663,6 +693,10 @@ void TodoDialog::on_todoItemLoadingProgressBar_valueChanged(int value) {
 }
 
 void TodoDialog::createNewTodoItem(const QString &name, const QString &relatedUid) {
+    if (_deckListReadOnly) {
+        return;
+    }
+
     CalendarItem calItem =
         CalendarItem::createNewTodoItem(name, ui->todoListSelector->currentText(), relatedUid);
     lastCreatedCalendarItem = calItem;
@@ -683,6 +717,9 @@ void TodoDialog::createNewTodoItem(const QString &name, const QString &relatedUi
 }
 
 void TodoDialog::on_newItemEdit_returnPressed() {
+    if (_deckListReadOnly) {
+        return;
+    }
     createNewTodoItem(ui->newItemEdit->text());
     ui->newItemEdit->clear();
 }
@@ -691,6 +728,10 @@ void TodoDialog::on_newItemEdit_returnPressed() {
  * @brief Removes the currently selected task from the ownCloud server
  */
 void TodoDialog::on_removeButton_clicked() {
+    if (!ui->removeButton->isEnabled()) {
+        return;
+    }
+
     if (Utils::Gui::question(this, tr("Remove todo item"),
                              tr("Remove the selected todo item?\nThis cannot be undone!"),
                              QStringLiteral("remove-todo-items")) == QMessageBox::Yes) {
@@ -808,17 +849,31 @@ void TodoDialog::updateTodoItemCountLabel() {
  * Updates the editor header and hint for the current editing state
  */
 void TodoDialog::updateEditState() {
-    const bool hasItem = currentCalendarItem.isFetched() && ui->editFrame->isEnabledTo(this);
+    const bool hasItem = currentCalendarItem.isFetched() && ui->editFrame->isEnabledTo(this) &&
+                         currentCalendarItem.getCalendar() == ui->todoListSelector->currentText();
+    const bool canEdit = hasItem && !_deckListReadOnly;
 
-    if (hasItem) {
+    ui->summaryEdit->setReadOnly(_deckListReadOnly);
+    ui->descriptionEdit->setReadOnly(_deckListReadOnly);
+    ui->prioritySlider->setEnabled(canEdit);
+    ui->reminderFrame->setEnabled(canEdit);
+    ui->tagsLayoutFrame->setEnabled(canEdit);
+    ui->saveButton->setEnabled(canEdit);
+    _saveAndInsertAction->setEnabled(canEdit);
+    ui->removeButton->setEnabled(canEdit);
+    ui->noteButton->setEnabled(hasItem);
+
+    if (!hasItem) {
+        ui->editHeaderLabel->setText(tr("No todo item selected"));
+    } else if (_deckListReadOnly) {
+        ui->editHeaderLabel->setText(tr("View Deck item"));
+    } else {
         ui->editHeaderLabel->setText(currentCalendarItem.isCompleted()
                                          ? tr("Edit completed todo item")
                                          : tr("Edit todo item"));
-    } else {
-        ui->editHeaderLabel->setText(tr("No todo item selected"));
     }
 
-    ui->editHintLabel->setVisible(!hasItem);
+    ui->editHintLabel->setVisible(!hasItem && !_deckListReadOnly);
 }
 
 /**
@@ -976,9 +1031,6 @@ void TodoDialog::on_todoItemTreeWidget_currentItemChanged(QTreeWidgetItem *curre
         ui->prioritySlider->setValue(priority);
         on_prioritySlider_valueChanged(priority);
 
-        ui->saveButton->setEnabled(true);
-        ui->noteButton->setEnabled(true);
-        ui->removeButton->setEnabled(true);
         ui->editFrame->setEnabled(true);
     }
 
@@ -993,11 +1045,15 @@ void TodoDialog::on_todoItemTreeWidget_currentItemChanged(QTreeWidgetItem *curre
 void TodoDialog::on_todoItemTreeWidget_itemChanged(QTreeWidgetItem *item, int column) {
     Q_UNUSED(column)
 
+    if (_deckListReadOnly) {
+        return;
+    }
+
     QString uid = item->data(0, Qt::UserRole).toString();
     qDebug() << __func__ << " - 'item': " << item << " - 'uid': " << uid;
 
     CalendarItem calItem = CalendarItem::fetchByUid(uid);
-    if (calItem.isFetched()) {
+    if (calItem.isFetched() && calItem.getCalendar() == ui->todoListSelector->currentText()) {
         calItem.updateCompleted(item->checkState(0) == Qt::Checked);
 
         CloudService *cloud = CloudService::instance();
@@ -1008,6 +1064,10 @@ void TodoDialog::on_todoItemTreeWidget_itemChanged(QTreeWidgetItem *item, int co
 }
 
 void TodoDialog::on_todoItemTreeWidget_customContextMenuRequested(QPoint pos) {
+    if (_deckListReadOnly) {
+        return;
+    }
+
     QTreeWidgetItem *item = ui->todoItemTreeWidget->currentItem();
 
     if (item == nullptr) {

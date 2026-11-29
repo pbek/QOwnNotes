@@ -72,6 +72,7 @@ class CalendarItem {
     QDateTime getAlarmDate();
     static int getCurrentCalendarIndex();
     static QString getCurrentCalendarUrl();
+    static bool isNextcloudDeckCalendar(const QUrl &url);
     void setAlarmDate(const QDateTime &dateTime);
     static QList<CalendarItem> fetchAllForReminderAlert();
     static void alertTodoReminders();

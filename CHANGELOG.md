@@ -2,6 +2,9 @@
 
 ## 26.11.17
 
+- **Nextcloud Deck** lists are now read-only in the **Todo** window. A notice
+  explains where to edit cards, and controls that would change them are disabled
+  (for [#3826](https://github.com/pbek/QOwnNotes/issues/3826))
 - The **Nextcloud Deck** dialog now has a **Mark as done** button beside the other
   card actions, so you can complete the current card without clicking **Save**
   (for [#3827](https://github.com/pbek/QOwnNotes/issues/3827))

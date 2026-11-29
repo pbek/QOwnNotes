@@ -58,6 +58,33 @@ void TestNetwork::initTestCase() {
     DatabaseService::setupTables();
 }
 
+void TestNetwork::testNextcloudDeckCalendarUrl_data() {
+    QTest::addColumn<QString>("url");
+    QTest::addColumn<bool>("isDeck");
+    QTest::newRow("deck-board")
+        << QStringLiteral(
+               "https://cloud.example/remote.php/dav/calendars/alice/app-generated--deck--42/")
+        << true;
+    QTest::newRow("deck-board-without-trailing-slash")
+        << QStringLiteral("/remote.php/dav/calendars/alice/app-generated--deck--42") << true;
+    QTest::newRow("ordinary-calendar")
+        << QStringLiteral("/remote.php/dav/calendars/alice/personal/") << false;
+    QTest::newRow("other-app-calendar")
+        << QStringLiteral("/remote.php/dav/calendars/alice/app-generated--other--42/") << false;
+    QTest::newRow("deck-prefix-in-parent")
+        << QStringLiteral("/remote.php/dav/calendars/app-generated--deck--42/personal/") << false;
+    QTest::newRow("deck-prefix-in-query")
+        << QStringLiteral("https://cloud.example/calendar/?name=app-generated--deck--42") << false;
+    QTest::newRow("no-board-id") << QStringLiteral("/app-generated--deck--/") << false;
+    QTest::newRow("missing-url") << QString() << false;
+}
+
+void TestNetwork::testNextcloudDeckCalendarUrl() {
+    QFETCH(QString, url);
+    QFETCH(bool, isDeck);
+    QCOMPARE(CalendarItem::isNextcloudDeckCalendar(QUrl(url)), isDeck);
+}
+
 void TestNetwork::testCalendarWrite_data() {
     QTest::addColumn<int>("statusCode");
     QTest::addColumn<QString>("operation");
