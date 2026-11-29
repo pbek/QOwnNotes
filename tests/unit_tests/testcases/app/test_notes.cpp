@@ -10,10 +10,12 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QFont>
+#include <QHelpEvent>
 #include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLineEdit>
+#include <QLocale>
 #include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
@@ -24,8 +26,11 @@
 #include <QSet>
 #include <QSqlQuery>
 #include <QString>
+#include <QTabBar>
+#include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTextStream>
+#include <QToolTip>
 #include <QTreeWidget>
 #include <QUuid>
 #include <QtTest>
@@ -44,6 +49,7 @@
 #include "mainwindow.h"
 #include "services/settingsservice.h"
 #include "utils/directorycopy.h"
+#include "utils/gui.h"
 #include "utils/misc.h"
 #include "utils/urlhandler.h"
 #include "widgets/notedragtreewidget.h"
@@ -996,6 +1002,70 @@ void TestNotes::testTagColorWithCachedSubfolderPath() {
     QCOMPARE(Tag::fetchOneOfNoteWithColor(root, &rootPath).getId(), red.getId());
     QCOMPARE(Tag::fetchOneOfNoteWithColor(nested, &nestedPath).getId(), blue.getId());
     QCOMPARE(Tag::fetchOneOfNoteWithColor(nested).getId(), blue.getId());
+}
+
+void TestNotes::testNoteTabToolTips() {
+    QVERIFY(DatabaseService::setupNoteFolderTables());
+    Note first = createTestNote(uniqueTestName(QStringLiteral("First tab")));
+    Note second = createTestNote(uniqueTestName(QStringLiteral("Second tab")));
+    const auto cleanupNotes = qScopeGuard([&] {
+        first.remove(false);
+        second.remove(false);
+    });
+    Tag tag;
+    tag.setName(uniqueTestName(QStringLiteral("Tag <b>&")));
+    QVERIFY(tag.store());
+    const auto cleanupTag = qScopeGuard([&] { tag.remove(); });
+    QVERIFY(tag.linkToNote(second));
+
+    QTabWidget tabs;
+    auto *firstPage = new QWidget;
+    auto *secondPage = new QWidget;
+    tabs.addTab(firstPage, QString());
+    tabs.addTab(secondPage, QString());
+    Utils::Gui::installNoteTabToolTips(&tabs);
+    Utils::Gui::updateTabWidgetTabData(&tabs, 0, first);
+    Utils::Gui::updateTabWidgetTabData(&tabs, 1, second);
+    Utils::Gui::setTabWidgetTabSticky(&tabs, 1, true);
+    tabs.resize(600, 200);
+    tabs.show();
+
+    auto *bar = tabs.tabBar();
+    const auto requestToolTip = [&](int index) {
+        const QPoint pos = bar->tabRect(index).center();
+        QHelpEvent event(QEvent::ToolTip, pos, bar->mapToGlobal(pos));
+        QCoreApplication::sendEvent(bar, &event);
+        return tabs.tabToolTip(index);
+    };
+
+    QCOMPARE(tabs.tabToolTip(0), QStringLiteral("Double-click to pin note to tab"));
+    const QString firstTip = requestToolTip(0);
+    QCOMPARE(QToolTip::text(), firstTip);
+    QVERIFY(firstTip.contains(first.getName()));
+    QVERIFY(!firstTip.contains(QStringLiteral("Tags:")));
+    QVERIFY(firstTip.contains(QStringLiteral("Double-click to pin note to tab")));
+
+    // Reordering must keep the tooltip tied to the note on the page, not to the old index.
+    bar->moveTab(1, 0);
+    QCOMPARE(tabs.widget(0), secondPage);
+    QSignalSpy currentChanged(&tabs, &QTabWidget::currentChanged);
+    const QString secondTip = requestToolTip(0);
+    QVERIFY(secondTip.contains(second.getName()));
+    QVERIFY(secondTip.contains(tag.getName().toHtmlEscaped()));
+    QVERIFY(!secondTip.contains(tag.getName()));
+    QVERIFY(second.getFileLastModified().isValid());
+    QVERIFY(secondTip.contains(
+        QLocale().toString(second.getFileLastModified(), QLocale::ShortFormat).toHtmlEscaped()));
+    QCOMPARE(secondTip.contains(QStringLiteral("Created:")), second.getFileCreated().isValid());
+    QVERIFY(secondTip.contains(QStringLiteral("Double-click to unpin note from tab")));
+
+    // An inactive tab picks up tag changes without being selected or reopened.
+    QVERIFY(tag.removeLinkToNote(second));
+    QVERIFY(!requestToolTip(0).contains(QStringLiteral("Tags:")));
+    QVERIFY(second.remove(false));
+    QCOMPARE(requestToolTip(0), QStringLiteral("Double-click to unpin note from tab"));
+    QCOMPARE(tabs.currentWidget(), firstPage);
+    QCOMPARE(currentChanged.count(), 0);
 }
 
 Note TestNotes::createTestNote(const QString &name, int noteSubFolderId,

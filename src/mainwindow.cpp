@@ -301,6 +301,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     ui->noteEditTabWidget->tabBar()->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->noteEditTabWidget->tabBar(), &QWidget::customContextMenuRequested, _noteTabManager,
             &NoteTabManager::showNoteEditTabWidgetContextMenu);
+    Utils::Gui::installNoteTabToolTips(ui->noteEditTabWidget);
     _noteTabManager->setupTabPicker();
 
     // Set the two shortcuts for the "increase note text size" action

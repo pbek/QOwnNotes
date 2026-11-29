@@ -151,6 +151,7 @@ int getTabWidgetIndexByProperty(QTabWidget *tabWidget, const QString &propertyNa
                                 const QVariant &propertyValue);
 int getTabWidgetNoteId(QTabWidget *tabWidget, int index);
 Note getTabWidgetNote(QTabWidget *tabWidget, int index, bool fetchByName = false);
+void installNoteTabToolTips(QTabWidget *tabWidget);
 void storeNoteTabs(QTabWidget *tabWidget);
 void restoreNoteTabs(QTabWidget *tabWidget, QVBoxLayout *layout);
 void setTabWidgetTabSticky(QTabWidget *tabWidget, int index, bool sticky);

@@ -28,8 +28,10 @@
 #include <QDialogButtonBox>
 #include <QDockWidget>
 #include <QHeaderView>
+#include <QHelpEvent>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QLocale>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPixmap>
@@ -45,6 +47,8 @@
 #include <QSignalBlocker>
 #include <QStandardPaths>
 #include <QStyleFactory>
+#include <QTabBar>
+#include <QTabWidget>
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QTimer>
@@ -1301,6 +1305,68 @@ Note Utils::Gui::getTabWidgetNote(QTabWidget *tabWidget, int index, bool fetchBy
     }
 }
 
+namespace {
+QString noteTabPinHint(bool sticky) {
+    return sticky ? QObject::tr("Double-click to unpin note from tab")
+                  : QObject::tr("Double-click to pin note to tab");
+}
+
+class NoteTabToolTipFilter : public QObject {
+   public:
+    explicit NoteTabToolTipFilter(QTabWidget *tabs) : QObject(tabs->tabBar()), _tabs(tabs) {}
+
+   protected:
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        if (event->type() == QEvent::ToolTip) {
+            const int index = _tabs->tabBar()->tabAt(static_cast<QHelpEvent *>(event)->pos());
+            const int noteId = Utils::Gui::getTabWidgetNoteId(_tabs, index);
+            if (noteId > 0) {
+                _tabs->setTabToolTip(index, toolTip(index, Note::fetch(noteId)));
+            }
+        }
+
+        // Let Qt display the tooltip without changing any tab interactions.
+        return QObject::eventFilter(watched, event);
+    }
+
+   private:
+    QString toolTip(int index, const Note &note) const {
+        const QString pinHint = noteTabPinHint(Utils::Gui::isTabWidgetTabSticky(_tabs, index));
+        if (!note.isFetched()) {
+            return pinHint;
+        }
+
+        QStringList lines{
+            QStringLiteral("<strong>%1</strong>").arg(note.getName().toHtmlEscaped())};
+        const QStringList tags = Tag::fetchAllNamesOfNote(note);
+        if (!tags.isEmpty()) {
+            lines << QObject::tr("Tags: %1").arg(tags.join(QStringLiteral(", ")).toHtmlEscaped());
+        }
+
+        const QLocale locale;
+        if (note.getFileCreated().isValid()) {
+            lines << QObject::tr("Created: %1")
+                         .arg(locale.toString(note.getFileCreated(), QLocale::ShortFormat)
+                                  .toHtmlEscaped());
+        }
+        if (note.getFileLastModified().isValid()) {
+            lines << QObject::tr("Last modified: %1")
+                         .arg(locale.toString(note.getFileLastModified(), QLocale::ShortFormat)
+                                  .toHtmlEscaped());
+        }
+        lines << pinHint.toHtmlEscaped();
+        return QStringLiteral("<qt>%1</qt>").arg(lines.join(QStringLiteral("<br />")));
+    }
+
+    QTabWidget *_tabs;
+};
+}    // namespace
+
+void Utils::Gui::installNoteTabToolTips(QTabWidget *tabWidget) {
+    // Read metadata on demand so inactive tabs stay current without work during tab updates.
+    tabWidget->tabBar()->installEventFilter(new NoteTabToolTipFilter(tabWidget));
+}
+
 void Utils::Gui::storeNoteTabs(QTabWidget *tabWidget) {
     // check if we want to store note tabs
     const SettingsService settings;
@@ -1426,8 +1492,7 @@ void Utils::Gui::updateTabWidgetTabData(QTabWidget *tabWidget, int index, const 
     // see https://github.com/pbek/QOwnNotes/issues/2135
     tabWidget->setTabText(index, text.replace("&", "&&"));
 
-    tabWidget->setTabToolTip(index, isSticky ? QObject::tr("Double-click to unpin note from tab")
-                                             : QObject::tr("Double-click to pin note to tab"));
+    tabWidget->setTabToolTip(index, noteTabPinHint(isSticky));
 }
 
 void Utils::Gui::setTabWidgetTabSticky(QTabWidget *tabWidget, int index, bool sticky) {

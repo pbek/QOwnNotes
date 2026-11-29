@@ -2,6 +2,8 @@
 
 ## 26.11.17
 
+- Note tab tooltips now show tags and available creation and modification dates,
+  while keeping the double-click pinning hint (for [#2573](https://github.com/pbek/QOwnNotes/issues/2573))
 - Scripts can add custom actions to the **Tags** context menu and work with the
   [selected tags](https://www.qownnotes.org/scripting/methods-and-objects.html#getting-the-selected-tag-ids)
   (for [#2663](https://github.com/pbek/QOwnNotes/issues/2663))
