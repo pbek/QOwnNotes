@@ -1,5 +1,10 @@
 # QOwnNotes Changelog
 
+## 26.11.18
+
+- Added `--startup-timing` to help diagnose slow launches without logging note
+  names, paths, or contents (for [#3858](https://github.com/pbek/QOwnNotes/issues/3858))
+
 ## 26.11.17
 
 - Note tab tooltips now show subfolder paths, tags, and available creation and modification dates,

@@ -108,6 +108,7 @@ class LayoutManager;
 class TagManager;
 class NoteOperationsManager;
 class NoteIndexManager;
+struct StartupTiming;
 class SearchFilterManager;
 class MediaInsertionManager;
 class NavigationManager;
@@ -166,7 +167,7 @@ class MainWindow : public QMainWindow {
 
     Q_DECLARE_FLAGS(CreateNewNoteOptions, CreateNewNoteOption)
 
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QWidget *parent = nullptr, StartupTiming *startupTiming = nullptr);
 
     ~MainWindow();
 

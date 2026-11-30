@@ -31,6 +31,7 @@
 #include <services/updateservice.h>
 #include <utils/gui.h>
 #include <utils/misc.h>
+#include <utils/startuptiming.h>
 #include <widgets/notefilepathlabel.h>
 #include <widgets/notesubfoldertree.h>
 #include <widgets/notetreewidgetitem.h>
@@ -427,15 +428,21 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
  * @param forceBuild
  * @param forceLoad
  * @param reloadTabs
+ * @param changedNotePaths
+ * @param startupTiming Optional startup diagnostics
  * @return Whether the note directory list was loaded
  */
 bool NoteIndexManager::buildNotesIndexAndLoadNoteDirectoryList(
-    bool forceBuild, bool forceLoad, bool reloadTabs, const QSet<QString> &changedNotePaths) {
-    const bool wasBuilt = buildNotesIndex(0, forceBuild, changedNotePaths);
+    bool forceBuild, bool forceLoad, bool reloadTabs, const QSet<QString> &changedNotePaths,
+    StartupTiming *startupTiming) {
+    const bool wasBuilt = StartupTiming::measure(startupTiming, &StartupTiming::noteIndex, [&] {
+        return buildNotesIndex(0, forceBuild, changedNotePaths);
+    });
     const bool shouldLoad = wasBuilt || forceLoad;
 
     if (shouldLoad) {
-        loadNoteDirectoryList();
+        StartupTiming::measure(startupTiming, &StartupTiming::noteList,
+                               [this] { loadNoteDirectoryList(); });
 
         // Expire trashed items
         // It is safer to do that here than in MainWindow::frequentPeriodicChecker(), to avoid

@@ -21,6 +21,7 @@
 #include <QTimer>
 
 class MainWindow;
+struct StartupTiming;
 
 namespace Ui {
 class MainWindow;
@@ -37,7 +38,8 @@ class NoteIndexManager : public QObject {
                          const QSet<QString> &changedNotePaths = {});
     bool buildNotesIndexAndLoadNoteDirectoryList(bool forceBuild = false, bool forceLoad = false,
                                                  bool reloadTabs = true,
-                                                 const QSet<QString> &changedNotePaths = {});
+                                                 const QSet<QString> &changedNotePaths = {},
+                                                 StartupTiming *startupTiming = nullptr);
     void loadNoteDirectoryList();
     void updateNoteDirectoryWatcher();
     void clearNoteDirectoryWatcher();

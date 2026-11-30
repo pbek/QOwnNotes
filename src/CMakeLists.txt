@@ -776,6 +776,7 @@ set(SOURCE_FILES
     utils/markdownformatting.h
     utils/schema.cpp
     utils/schema.h
+    utils/startuptiming.h
     utils/urlhandler.h
     utils/urlhandler.cpp
     build_number.h

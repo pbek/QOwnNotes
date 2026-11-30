@@ -58,7 +58,7 @@ in
 
       with subtest("Ensure QOwnNotes starts"):
           # start QOwnNotes window
-          ${aliceDo "qownnotes"}
+          ${aliceDo "qownnotes --startup-timing"}
 
           machine.wait_for_text("Welcome to QOwnNotes")
           machine.screenshot("QOwnNotes-Welcome")
@@ -86,6 +86,10 @@ in
           # The main window should now show up
           machine.wait_for_open_port(22222)
           machine.wait_for_console_text("QOwnNotes server listening on port 22222")
+          machine.wait_for_console_text(
+              r"QOwnNotes startup timing \(ms\): early-startup=\d+ ui-setup=\d+ "
+              r"settings=\d+ scripts=\d+ note-index=\d+ note-list=\d+ other=\d+ window-shown=\d+"
+          )
 
           machine.screenshot("QOwnNotes-DemoNote")
 

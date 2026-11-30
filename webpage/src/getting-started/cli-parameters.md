@@ -12,6 +12,7 @@ the behavior of the application:
 | `--dump-settings`                    | Prints out a dump of the settings and other information about the application and environment in GitHub Markdown and exits the application |
 | `--session <name>`                   | Runs the application in a different context for settings and internal files                                                                |
 | `--allow-multiple-instances`         | Allows multiple instances of QOwnNotes to be started even if disallowed in the settings                                                    |
+| `--startup-timing`                   | Prints a startup timing summary to standard error when opening a new main window                                                           |
 | `--action <name>`                    | Triggers a menu action after the application was started (see below)                                                                       |
 | `--completion <shell>`               | Generate shell completion code. Supports `fish`, `bash`.                                                                                   |
 | `--decrypt-note <file>`              | Prints the decrypted text of an encrypted note file to the command line and exits                                                          |
@@ -57,6 +58,20 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting
+a slow launch. It contains phase durations and the total elapsed time from
+application entry until QOwnNotes shows its main window. It does not include
+note names, paths, or contents, and does not measure when the desktop first
+paints the window.
 
 ## Print decrypted encrypted note text
 

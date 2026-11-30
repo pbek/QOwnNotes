@@ -404,6 +404,7 @@ HEADERS  += mainwindow.h \
     utils/notefolderdetection.h \
     utils/markdownformatting.h \
     utils/schema.h \
+    utils/startuptiming.h \
     dialogs/welcomedialog.h \
     dialogs/issueassistantdialog.h \
     dialogs/tagadddialog.h \

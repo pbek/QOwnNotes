@@ -7,8 +7,10 @@
 #include <utils/gui.h>
 #include <utils/misc.h>
 #include <utils/schema.h>
+#include <utils/startuptiming.h>
 
 #include <QApplication>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileDialog>
 #include <QMessageBox>
@@ -232,7 +234,7 @@ inline void loadMacTranslations(QTranslator &translatorOSX, QTranslator &transla
  * Does the miscellaneous startup
  * If false is returned the app is supposed to quit
  */
-int mainStartupMisc(const QStringList &arguments) {
+int mainStartupMisc(const QStringList &arguments, bool &reportStartupTiming) {
     QCommandLineParser parser;
     QList<QCommandLineOption> allOptions;
 
@@ -267,6 +269,10 @@ int mainStartupMisc(const QStringList &arguments) {
                                     "Allows multiple instances of QOwnNotes to be started "
                                     "even if disallowed in the settings."));
     parser.addOption(allowMultipleInstancesOption);
+    const QCommandLineOption startupTimingOption(
+        QStringLiteral("startup-timing"),
+        QCoreApplication::translate("main", "Prints startup phase timings to standard error."));
+    parser.addOption(startupTimingOption);
     const QCommandLineOption clearSettingsOption(
         QStringLiteral("clear-settings"),
         QCoreApplication::translate("main",
@@ -307,12 +313,13 @@ int mainStartupMisc(const QStringList &arguments) {
     parser.addOption(decryptNotePasswordOption);
 
     allOptions << helpOption << portableOption << dumpSettingsOption << versionOption
-               << allowMultipleInstancesOption << clearSettingsOption << sessionOption
-               << actionOption << completionOption << decryptNoteOption
+               << allowMultipleInstancesOption << startupTimingOption << clearSettingsOption
+               << sessionOption << actionOption << completionOption << decryptNoteOption
                << decryptNotePasswordOption;
 
     // just parse the arguments, we want no error handling
     parser.parse(arguments);
+    reportStartupTiming = parser.isSet(startupTimingOption);
 
     // show the help page if the help parameter was provided
     if (parser.isSet(helpOption)) {
@@ -649,6 +656,9 @@ static void setWindowsFontProperties(QCoreApplication &app, const QString &activ
 #endif
 
 int main(int argc, char *argv[]) {
+    QElapsedTimer startupTimer;
+    startupTimer.start();
+
     // Qt removes the startup notification ID from the environment when the application
     // object is created, but another instance passes it to the primary instance
     WindowActivationService::captureStartupEnvironment();
@@ -927,6 +937,27 @@ int main(int argc, char *argv[]) {
     QString restartExecutablePath;
     QStringList restartArguments;
     QString restartWorkingDirectory;
+    bool reportStartupTiming = false;
+    StartupTiming startupTiming;
+
+    const auto showMainWindow = [&](MainWindow &window, qint64 earlyStartup) {
+        window.show();
+        if (reportStartupTiming) {
+            const qint64 windowShown = startupTimer.elapsed();
+            const qint64 other = windowShown - earlyStartup - startupTiming.uiSetup -
+                                 startupTiming.settings - startupTiming.scripts -
+                                 startupTiming.noteIndex - startupTiming.noteList;
+            // Bypass the application log handler and print only fixed labels and durations.
+            fprintf(stderr,
+                    "QOwnNotes startup timing (ms): early-startup=%lld ui-setup=%lld "
+                    "settings=%lld scripts=%lld note-index=%lld note-list=%lld other=%lld "
+                    "window-shown=%lld\n",
+                    earlyStartup, startupTiming.uiSetup, startupTiming.settings,
+                    startupTiming.scripts, startupTiming.noteIndex, startupTiming.noteList, other,
+                    windowShown);
+            fflush(stderr);
+        }
+    };
 
     const auto captureRestartRequest = [&](const QCoreApplication &app) {
         restartRequested = app.property("restartRequested").toBool();
@@ -981,13 +1012,14 @@ int main(int argc, char *argv[]) {
         loadMacTranslations(translatorOSX, translatorOSX2, translatorOSX3, translatorOSX4,
                             QCoreApplication::applicationDirPath(), locale);
 #endif
-        const int result = mainStartupMisc(arguments);
+        const int result = mainStartupMisc(arguments, reportStartupTiming);
         if (result != -1) {
             return result;
         }
 
-        MainWindow w;
-        w.show();
+        const qint64 earlyStartup = reportStartupTiming ? startupTimer.elapsed() : 0;
+        MainWindow w(nullptr, reportStartupTiming ? &startupTiming : nullptr);
+        showMainWindow(w, earlyStartup);
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
         setupSystemDarkModeChangeCheck(&app);
@@ -1066,13 +1098,14 @@ int main(int argc, char *argv[]) {
                             QCoreApplication::applicationDirPath(), locale);
 #endif
 
-        const int result = mainStartupMisc(arguments);
+        const int result = mainStartupMisc(arguments, reportStartupTiming);
         if (result != -1) {
             return result;
         }
 
-        MainWindow w;
-        w.show();
+        const qint64 earlyStartup = reportStartupTiming ? startupTimer.elapsed() : 0;
+        MainWindow w(nullptr, reportStartupTiming ? &startupTiming : nullptr);
+        showMainWindow(w, earlyStartup);
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
         setupSystemDarkModeChangeCheck(app.get());

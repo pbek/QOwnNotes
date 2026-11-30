@@ -58,6 +58,7 @@
 #include <utils/listutils.h>
 #include <utils/misc.h>
 #include <utils/schema.h>
+#include <utils/startuptiming.h>
 #include <widgets/documentoverviewwidget.h>
 #include <widgets/logwidget.h>
 #include <widgets/notefilepathlabel.h>
@@ -222,12 +223,12 @@ struct FileWatchDisabler {
     MainWindow *const _mainWindow = nullptr;
 };
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+MainWindow::MainWindow(QWidget *parent, StartupTiming *startupTiming) : QMainWindow(parent) {
     // static reference to us
     s_self = this;
     ui = new Ui::MainWindow;
 
-    ui->setupUi(this);
+    StartupTiming::measure(startupTiming, &StartupTiming::uiSetup, [this] { ui->setupUi(this); });
     ui->noteTextEdit->initializeMarkdownLsp();
     ui->encryptedNoteTextEdit->initializeMarkdownLsp();
 
@@ -408,7 +409,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     setupStatusBarWidgets();
 
     // read the settings (shortcuts have to be defined before that)
-    readSettings();
+    StartupTiming::measure(startupTiming, &StartupTiming::settings, [this] { readSettings(); });
 
     // do a bit more styling
     initStyling();
@@ -434,7 +435,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     // initialize the scripting engine
     // initDockWidgets() has to be called before that so the scripting dock
     // widget is already in place
-    initScriptingEngine();
+    StartupTiming::measure(startupTiming, &StartupTiming::scripts,
+                           [this] { initScriptingEngine(); });
 
     // Reload the OpenAI controls after the scripting engine is initialized,
     // so that scripts can add custom backends
@@ -461,8 +463,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     _systemTrayManager = new SystemTrayManager(this, ui, showSystemTray, this);
     _systemTrayManager->createSystemTrayIcon();
 
-    const bool noteListLoaded =
-        _noteIndexManager->buildNotesIndexAndLoadNoteDirectoryList(false, false, false);
+    const bool noteListLoaded = _noteIndexManager->buildNotesIndexAndLoadNoteDirectoryList(
+        false, false, false, {}, startupTiming);
 
     this->noteDiffDialog = new NoteDiffDialog();
 
@@ -522,7 +524,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     // See: https://github.com/pbek/QOwnNotes/issues/2319
     updateNoteSortActions();
     if (!noteListLoaded) {
-        loadNoteDirectoryList();
+        StartupTiming::measure(startupTiming, &StartupTiming::noteList,
+                               [this] { loadNoteDirectoryList(); });
     }
     reloadNoteSubFolderTree();
 
