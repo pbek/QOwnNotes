@@ -4,6 +4,18 @@
 
 - Added `--startup-timing` to help diagnose slow launches without logging note
   names, paths, or contents (for [#3858](https://github.com/pbek/QOwnNotes/issues/3858))
+- There was a new release of [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android),
+  [v26.11.5](https://github.com/qownnotes/qownnotes-android/releases/tag/v26.11.5)
+  - Long-press a note in the note list to rename, share, or duplicate it. You can
+    also duplicate multiple selected notes at once
+    (for [#40](https://github.com/qownnotes/qownnotes-android/issues/40))
+  - Create, rename, and delete subfolders from the subfolder drawer. Renaming is
+    blocked if a note is read-only or has an unresolved conflict. Deleting a
+    subfolder moves its notes to the trash after confirmation
+  - With **Ask for name of new notes** enabled, choose or create a subfolder from
+    the **New note** dialog (for [#34](https://github.com/qownnotes/qownnotes-android/issues/34))
+  - Mark Nextcloud Deck cards as done, reopen them, or move them to the Deck trash
+    from the card editor. Saving a completed card now preserves its done status
 
 ## 26.11.17
 
