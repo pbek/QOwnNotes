@@ -184,9 +184,21 @@ QString anonymizedDebugInformationValue(const QVariant &value) {
 }
 
 bool isAnonymizedDebugInformationKey(const QString &key) {
-    return key.startsWith(QStringLiteral("savedSearches/")) ||
-           (key == QStringLiteral("recentNoteFolders")) ||
-           (key == QStringLiteral("webAppClientService/connectionName"));
+    static const QStringList anonymizedKeys = {
+        QStringLiteral("recentNoteFolders"),
+        QStringLiteral("webAppClientService/connectionName"),
+        QStringLiteral("ownCloud/serverUrl"),
+        QStringLiteral("ownCloud/userName"),
+        QStringLiteral("ownCloud/todoCalendarCalDAVServerUrl"),
+        QStringLiteral("ownCloud/todoCalendarCalDAVUsername"),
+        QStringLiteral("ownCloud/todoCalendarUrlList"),
+        QStringLiteral("ownCloud/todoCalendarDisplayNameList"),
+        QStringLiteral("ownCloud/todoCalendarEnabledList"),
+        QStringLiteral("ownCloud/todoCalendarEnabledUrlList"),
+        QStringLiteral("TodoDialog/todoListSelectorSelectedItem"),
+        QStringLiteral("ownCloudInfo/connectionErrorMessage"),
+    };
+    return anonymizedKeys.contains(key) || key.startsWith(QStringLiteral("savedSearches/"));
 }
 
 bool isHiddenDebugEnvironmentKey(const QString &key) {
@@ -2528,9 +2540,13 @@ QString Utils::Misc::generateDebugInformation(bool withGitHubLineBreaks, bool an
 
     // add information about the server
     output += QStringLiteral("\n## Server Info\n\n");
-    output += prepareDebugInformationLine(QStringLiteral("serverUrl"),
-                                          CloudConnection::currentCloudConnection().getServerUrl(),
-                                          withGitHubLineBreaks);
+    const auto redactCloudValue = [anonymize](const QString &value) {
+        return anonymize && !value.isEmpty() ? QStringLiteral("<anonymized>") : value;
+    };
+    output += prepareDebugInformationLine(
+        QStringLiteral("serverUrl"),
+        redactCloudValue(CloudConnection::currentCloudConnection().getServerUrl()),
+        withGitHubLineBreaks);
     const bool appIsValid = settings.value(QStringLiteral("ownCloudInfo/appIsValid")).toBool();
     output += prepareDebugInformationLine(
         QStringLiteral("appIsValid"),
@@ -2551,7 +2567,8 @@ QString Utils::Misc::generateDebugInformation(bool withGitHubLineBreaks, bool an
     } else {
         output += prepareDebugInformationLine(
             QStringLiteral("connectionErrorMessage"),
-            settings.value(QStringLiteral("ownCloudInfo/connectionErrorMessage")).toString(),
+            redactCloudValue(
+                settings.value(QStringLiteral("ownCloudInfo/connectionErrorMessage")).toString()),
             withGitHubLineBreaks);
     }
 
@@ -2665,7 +2682,8 @@ QString Utils::Misc::generateDebugInformation(bool withGitHubLineBreaks, bool an
             cloudConnection.isCurrent() ? QStringLiteral("yes") : QStringLiteral("no"),
             withGitHubLineBreaks);
         output += prepareDebugInformationLine(QStringLiteral("serverUrl"),
-                                              cloudConnection.getServerUrl(), withGitHubLineBreaks);
+                                              redactCloudValue(cloudConnection.getServerUrl()),
+                                              withGitHubLineBreaks);
         output += prepareDebugInformationLine(
             QStringLiteral("username"),
             anonymize ? QStringLiteral("<cloud-connection-%1-user>").arg(cloudConnectionId)

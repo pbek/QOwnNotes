@@ -8,6 +8,7 @@ class TestUtilsMisc : public QObject {
    private Q_SLOTS:
     void initTestCase();
     void testDebugInformationAnonymizesConnectionNameAndMail();
+    void testDebugInformationAnonymizesCloudAndCalendarDetails();
     void testRemoveIfStartsWith();
     void testRemoveIfEndsWith();
     void testPrependIfDoesNotStartWith();

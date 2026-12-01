@@ -10,6 +10,9 @@
 - Debug information now masks the web app connection name and `MAIL` environment
   variable when **Anonymize personal information** is enabled
   (for [#3865](https://github.com/pbek/QOwnNotes/issues/3865))
+- Anonymized debug information also hides cloud server URLs, cloud connection
+  error messages, and personal CalDAV and calendar details
+  (for [#3865](https://github.com/pbek/QOwnNotes/issues/3865))
 
 ## 26.11.18
 

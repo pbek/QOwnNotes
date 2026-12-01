@@ -13,6 +13,8 @@
 #include <QTextLayout>
 #include <memory>
 
+#include "entities/cloudconnection.h"
+#include "entities/notefolder.h"
 #include "services/settingsservice.h"
 #include "utils/listutils.h"
 #include "utils/misc.h"
@@ -60,6 +62,103 @@ void TestUtilsMisc::testDebugInformationAnonymizesConnectionNameAndMail() {
     const QString raw = generateDebugInformation(true, false);
     QVERIFY(raw.contains(connectionLine(connectionName)));
     QVERIFY(raw.contains(mailLine(QString::fromLatin1(mailPath))));
+}
+
+void TestUtilsMisc::testDebugInformationAnonymizesCloudAndCalendarDetails() {
+    const QString serverUrl = QStringLiteral("https://private-cloud.example.test/nextcloud");
+    const QString cloudUser = QStringLiteral("private-cloud-user");
+    CloudConnection connection;
+    connection.setName(QStringLiteral("Private Cloud"));
+    connection.setServerUrl(serverUrl);
+    connection.setUsername(cloudUser);
+    QVERIFY(connection.store());
+    const auto removeConnection = qScopeGuard([&] { connection.remove(); });
+
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    NoteFolder folder;
+    folder.setLocalPath(directory.path());
+    folder.setCloudConnectionId(connection.getId());
+    QVERIFY(folder.store());
+    const auto removeFolder = qScopeGuard([&] { folder.remove(); });
+
+    const QString error = QStringLiteral("Host private-cloud.example.test not found");
+    const QString errorKey = QStringLiteral("ownCloudInfo/connectionErrorMessage");
+    const QString calendarUrl = QStringLiteral("https://private-dav.example.test/calendars/");
+    const QString calendarName = QStringLiteral("Private Calendar");
+    const QVariantMap privateSettings = {
+        {QStringLiteral("ownCloud/serverUrl"), serverUrl},
+        {QStringLiteral("ownCloud/userName"), cloudUser},
+        {QStringLiteral("ownCloud/todoCalendarCalDAVServerUrl"), calendarUrl},
+        {QStringLiteral("ownCloud/todoCalendarCalDAVUsername"), QStringLiteral("private-dav-user")},
+        {QStringLiteral("ownCloud/todoCalendarUrlList"),
+         QStringList{calendarUrl + QStringLiteral("work"), calendarUrl + QStringLiteral("home")}},
+        {QStringLiteral("ownCloud/todoCalendarDisplayNameList"),
+         QStringList{calendarName, QStringLiteral("Other Private Calendar")}},
+        {QStringLiteral("ownCloud/todoCalendarEnabledList"), QStringList{calendarName}},
+        {QStringLiteral("ownCloud/todoCalendarEnabledUrlList"),
+         QStringList{calendarUrl + QStringLiteral("work")}},
+        {QStringLiteral("TodoDialog/todoListSelectorSelectedItem"), calendarName},
+        {errorKey, error},
+    };
+    const QString appIsValidKey = QStringLiteral("ownCloudInfo/appIsValid");
+    const QString serverVersionKey = QStringLiteral("ownCloudInfo/serverVersion");
+    const QVariantMap diagnosticSettings = {
+        {QStringLiteral("currentNoteFolderId"), folder.getId()},
+        {QStringLiteral("ownCloud/todoCalendarBackend"), 1},
+        {appIsValidKey, false},
+        {serverVersionKey, QStringLiteral("31.0.1")},
+    };
+    SettingsService settings;
+    QVariantMap previousSettings;
+    const auto restore = qScopeGuard([&] {
+        for (auto it = previousSettings.cbegin(); it != previousSettings.cend(); ++it) {
+            if (it.value().isValid()) {
+                settings.setValue(it.key(), it.value());
+            } else {
+                settings.remove(it.key());
+            }
+        }
+    });
+    const auto applySettings = [&](const QVariantMap &values) {
+        for (auto it = values.cbegin(); it != values.cend(); ++it) {
+            previousSettings.insert(it.key(), settings.value(it.key()));
+            settings.setValue(it.key(), it.value());
+        }
+    };
+    applySettings(privateSettings);
+    applySettings(diagnosticSettings);
+
+    const QString anonymized = generateDebugInformation(true, true);
+    const QString raw = generateDebugInformation(true, false);
+    const QString placeholder = QStringLiteral("<anonymized>");
+    const QString urlLabel = QStringLiteral("serverUrl");
+    QCOMPARE(raw.count(prepareDebugInformationLine(urlLabel, serverUrl, true)), 2);
+    QVERIFY(anonymized.count(prepareDebugInformationLine(urlLabel, placeholder, true)) >= 2);
+    const QString errorLabel = QStringLiteral("connectionErrorMessage");
+    QVERIFY(raw.contains(prepareDebugInformationLine(errorLabel, error, true)));
+    QVERIFY(anonymized.contains(prepareDebugInformationLine(errorLabel, placeholder, true)));
+    for (auto it = privateSettings.cbegin(); it != privateSettings.cend(); ++it) {
+        const bool isList = it.value().typeId() == QMetaType::QStringList;
+        const QStringList values =
+            isList ? it.value().toStringList() : QStringList{it.value().toString()};
+        const QString type = QString::fromLatin1(it.value().typeName());
+        const QString masked =
+            isList ? QStringLiteral("<anonymized string list with %1 item(s)>").arg(values.size())
+                   : placeholder;
+        QVERIFY(raw.contains(
+            prepareDebugInformationLine(it.key(), values.join(QStringLiteral(", ")), true, type)));
+        QVERIFY(anonymized.contains(prepareDebugInformationLine(it.key(), masked, true, type)));
+        for (const QString &value : values) {
+            QVERIFY(!anonymized.contains(value));
+        }
+    }
+    QVERIFY(anonymized.contains(QStringLiteral("**appIsValid**: `no`")));
+    QVERIFY(anonymized.contains(QStringLiteral("**ownCloud/todoCalendarBackend** (int): `1`")));
+    settings.setValue(appIsValidKey, true);
+    const QString anonymizedSuccess = generateDebugInformation(true, true);
+    QVERIFY(anonymizedSuccess.contains(QStringLiteral("**appIsValid**: `yes`")));
+    QVERIFY(anonymizedSuccess.contains(QStringLiteral("**serverVersion**: `31.0.1`")));
 }
 
 void TestUtilsMisc::testDocumentForPDFExport_data() {
