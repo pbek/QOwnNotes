@@ -1,1 +1,1 @@
-#define VERSION "26.11.18"
+#define VERSION "26.12.0"
