@@ -1,5 +1,7 @@
 #include "el_li.h"
 
+#include <climits>
+
 #include "document.h"
 #include "html.h"
 
@@ -9,15 +11,16 @@ int litehtml::el_li::render(int x, int y, int max_width, bool second_pass) {
   if (m_list_style_type >= list_style_type_armenian && !m_index_initialized) {
     if (auto p = parent()) {
       const auto hasStart = p->get_attr(_t("start"));
-      const int start = hasStart ? t_atoi(hasStart) : 1;
-      tchar_t val[2] = {(tchar_t)start, 0};
+      int index = hasStart ? t_atoi(hasStart) : 1;
       for (int i = 0, n = (int)p->get_children_count(); i < n; ++i) {
         auto child = p->get_child(i);
         if (child.get() == this) {
-          set_attr(_t("list_index"), val);
+          m_list_index = index;
           break;
-        } else if (!t_strcmp(child->get_tagName(), _t("li")))
-          ++val[0];
+        }
+        if (index < INT_MAX && !t_strcmp(child->get_tagName(), _t("li"))) {
+          ++index;
+        }
       }
     }
 

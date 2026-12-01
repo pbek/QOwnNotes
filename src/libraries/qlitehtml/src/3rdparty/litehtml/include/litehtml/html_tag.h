@@ -43,6 +43,7 @@ class html_tag : public element {
   style_display m_display;
   list_style_type m_list_style_type;
   list_style_position m_list_style_position;
+  int m_list_index = 0;
   white_space m_white_space;
   element_float m_float;
   element_clear m_clear;

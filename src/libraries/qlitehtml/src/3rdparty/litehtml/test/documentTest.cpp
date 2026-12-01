@@ -33,6 +33,32 @@ TEST(DocumentTest, Draw) {
   doc->draw((uint_ptr)0, 0, 0, &pos);
 }
 
+TEST(DocumentTest, DrawOrderedListMarkersPast255) {
+  class marker_container : public container_test {
+   public:
+    string_vector markers;
+
+    void draw_text(uint_ptr, const tchar_t* text, uint_ptr, web_color, const position&) override {
+      tstring value(text);
+      if (!value.empty() && value.back() == _t('.')) {
+        markers.push_back(value);
+      }
+    }
+  } container;
+
+  context ctx;
+  ctx.load_master_stylesheet(
+      _t("html, body, ol { display: block; } ol { padding-left: 40px; } "
+         "li { display: list-item; list-style-type: decimal; }"));
+  auto doc = document::createFromString(_t("<ol start=\"254\"><li>item</li><li>other</li><li>problem</li><li>last</li></ol>"), &container, &ctx);
+  doc->render(400);
+  position clip(0, 0, 400, 400);
+  doc->draw(0, 0, 0, &clip);
+
+  const string_vector expected = {_t("254."), _t("255."), _t("256."), _t("257.")};
+  EXPECT_EQ(container.markers, expected);
+}
+
 TEST(DocumentTest, CvtUnits) {
   container_test container;
   litehtml::document::ptr doc = std::make_shared<litehtml::document>(&container, nullptr);

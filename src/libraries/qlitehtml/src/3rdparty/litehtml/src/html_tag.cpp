@@ -2304,7 +2304,7 @@ void litehtml::html_tag::draw_list_marker(uint_ptr hdc, const position& pos) {
   if (m_list_style_type >= list_style_type_armenian) {
     lm.pos.y = pos.y;
     lm.pos.height = pos.height;
-    lm.index = (unsigned char)get_attr(_t("list_index"), _t(""))[0];
+    lm.index = m_list_index;
   } else {
     lm.pos.height = sz_font - sz_font * 2 / 3;
     lm.pos.y = pos.y + ln_height / 2 - lm.pos.height / 2;

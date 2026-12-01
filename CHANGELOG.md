@@ -1,5 +1,10 @@
 # QOwnNotes Changelog
 
+## 26.12.0
+
+- Fixed ordered lists wrapping after 255 in the QLiteHtml note preview
+  (for [#3865](https://github.com/pbek/QOwnNotes/issues/3865))
+
 ## 26.11.18
 
 - Added `--startup-timing` to help diagnose slow launches without logging note
