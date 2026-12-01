@@ -6,6 +6,7 @@
 #include <utils/gui.h>
 #include <utils/misc.h>
 #include <utils/schema.h>
+#include <utils/startuptiming.h>
 
 #include <QApplication>
 #include <QCryptographicHash>
@@ -3681,9 +3682,11 @@ QString Note::detectNewlineCharacters() {
     return QStringLiteral("\n");
 }
 
-void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHook) {
+void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHook,
+                          StartupTiming *startupTiming) {
     // Use the same flags as when writing to ensure consistent newline handling
-    if (file.open(Utils::Misc::getNoteFileOpenFlags())) {
+    if (StartupTiming::measure(startupTiming, &StartupTiming::indexFileRead,
+                               [&] { return file.open(Utils::Misc::getNoteFileOpenFlags()); })) {
         QFileInfo fileInfo;
         fileInfo.setFile(file);
 
@@ -3709,8 +3712,12 @@ void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHoo
 #endif
 
         // qDebug() << file.size() << in.readAll();
-        const QString noteText = in.readAll();
-        file.close();
+        const QString noteText =
+            StartupTiming::measure(startupTiming, &StartupTiming::indexFileRead, [&] {
+                QString text = in.readAll();
+                file.close();
+                return text;
+            });
 
         // Verify that we actually read some content
         if (fileSize > 0 && noteText.isEmpty()) {
@@ -3751,7 +3758,7 @@ void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHoo
             this->_fileChecksum.clear();
         }
 
-        this->store();
+        StartupTiming::measure(startupTiming, &StartupTiming::indexDatabase, [this] { store(); });
 
         if (withNoteNameHook) {
             // check if a name was set in a script
@@ -3759,7 +3766,8 @@ void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHoo
 
             if (!hookName.isEmpty()) {
                 this->_name = std::move(hookName);
-                this->store();
+                StartupTiming::measure(startupTiming, &StartupTiming::indexDatabase,
+                                       [this] { store(); });
             }
         }
     }
@@ -3773,9 +3781,12 @@ void Note::createFromFile(QFile &file, int noteSubFolderId, bool withNoteNameHoo
  * @return
  */
 Note Note::updateOrCreateFromFile(QFile &file, const NoteSubFolder &noteSubFolder,
-                                  bool withNoteNameHook, bool *wasUpdated, bool forceRead) {
+                                  bool withNoteNameHook, bool *wasUpdated, bool forceRead,
+                                  StartupTiming *startupTiming) {
     const QFileInfo fileInfo(file);
-    Note note = fetchByFileName(fileInfo.fileName(), noteSubFolder.getId());
+    Note note = StartupTiming::measure(startupTiming, &StartupTiming::indexDatabase, [&] {
+        return fetchByFileName(fileInfo.fileName(), noteSubFolder.getId());
+    });
 
     // Regardless if the file was found or not, if the size differs or the
     // file was modified after the internal note was modified we want to load
@@ -3783,7 +3794,7 @@ Note Note::updateOrCreateFromFile(QFile &file, const NoteSubFolder &noteSubFolde
     if (forceRead || fileInfo.size() != note.getFileSize() ||
         fileInfo.lastModified() > note.getModified()) {
         // Load file data and store note
-        note.createFromFile(file, noteSubFolder.getId(), withNoteNameHook);
+        note.createFromFile(file, noteSubFolder.getId(), withNoteNameHook, startupTiming);
 
         // Notify the caller that the note was actually updated from disk
         if (wasUpdated != nullptr) {

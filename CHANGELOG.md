@@ -2,6 +2,8 @@
 
 ## 26.12.0
 
+- Expanded `--startup-timing` to break down note indexing into directory scans,
+  note-file reads, database work, and other work (for [#3858](https://github.com/pbek/QOwnNotes/issues/3858))
 - Avoided repeated note-folder rebuilds while typing in a Windows subfolder
   synced by OneDrive. Unsaved edits no longer make an unchanged file on disk
   look like an external change (for [#3847](https://github.com/pbek/QOwnNotes/issues/3847))

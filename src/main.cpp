@@ -944,17 +944,25 @@ int main(int argc, char *argv[]) {
         window.show();
         if (reportStartupTiming) {
             const qint64 windowShown = startupTimer.elapsed();
-            const qint64 other = windowShown - earlyStartup - startupTiming.uiSetup -
-                                 startupTiming.settings - startupTiming.scripts -
-                                 startupTiming.noteIndex - startupTiming.noteList;
+            const qint64 uiSetup = StartupTiming::toMilliseconds(startupTiming.uiSetup);
+            const qint64 settings = StartupTiming::toMilliseconds(startupTiming.settings);
+            const qint64 scripts = StartupTiming::toMilliseconds(startupTiming.scripts);
+            const qint64 noteIndex = StartupTiming::toMilliseconds(startupTiming.noteIndex);
+            const qint64 indexScan = StartupTiming::toMilliseconds(startupTiming.indexScan);
+            const qint64 indexFileRead = StartupTiming::toMilliseconds(startupTiming.indexFileRead);
+            const qint64 indexDatabase = StartupTiming::toMilliseconds(startupTiming.indexDatabase);
+            const qint64 indexOther = noteIndex - indexScan - indexFileRead - indexDatabase;
+            const qint64 noteList = StartupTiming::toMilliseconds(startupTiming.noteList);
+            const qint64 other =
+                windowShown - earlyStartup - uiSetup - settings - scripts - noteIndex - noteList;
             // Bypass the application log handler and print only fixed labels and durations.
             fprintf(stderr,
                     "QOwnNotes startup timing (ms): early-startup=%lld ui-setup=%lld "
-                    "settings=%lld scripts=%lld note-index=%lld note-list=%lld other=%lld "
-                    "window-shown=%lld\n",
-                    earlyStartup, startupTiming.uiSetup, startupTiming.settings,
-                    startupTiming.scripts, startupTiming.noteIndex, startupTiming.noteList, other,
-                    windowShown);
+                    "settings=%lld scripts=%lld note-index=%lld index-scan=%lld "
+                    "index-file-read=%lld index-db=%lld index-other=%lld "
+                    "note-list=%lld other=%lld window-shown=%lld\n",
+                    earlyStartup, uiSetup, settings, scripts, noteIndex, indexScan, indexFileRead,
+                    indexDatabase, indexOther, noteList, other, windowShown);
             fflush(stderr);
         }
     };

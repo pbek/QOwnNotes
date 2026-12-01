@@ -40,6 +40,7 @@ in
     ''
       import configparser
       import io
+      import re
       import shlex
       from datetime import timedelta
 
@@ -86,10 +87,14 @@ in
           # The main window should now show up
           machine.wait_for_open_port(22222)
           machine.wait_for_console_text("QOwnNotes server listening on port 22222")
-          machine.wait_for_console_text(
+          startup_timing_pattern = (
               r"QOwnNotes startup timing \(ms\): early-startup=\d+ ui-setup=\d+ "
-              r"settings=\d+ scripts=\d+ note-index=\d+ note-list=\d+ other=\d+ window-shown=\d+"
+              r"settings=\d+ scripts=\d+ note-index=\d+ index-scan=\d+ index-file-read=\d+ "
+              r"index-db=\d+ index-other=\d+ note-list=\d+ other=\d+ window-shown=\d+"
           )
+          # Waiting for the server message can consume an earlier timing line.
+          if not re.search(startup_timing_pattern, machine.get_console_log()):
+              machine.wait_for_console_text(startup_timing_pattern, timeout=timedelta(seconds=30))
 
           machine.screenshot("QOwnNotes-DemoNote")
 

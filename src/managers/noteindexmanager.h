@@ -35,7 +35,8 @@ class NoteIndexManager : public QObject {
                               QObject *parent = nullptr);
 
     bool buildNotesIndex(int noteSubFolderId = 0, bool forceRebuild = false,
-                         const QSet<QString> &changedNotePaths = {});
+                         const QSet<QString> &changedNotePaths = {},
+                         StartupTiming *startupTiming = nullptr);
     bool buildNotesIndexAndLoadNoteDirectoryList(bool forceBuild = false, bool forceLoad = false,
                                                  bool reloadTabs = true,
                                                  const QSet<QString> &changedNotePaths = {},

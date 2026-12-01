@@ -9,6 +9,7 @@
 class Bookmark;
 class CommandSnippet;
 class NoteSubFolder;
+struct StartupTiming;
 class QRegularExpression;
 class QFile;
 class QUrl;
@@ -172,7 +173,8 @@ class Note {
 
     bool operator==(const Note &note) const;
 
-    void createFromFile(QFile &file, int noteSubFolderId = 0, bool withNoteNameHook = false);
+    void createFromFile(QFile &file, int noteSubFolderId = 0, bool withNoteNameHook = false,
+                        StartupTiming *startupTiming = nullptr);
 
     static bool deleteAll();
 
@@ -332,7 +334,8 @@ class Note {
 
     static Note updateOrCreateFromFile(QFile &file, const NoteSubFolder &noteSubFolder,
                                        bool withNoteNameHook = false, bool *wasUpdated = nullptr,
-                                       bool forceRead = false);
+                                       bool forceRead = false,
+                                       StartupTiming *startupTiming = nullptr);
 
     static QVector<int> fetchAllIds(int limit = -1, int offset = -1);
 

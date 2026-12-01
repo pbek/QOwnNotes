@@ -73,6 +73,11 @@ application entry until QOwnNotes shows its main window. It does not include
 note names, paths, or contents, and does not measure when the desktop first
 paints the window.
 
+`note-index` is the total time spent indexing. The `index-scan`,
+`index-file-read`, `index-db`, and `index-other` fields break that total down
+into directory enumeration, reading note contents, database work, and the
+remaining indexing work, respectively.
+
 ## Print decrypted encrypted note text
 
 With the parameter `--decrypt-note <file>` you can print the decrypted text of an

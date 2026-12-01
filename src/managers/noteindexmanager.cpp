@@ -59,6 +59,13 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+namespace {
+template <typename Operation>
+auto measureDatabase(StartupTiming *startupTiming, Operation operation) -> decltype(operation()) {
+    return StartupTiming::measure(startupTiming, &StartupTiming::indexDatabase, operation);
+}
+}    // namespace
+
 struct FileWatchDisabler {
     FileWatchDisabler(MainWindow *mw) : _mainWindow(mw) {
         Q_ASSERT(mw);
@@ -85,7 +92,8 @@ NoteIndexManager::NoteIndexManager(MainWindow *mainWindow, Ui::MainWindow *ui, Q
  * Builds the index of notes and note sub folders
  */
 bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
-                                       const QSet<QString> &changedNotePaths) {
+                                       const QSet<QString> &changedNotePaths,
+                                       StartupTiming *startupTiming) {
     QString notePath = Utils::Misc::removeIfEndsWith(_mainWindow->notesPath, QDir::separator());
     NoteSubFolder noteSubFolder;
     bool hasNoteSubFolder = false;
@@ -98,12 +106,15 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
         storeUpdatedNotesToDisk();
 
         // init the lists to check for removed items
-        _mainWindow->_buildNotesIndexBeforeNoteIdList = Note::fetchAllIds();
-        _mainWindow->_buildNotesIndexBeforeNoteSubFolderIdList = NoteSubFolder::fetchAllIds();
+        measureDatabase(startupTiming, [this] {
+            _mainWindow->_buildNotesIndexBeforeNoteIdList = Note::fetchAllIds();
+            _mainWindow->_buildNotesIndexBeforeNoteSubFolderIdList = NoteSubFolder::fetchAllIds();
+        });
         _mainWindow->_buildNotesIndexAfterNoteIdList.clear();
         _mainWindow->_buildNotesIndexAfterNoteSubFolderIdList.clear();
     } else {
-        noteSubFolder = NoteSubFolder::fetch(noteSubFolderId);
+        noteSubFolder =
+            measureDatabase(startupTiming, [&] { return NoteSubFolder::fetch(noteSubFolderId); });
         hasNoteSubFolder = noteSubFolder.isFetched();
 
         if (!hasNoteSubFolder) {
@@ -125,7 +136,12 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
     auto filters = Note::noteFileExtensionList(QStringLiteral("*."));
 
     // show the newest entry first
-    QStringList files = notesDir.entryList(filters, QDir::Files, QDir::Time);
+    const auto scanFiles = [&] {
+        return StartupTiming::measure(startupTiming, &StartupTiming::indexScan, [&] {
+            return notesDir.entryList(filters, QDir::Files, QDir::Time);
+        });
+    };
+    QStringList files = scanFiles();
     qDebug() << __func__ << " - 'files': " << files;
 
     Note::applyIgnoredNotesSetting(files);
@@ -169,7 +185,7 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
         //                  QFile::WriteUser );
 
         // fetch all files again
-        files = notesDir.entryList(filters, QDir::Files, QDir::Time);
+        files = scanFiles();
 
         // jump to the welcome note in the note selector in 500ms
         QTimer::singleShot(500, _mainWindow, SLOT(jumpToWelcomeNote()));
@@ -183,8 +199,10 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
     if (!hasNoteSubFolder && forceRebuild) {
         // first delete all notes and note sub folders in the database if a
         // rebuild was forced
-        Note::deleteAll();
-        NoteSubFolder::deleteAll();
+        measureDatabase(startupTiming, [] {
+            Note::deleteAll();
+            NoteSubFolder::deleteAll();
+        });
     }
 
     const bool withNoteNameHook = ScriptingService::instance()->handleNoteNameHookExists();
@@ -222,7 +240,8 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
         const Note note = Note::updateOrCreateFromFile(
             file, noteSubFolder, withNoteNameHook, &noteWasUpdated,
             !changedNotePaths.isEmpty() &&
-                changedNotePaths.contains(QDir::fromNativeSeparators(fileName)));
+                changedNotePaths.contains(QDir::fromNativeSeparators(fileName)),
+            startupTiming);
 
         // add the note id to in the end check if notes need to be removed
         _mainWindow->_buildNotesIndexAfterNoteIdList << note.getId();
@@ -259,19 +278,21 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
 
     // re-fetch current note (because all the IDs have changed after the
     // buildNotesIndex()
-    _mainWindow->currentNote.refetch();
+    measureDatabase(startupTiming, [this] { _mainWindow->currentNote.refetch(); });
 
     if (cryptoKey != 0) {
         // reset the old crypto key for the current note
         _mainWindow->currentNote.setCryptoKey(cryptoKey);
         _mainWindow->currentNote.setCryptoPassword(cryptoPassword);
-        _mainWindow->currentNote.store();
+        measureDatabase(startupTiming, [this] { _mainWindow->currentNote.store(); });
     }
 
     // build the note sub folders
     const bool showSubfolders = NoteFolder::isCurrentHasSubfolders();
     if (showSubfolders) {
-        const QStringList folders = notesDir.entryList(QDir::Dirs | QDir::Hidden, QDir::Time);
+        const QStringList folders = StartupTiming::measure(
+            startupTiming, &StartupTiming::indexScan,
+            [&] { return notesDir.entryList(QDir::Dirs | QDir::Hidden, QDir::Time); });
 
         for (const QString &folder : folders) {
             if (!noteFolder.isNotePathAllowed(notesDir.filePath(folder))) {
@@ -282,12 +303,13 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
             }
 
             // fetch or create the parent note sub folder
-            NoteSubFolder parentNoteSubFolder =
-                NoteSubFolder::fetchByNameAndParentId(folder, noteSubFolderId);
+            NoteSubFolder parentNoteSubFolder = measureDatabase(startupTiming, [&] {
+                return NoteSubFolder::fetchByNameAndParentId(folder, noteSubFolderId);
+            });
             if (!parentNoteSubFolder.isFetched()) {
                 parentNoteSubFolder.setName(folder);
                 parentNoteSubFolder.setParentId(noteSubFolderId);
-                parentNoteSubFolder.store();
+                measureDatabase(startupTiming, [&] { parentNoteSubFolder.store(); });
 
                 wasModified = true;
             }
@@ -305,8 +327,8 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
                     << parentNoteSubFolder.getId();
 
                 // build the notes index for the note subfolder
-                const bool result =
-                    buildNotesIndex(parentNoteSubFolder.getId(), false, changedNotePaths);
+                const bool result = buildNotesIndex(parentNoteSubFolder.getId(), false,
+                                                    changedNotePaths, startupTiming);
                 if (result) {
                     wasModified = true;
                 }
@@ -349,11 +371,13 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
 
         // remove all missing notes
         for (const int noteId : removedNoteIdList) {
-            Note note = Note::fetch(noteId);
-            if (note.isFetched()) {
-                note.remove();
-                wasModified = true;
-            }
+            measureDatabase(startupTiming, [&] {
+                Note note = Note::fetch(noteId);
+                if (note.isFetched()) {
+                    note.remove();
+                    wasModified = true;
+                }
+            });
         }
 
         // check for removed note subfolders
@@ -374,23 +398,27 @@ bool NoteIndexManager::buildNotesIndex(int noteSubFolderId, bool forceRebuild,
 
         // remove all missing note subfolders
         for (const int _noteSubFolderId : removedNoteSubFolderIdList) {
-            NoteSubFolder _noteSubFolder = NoteSubFolder::fetch(_noteSubFolderId);
-            if (_noteSubFolder.isFetched()) {
-                _noteSubFolder.remove();
-                wasModified = true;
-            }
+            measureDatabase(startupTiming, [&] {
+                NoteSubFolder _noteSubFolder = NoteSubFolder::fetch(_noteSubFolderId);
+                if (_noteSubFolder.isFetched()) {
+                    _noteSubFolder.remove();
+                    wasModified = true;
+                }
+            });
         }
 
         // Keep the existing connection for in-place updates: reopening it here
         // resets SQLite's data_version before the database watcher can compare it.
-        const QString connectionName = QStringLiteral("note_folder");
-        if (!QSqlDatabase::contains(connectionName) ||
-            !QSqlDatabase::database(connectionName, false).isOpen() ||
-            QSqlDatabase::database(connectionName, false).databaseName() !=
-                DatabaseService::getNoteFolderDatabasePath()) {
-            reopenNoteFolderDatabase();
-        }
-        DatabaseService::setupNoteFolderTables();
+        measureDatabase(startupTiming, [this] {
+            const QString connectionName = QStringLiteral("note_folder");
+            if (!QSqlDatabase::contains(connectionName) ||
+                !QSqlDatabase::database(connectionName, false).isOpen() ||
+                QSqlDatabase::database(connectionName, false).databaseName() !=
+                    DatabaseService::getNoteFolderDatabasePath()) {
+                reopenNoteFolderDatabase();
+            }
+            DatabaseService::setupNoteFolderTables();
+        });
 
         // update the note directory watcher
         updateNoteDirectoryWatcher();
@@ -436,7 +464,7 @@ bool NoteIndexManager::buildNotesIndexAndLoadNoteDirectoryList(
     bool forceBuild, bool forceLoad, bool reloadTabs, const QSet<QString> &changedNotePaths,
     StartupTiming *startupTiming) {
     const bool wasBuilt = StartupTiming::measure(startupTiming, &StartupTiming::noteIndex, [&] {
-        return buildNotesIndex(0, forceBuild, changedNotePaths);
+        return buildNotesIndex(0, forceBuild, changedNotePaths, startupTiming);
     });
     const bool shouldLoad = wasBuilt || forceLoad;
 
