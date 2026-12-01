@@ -947,6 +947,18 @@ void NoteIndexManager::notesDirectoryWasModified(const QString &str) {
 }
 
 void NoteIndexManager::reloadAfterDirectoryChange(const QSet<QString> &changedNotePaths) {
+    const Note &currentNote = _mainWindow->currentNote;
+    if (currentNote.getHasDirtyData() &&
+        changedNotePaths.contains(currentNote.relativeNoteFilePath(QStringLiteral("/")))) {
+        // Review a detected external edit before the rebuild flushes local edits to disk.
+        const int folderId = NoteFolder::currentNoteFolderId();
+        const QString root = _mainWindow->notesPath;
+        notesWereModified(currentNote.fullNoteFilePath());
+        if (folderId != NoteFolder::currentNoteFolderId() || root != _mainWindow->notesPath) {
+            return;
+        }
+    }
+
     _mainWindow->showStatusBarMessage(tr("Notes directory was modified externally"),
                                       QStringLiteral("🔄"), 5000);
 
@@ -1109,7 +1121,10 @@ bool NoteIndexManager::subfolderMatchesIndex(const QString &path,
             return false;
         }
         for (const Note &note : notes) {
-            if (note.getHasDirtyData() || !filenames.contains(note.getFileName())) {
+            const bool dirty = note.getHasDirtyData();
+            if (!filenames.contains(note.getFileName()) ||
+                (dirty && (note.getId() != _mainWindow->currentNote.getId() ||
+                           _mainWindow->_currentNoteTextHash.isEmpty()))) {
                 return false;
             }
             const QString notePath = dir.filePath(note.getFileName());
@@ -1133,14 +1148,19 @@ bool NoteIndexManager::subfolderMatchesIndex(const QString &path,
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
             stream.setCodec("UTF-8");
 #endif
-            // Compare the text itself: a replacement can preserve size and mtime.
-            const QString indexedText = note.getNoteText();
-            const QString text = stream.read(qint64(indexedText.size()) + 1);
+            // Compare contents even when size and mtime match. For a dirty current
+            // note, use the editor baseline instead of the unsaved text in the index.
+            const QString indexedText = dirty ? QString() : note.getNoteText();
+            const qint64 readLimit = dirty ? size + 1 : qint64(indexedText.size()) + 1;
+            const QString text = stream.read(readLimit);
             if (file.error() != QFileDevice::NoError ||
                 stream.status() == QTextStream::ReadCorruptData) {
                 return false;
             }
-            if (text != indexedText || !stream.atEnd()) {
+            const bool textMatches =
+                dirty ? MainWindow::noteTextHash(text) == _mainWindow->_currentNoteTextHash
+                      : text == indexedText;
+            if (!textMatches || !stream.atEnd()) {
                 changedNotePaths.insert(root.relativeFilePath(notePath));
                 matches = false;
             }
