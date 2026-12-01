@@ -7,6 +7,9 @@
   look like an external change (for [#3847](https://github.com/pbek/QOwnNotes/issues/3847))
 - Fixed ordered lists wrapping after 255 in the QLiteHtml note preview
   (for [#3865](https://github.com/pbek/QOwnNotes/issues/3865))
+- Debug information now masks the web app connection name and `MAIL` environment
+  variable when **Anonymize personal information** is enabled
+  (for [#3865](https://github.com/pbek/QOwnNotes/issues/3865))
 
 ## 26.11.18
 

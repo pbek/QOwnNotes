@@ -185,7 +185,8 @@ QString anonymizedDebugInformationValue(const QVariant &value) {
 
 bool isAnonymizedDebugInformationKey(const QString &key) {
     return key.startsWith(QStringLiteral("savedSearches/")) ||
-           (key == QStringLiteral("recentNoteFolders"));
+           (key == QStringLiteral("recentNoteFolders")) ||
+           (key == QStringLiteral("webAppClientService/connectionName"));
 }
 
 bool isHiddenDebugEnvironmentKey(const QString &key) {
@@ -207,7 +208,7 @@ QString anonymizedDebugEnvironmentValue(const QString &key, const QString &value
 
     if ((upperKey == QStringLiteral("USER")) || (upperKey == QStringLiteral("USERNAME")) ||
         (upperKey == QStringLiteral("LOGNAME")) || (upperKey == QStringLiteral("HOSTNAME")) ||
-        (upperKey == QStringLiteral("COMPUTERNAME"))) {
+        (upperKey == QStringLiteral("COMPUTERNAME")) || (upperKey == QStringLiteral("MAIL"))) {
         return QStringLiteral("<anonymized>");
     }
 

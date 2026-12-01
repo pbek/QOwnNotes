@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QFile>
 #include <QPrinter>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTextBlock>
@@ -12,12 +13,54 @@
 #include <QTextLayout>
 #include <memory>
 
+#include "services/settingsservice.h"
 #include "utils/listutils.h"
 #include "utils/misc.h"
 
 using namespace Utils::Misc;
 
 void TestUtilsMisc::initTestCase() {}
+
+void TestUtilsMisc::testDebugInformationAnonymizesConnectionNameAndMail() {
+    SettingsService settings;
+    const QString key = QStringLiteral("webAppClientService/connectionName");
+    const QVariant previousName = settings.value(key);
+    const bool hadMail = qEnvironmentVariableIsSet("MAIL");
+    const QByteArray previousMail = qgetenv("MAIL");
+    const auto restore = qScopeGuard([&] {
+        if (previousName.isValid()) {
+            settings.setValue(key, previousName);
+        } else {
+            settings.remove(key);
+        }
+        if (hadMail) {
+            qputenv("MAIL", previousMail);
+        } else {
+            qunsetenv("MAIL");
+        }
+    });
+
+    const QString connectionName = QStringLiteral("qownnotes-privacy-test-user-test-host");
+    const QByteArray mailPath("/var/spool/mail/privacy-test-user");
+    settings.setValue(key, connectionName);
+    QVERIFY(qputenv("MAIL", mailPath));
+
+    const auto connectionLine = [&](const QString &value) {
+        return prepareDebugInformationLine(key, value, true, QStringLiteral("QString"));
+    };
+    const auto mailLine = [](const QString &value) {
+        return prepareDebugInformationLine(QStringLiteral("MAIL"), value, true);
+    };
+    const QString anonymized = generateDebugInformation(true, true);
+    QVERIFY(anonymized.contains(connectionLine(QStringLiteral("<anonymized>"))));
+    QVERIFY(anonymized.contains(mailLine(QStringLiteral("<anonymized>"))));
+    QVERIFY(!anonymized.contains(connectionName));
+    QVERIFY(!anonymized.contains(QString::fromLatin1(mailPath)));
+
+    const QString raw = generateDebugInformation(true, false);
+    QVERIFY(raw.contains(connectionLine(connectionName)));
+    QVERIFY(raw.contains(mailLine(QString::fromLatin1(mailPath))));
+}
 
 void TestUtilsMisc::testDocumentForPDFExport_data() {
     QTest::addColumn<int>("resolution");
