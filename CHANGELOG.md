@@ -1,5 +1,10 @@
 # QOwnNotes Changelog
 
+## 26.12.1
+
+- Fixed Rust lifetimes being highlighted as strings in the editor and note preview
+  (for [#1798](https://github.com/pbek/QOwnNotes/issues/1798))
+
 ## 26.12.0
 
 - Expanded `--startup-timing` to break down note indexing into directory scans,

@@ -323,6 +323,40 @@ void TestQMarkdownTextEdit::testRCodeBlockHighlighting() {
     QCOMPARE(formatAt(codeBlock, commentPosition + 2).foreground(), commentFormat.foreground());
 }
 
+void TestQMarkdownTextEdit::testRustCodeBlockHighlighting() {
+    QMarkdownTextEdit editor;
+    editor.setPlainText(
+        QStringLiteral("~~~rs\n"
+                       "fn example<'a, 'long_2>(x: &'a str, y: &'static str, z: &'_ str) {\n"
+                       "    let a = 'a'; let newline = '\\n';\n"
+                       "}\n"
+                       "~~~"));
+
+    const QTextBlock signature = editor.document()->findBlockByNumber(1);
+    const QTextCharFormat plain = formatAt(signature, signature.text().indexOf("example"));
+    const QTextCharFormat keyword = formatAt(signature, 0);
+    QVERIFY(keyword != plain);
+    for (const auto &lifetime : {"'a", "'long_2", "'static", "'_"}) {
+        const int start = signature.text().indexOf(QLatin1String(lifetime));
+        QVERIFY(start >= 0);
+        for (int i = 0; lifetime[i] != '\0'; ++i) {
+            QCOMPARE(formatAt(signature, start + i), plain);
+        }
+    }
+
+    const QTextBlock body = signature.next();
+    const int character = body.text().indexOf("'a'");
+    const QTextCharFormat characterFormat = formatAt(body, character);
+    QVERIFY(characterFormat != plain);
+    QCOMPARE(formatAt(body, character + 1), characterFormat);
+    QCOMPARE(formatAt(body, character + 2), characterFormat);
+    QCOMPARE(formatAt(body, body.text().lastIndexOf("let")), keyword);
+    const int escapedCharacter = body.text().indexOf("'\\n'");
+    QCOMPARE(formatAt(body, escapedCharacter), characterFormat);
+    QCOMPARE(formatAt(body, escapedCharacter + 3), characterFormat);
+    QVERIFY(formatAt(body, escapedCharacter + 1) != plain);
+}
+
 void TestQMarkdownTextEdit::testCodeBlockLanguageAliases_data() {
     QTest::addColumn<QString>("language");
     QTest::addColumn<int>("state");

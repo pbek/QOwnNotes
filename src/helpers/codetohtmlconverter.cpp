@@ -307,6 +307,14 @@ int CodeToHtmlConverter::highlightCode(StringView input, Output &output, const C
             output.plain(c);
         } else if (c == QLatin1Char('\'') || c == QLatin1Char('"') ||
                    (jsx && c == QLatin1Char('`'))) {
+            if (_currentLang == CodeRust && c == QLatin1Char('\'')) {
+                const int end = rustLifetimeEnd(input.data(), textLen, i);
+                if (end != i) {
+                    output.plain(input, i, end - i);
+                    i = end - 1;
+                    continue;
+                }
+            }
             i = highlightStringLiterals(input, c, output, i);
         } else if (c.isDigit()) {
             i = highlightNumericLit(input, output, i);

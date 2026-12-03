@@ -2042,6 +2042,28 @@ void TestNotes::testMarkdownBacktickCodeFenceToHtml() {
     QVERIFY(result.contains(expected));
 }
 
+void TestNotes::testMarkdownRustCodeFenceToHtml() {
+    Note note;
+    note.setNoteText(
+        QStringLiteral("```rust\n"
+                       "fn example<'a, 'long_2>(x: &'a str, y: &'static str, z: &'_ str) {\n"
+                       "    let a = 'a'; let newline = '\\n';\n"
+                       "}\n"
+                       "```\n"));
+
+    const QString html = note.toMarkdownHtml(QString(), 980, true);
+    QVERIFY2(html.contains(QStringLiteral("example&lt;&#39;a, &#39;long_2&gt;")), qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("&amp;&#39;static ")), qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("&amp;&#39;_ ")), qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("<span class=\"code-keyword\">let</span> a = "
+                                          "<span class=\"code-string\">&#39;a&#39;</span>; "
+                                          "<span class=\"code-keyword\">let</span> newline = "
+                                          "<span class=\"code-string\">&#39;</span>"
+                                          "<span class=\"code-literal\">\\n</span>"
+                                          "<span class=\"code-string\">&#39;</span>;")),
+             qPrintable(html));
+}
+
 void TestNotes::testMarkdownReactCodeFenceToHtml_data() {
     QTest::addColumn<QString>("fence");
     QTest::addColumn<QString>("language");
