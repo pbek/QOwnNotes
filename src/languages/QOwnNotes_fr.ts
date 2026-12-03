@@ -1881,7 +1881,7 @@ Le message d’erreur de connexion est : </translation>
 </message>
 <message>
 <source>Use ignorecase</source>
-<translation>Utiliser ignorer la casse</translation>
+<translation>Ignorer la casse</translation>
 </message>
 <message>
 <source>Use wrapscan</source>

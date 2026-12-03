@@ -11294,7 +11294,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Remove todo item</source>
-<translation>Eliminar elemento pendiente</translation>
+<translation>Eliminar tarea</translation>
 </message>
 <message>
 <source>Remove the selected todo item?

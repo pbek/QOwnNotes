@@ -4873,7 +4873,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 </message>
 <message>
 <source>Show &amp;Todo List</source>
-<translation>显示 Todo 清单(&amp;T)</translation>
+<translation>显示待办事项列表(&amp;T)</translation>
 </message>
 <message>
 <source>&amp;Export note as PDF (preview)</source>
@@ -11089,7 +11089,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Reload the todo list from server</source>
-<translation>从服务器重新载入待办事项清单</translation>
+<translation>从服务器重新加载待办事项列表</translation>
 </message>
 <message>
 <source>Reload…</source>
@@ -11182,8 +11182,8 @@ Do you want to install it anyway?</source>
 <message>
 <source>Remove the selected todo item?
 This cannot be undone!</source>
-<translation>移除选中的待办事项？
-这不能撤销！</translation>
+<translation>要删除所选的待办事项吗？
+此操作无法撤销！</translation>
 </message>
 <message numerus="yes">
 <source>%n todo item(s)</source>

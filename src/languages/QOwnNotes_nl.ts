@@ -5558,7 +5558,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 </message>
 <message>
 <source>Insert headline from note filename</source>
-<translation>Kop uit notitie bestandsnaam invoegen</translation>
+<translation>Invoegen van een kop op basis van de bestandsnaam van de notitie</translation>
 </message>
 <message>
 <source>Show status bar</source>
@@ -7751,9 +7751,9 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
 </message>
 <message numerus="yes">
 <source>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
-<translation type="unfinished">
-<numerusform>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<translation>
+<numerusform>%n geselecteerde notitie naar &lt;strong&gt;%2&lt;/strong&gt; kopiëren?</numerusform>
+<numerusform>%n geselecteerde notities naar &lt;strong&gt;%2&lt;/strong&gt; kopiëren?</numerusform>
 </translation>
 </message>
 <message>

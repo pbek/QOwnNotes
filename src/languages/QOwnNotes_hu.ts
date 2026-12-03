@@ -5158,7 +5158,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 </message>
 <message>
 <source>Show note git versions</source>
-<translation>Megmutatja a jegyzet git változatait</translation>
+<translation>A jegyzet Git-verzióinak megjelenítése</translation>
 </message>
 <message>
 <source>Show note git versions externally</source>

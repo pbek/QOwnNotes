@@ -27,7 +27,7 @@ Co inni mówią o QOwnNotes:
 - **[Pytania i odpowiedzi społeczności Ubuntu](https://youtu.be/St46dvUruSg?t=3m27s)**
 - [Софт для Linux: графические программы на основе библиотеки Qt – QOwnNotes](http://linsoft.info/soft/qownnotes.html)
 - [qOwnNotes na stronie pumprock.net](https://pumprock.net/aperalesf/note/w18MhAa6SY6ffK93PAd_lQ)
-- [QOwnNotes 16.07.2 w witrynie beOpen](http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
+- [QOwnNotes 16.07.2 w witrynie beOpen](https://web.archive.org/web/20160709140521/http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
 - **[Artykuł w Linux Magazin (wydanie z września 2016)](http://www.linux-magazin.de/Ausgaben/2016/09/Tooltipps)**
 - [Artykuł „QOwnNotes to aplikacja do tworzenia notatek i list zadań zintegrowana z ownCloud” na blogu Web Upd8 o Ubuntu i Linuksie](http://www.webupd8.org/2016/09/qownnotes-is-note-taking-and-todo-list.html)
 - [Zarządzaj notatkami w ownCloud dzięki QOwnNotes](https://felixhefner.de/manage-your-notes-in-your-owncloud-with-qownnotes/)
@@ -60,7 +60,7 @@ Co inni mówią o QOwnNotes:
 - [Hierarchiczne aplikacje do tworzenia notatek w Linuksie](https://www.reddit.com/r/linux/comments/5me4wv/hierarchical_note_taking_applications/)
 - [Artykuł „QownNotes – De la prise de notes chiffrées sur votre cloud personnel” w witrynie Korben](https://korben.info/qownnotes.html)
 - [6 najlepszych alternatyw dla Windows Notepad](http://www.makeuseof.com/tag/best-windows-notepad-alternatives/)
-- [Synchronisation des notes (QOwnNotes) — Wiki de la Mère Zaclys](https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes))
+- [Synchronisation des notes (QOwnNotes) — Wiki de la Mère Zaclys](<https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes)>)
 - [Post „QOwnNotes 17.06.06 z notatkami w chmurach” na blogu przystajnik (w j. polskim)](https://404.g-net.pl/2017/06/qownnotes-17-06-06-notatkami-chmurach/)
 - [Artykuł „Jak zainstalować Menedżera do tworzenia notatek i list zadań QOwnNotes w Ubuntu” w witrynie UbuntuHandbook](http://ubuntuhandbook.org/index.php/2017/06/install-qownnotes-ubuntu/)
 - [Artykuł „Jak zainstalować QOwnNotes w Ubuntu” w witrynie CONNECTwww.com](https://connectwww.com/how-to-install-qownnotes-on-ubuntu/5518/)

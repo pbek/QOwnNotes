@@ -1603,7 +1603,7 @@ Connection error message: </source>
 </message>
 <message>
 <source>Please select the Evernote enex file you want to import:</source>
-<translation>Пожалуйста, выберите файл Evernote enex, который вы хотите импортировать:</translation>
+<translation>Выберите файл Evernote (.enex) для импорта:</translation>
 </message>
 <message>
 <source>Import metadata as YAML front matter</source>
@@ -2293,11 +2293,11 @@ Connection error message: </source>
 </message>
 <message>
 <source>Background:</source>
-<translation>Фон:</translation>
+<translation>Цвет фона:</translation>
 </message>
 <message>
 <source>Foreground:</source>
-<translation>Передний план:</translation>
+<translation>Цвет текста:</translation>
 </message>
 <message>
 <source>Bold</source>
@@ -2317,15 +2317,15 @@ Connection error message: </source>
 </message>
 <message>
 <source>Text preset</source>
-<translation>Заданный текст</translation>
+<translation>Базовый текст</translation>
 </message>
 <message>
 <source>Emphasized text</source>
-<translation>Выделенный текст</translation>
+<translation>Курсивный текст</translation>
 </message>
 <message>
 <source>Strong text</source>
-<translation>Текст с тегом &lt;strong&gt;</translation>
+<translation>Полужирный текст</translation>
 </message>
 <message>
 <source>(HTML) Comment</source>
@@ -2450,7 +2450,7 @@ Connection error message: </source>
 </message>
 <message>
 <source>Horizontal rule</source>
-<translation>Горизонтальная линейка</translation>
+<translation>Горизонтальная линия</translation>
 </message>
 <message>
 <source>Current line background color</source>
@@ -4603,7 +4603,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 </message>
 <message>
 <source>Scripting</source>
-<translation>Создание сценариев</translation>
+<translation>Создание скриптов</translation>
 </message>
 <message>
 <source>Clear log</source>
@@ -4867,7 +4867,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 </message>
 <message>
 <source>&amp;Scripting</source>
-<translation>&amp;Создание сценариев</translation>
+<translation>&amp;Создание скриптов</translation>
 </message>
 <message>
 <source>&amp;Setup note folders / subfolders</source>
@@ -5216,11 +5216,11 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 </message>
 <message>
 <source>Find scripts in script repository</source>
-<translation>Найти сценарии в репозитории сценариев</translation>
+<translation>Найти скрипты в репозитории скриптов</translation>
 </message>
 <message>
 <source>Script settings</source>
-<translation>Параметры сценария</translation>
+<translation>Параметры скрипта</translation>
 </message>
 <message>
 <source>Insert attachment</source>
@@ -5806,10 +5806,10 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message numerus="yes">
 <source>Failed to copy %n note(s) (most likely already existing)</source>
 <translation>
-<numerusform>Не удалось скопировать заметку (скорее всего она уже существует)</numerusform>
-<numerusform>Не удалось скопировать %n заметки (скорее всего они уже существуют)</numerusform>
-<numerusform>Не удалось скопировать %n заметок (скорее всего они уже существуют)</numerusform>
-<numerusform>Не удалось скопировать %n заметок (скорее всего они уже существуют)</numerusform>
+<numerusform>Не удалось скопировать %n заметку (скорее всего, она уже существует)</numerusform>
+<numerusform>Не удалось скопировать %n заметки (скорее всего, они уже существуют)</numerusform>
+<numerusform>Не удалось скопировать %n заметок (скорее всего, они уже существуют)</numerusform>
+<numerusform>Не удалось скопировать %n заметок (скорее всего, они уже существуют)</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -6108,7 +6108,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 </message>
 <message>
 <source>Scripting</source>
-<translation>Создание сценариев</translation>
+<translation>Создание скриптов</translation>
 </message>
 <message>
 <source>formatting toolbar</source>
@@ -6172,7 +6172,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 </message>
 <message>
 <source>Click here to see what has changed and to be able to update to the latest version</source>
-<translation>Нажмите здесь, чтобы увидеть, что изменилось и быть в состоянии обновить до последней версии</translation>
+<translation>Нажмите здесь, чтобы увидеть изменения и обновиться до последней версии</translation>
 </message>
 <message>
 <source>Web</source>
@@ -7312,7 +7312,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 </message>
 <message>
 <source>Preview</source>
-<translation>Превью</translation>
+<translation>Предварительный просмотр</translation>
 </message>
 <message>
 <source>Reload</source>
@@ -7854,16 +7854,16 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
 <translation>
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранную заметку?
 
-Если на сервере Nextcloud / ownCloud включена корзина, её можно будет восстановить оттуда.</numerusform>
+Если на сервере Nextcloud / ownCloud включена корзина, заметку можно будет восстановить оттуда.</numerusform>
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранные заметки?
 
 Если на сервере Nextcloud / ownCloud включена корзина, их можно будет восстановить оттуда.</numerusform>
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?
 
 Если на сервере Nextcloud / ownCloud включена корзина, их можно будет восстановить оттуда.</numerusform>
-<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранной заметки?
+<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?
 
-Если на сервере Nextcloud / ownCloud включена корзина, её можно будет восстановить оттуда.</numerusform>
+Если на сервере Nextcloud / ownCloud включена корзина, их можно будет восстановить оттуда.</numerusform>
 </translation>
 </message>
 <message>
@@ -9790,7 +9790,7 @@ Are the folder and the file writable?</source>
 <name>ScriptRepositoryDialog</name>
 <message>
 <source>Script repository</source>
-<translation>Репозиторий сценариев</translation>
+<translation>Репозиторий скриптов</translation>
 </message>
 <message>
 <source>Currently installed version:</source>
@@ -9802,7 +9802,7 @@ Are the folder and the file writable?</source>
 </message>
 <message>
 <source>Installs the script</source>
-<translation>Устанавливает сценарий</translation>
+<translation>Устанавливает скрипт</translation>
 </message>
 <message>
 <source>Install</source>
@@ -9834,7 +9834,7 @@ Are the folder and the file writable?</source>
 </message>
 <message>
 <source>To search for a script please enter your query text.</source>
-<translation>Для поиска в сценарии, пожалуйста, введите текст вашего запроса.</translation>
+<translation>Введите текст запроса, чтобы найти скрипт.</translation>
 </message>
 <message>
 <source>Minimum app version:</source>
@@ -9850,7 +9850,7 @@ Are the folder and the file writable?</source>
 </message>
 <message>
 <source>Find script</source>
-<translation>Найти сценарий</translation>
+<translation>Найти скрипт</translation>
 </message>
 <message>
 <source>The script repository couldn't be loaded</source>
@@ -9928,7 +9928,7 @@ Are the folder and the file writable?</source>
 </message>
 <message>
 <source>Updates the script</source>
-<translation>Обновляет сценарий</translation>
+<translation>Обновляет скрипт</translation>
 </message>
 <message>
 <source>Reinstall</source>
@@ -9936,7 +9936,7 @@ Are the folder and the file writable?</source>
 </message>
 <message>
 <source>Reinstalls the script</source>
-<translation>Переустанавливает сценарий</translation>
+<translation>Переустанавливает скрипт</translation>
 </message>
 <message>
 <source>Open changelog</source>
@@ -9953,7 +9953,8 @@ Are the folder and the file writable?</source>
 <message>
 <source>Your platform is not supported by this script!
 Do you want to install it anyway?</source>
-<translation>Ваша платформа не поддерживается этим сценарием! Вы хотите установить его в любом случае?</translation>
+<translation>Этот скрипт не поддерживает вашу платформу.
+Всё равно установить его?</translation>
 </message>
 <message>
 <source>Update app</source>
@@ -9961,7 +9962,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Please don't forget to update your installation of QOwnNotes to make this script work!</source>
-<translation>Пожалуйста, не забудьте обновить QOwnNotes чтобы этот сценарий заработал!</translation>
+<translation>Обновите QOwnNotes, чтобы этот скрипт заработал!</translation>
 </message>
 <message>
 <source>Install successful</source>
@@ -9969,7 +9970,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>The script was successfully installed!</source>
-<translation>Сценарий был успешно установлен!</translation>
+<translation>Скрипт успешно установлен!</translation>
 </message>
 <message>
 <source>Download failed</source>
@@ -9977,7 +9978,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>The script could not be downloaded!</source>
-<translation>Не удается загрузить сценарий!</translation>
+<translation>Не удалось загрузить скрипт!</translation>
 </message>
 <message numerus="yes">
 <source>%n script update(s) were installed.</source>
@@ -10262,7 +10263,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Scripting</source>
-<translation>Создание сценариев</translation>
+<translation>Создание скриптов</translation>
 </message>
 <message>
 <source>Find setting</source>
@@ -11444,7 +11445,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Search or create todo item</source>
-<translation>Поиск или создание элемента todo</translation>
+<translation>Найти или создать задачу</translation>
 </message>
 <message>
 <source>Add new tag</source>
@@ -11460,7 +11461,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Import the current todo item as new note</source>
-<translation>Импортировать текущий элемент списка задач, как новую заметку</translation>
+<translation>Импортировать текущую задачу как новую заметку</translation>
 </message>
 <message>
 <source>Import as note</source>
