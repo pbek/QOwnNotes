@@ -54,6 +54,8 @@
 
 #ifdef Q_OS_UNIX
 #include <sys/stat.h>
+#elif defined(Q_OS_WIN)
+#include <qt_windows.h>
 #endif
 
 #include "mainwindow.h"
@@ -63,6 +65,52 @@ namespace {
 template <typename Operation>
 auto measureDatabase(StartupTiming *startupTiming, Operation operation) -> decltype(operation()) {
     return StartupTiming::measure(startupTiming, &StartupTiming::indexDatabase, operation);
+}
+
+QByteArray watchedSubfolderId(const QString &path) {
+#ifdef Q_OS_WIN
+    QString nativePath = QDir::toNativeSeparators(path);
+    if (nativePath.size() >= MAX_PATH && !nativePath.startsWith(QStringLiteral("\\\\?\\"))) {
+        if (nativePath.startsWith(QStringLiteral("\\\\"))) {
+            nativePath.replace(0, 2, QStringLiteral("\\\\?\\UNC\\"));
+        } else {
+            nativePath.prepend(QStringLiteral("\\\\?\\"));
+        }
+    }
+    const HANDLE directory =
+        CreateFileW(reinterpret_cast<const wchar_t *>(nativePath.utf16()), FILE_READ_ATTRIBUTES,
+                    FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
+                    FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+    if (directory == INVALID_HANDLE_VALUE) {
+        return {};
+    }
+
+#if _WIN32_WINNT >= 0x0602
+    // ReFS uses 128-bit file IDs.
+    FILE_ID_INFO id;
+    if (GetFileInformationByHandleEx(directory, FileIdInfo, &id, sizeof(id))) {
+        CloseHandle(directory);
+        const QByteArray fileId(reinterpret_cast<const char *>(id.FileId.Identifier),
+                                sizeof(id.FileId.Identifier));
+        if (fileId.count('\0') == fileId.size()) {
+            return {};
+        }
+        return "128:" + QByteArray::number(quint64(id.VolumeSerialNumber)) + ':' + fileId;
+    }
+#endif
+
+    BY_HANDLE_FILE_INFORMATION info;
+    const bool found = GetFileInformationByHandle(directory, &info);
+    CloseHandle(directory);
+    if (found && (info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) &&
+        (info.nFileIndexHigh != 0 || info.nFileIndexLow != 0)) {
+        return "64:" + QByteArray::number(quint64(info.dwVolumeSerialNumber)) + ':' +
+               QByteArray::number((quint64(info.nFileIndexHigh) << 32) | info.nFileIndexLow);
+    }
+#else
+    Q_UNUSED(path)
+#endif
+    return {};
 }
 }    // namespace
 
@@ -624,8 +672,16 @@ void NoteIndexManager::updateNoteDirectoryWatcher() {
             QDir folderDir(path);
 
             if (folderDir.exists()) {
-                // watch the note sub folder path for changes
+                // Watch the subfolder and remember which directory was at that path.
+#ifdef Q_OS_WIN
+                const QString absolutePath = folderDir.absolutePath();
+                const QByteArray id = watchedSubfolderId(absolutePath);
+                if (noteDirectoryWatcherAddPath(path) && !id.isEmpty()) {
+                    _watchedSubfolderIds.insert(absolutePath, id);
+                }
+#else
                 noteDirectoryWatcherAddPath(path);
+#endif
             }
         }
     }
@@ -663,6 +719,7 @@ void NoteIndexManager::updateNoteDirectoryWatcher() {
  * Clears all paths from the directory watcher
  */
 void NoteIndexManager::clearNoteDirectoryWatcher() {
+    _watchedSubfolderIds.clear();
     const QStringList fileList =
         _mainWindow->noteDirectoryWatcher.directories() + _mainWindow->noteDirectoryWatcher.files();
     if (fileList.count() > 0) {
@@ -1096,21 +1153,31 @@ bool NoteIndexManager::subfolderMatchesIndex(const QString &path,
     constexpr qint64 maxBytes = 8 * 1024 * 1024;
     const int maxNoteSize = Utils::Misc::getMaximumNoteFileSize();
     const auto filters = Note::noteFileExtensionList(QStringLiteral("*."));
-    QSet<QString> watchedPaths;
-    for (const QString &watched : _mainWindow->noteDirectoryWatcher.directories() +
-                                      _mainWindow->noteDirectoryWatcher.files()) {
-        watchedPaths.insert(QDir::cleanPath(QDir::fromNativeSeparators(watched)));
+    QSet<QString> watchedDirectories;
+    const auto directories = _mainWindow->noteDirectoryWatcher.directories();
+    for (const QString &watched : directories) {
+        watchedDirectories.insert(QDir::cleanPath(QDir::fromNativeSeparators(watched)));
     }
+    const auto hasMatchingDirectoryWatch = [&](const QString &directory) {
+        const auto id = _watchedSubfolderIds.constFind(directory);
+        return watchedDirectories.contains(directory) && id != _watchedSubfolderIds.cend() &&
+               *id == watchedSubfolderId(directory);
+    };
+    QSet<QString> watchedFiles;
+    const auto files = _mainWindow->noteDirectoryWatcher.files();
+    for (const QString &watched : files) {
+        watchedFiles.insert(QDir::cleanPath(QDir::fromNativeSeparators(watched)));
+    }
+
     QList<QPair<QString, int>> pending{{absolutePath, subfolder.getId()}};
     int folderCount = 1;
     int noteCount = 0;
     qint64 bytes = 0;
-    bool matches = true;
+    bool matches = hasMatchingDirectoryWatch(absolutePath);
     while (!pending.isEmpty()) {
         const auto item = pending.takeLast();
         const QDir dir(item.first);
-        if (!watchedPaths.contains(item.first) || !dir.isReadable() ||
-            !noteFolder.isNotePathAllowed(item.first)) {
+        if (!dir.isReadable() || !noteFolder.isNotePathAllowed(item.first)) {
             return false;
         }
 
@@ -1129,10 +1196,17 @@ bool NoteIndexManager::subfolderMatchesIndex(const QString &path,
                 continue;
             }
             const int childId = indexedFolders.take(name);
-            if (childId == 0 || child.isSymLink() || ++folderCount > maxFolders) {
+            if (childId == 0 || child.isSymLink() || ++folderCount > maxFolders ||
+                !noteFolder.isNotePathAllowed(childPath)) {
                 return false;
             }
-            pending.append(qMakePair(childPath, childId));
+            // Stable children have their own nonrecursive Windows watches. If a
+            // child was replaced or lost its watch, rebuild and still try to find
+            // notes there whose contents changed without a size or mtime change.
+            if (!hasMatchingDirectoryWatch(childPath)) {
+                pending.append(qMakePair(childPath, childId));
+                matches = false;
+            }
         }
         if (!indexedFolders.isEmpty()) {
             return false;
@@ -1164,7 +1238,7 @@ bool NoteIndexManager::subfolderMatchesIndex(const QString &path,
             }
             // A rename can drop the watch and preserve the file's metadata.
             // Rebuild to restore the watch, but still compare the file contents.
-            if (!watchedPaths.contains(notePath)) {
+            if (!watchedFiles.contains(notePath)) {
                 matches = false;
             }
             bytes += size;

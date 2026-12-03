@@ -15,6 +15,7 @@
 #pragma once
 
 #include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QSet>
 #include <QString>
@@ -82,6 +83,7 @@ class NoteIndexManager : public QObject {
     QTimer _directoryRecheckTimer;
     QElapsedTimer _directoryRecheckBatchAge;
     QSet<QString> _pendingDirectoryRechecks;
+    QHash<QString, QByteArray> _watchedSubfolderIds;
     QString _directoryRecheckRoot;
     int _directoryRecheckFolderId = 0;
     bool _directoryReloadInProgress = false;

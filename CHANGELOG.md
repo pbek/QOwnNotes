@@ -2,6 +2,9 @@
 
 ## 26.12.1
 
+- On Windows, QOwnNotes checks only the subfolder that reported a change instead of
+  scanning notes in its child folders, avoiding unnecessary rebuilds in large note trees
+  (for [#3847](https://github.com/pbek/QOwnNotes/issues/3847))
 - Fixed Rust lifetimes being highlighted as strings in the editor and note preview
   (for [#1798](https://github.com/pbek/QOwnNotes/issues/1798))
 
