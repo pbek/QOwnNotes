@@ -978,6 +978,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <addaction name="actionPrevious_note_tab"/>
       <addaction name="actionNext_note_tab"/>
       <addaction name="actionOpen_note_tabs"/>
+      <addaction name="menuSwitch_to_note_tab"/>
       <addaction name="actionMove_up_in_subfolder_list"/>
       <addaction name="actionMove_down_in_subfolder_list"/>
       <addaction name="actionMove_up_in_tag_list"/>
@@ -989,6 +990,20 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <addaction name="menuGoto_note_bookmark"/>
       <addaction name="separator"/>
       <addaction name="actionOpen_note_bookmark_dialog"/>
+      <widget class="QMenu" name="menuSwitch_to_note_tab">
+       <property name="title">
+        <string>Switch to note tab</string>
+       </property>
+       <addaction name="actionSwitch_to_note_tab_1"/>
+       <addaction name="actionSwitch_to_note_tab_2"/>
+       <addaction name="actionSwitch_to_note_tab_3"/>
+       <addaction name="actionSwitch_to_note_tab_4"/>
+       <addaction name="actionSwitch_to_note_tab_5"/>
+       <addaction name="actionSwitch_to_note_tab_6"/>
+       <addaction name="actionSwitch_to_note_tab_7"/>
+       <addaction name="actionSwitch_to_note_tab_8"/>
+       <addaction name="actionSwitch_to_last_note_tab"/>
+      </widget>
       <widget class="QMenu" name="menuStore_note_bookmark">
        <property name="title">
         <string>Store note bookmark</string>
@@ -2928,6 +2943,51 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+J</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_1">
+   <property name="text">
+    <string>Tab 1</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_2">
+   <property name="text">
+    <string>Tab 2</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_3">
+   <property name="text">
+    <string>Tab 3</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_4">
+   <property name="text">
+    <string>Tab 4</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_5">
+   <property name="text">
+    <string>Tab 5</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_6">
+   <property name="text">
+    <string>Tab 6</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_7">
+   <property name="text">
+    <string>Tab 7</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_note_tab_8">
+   <property name="text">
+    <string>Tab 8</string>
+   </property>
+  </action>
+  <action name="actionSwitch_to_last_note_tab">
+   <property name="text">
+    <string>Last tab</string>
    </property>
   </action>
   <action name="actionClose_current_note_tab">

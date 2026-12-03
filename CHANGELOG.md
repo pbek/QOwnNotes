@@ -2,6 +2,10 @@
 
 ## 26.12.1
 
+- Added **Note → Navigation → Switch to note tab** for tabs 1–8 and the last
+  open tab. You can assign shortcuts in **Settings → Shortcuts**; no default
+  shortcuts are assigned, so bookmark bindings are unchanged
+  (for [#1877](https://github.com/pbek/QOwnNotes/issues/1877))
 - Fixed Vim commands modifying read-only notes. Vim handling is suspended while
   the editor is read-only and resumes when editing is enabled
   (for [#2442](https://github.com/pbek/QOwnNotes/issues/2442))

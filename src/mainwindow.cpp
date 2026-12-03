@@ -304,6 +304,7 @@ MainWindow::MainWindow(QWidget *parent, StartupTiming *startupTiming) : QMainWin
             &NoteTabManager::showNoteEditTabWidgetContextMenu);
     Utils::Gui::installNoteTabToolTips(ui->noteEditTabWidget);
     _noteTabManager->setupTabPicker();
+    _noteTabManager->setupTabPositionActions();
     _noteTabManager->applySettings();
     connect(this, &MainWindow::settingsChanged, _noteTabManager, &NoteTabManager::applySettings);
     connect(_tagManager, &TagManager::noteTagColorsMayHaveChanged, _noteTabManager,
@@ -7310,8 +7311,8 @@ void MainWindow::initShortcuts() {
                 // set the default shortcut
                 action->setData(oldShortcut);
 
-                // if there was a shortcut set use the new shortcut
-                if (!shortcut.isEmpty()) {
+                // An explicitly empty setting disables the default shortcut.
+                if (settingFound) {
                     action->setShortcut(shortcut);
                 }
             } else if (!settingFound) {

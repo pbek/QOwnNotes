@@ -32,6 +32,7 @@ class NoteTabManager : public QObject {
     explicit NoteTabManager(MainWindow *mainWindow, Ui::MainWindow *ui, QObject *parent = nullptr);
 
     void setupTabPicker();
+    void setupTabPositionActions();
     void applySettings();
     void scheduleTagColorRefresh();
     void updateCurrentTabData(const Note &note) const;
@@ -58,6 +59,7 @@ class NoteTabManager : public QObject {
 
    private:
     void showTabPicker();
+    void switchToTab(int index);
 
     MainWindow *_mainWindow;
     Ui::MainWindow *_ui;

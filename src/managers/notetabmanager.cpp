@@ -80,6 +80,31 @@ void NoteTabManager::setupTabPicker() {
     connect(_ui->actionOpen_note_tabs, &QAction::triggered, this, &NoteTabManager::showTabPicker);
 }
 
+void NoteTabManager::setupTabPositionActions() {
+    const QList<QAction *> numberedActions = {
+        _ui->actionSwitch_to_note_tab_1, _ui->actionSwitch_to_note_tab_2,
+        _ui->actionSwitch_to_note_tab_3, _ui->actionSwitch_to_note_tab_4,
+        _ui->actionSwitch_to_note_tab_5, _ui->actionSwitch_to_note_tab_6,
+        _ui->actionSwitch_to_note_tab_7, _ui->actionSwitch_to_note_tab_8,
+    };
+    for (int index = 0; index < numberedActions.size(); ++index) {
+        connect(numberedActions.at(index), &QAction::triggered, this,
+                [this, index]() { switchToTab(index); });
+    }
+    connect(_ui->actionSwitch_to_last_note_tab, &QAction::triggered, this,
+            [this]() { switchToTab(_ui->noteEditTabWidget->count() - 1); });
+}
+
+void NoteTabManager::switchToTab(int index) {
+    auto *tabs = _ui->noteEditTabWidget;
+    if (index < 0 || index >= tabs->count()) {
+        return;
+    }
+
+    tabs->setCurrentIndex(index);
+    _mainWindow->focusNoteTextEdit();
+}
+
 void NoteTabManager::applySettings() {
     const SettingsService settings;
     Utils::Gui::setNoteTabTagColorsEnabled(
