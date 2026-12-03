@@ -96,6 +96,13 @@ add_subdirectory(${QON_SRC_DIR}/libraries/qtkeychain libraries/qtkeychain
 add_subdirectory(${QON_SRC_DIR}/libraries/diff_match_patch
                  libraries/diff_match_patch EXCLUDE_FROM_ALL)
 
+set(CREATE_STATIC_LIBRARY ON)
+if(MSVC)
+  add_compile_definitions(FAKEVIM_STATIC_DEFINE QTCREATOR_UTILS_STATIC_LIB)
+endif()
+add_subdirectory(${QON_SRC_DIR}/libraries/fakevim libraries/fakevim
+                 EXCLUDE_FROM_ALL)
+
 if(QON_QLITEHTML_TESTS)
   add_subdirectory(${QON_SRC_DIR}/libraries/qlitehtml libraries/qlitehtml
                    EXCLUDE_FROM_ALL)
@@ -110,6 +117,8 @@ set(TEST_SOURCE_FILES
     ${QON_TESTS_DIR}/main.cpp
     ${QON_TESTS_DIR}/testcases/app/test_cryptoservice.cpp
     ${QON_TESTS_DIR}/testcases/app/test_cryptoservice.h
+    ${QON_TESTS_DIR}/testcases/app/test_fakevim.cpp
+    ${QON_TESTS_DIR}/testcases/app/test_fakevim.h
     ${QON_TESTS_DIR}/testcases/app/test_htmlentities.cpp
     ${QON_TESTS_DIR}/testcases/app/test_htmlentities.h
     ${QON_TESTS_DIR}/testcases/app/test_languagetool.cpp
@@ -406,6 +415,7 @@ target_link_libraries(
           Qt${QT_VERSION_MAJOR}::Concurrent
           Botan::Botan
           Google::DiffMatchPatch
+          fakevim
           qt${QT_VERSION_MAJOR}keychain)
 
 # CryptoService checks via D-Bus if a secret service is available on Linux

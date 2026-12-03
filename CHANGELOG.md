@@ -2,6 +2,9 @@
 
 ## 26.12.1
 
+- Fixed Vim commands modifying read-only notes. Vim handling is suspended while
+  the editor is read-only and resumes when editing is enabled
+  (for [#2442](https://github.com/pbek/QOwnNotes/issues/2442))
 - On Windows, QOwnNotes checks only the subfolder that reported a change instead of
   scanning notes in its child folders, avoiding unnecessary rebuilds in large note trees
   (for [#3847](https://github.com/pbek/QOwnNotes/issues/3847))

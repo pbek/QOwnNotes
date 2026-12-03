@@ -5,6 +5,7 @@
 #include "release.h"
 #include "services/databaseservice.h"
 #include "testcases/app/test_cryptoservice.h"
+#include "testcases/app/test_fakevim.h"
 #include "testcases/app/test_htmlentities.h"
 #include "testcases/app/test_languagetool.h"
 #include "testcases/app/test_layoutpresetwidget.h"
@@ -61,6 +62,7 @@ int main(int argc, char *argv[]) {
                          QTest::qExec(new TestSettingsService(), argc, argv) +
                          QTest::qExec(new TestTodoSettingsWidget(), argc, argv) +
                          QTest::qExec(new TestCryptoService(), argc, argv) +
+                         QTest::qExec(new TestFakeVim(), argc, argv) +
                          QTest::qExec(new TestScript(), argc, argv) +
                          QTest::qExec(new TestNetwork(), argc, argv) +
                          QTest::qExec(new TestOpenAiService(), argc, argv) +

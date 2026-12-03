@@ -1693,6 +1693,8 @@ class FakeVimHandler::Private : public QObject {
     void init();
     void focus();
     void unfocus();
+    bool isEditorReadOnly() const;
+    void suspendEditing();
     void fixExternalCursor(bool focus);
     void fixExternalCursorPosition(bool focus);
 
@@ -2402,6 +2404,35 @@ void FakeVimHandler::Private::focus() {
 }
 
 void FakeVimHandler::Private::unfocus() { fixExternalCursor(false); }
+
+bool FakeVimHandler::Private::isEditorReadOnly() const { return editor() && EDITOR(isReadOnly()); }
+
+void FakeVimHandler::Private::suspendEditing() {
+    m_ignoreNextEscapeKeyPress = false;
+    m_fixCursorTimer.stop();
+    setThinCursor();
+
+    // Do not reset another editor's Vim mode when locking an inactive widget.
+    if (!editor()->hasFocus() && !m_inputTimer.isActive()) return;
+
+    // Discard unfinished commands instead of completing them against the locked document.
+    m_inputTimer.stop();
+    g.currentMap.reset();
+    clearPendingInput();
+    g.commandBuffer.setHistoryAutoSave(true);
+    g.findPending = false;
+    g.passing = false;
+    g.minibufferData = Input();
+    if (isVisualBlockMode()) q->requestDisableBlockSelection();
+    leaveVisualMode();
+    g.mode = g.returnToMode = CommandMode;
+    clearCurrentMode();
+    m_visualBlockInsert = NoneBlockInsertMode;
+    invalidateInsertState();
+
+    q->commandBufferChanged(QString(), -1, -1, MessageMode);
+    q->statusDataChanged(QString());
+}
 
 void FakeVimHandler::Private::fixExternalCursor(bool focus) {
     m_fixCursorTimer.stop();
@@ -7787,6 +7818,7 @@ void FakeVimHandler::Private::onUndoCommandAdded() {
 }
 
 void FakeVimHandler::Private::onInputTimeout() {
+    if (isEditorReadOnly()) return;
     enterFakeVim();
     EventResult result = handleKey(Input());
     leaveFakeVim(result);
@@ -7884,7 +7916,9 @@ void FakeVimHandler::Private::updateCursorShape() {
                   isCommandLineMode() || !editor()->hasFocus());
 }
 
-void FakeVimHandler::Private::setThinCursor(bool enable) { EDITOR(setOverwriteMode(!enable)); }
+void FakeVimHandler::Private::setThinCursor(bool enable) {
+    EDITOR(setOverwriteMode(!enable && !isEditorReadOnly()));
+}
 
 bool FakeVimHandler::Private::hasThinCursor() const { return !EDITOR(overwriteMode()); }
 
@@ -8645,6 +8679,12 @@ bool FakeVimHandler::eventFilter(QObject *ob, QEvent *ev) {
     if (!fakeVimSettings()->useFakeVim.value()) return QObject::eventFilter(ob, ev);
 #endif
 
+    // FakeVim edits through QTextCursor, which does not enforce the widget's read-only state.
+    if (d->isEditorReadOnly()) {
+        if (ob == d->editor() && ev->type() == QEvent::ReadOnlyChange) d->suspendEditing();
+        return QObject::eventFilter(ob, ev);
+    }
+
     if (ev->type() == QEvent::Shortcut) {
         d->passShortcuts(false);
         return false;
@@ -8711,12 +8751,14 @@ void FakeVimHandler::handleCommand(const QString &cmd) {
 }
 
 void FakeVimHandler::handleReplay(const QString &keys) {
+    if (d->isEditorReadOnly()) return;
     d->enterFakeVim();
     d->replay(keys);
     d->leaveFakeVim();
 }
 
 void FakeVimHandler::handleInput(const QString &keys) {
+    if (d->isEditorReadOnly()) return;
     const Inputs inputs(keys);
     d->enterFakeVim();
     for (const Input &input : inputs) d->handleKey(input);
