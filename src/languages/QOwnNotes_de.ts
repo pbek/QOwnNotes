@@ -1569,16 +1569,16 @@ Verbindungsfehler: </translation>
 <translation>Hängende Einrückung für Markdown-Listen aktivieren</translation>
 </message>
 <message>
-<source>Here you can set your own time format for inserting the current time into a note.</source>
-<translation>Hier können Sie Ihr eigenes Zeitformat zum Einfügen der aktuellen Zeit in eine Notiz festlegen.</translation>
+<source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system&apos;s short format.</source>
+<translation>Legen Sie das Format fest, in dem das aktuelle Datum und die Uhrzeit in eine Notiz eingefügt werden. Lassen Sie das Feld leer, um nur das Datum im Kurzformat Ihres Systems einzufügen.</translation>
 </message>
 <message>
-<source>Insert current time</source>
-<translation>Aktuelle Zeit einfügen</translation>
+<source>Insert current date and time</source>
+<translation>Datum und Uhrzeit einfügen</translation>
 </message>
 <message>
-<source>Time format:</source>
-<translation>Zeitformat:</translation>
+<source>Date and time format:</source>
+<translation>Datums- und Uhrzeitformat:</translation>
 </message>
 <message>
 <source>Enter your custom time format, like "dd.MM.yyyy hh:mm"</source>
@@ -4896,7 +4896,7 @@ Prüfen Sie selbst, ob Synchronisierungskonflikte auftreten, und stellen Sie in 
 <translation>&amp;Wissensdatenbank</translation>
 </message>
 <message>
-<source>Insert current &amp;time</source>
+<source>Insert current date and &amp;time</source>
 <translation>Datum und Uhrzei&amp;t einfügen</translation>
 </message>
 <message>

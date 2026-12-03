@@ -11121,7 +11121,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Todo list items are being loaded from the server</source>
-<translation>Todo 清单已经从服务器读取载入</translation>
+<translation>正在从服务器加载待办事项列表</translation>
 </message>
 <message>
 <source>Task could not be saved</source>

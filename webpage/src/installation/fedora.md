@@ -45,7 +45,7 @@ rpm --import http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Fed
 Please note that the portion `Fedora_42` in the above code should reflect the version of Fedora you are using (i.e. `Fedora_39`, `Fedora_38` etc.)
 :::
 
-## Legacy install method
+## On systems without the config-manager dnf plugin
 
 Use this method if your Fedora version doesn't support the `config-manager` dnf plugin, run these commands as root.
 

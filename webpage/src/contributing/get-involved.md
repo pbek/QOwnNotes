@@ -12,7 +12,7 @@ The various ways to get involved with QOwnNotes
 - Read how [**code contributions** work](code-contributions.md)
 - Contribute [**translations** to QOwnNotes](translation.md)
 - Report problems or share ideas for new features on the [QOwnNotes **GitHub issues** page](https://github.com/pbek/QOwnNotes/issues)
-- If you have made a great editor schema please also post it at the [**GitHub issues** page](https://github.com/pbek/QOwnNotes/issues)
+- Share your editor color scheme on the [**GitHub issues** page](https://github.com/pbek/QOwnNotes/issues)
 - Share your scripts at the [**QOwnNotes scripts** GitHub page](https://github.com/qownnotes/scripts)
 
 ::: tip Important

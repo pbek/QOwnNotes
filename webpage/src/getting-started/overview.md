@@ -12,7 +12,7 @@
 
 [QOwnNotes](https://www.qownnotes.org/) is the **open source** (GPL) plain-text file
 **markdown note taking** application for **GNU/Linux**, **macOS** and **Windows**, that
-(optionally) works together with the [**notes application**](https://github.com/nextcloud/notes)
+(optionally) works together with the [**Notes application**](https://github.com/nextcloud/notes)
 of [Nextcloud](https://nextcloud.com/) and [ownCloud](https://owncloud.org/).
 
 ::: tip

@@ -10035,7 +10035,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Action name</source>
-<translation>动作名称</translation>
+<translation>動作名稱</translation>
 </message>
 <message>
 <source>Local shortcut</source>

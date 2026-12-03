@@ -6156,7 +6156,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 </message>
 <message>
 <source>Toolbar could not be loaded without name</source>
-<translation>Панель инструментов не может быть загружен без имени</translation>
+<translation>Панель инструментов не может быть загружена без имени</translation>
 </message>
 <message>
 <source>Read-only</source>
@@ -9039,7 +9039,7 @@ Click 'Cancel' to discard your changes and keep the external version.</source>
 </message>
 <message>
 <source>Could not store note file: %1 - Error message: %2</source>
-<translation>Невозможно сохранить заметку %1 - Error message: %2</translation>
+<translation>Невозможно сохранить заметку %1 - сообщение об ошибке: %2</translation>
 </message>
 <message>
 <source>Renamed note-file was removed: %1</source>
@@ -10362,7 +10362,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Search for shortcut</source>
-<translation>Поиск ярлыка</translation>
+<translation>Поиск сочетания клавиш</translation>
 </message>
 <message>
 <source>Debug</source>
@@ -11456,7 +11456,7 @@ Do you want to install it anyway?</source>
 </message>
 <message>
 <source>Save the current todo item and insert a link to it into the current note</source>
-<translation>Сохранить текущий элемент списка задач и вставить ссылку на него в текущей заметки</translation>
+<translation>Сохранить текущую задачу и вставить ссылку на нее в текущую заметку</translation>
 </message>
 <message>
 <source>Import the current todo item as new note</source>

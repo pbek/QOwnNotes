@@ -1,20 +1,20 @@
-# Werde Teil von QOwnNotes
+# Bei QOwnNotes mitmachen
 
-Es gibt verschiedene Möglichkeiten, sich an QOwnNotes zu beteiligen:
+So kannst du bei QOwnNotes mitmachen:
 
-- Zeichne [QOwnNotes auf **GitHub**](https://github.com/pbek/QOwnNotes) mit einem Sternchen aus
-- Tritt der [**QOwnNotes Telegram** Gruppe](https://t.me/QOwnNotes) bei
-- Treten Sie dem [**QOwnNotes-Matrix**-Raum](https://matrix.to/#/#qownnotes:matrix.org) bei
-- Schließe dich dem [**#qownnotes IRC**-Kanal](https://web.libera.chat/#qownnotes) auf Libera.Chat an
-- Follow [QOwnNotes on **Mastodon**](https://social.qownnotes.org/@qownnotes)
-- Abonniere den [QOwnNotes **Blog-RSS-Feed**](https://feeds.feedburner.com/QOwnNotesBlog)
-- Abonniere den [ QOwnNotes **Veröffentlichungen RSS-Feed** ](https://feeds.feedburner.com/QOwnNotesReleases)
-- Read how [**code contributions** work](code-contributions.md)
-- Trage [**Übersetzungen** zu QOwnNotes ](translation.md) bei
-- Melde Probleme oder teile Ideen für neue Funktionen auf der [QOwnNotes **GitHub-Probleme**-Seite](https://github.com/pbek/QOwnNotes/issues)
-- Wenn du ein schönes Editor-Schema erstellt hast, veröffentliche es bitte auch auf der Seite [**GitHub-Probleme**](https://github.com/pbek/QOwnNotes/issues)
-- Teile deine Skripte auf der [**QOwnNotes-Skripte** GitHub-Seite](https://github.com/qownnotes/scripts)
+- Gib [QOwnNotes auf **GitHub**](https://github.com/pbek/QOwnNotes) einen Stern.
+- Tritt der [**Telegram-Gruppe** von QOwnNotes](https://t.me/QOwnNotes) bei.
+- Tritt dem [**Matrix-Raum** von QOwnNotes](https://matrix.to/#/#qownnotes:matrix.org) bei.
+- Komm in den [**IRC-Kanal #qownnotes**](https://web.libera.chat/#qownnotes) auf Libera.Chat.
+- Folge [QOwnNotes auf **Mastodon**](https://social.qownnotes.org/@qownnotes).
+- Abonniere den [**RSS-Feed des QOwnNotes-Blogs**](https://feeds.feedburner.com/QOwnNotesBlog).
+- Abonniere den [**RSS-Feed für neue QOwnNotes-Versionen**](https://feeds.feedburner.com/QOwnNotesReleases).
+- Lies, [wie du **Code beisteuern** kannst](code-contributions.md).
+- Hilf bei der [**Übersetzung** von QOwnNotes](translation.md).
+- Melde Fehler oder schlage neue Funktionen in den [**GitHub-Issues** von QOwnNotes](https://github.com/pbek/QOwnNotes/issues) vor.
+- Teile dein Farbschema für den Editor in den [**GitHub-Issues**](https://github.com/pbek/QOwnNotes/issues).
+- Teile deine Skripte im [**QOwnNotes-Skript-Repository** auf GitHub](https://github.com/qownnotes/scripts).
 
-::: tip
-Wichtig: Lies dir den [Verhaltenskodex](./code-of-conduct.md) durch, bevor du dich beteiligst!
+::: tip Wichtig
+Lies den [Verhaltenskodex](./code-of-conduct.md), bevor du mitmachst!
 :::

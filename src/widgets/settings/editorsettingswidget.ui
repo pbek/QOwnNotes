@@ -320,16 +320,16 @@
     <item row="3" column="0">
      <widget class="QGroupBox" name="groupBox_21">
      <property name="toolTip">
-      <string>Here you can set your own time format for inserting the current time into a note.</string>
+      <string>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</string>
      </property>
      <property name="title">
-      <string>Insert current time</string>
+      <string>Insert current date and time</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_49">
       <item row="0" column="0">
        <widget class="QLabel" name="label_4">
         <property name="text">
-         <string>Time format:</string>
+      <string>Date and time format:</string>
         </property>
        </widget>
       </item>

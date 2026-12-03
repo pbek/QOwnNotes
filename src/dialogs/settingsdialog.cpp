@@ -371,16 +371,12 @@ void SettingsDialog::initPortableModePage() {
         "<p>" + tr("Portable mode is currently:") + " <strong>" + status + "</strong></p>";
 
     text += tr("In portable mode") + ":<ul><li>" +
-            tr("the internal sqlite database and the settings will be stored "
-               "inside a <code>Data</code> folder at the binary's "
-               "location") +
-            "</li><li>" + tr("the settings will be stored in an ini file") + "</li><li>" +
-            tr("the note folders, script paths and path to an external editor "
-               "will be automatically stored relative to the "
-               "<code>Data</code> folder so that the correct note "
-               "folders, scripts and external editor will be loaded "
-               "regardless where your QOwnNotes installation is "
-               "currently located") +
+            tr("The internal SQLite database and settings are stored in a "
+               "<code>Data</code> folder next to the executable.") +
+            "</li><li>" + tr("The settings are stored in an INI file.") + "</li><li>" +
+            tr("Paths to note folders, scripts, and the external editor are stored relative to "
+               "the <code>Data</code> folder so they still work if you move your QOwnNotes "
+               "installation.") +
             "</li></ul>";
 
     if (!isInPortableMode) {

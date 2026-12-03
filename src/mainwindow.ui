@@ -1768,7 +1768,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <normaloff>:/icons/breeze-qownnotes/16x16/resource-calendar-insert.svg</normaloff>:/icons/breeze-qownnotes/16x16/resource-calendar-insert.svg</iconset>
    </property>
    <property name="text">
-    <string>Insert current &amp;time</string>
+    <string>Insert current date and &amp;time</string>
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+T</string>

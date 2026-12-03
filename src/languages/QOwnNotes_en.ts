@@ -1999,17 +1999,17 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="323"/>
-        <source>Here you can set your own time format for inserting the current time into a note.</source>
+        <source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system&apos;s short format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="326"/>
-        <source>Insert current time</source>
+        <source>Insert current date and time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="332"/>
-        <source>Time format:</source>
+        <source>Date and time format:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6309,7 +6309,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1770"/>
-        <source>Insert current &amp;time</source>
+        <source>Insert current date and &amp;time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13266,18 +13266,18 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="317"/>
-        <source>the internal sqlite database and the settings will be stored inside a &lt;code&gt;Data&lt;/code&gt; folder at the binary&apos;s location</source>
+        <location filename="../dialogs/settingsdialog.cpp" line="374"/>
+        <source>The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="320"/>
-        <source>the settings will be stored in an ini file</source>
+        <location filename="../dialogs/settingsdialog.cpp" line="376"/>
+        <source>The settings are stored in an INI file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="321"/>
-        <source>the note folders, script paths and path to an external editor will be automatically stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so that the correct note folders, scripts and external editor will be loaded regardless where your QOwnNotes installation is currently located</source>
+        <location filename="../dialogs/settingsdialog.cpp" line="377"/>
+        <source>Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

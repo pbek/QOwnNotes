@@ -8873,7 +8873,7 @@ Cliquez sur « Annuler » pour ignorer vos changements et garder la version ex
 </message>
 <message>
 <source>Renamed note-file was removed: %1</source>
-<translation>Le fichier de notes renommé a été supprimé : % 1</translation>
+<translation>Le fichier de notes renommé a été supprimé : %1</translation>
 </message>
 <message>
 <source>Could not remove renamed note-file: %1 - Error message: %2</source>

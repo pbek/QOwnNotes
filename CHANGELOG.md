@@ -7,6 +7,11 @@
   (for [#3847](https://github.com/pbek/QOwnNotes/issues/3847))
 - Fixed Rust lifetimes being highlighted as strings in the editor and note preview
   (for [#1798](https://github.com/pbek/QOwnNotes/issues/1798))
+- Fixed a missing filename in a French log message, corrected several Russian
+  UI strings, and fixed Simplified and Traditional Chinese labels and messages.
+- Clarified the date and time insertion settings and the portable mode description.
+- Rewrote the German **Getting involved** page and corrected website wording
+  and outdated links.
 
 ## 26.12.0
 

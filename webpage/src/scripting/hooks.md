@@ -121,7 +121,7 @@ You may want to take a look at the example
  *
  * @param text text of the QMimeData object
  * @param html html of the QMimeData object
- * @returns the string that should be inserted instead of the text from the QMimeData object
+ * @return the string that should be inserted instead of the text from the QMimeData object
  */
 function insertingFromMimeDataHook(text, html);
 ```
