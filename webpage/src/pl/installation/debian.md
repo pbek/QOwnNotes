@@ -7,7 +7,7 @@ Run the following shell commands to trust the repository. You might need to repe
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 sudo mkdir -p "$(dirname "${SIGNED_BY}")"
-curl --silent --show-error --location http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
+curl --fail --silent --show-error --location --proto-redir '=https' https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
@@ -16,7 +16,7 @@ Uruchom poniższe komendy powłoki, aby dodać repozytorium i zainstalować z ni
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 ARCHITECTURE="$(dpkg --print-architecture)"
-echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
+echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
 sudo apt update
 sudo apt install qownnotes
 ```
@@ -34,7 +34,7 @@ Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. You mi
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 sudo mkdir -p "$(dirname "${SIGNED_BY}")"
-curl --silent --show-error --location http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
+curl --fail --silent --show-error --location --proto-redir '=https' https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
@@ -43,7 +43,7 @@ Uruchom poniższe komendy powłoki, aby dodać repozytorium i zainstalować z ni
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 ARCHITECTURE="$(dpkg --print-architecture)"
-echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
+echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
 sudo apt update
 sudo apt install qownnotes
 ```
@@ -61,7 +61,7 @@ Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. You mi
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 sudo mkdir -p "$(dirname "${SIGNED_BY}")"
-curl --silent --show-error --location http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
+curl --fail --silent --show-error --location --proto-redir '=https' https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
@@ -70,7 +70,7 @@ Uruchom poniższe komendy powłoki, aby dodać repozytorium i zainstalować z ni
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 ARCHITECTURE="$(dpkg --print-architecture)"
-echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
+echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
 sudo apt update
 sudo apt install qownnotes
 ```
@@ -88,7 +88,7 @@ Run the following shell commands to trust the repository. You might need to repe
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 sudo mkdir -p "$(dirname "${SIGNED_BY}")"
-curl --silent --show-error --location http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
+curl --fail --silent --show-error --location --proto-redir '=https' https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11/Release.key | gpg --dearmor | sudo tee "${SIGNED_BY}" > /dev/null
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
@@ -97,7 +97,7 @@ Run the following shell commands to add the repository and install QOwnNotes fro
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
 ARCHITECTURE="$(dpkg --print-architecture)"
-echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
+echo "deb [arch=${ARCHITECTURE} signed-by=${SIGNED_BY}] https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11/ /" | sudo tee /etc/apt/sources.list.d/qownnotes.list > /dev/null
 sudo apt update
 sudo apt install qownnotes
 ```
@@ -108,27 +108,6 @@ If you use this repository for other Debian Linux versions please make sure that
 
 [Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
-## Debian 10.0
-
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
-
-```bash
-wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_10/Release.key -O - | sudo apt-key add -
-```
-
-Run the following shell commands to add the repository and install QOwnNotes from there.
-
-```bash
-sudo bash -c "echo 'deb http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_10/ /' >> /etc/apt/sources.list.d/qownnotes.list"
-sudo apt-get update
-sudo apt-get install qownnotes
-```
-
-::: tip
-If you use this repository for other Debian Linux versions please make sure that you have **Qt** installed at least at **version 5.8**.
-:::
-
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_10)
 
 ::: tip
 If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
