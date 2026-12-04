@@ -1,7 +1,7 @@
 ---
 title: Solve simple equations in the note editor
 description: You can solve equations like `(4+5)*3=` in the current line in front of the cursor.
-image: /assets/qownnotes-media-kjjYJM.png
+image: /img/blog/qownnotes-media-kjjYJM.webp
 date: 2021-08-21
 order: 20210821000001
 ---
@@ -12,4 +12,4 @@ order: 20210821000001
 
 Did you know you can solve equations like `(4+5)*3=` in the current line in front of the cursor with the simple shortcut <kbd>Ctrl</kbd> + <kbd>Space</kbd>?
 
-![Solve simple equations](./media/qownnotes-media-kjjYJM.png)
+![Solve simple equations](/img/blog/qownnotes-media-kjjYJM.webp)

@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## برای ترجمه QOwnNotes در کراودین به ما بپیوندید
 
-![کراودین](/img/crowdin.png)
+![کراودین](/img/crowdin.webp)
 
 ** کراودین ** یک پلتفرم مدیریت متمرکز سازی محبوب برای برنامه های تلفن همراه، وب، نرم‌افزار رومیزی و متعلقات آنها می باشد
 
@@ -72,7 +72,7 @@ You can sign up at [Crowdin](https://crowdin.com/project/qownnotes) and **transl
 gelöschte Dateien
 ` می‌شود، شما هم همیشه آن را به این صورت ترجمه کنید. به جز زمانی که از نظر دستوری مجبور به استفاده از گزینه متفاوتی هستید؛ ولی آن را ساده نگه دارید.
 
-![نماگرفت](/img/crowdin/screenshot-7.png)
+![نماگرفت](/img/crowdin/screenshot-7.webp)
 
 به منظور یافتن همه اصطلاحات یکسان و اینکه آیا همه ترجمه های یک اصطلاح کاملاً یکسان هستند، کراودین را جستجو کنید. در صورتی که ترجمه بهتری داشتید، نظر مثبت یا منفی خود را نسبت به ترجمه موجود اعلام نموده و یا آن را تصحیح نمایید.
 
@@ -88,7 +88,7 @@ gelöschte Dateien
 
 برای اشکال جمع، لطفاً هر ترجمه مناسب را به بلوک مرتبط اضافه کنید.
 
-![نماگرفت](/img/crowdin/screenshot-4.png)
+![نماگرفت](/img/crowdin/screenshot-4.webp)
 
 
 
@@ -96,11 +96,11 @@ gelöschte Dateien
 
 `%1` متغیر ها باید بدون فاصله نوشته شوند؛ در زبان های RTL می توانید متغیر ها را از نمونه اصلی وارد کنید یا آنها را در ترجمه خود بنویسید.    
 
-![نماگرفت](/img/crowdin/screenshot-1.png)
+![نماگرفت](/img/crowdin/screenshot-1.webp)
 
-![نماگرفت](/img/crowdin/screenshot-5.png)
+![نماگرفت](/img/crowdin/screenshot-5.webp)
 
-![نماگرفت](/img/crowdin/screenshot-3.png)
+![نماگرفت](/img/crowdin/screenshot-3.webp)
 
 
 
@@ -108,7 +108,7 @@ gelöschte Dateien
 
 در جلوی هر نامه که باید در میانبر استفاده شود `&` را بکار گیرید که می تواند همان مورد اصلی باشد ولی این کار الزام آور نیست.
 
-![نماگرفت](/img/crowdin/screenshot-4.png)
+![نماگرفت](/img/crowdin/screenshot-4.webp)
 
 
 

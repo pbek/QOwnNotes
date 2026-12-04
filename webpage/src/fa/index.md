@@ -1,7 +1,7 @@
 ---
 description: یادداشت برداری مارک داون متن باز به کار رفته برای لینوکس، مکینتاش و ویندوز که باهم با یادداشت‌های نکست کلود کار می کنند
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: یادداشت برداری مارک داون پرونده با متن ساده و به صورت متن باز و رایگان که به انضمام نکست کلود یا اون کلود بکار می رود
 actions:

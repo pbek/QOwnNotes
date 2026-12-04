@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # Extension de navigateur QOwnNotes Web Companion
@@ -24,7 +24,7 @@ Permet de capturer du contenu depuis une page affichée dans un navigateur et de
 
 ## Clipper Web
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Cliquez avec le bouton droit sur une page Web ou sur du texte sélectionné pour utiliser la fonctionnalité **web-clipper**. Vous pouvez ici également créer une nouvelle note avec une **capture d'écran** de la page Web actuelle.
 
@@ -42,7 +42,7 @@ Le Web Clipper est également scriptable ! Jetez un œil à [websocketRawDataHoo
 
 ## Signets
 
-![signets](/img/bookmarks.png)
+![signets](/img/bookmarks.webp)
 
 Si vous souhaitez un contrôle total sur les signets de votre navigateur et **les utiliser sur différents navigateurs et systèmes d'exploitation**, l'extension de navigateur QOwnNotes est faite pour vous.
 

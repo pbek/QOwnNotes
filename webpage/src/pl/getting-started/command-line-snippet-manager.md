@@ -2,11 +2,11 @@
 
 Możesz użyć [Menedżera fragmentów wiersza polecenia QOwnNotes](https://github.com/qownnotes/qc) do **wykonywania fragmentów poleceń zapisanych w notatkach** w QOwnNotes z wiersza poleceń.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 Możesz używać **notatek ze specjalnym tagiem** do przechowywania **fragmentów poleceń**, które możesz **wykonywać z poziomu menedżera fragmentów wiersza poleceń**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Instalacja
 
@@ -37,7 +37,7 @@ Domyślnie do wyszukiwania używane jest `fzf`, ale możesz użyć `peco`, ustaw
 
 ## Organizować coś
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

@@ -13,11 +13,20 @@ test("overview page has image carousel", async ({ page, config }) => {
 
   // Check carousel slide indicators exist
   await expect(
-    page.getByRole("button", { name: /Carousel slide \d+ of 22/ }),
-  ).toHaveCount(22);
+    page.getByRole("button", { name: /Carousel slide \d+ of 26/ }),
+  ).toHaveCount(26);
 
-  // Check the main image is visible
-  await expect(
-    page.getByRole("img", { name: "QOwnNotes screenshot" }),
-  ).toBeVisible();
+  const screenshot = page.getByRole("img", { name: "QOwnNotes screenshot" });
+  await expect(screenshot).toBeVisible();
+  await expect(screenshot).toHaveAttribute(
+    "src",
+    "/screenshots/screenshot.webp",
+  );
+  await expect
+    .poll(() =>
+      screenshot.evaluate(
+        (image) => /** @type {HTMLImageElement} */ (image).naturalWidth,
+      ),
+    )
+    .toBeGreaterThan(0);
 });

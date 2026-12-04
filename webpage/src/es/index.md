@@ -1,7 +1,7 @@
 ---
 description: Aplicación para notas con markdown de código abierto para Linux, macOS y Windows que funciona con Notas de Nextcloud
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Aplicación libre y de código abierto para tomar notas de texto con markdown e integración con Nextcloud/Owncloud
 actions:

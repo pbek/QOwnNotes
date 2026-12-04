@@ -1,7 +1,7 @@
 ---
 description: Nextcloud 노트와 함께 작동하는 Linux, macOS 및 Windows용 오픈 소스 마크다운 메모
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Nextcloud / ownCloud 통합을 통한 무료 오픈 소스 일반 텍스트 파일 마크다운 노트 생성
 actions:

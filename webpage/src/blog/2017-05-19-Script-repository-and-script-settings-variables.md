@@ -1,6 +1,6 @@
 ---
 title: Script repository and script settings variables
-image: /img/blog/Script-repository_imagelarge.png
+image: /img/blog/Script-repository_imagelarge.webp
 date: 2017-05-19T17:29:40+00:00
 order: 20170519172940
 ---
@@ -29,4 +29,4 @@ There are now scripts directly available to
 
 Feel free to **add your own scripts** to the script repository. You will find a **guide** on how to do so at the **[QOwnNotes script repository](https://github.com/qownnotes/scripts)**.
 
-![Script repository](/img/blog/Script-repository_imagelarge.png "Script repository")
+![Script repository](/img/blog/Script-repository_imagelarge.webp "Script repository")

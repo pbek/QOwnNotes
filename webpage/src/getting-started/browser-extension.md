@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # QOwnNotes Web Companion browser extension
@@ -25,7 +25,7 @@ But no internet connection is needed, the browser extensions works **offline**.
 
 ## Web clipper
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Right-click on a webpage or selected text to use the **web-clipper** functionality. There you can also create a new note with a **screenshot** of the current webpage.
 
@@ -47,7 +47,7 @@ The web clipper is also scriptable! Take a look at the [websocketRawDataHook](..
 
 ## Bookmarks
 
-![bookmarks](/img/bookmarks.png)
+![bookmarks](/img/bookmarks.webp)
 
 If you want full control over your browser bookmarks and **use them across different browsers and operating systems** then the QOwnNotes browser extension is for you.
 

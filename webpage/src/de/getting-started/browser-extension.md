@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # QOwnNotes Web Companion-Browsererweiterung
@@ -24,7 +24,7 @@ Ermöglicht das Ausschneiden von einer Browserseite und das Verwalten von Browse
 
 ## Web clipper
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Klicken Sie mit der rechten Maustaste auf eine Webseite oder einen ausgewählten Text, um die Funktion **Web-Clipper** zu verwenden. Dort können Sie auch eine neue Notiz mit einem ** Screenshot ** der aktuellen Webseite erstellen.
 
@@ -42,7 +42,7 @@ Der Web Clipper ist auch skriptfähig! Schauen Sie sich den [websocketRawDataHoo
 
 ## Lesezeichen
 
-![Lesezeichen](/img/bookmarks.png)
+![Lesezeichen](/img/bookmarks.webp)
 
 Wenn Sie die volle Kontrolle über Ihre Browser-Lesezeichen haben und **sie in verschiedenen Browsern und Betriebssystemen verwenden möchten**, dann ist die QOwnNotes-Browsererweiterung genau das Richtige für Sie.
 

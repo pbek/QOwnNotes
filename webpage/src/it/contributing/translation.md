@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## Unisciti a noi su Crowdin per tradurre QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** è una popolare piattaforma di gestione della localizzazione per app mobili, web, software desktop e risorse correlate.
 
@@ -54,7 +54,7 @@ E' necessario controllare e usare le stesse traduzioni per i termini chiave più
 
 Se `trashed notes` è `note cestinate` in italiano, dovrai tradurlo sempre con questa espressione. Ci sarà un'eccezione quando si è grammaticalmente obbligati a usare un'alternativa, ma è opportuno cercare di mantenere semplice il tutto.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 Per trovare tutte le espressioni identiche, cerca Crowdin per vedere se altre occorrenze dello stesso termine hanno la stessa traduzioni. Se hai un'idea migliore, puoi suggerire una traduzioni migliore e votare giù (o su) per la traduzione migliore/corretta.
 
@@ -66,23 +66,23 @@ Traduci tutte le occorrenze nel modo più identico possibile.
 
 Per il plurale, aggiungi la traduzione appropriata nel blocco corrispondente.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Variabili
 
 Le `%1` variabili devono essere scritte senza spazio; nelle lingue RTL puoi inserire le variabili dall'originale o scriverle nella tua traduzione.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Tasti di scelta rapida
 
 Usa `&` davanti a qualsiasi lettera che dovrebbe essere usata in una scorciatoia, può essere la stessa dell'originale ma non è necessario.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Contenitori personalizzati
 

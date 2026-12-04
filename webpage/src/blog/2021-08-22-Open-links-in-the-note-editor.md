@@ -1,7 +1,7 @@
 ---
 title: Open links in the note editor
 description: You can open links in the note editor with a simple shortcut.
-image: /assets/qownnotes-media-twfNQS.png
+image: /img/blog/qownnotes-media-twfNQS.webp
 date: 2021-08-22
 order: 20210822000000
 ---
@@ -14,4 +14,4 @@ Did you know you can open links like `[QOwnNotes](https://www.qownnotes.org)` or
 
 Note links or links to media files like `![image title](media/my-image.jpg)` can be opened the same way.
 
-![qownnotes-media-twfNQS](./media/qownnotes-media-twfNQS.png)
+![qownnotes-media-twfNQS](/img/blog/qownnotes-media-twfNQS.webp)

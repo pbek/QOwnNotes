@@ -10,7 +10,7 @@ QOWNNotes 번역을 어떻게 도와드릴까요?
 
 ## Crowdin에 참여하여 QOwnNotes를 번역하십시오
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin **은 모바일 앱, 웹, 데스크톱 소프트웨어 및 관련 자산을 위한 인기 있는 현지화 관리 플랫폼입니다.
 
@@ -54,7 +54,7 @@ QOwnNotes를 새로운 언어로 번역하려면 [프로젝트 소유자에게 C
 
 한국어로 `VenusGirl`이 `비너스걸`인 경우 항상 이 표현을 사용하여 번역합니다. 문법적으로 대안을 사용해야 하는 경우는 예외이지만, 단순하게 유지하십시오.
 
-![스크린샷](/img/crowdin/screenshot-7.png)
+![스크린샷](/img/crowdin/screenshot-7.webp)
 
 모든 동일한 표현을 찾기 위해 Crowdin을 검색하여 용어의 모든 발생이 실제로 동일한 번역을 가지고 있는지 확인하십시오. 만약 당신이 더 잘 알고 있다면, 그것들이 더 나은 번역을 제안하고 더 나은/올바른 번역을 위해 투표 (또는 찬성)할 수 있습니다.
 
@@ -66,23 +66,23 @@ QOwnNotes를 새로운 언어로 번역하려면 [프로젝트 소유자에게 C
 
 복수는 해당 블록에 각각 적절한 번역을 추가해주세요.
 
-![스크린샷](/img/crowdin/screenshot-4.png)
+![스크린샷](/img/crowdin/screenshot-4.webp)
 
 ### 변수
 
 `%1` 변수는 공백 없이 작성해야 합니다. RTL 언어로 다음 중 하나를 수행할 수 있습니다 원본에서 변수를 삽입하거나 번역에 씁니다.
 
-![스크린샷](/img/crowdin/screenshot-1.png)
+![스크린샷](/img/crowdin/screenshot-1.webp)
 
-![스크린샷](/img/crowdin/screenshot-5.png)
+![스크린샷](/img/crowdin/screenshot-5.webp)
 
-![스크린샷](/img/crowdin/screenshot-3.png)
+![스크린샷](/img/crowdin/screenshot-3.webp)
 
 ### 액세스 키
 
 단축키에 사용해야 하는 모든 문자 앞에 `&`를 사용합니다. 원본과 동일할 수 있지만 그럴 필요는 없습니다.
 
-![스크린샷](/img/crowdin/screenshot-4.png)
+![스크린샷](/img/crowdin/screenshot-4.webp)
 
 ### 사용자 지정 컨테이너
 

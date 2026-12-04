@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # Browser-extensie QOwnNotes Web Companion
@@ -24,7 +24,7 @@ Maakt het mogelijk om vanaf een browserpagina te knippen en browserbladwijzers t
 
 ## Webclipper
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Klik met de rechtermuisknop op een webpagina of geselecteerde tekst om de **webclipper** -functionaliteit te gebruiken. Daar kun je ook een nieuwe notitie maken met een **screenshot** van de huidige webpagina.
 
@@ -41,7 +41,7 @@ De webclipper is ook scriptbaar! Bekijk de [websocketRawDataHook](../scripting/h
 
 ## Bladwijzers
 
-![bookmarks](/img/bookmarks.png)
+![bookmarks](/img/bookmarks.webp)
 
 Als u volledige controle wilt over uw browserbladwijzers en **ze wilt gebruiken in verschillende browsers en besturingssystemen**, dan is de QOwnNotes-browserextensie iets voor u.
 

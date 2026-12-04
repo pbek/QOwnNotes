@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # افزونه مرورگر همراه وب QOwnNotes
@@ -24,7 +24,7 @@ image: /img/bookmarks.png
 
 ## وب کلیپر
 
-![وب کلیپر](/img/web-clipper.png)
+![وب کلیپر](/img/web-clipper.webp)
 
 به منظور استفاده کارآمد از **وب کلیپر** بر روی یک صفحه وب یا متن منتخب کلیک راست کنید.  علاوه بر این، می توانید یک یادداشت جدید را با **نماگرفتی** از صفحه وب کنونی ایجاد نمایید.
 
@@ -42,7 +42,7 @@ If you are using Firefox, you also need to make sure that you have turned on the
 
 ## نشانک ها
 
-![نشانک ها](/img/bookmarks.png)
+![نشانک ها](/img/bookmarks.webp)
 
 در صورت تمایل به کنترل کامل نشانک های مرورگر خود و **استفاده از آنها در مرورگرها و سیستم عامل های مختلف** می‌توانید از افزونه مرورگر QOwnNotes بهره گیرید.
 

@@ -1,6 +1,6 @@
 ---
 title: Portable mode
-image: /img/blog/Portable-mode_reference.png
+image: /img/blog/Portable-mode_reference.webp
 date: 2016-09-18T10:22:41+00:00
 order: 20160918102241
 ---
@@ -23,4 +23,4 @@ On **Windows** there is a **_QOwnNotesPortable.bat_** in your release path to st
 
 Note: QOwnNotesPortable.exe was dropped because of anti virus false positives.
 
-![Portable mode for USB sticks](/img/blog/Portable-mode_reference.png "Portable mode for USB sticks") **Portable mode** for USB sticks
+![Portable mode for USB sticks](/img/blog/Portable-mode_reference.webp "Portable mode for USB sticks") **Portable mode** for USB sticks

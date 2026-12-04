@@ -2,11 +2,11 @@
 
 Puoi usare il [Gestore dei frammenti di comandi QOwnNotes](https://github.com/qownnotes/qc) per **eseguire frammenti di comandi memorizzati nelle note** in QOwnNotes tramite la linea di comando.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 Puoi usare **note con etichette speciali** per memorizzare **frammenti di comandi** che puoi **eseguire dal gestore dei frammenti di comandi**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Installazione
 
@@ -37,7 +37,7 @@ Per impostazione predefinita viene utilizzato `fzf` per la ricerca, ma puoi util
 
 ## Preparazione
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

@@ -1,7 +1,7 @@
 ---
 title: Auto-format Markdown tables
 description: You can auto-format Markdown tables with the simple shortcut.
-image: /assets/qownnotes-media-UWorfK.png
+image: /img/blog/qownnotes-media-UWorfK.webp
 date: 2021-08-21
 order: 20210821000000
 ---
@@ -32,4 +32,4 @@ becomes...
 
 Right, center and left column alignments will automatically applied to the text.
 
-![Markdown tables](./media/qownnotes-media-UWorfK.png)
+![Markdown tables](/img/blog/qownnotes-media-UWorfK.webp)

@@ -1,6 +1,6 @@
 ---
 title: QOwnNotes now has scripting support
-image: /img/blog/QOwnNotes-scripting-with-QML-and-JavaScript_reference.png
+image: /img/blog/QOwnNotes-scripting-with-QML-and-JavaScript_reference.webp
 date: 2016-05-13T08:53:44+00:00
 order: 20160513085344
 ---
@@ -21,4 +21,4 @@ I prepared some **[examples and documentation](https://github.com/pbek/QOwnNotes
 
 If you need access to a certain functionality in QOwnNotes or have **questions or ideas** please open an issue on the [QOwnNotes issue page](https://github.com/pbek/QOwnNotes/issues).
 
-![Scripting support with QML and JavaScript](/img/blog/QOwnNotes-scripting-with-QML-and-JavaScript_reference.png "Scripting support with QML and JavaScript")
+![Scripting support with QML and JavaScript](/img/blog/QOwnNotes-scripting-with-QML-and-JavaScript_reference.webp "Scripting support with QML and JavaScript")

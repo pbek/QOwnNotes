@@ -10,7 +10,7 @@ Merci de ne pas essayer de modifier les fichiers de traductions dans `src/langua
 
 ## Rejoignez-nous sur Crowdin pour traduire QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** est une plate-forme de gestion de traductions populaire pour les applications mobiles, le Web, les logiciels de bureau et les ressources associées.
 
@@ -54,7 +54,7 @@ Il est nécessaire de vérifier et d'utiliser les mêmes traductions pour les te
 
 Si `trashed notes` est traduit par `notes supprimées` en français, il faudra toujours le traduire en utilisant cette expression. L'exception serait lorsque vous êtes grammaticalement obligé d'utiliser une alternative, mais restez simple.
 
-![copie d'écran](/img/crowdin/screenshot-7.png)
+![copie d'écran](/img/crowdin/screenshot-7.webp)
 
 Afin de trouver toutes les expressions identiques, recherchez dans Crowdin pour voir si toutes les occurrences d'un terme ont effectivement la même traduction. Si vous voulez proposer mieux, vous pouvez suggérer une meilleure traduction et voter pour la meilleure traduction / la traduction la plus correcte.
 
@@ -66,23 +66,23 @@ Traduisez toutes les occurrences de la manière la plus identique possible.
 
 Pour le pluriel, veuillez ajouter la traduction appropriée dans le bloc correspondant.
 
-![copie d'écran](/img/crowdin/screenshot-4.png)
+![copie d'écran](/img/crowdin/screenshot-4.webp)
 
 ### Variables
 
 Les variables `%1` doivent être écrites sans espace. Dans les langages s’écrivant de droite à gauche, il est possible d'insérer les variables depuis l’original ou de les écrire dans votre traduction.
 
-![copie d'écran](/img/crowdin/screenshot-1.png)
+![copie d'écran](/img/crowdin/screenshot-1.webp)
 
-![copie d'écran](/img/crowdin/screenshot-5.png)
+![copie d'écran](/img/crowdin/screenshot-5.webp)
 
-![copie d'écran](/img/crowdin/screenshot-3.png)
+![copie d'écran](/img/crowdin/screenshot-3.webp)
 
 ### Clés d'accès
 
 Utilisez `&` devant toute lettre qui devrait être utilisée dans un raccourci. Elle peut être identique à l'originale mais ce n'est pas une obligation.
 
-![copie d'écran](/img/crowdin/screenshot-4.png)
+![copie d'écran](/img/crowdin/screenshot-4.webp)
 
 ### Conteneurs personnalisés
 

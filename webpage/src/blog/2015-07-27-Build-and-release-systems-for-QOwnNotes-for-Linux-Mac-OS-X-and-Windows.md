@@ -1,6 +1,6 @@
 ---
 title: Build and release systems for QOwnNotes for Linux, macOS and Windows!
-image: /img/blog/QOwnNotes-Main-Screen-Linux_reference.png
+image: /img/blog/QOwnNotes-Main-Screen-Linux_reference.webp
 date: 2015-07-27T06:53:06+00:00
 order: 20150727065306
 ---
@@ -19,4 +19,4 @@ And **AppVeyor** is used for creating the builds for **Microsoft Windows**, visi
 
 You will find all the **new binaries** in the **[download area of the project page](http://www.qownnotes.org/#downloads)**.
 
-![Edit your notes with markdown highlighting, colored tags and subfolders](/img/blog/QOwnNotes-Main-Screen-Linux_reference.png "Edit your notes with markdown highlighting, colored tags and subfolders")
+![Edit your notes with markdown highlighting, colored tags and subfolders](/img/blog/QOwnNotes-Main-Screen-Linux_reference.webp "Edit your notes with markdown highlighting, colored tags and subfolders")

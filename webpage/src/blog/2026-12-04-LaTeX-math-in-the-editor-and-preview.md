@@ -1,7 +1,7 @@
 ---
 title: LaTeX math in the editor and preview
 description: QOwnNotes 26.12.2 renders LaTeX formulas offline in the note preview and highlights their syntax in the Markdown editor.
-image: /screenshots/screenshot-latex-math.png
+image: /screenshots/screenshot-latex-math.webp
 date: 2026-12-04
 order: 20261204000000
 ---
@@ -14,7 +14,7 @@ Starting with **QOwnNotes 26.12.2**, you can type LaTeX formulas directly into a
 Markdown note and see them typeset in the preview. Rendering happens offline by
 default, with no script or external LaTeX installation needed.
 
-![QOwnNotes showing highlighted LaTeX source in the editor on the left and typeset formulas in the preview on the right](/screenshots/screenshot-latex-math.png)
+![QOwnNotes showing highlighted LaTeX source in the editor on the left and typeset formulas in the preview on the right](/screenshots/screenshot-latex-math.webp)
 
 ## Try it in a note
 

@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## Dołącz do nas na platformie Crowdin, aby tłumaczyć QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** to popularna platforma do zarządzania procesem lokalizacji takich zasobów, jak aplikacje mobilne, zasoby sieci Web, oprogramowanie komputerowe i tym podobne.
 
@@ -54,7 +54,7 @@ Konieczne jest sprawdzenie i użycie tych samych tłumaczeń dla często używan
 
 Jeśli `trashed notes` to po niemiecku `gelöschte Dateien`, zawsze należy tak tłumaczyć to wyrażenie. Wyjątkiem są przypadki, kiedy gramatyka języka zmusza Cię do użycia alternatywnego terminu, ale i tu należy unikać zbyt skomplikowanych wyrażeń.
 
-![zrzut ekranu](/img/crowdin/screenshot-7.png)
+![zrzut ekranu](/img/crowdin/screenshot-7.webp)
 
 Aby znaleźć wszystkie identyczne wyrażenia, przeszukaj Crowdin, aby zobaczyć, czy wszystkie wystąpienia terminu rzeczywiście mają to samo tłumaczenie, jeśli wiesz lepiej, możesz zasugerować lepsze tłumaczenie i zagłosować w dół (lub w górę) na lepsze / poprawne tłumaczenie.
 
@@ -66,23 +66,23 @@ Zlokalizuj wszystkie wystąpienia identycznie tak, jak to tylko możliwe.
 
 W przypadku liczby mnogiej podaj odpowiednie tłumaczenie dla każdego bloku.
 
-![zrzut ekranu](/img/crowdin/screenshot-4.png)
+![zrzut ekranu](/img/crowdin/screenshot-4.webp)
 
 ### Zmienne
 
 Tagi `%1` należy zapisywać bez spacji. W przypadku języków RTL "pisanych od prawej do lewej strony" możesz wstawić tagi z tekstu źródłowego lub wpisać je w tłumaczenie.
 
-![zrzut ekranu](/img/crowdin/screenshot-1.png)
+![zrzut ekranu](/img/crowdin/screenshot-1.webp)
 
-![zrzut ekranu](/img/crowdin/screenshot-5.png)
+![zrzut ekranu](/img/crowdin/screenshot-5.webp)
 
-![zrzut ekranu](/img/crowdin/screenshot-3.png)
+![zrzut ekranu](/img/crowdin/screenshot-3.webp)
 
 ### Klawisze dostępu
 
 Użyj symbolu `&` przed literą, która ma być zastosowana w skrócie klawiaturowym. Może to być ta sama litera, co w oryginale, ale nie jest to konieczne.
 
-![zrzut ekranu](/img/crowdin/screenshot-4.png)
+![zrzut ekranu](/img/crowdin/screenshot-4.webp)
 
 ### Kontenery niestandardowe
 

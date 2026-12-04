@@ -1,7 +1,7 @@
 ---
 description: Tworzenie notatek z otwartym kodem źródłowym dla systemów Linux, macOS i Windows, które współpracują z Nextcloud Notes
 home: prawda
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Bezpłatna notatka z otwartym kodem tekstowym w postaci zwykłego tekstu z integracją Nextcloud / ownCloud
 actions:

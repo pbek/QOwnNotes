@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## Csatlakozzon hozzánk Crowdin webalkalmazáson a QOwnNotes fordításához
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 A **Crowdin** egy népszerű Lokalizációkezelési felületen a mobilalkalmazásokhoz, webes, asztali szoftverekhez és kapcsolódó eszközökhez.
 
@@ -54,7 +54,7 @@ A gyakran használt kulcsfogalmaknál ellenőrizni és ugyanazokat a fordításo
 
 Ha a `trashed notes` magyarul `törölt fájlok`, akkor mindig így fordítsa! Kivétel, ha nyelvtanilag kötelezvén használ egy alternatívát.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 In order to find all the identical expressions, search Crowdin to see if all the occurrences of a term indeed have the same translation. You may suggest a better translation and vote on the others.
 
@@ -66,23 +66,23 @@ A `jegyzet` szó mindig, feltétlenül csak egy azonos fordítást eredményezze
 
 Többes szám esetén adja hozzá a megfelelő fordítást a megfelelő blokkhoz.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Változók
 
 A `%1` változókat szóköz nélkül kell írni, az RTL nyelveken vagy beillesztheti a változókat az eredetiből, vagy beírhatja a fordításba.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Hozzáférési kulcsok
 
 Használja a `&` jelet minden olyan betű előtt, amelyet a parancsikonban kell használni. Ugyanaz lehet, mint az eredetiben, de nem kötelező.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Conteneurs personnalisés
 

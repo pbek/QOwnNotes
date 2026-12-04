@@ -1,7 +1,7 @@
 ---
 title: QOwnNotes Webpage Relaunch with VuePress 2, Vue.js 3, and Vuetify 3
 description: The QOwnNotes webpage has been completely modernized with VuePress 2, Vue.js 3, and Vuetify 3, bringing improved performance, better accessibility, and a more modern user experience.
-image: /assets/media-WHtPUF.png
+image: /img/blog/media-WHtPUF.webp
 date: 2025-12-30
 order: 20251230000000
 ---
@@ -15,7 +15,7 @@ now powered by the latest generation of web technologies: **VuePress 2**, **Vue.
 
 This relaunch is the result of the work done in [#3414](https://github.com/pbek/QOwnNotes/issues/3414).
 
-![media-WHtPUF](./media/media-WHtPUF.png)
+![media-WHtPUF](/img/blog/media-WHtPUF.webp)
 
 ## Why the Relaunch?
 

@@ -2,11 +2,11 @@
 
 Sie können den [QOwnNotes-Befehlszeilen-Snippet-Manager](https://github.com/qownnotes/qc) verwenden, um **Befehlsschnipsel, die in Notizen** in QOwnNotes gespeichert sind, über die Befehlszeile auszuführen.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 Sie können **Notizen mit einem speziellen Schlagwort** verwenden, um **Befehls-Snippets** zu speichern, die Sie **über den Befehlszeilen-Snippet-Manager ausführen ** können.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Installation
 
@@ -37,7 +37,7 @@ Standardmäßig wird `fzf` für die Suche verwendet, aber Sie können `peco` ver
 
 ## Setup
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

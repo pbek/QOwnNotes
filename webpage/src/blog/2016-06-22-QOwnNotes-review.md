@@ -1,6 +1,6 @@
 ---
 title: QOwnNotes review
-image: /img/blog/QOwnNotes-review_medium.png
+image: /img/blog/QOwnNotes-review_medium.webp
 date: 2016-06-22T12:35:45+00:00
 order: 20160622123545
 ---
@@ -13,7 +13,7 @@ I want to share a very comprehensive review of QOwnNotes by [geckolinux](https:/
 
 ## Review of QOwnNotes
 
-![QOwnNotes review](/img/blog/QOwnNotes-review_medium.png "QOwnNotes review")
+![QOwnNotes review](/img/blog/QOwnNotes-review_medium.webp "QOwnNotes review")
 
 Hi, I just wanted to leave some general feedback on QOwnNotes and why I think it's one of the best in its class:
 

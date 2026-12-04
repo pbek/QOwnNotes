@@ -1,7 +1,7 @@
 ---
 title: Polish website translation
 description: QOwnNotes webpage in Polish
-image: /img/blog/webpage-persian.png
+image: /img/blog/webpage-persian.webp
 date: 2022-10-15
 order: 20221015000000
 ---
@@ -16,4 +16,4 @@ The Polish translation was integrated into the webpage! A big thank you to all t
 
 If you want to help with the translation please visit the [Translation documentation](../contributing/translation.md).
 
-![Translated webpage](/img/blog/webpage-persian.png)
+![Translated webpage](/img/blog/webpage-persian.webp)

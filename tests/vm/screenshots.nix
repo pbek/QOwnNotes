@@ -84,6 +84,7 @@ in
         pkgs.python3
         pkgs.kdotool
         pkgs.kdePackages.spectacle
+        pkgs.libwebp
       ];
       sessionVariables = {
         # No host GPU passthrough or accelerated display server is needed.
@@ -155,14 +156,26 @@ in
     machine.succeed("test -s /home/alice/screenshots/overview-coverage.json")
     machine.copy_from_machine("/home/alice/screenshots")
     output = Path(driver.out_dir) / "screenshots"
-    images = list(output.glob("*.png"))
+    images = list(output.glob("*.webp"))
     coverage = json.loads((output / "overview-coverage.json").read_text())
     expected = {name for name, status in coverage.items() if status == "automated"}
     assert {image.name for image in images} == expected, "Overview images do not match coverage"
+    assert not list(output.glob("*.png")), "Unexpected PNG overview images"
+    for image in images:
+        data = image.read_bytes()
+        assert data[:4] == b"RIFF" and data[8:16] == b"WEBPVP8L", f"Not lossless WebP: {image}"
+        assert data[20] == 0x2f, f"Invalid lossless WebP header: {image}"
+        # VP8L stores width and height minus one in consecutive 14-bit fields.
+        dimensions = int.from_bytes(data[21:25], "little")
+        width, height = (dimensions & 0x3fff) + 1, ((dimensions >> 14) & 0x3fff) + 1
+        assert width >= 320 and height >= 240, f"Unexpectedly small screenshot: {image}"
     previews = list((output / "layout-previews").glob("*.png"))
     assert {image.stem for image in previews} == {"minimal", "full", "preview-only", "full-vertical", "1col"}
     for image in previews:
         data = image.read_bytes()
+        assert data.startswith(b"\x89PNG\r\n\x1a\n"), image
+        width, height = struct.unpack(">II", data[16:24])
+        assert width >= 320 and height >= 240, f"Unexpectedly small layout preview: {image}"
         assert data[24:26] == b"\x08\x06", f"Layout preview must retain RGBA: {image}"
         offset = 8
         compressed = bytearray()
@@ -173,12 +186,6 @@ in
             offset += length + 12
         # At the first pixel all PNG filter predictors are zero, so alpha is byte four.
         assert zlib.decompress(compressed)[4] == 0, f"Opaque layout preview margin: {image}"
-    images += previews
-    for image in images:
-        data = image.read_bytes()
-        assert data.startswith(b"\x89PNG\r\n\x1a\n"), image
-        width, height = struct.unpack(">II", data[16:24])
-        assert width >= 320 and height >= 240, f"Unexpectedly small screenshot: {image}"
     (output / "vm-info.json").write_text(json.dumps({
         "desktop": "Plasma 6 Wayland", "theme": "Breeze Light", "font": "Noto Sans 10",
         "screen": "1920x1200", "scale": 1, "capture_run": capture_run,

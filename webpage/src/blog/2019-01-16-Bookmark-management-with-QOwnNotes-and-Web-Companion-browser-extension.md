@@ -1,6 +1,6 @@
 ---
 title: Bookmark management with QOwnNotes and Web Companion browser extension
-image: /img/blog/qownnotes-web-companion-bookmarks_reference.png
+image: /img/blog/qownnotes-web-companion-bookmarks_reference.webp
 date: 2019-01-16T18:26:45+00:00
 order: 20190116182645
 ---
@@ -15,4 +15,4 @@ Don't forget to update your installation of QOwnNotes as well!
 
 For more information about the **syntax** of the **bookmark links** and everything else please visit the **[QOwnNotes Web Companion browser extension](https://www.qownnotes.org/Knowledge-base/QOwnNotes-Web-Companion-browser-extension)** knowledge page entry.
 
-![qownnotes-web-companion-bookmarks](/img/blog/qownnotes-web-companion-bookmarks_reference.png "qownnotes-web-companion-bookmarks")
+![qownnotes-web-companion-bookmarks](/img/blog/qownnotes-web-companion-bookmarks_reference.webp "qownnotes-web-companion-bookmarks")

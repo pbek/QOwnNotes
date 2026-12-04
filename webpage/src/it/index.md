@@ -1,7 +1,7 @@
 ---
 description: Applicativo per salvare note in formato markdown per Linux, MacOS e Windows che lavora in sintonia con le note di Nexcloud
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Applicativo per salvare note in formato markdown gratuito e open source che si integra con Nextcloud / ownCloud
 actions:

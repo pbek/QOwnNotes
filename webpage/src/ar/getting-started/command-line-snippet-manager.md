@@ -2,11 +2,11 @@
 
 يمكنك استخدام [مدير قصاصات سطر أوامر QOwnNotes](https://github.com/qownnotes/qc) من أجل **تنفيذ قصاصات الأوامر المخزنة في الملاحظات** في QOwnNotes من سطر الأوامر.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 يمكنك استخدام **ملاحظات بوسم خاص** لتخزين **قصاصات الأوامر**، والتي يمكنك **تنفيذها من مدير قصاصات سطر الأوامر**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## التثبيت
 
@@ -37,7 +37,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ## التثبيت
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

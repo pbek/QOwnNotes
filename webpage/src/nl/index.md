@@ -1,7 +1,7 @@
 ---
 description: Open source markdown-notities voor Linux, macOS en Windows, die samenwerkt met Nextcloud Notes
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Gratis markdown-notities maken voor open source-tekstbestanden met Nextcloud / ownCloud-integratie
 actions:

@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # Estensione del browser QOwnNotes Web Companion
@@ -24,7 +24,7 @@ Consente di ritagliare da una pagina del browser e gestire i segnalibri del brow
 
 ## Strumento di ritaglio web
 
-![strumento di ritaglio web](/img/web-clipper.png)
+![strumento di ritaglio web](/img/web-clipper.webp)
 
 Fai clic con il pulsante destro del mouse su una pagina web o sul testo selezionato per usare la funzionalità **web-clipper**. Lì puoi anche creare una nuova nota con uno **screenshot** della pagina web corrente.
 
@@ -42,7 +42,7 @@ Il web clipper è anche scriptabile! Dai un'occhiata a [websocketRawDataHook](..
 
 ## Segnalibri
 
-![segnalibri](/img/bookmarks.png)
+![segnalibri](/img/bookmarks.webp)
 
 Se vuoi il pieno controllo dei tuoi segnalibri del browser e **usarli tra diversi browser e sistemi operativi**, allora l'estensione del browser di QOwnNotes fa per te.
 

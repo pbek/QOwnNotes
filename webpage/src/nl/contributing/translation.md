@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## Ga met ons mee op Crowdin om QOwnNotes te vertalen
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** is een populair lokalisatiebeheerplatform voor mobiele apps, internet, desktopsoftware en aanverwante middelen.
 
@@ -54,7 +54,7 @@ Het is noodzakelijk om dezelfde vertalingen te controleren en te gebruiken voor 
 
 Als `weggegooide notities` ` verwijderde bestanden` in het Nederlands is vertaald, zou je het altijd identiek vertalen. Uitzondering zou zijn wanneer u grammaticaal een alternatief moet gebruiken, maar het simpel houdt.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 Om alle identieke uitdrukkingen te vinden, zoekt u in Crowdin of alle exemplaren van een term inderdaad dezelfde vertaling hebben. U kunt een betere vertaling voorstellen en op de andere stemmen.
 
@@ -66,23 +66,23 @@ Lokaliseer alle voorvallen zo identiek mogelijk.
 
 Voeg voor meervoud de juiste vertaling toe, elk in het overeenkomstige blok.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Variabelen
 
 De variabelen `%1` moeten zonder spatie worden geschreven, in RTL-talen kunt u de variabelen uit het origineel invoegen of ze in uw vertaling schrijven.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Toegangssleutels
 
 Gebruik `&` voor elke letter die in een snelkoppeling moet worden gebruikt, kan hetzelfde zijn als in het origineel, maar hoeft niet.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Aangepaste containers
 

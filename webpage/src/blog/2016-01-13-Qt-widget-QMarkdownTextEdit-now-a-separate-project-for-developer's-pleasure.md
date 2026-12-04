@@ -1,6 +1,6 @@
 ---
 title: Qt widget QMarkdownTextEdit now a separate project for developer's pleasure
-image: /img/blog/QMarkdownTextEdit-screenshot_large.png
+image: /img/blog/QMarkdownTextEdit-screenshot_large.webp
 date: 2016-01-13T16:53:12+00:00
 order: 20160113165312
 ---
@@ -13,7 +13,7 @@ For the pleasure of you developers I extracted the markdown widget functionality
 
 It's name is **QMarkdownTextEdit** and you'll find it on **[QMarkdownTextEdit on GitHub](https://github.com/pbek/qmarkdowntextedit/)**.
 
-![QMarkdownTextEdit screenshot](/img/blog/QMarkdownTextEdit-screenshot_large.png "QMarkdownTextEdit screenshot")
+![QMarkdownTextEdit screenshot](/img/blog/QMarkdownTextEdit-screenshot_large.webp "QMarkdownTextEdit screenshot")
 
 ## Current features
 

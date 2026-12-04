@@ -7,10 +7,11 @@ and window decorations:
 just screenshots
 ```
 
-Requires Python 3, Spectacle, kdotool, and a running Plasma 6 session. Build the
-application first with `just nix-build`; the command refuses to capture a binary
-whose version differs from `src/version.h` (override with `--any-version`). No virtual desktop or artificial theme
-is used. Keep the desktop unlocked and avoid typing or switching focus during capture.
+Requires Python 3, Spectacle, kdotool, `cwebp` (from libwebp), and a running
+Plasma 6 session. Build the application first with `just nix-build`; the command
+refuses to capture a binary whose version differs from `src/version.h` (override
+with `--any-version`). No virtual desktop or artificial theme is used. Keep the
+desktop unlocked and avoid typing or switching focus during capture.
 The demo windows briefly take focus; the previously active window is restored
 afterwards.
 
@@ -20,10 +21,11 @@ the missing display variables such as `KDE_SESSION_VERSION` and `WAYLAND_DISPLAY
 from the systemd user session that Plasma exports them to. Variables you have
 already set are not changed.
 
-Images are saved under `build-screenshots/<timestamp>/`, with window decorations
-and shadows but without the mouse pointer. Existing images are not overwritten.
+Screenshots are saved as lossless WebP under `build-screenshots/<timestamp>/`,
+with window decorations and transparent shadows but without the mouse pointer.
+Existing images are not overwritten.
 The requested window size is in logical desktop pixels; Plasma can constrain it
-to the available screen area, and display scaling affects PNG dimensions.
+to the available screen area, and display scaling affects image dimensions.
 
 ```bash
 just screenshots --presets minimal --width 1440 --height 960
@@ -74,36 +76,38 @@ using website filenames in a new output directory. Capture and publishing do
 not change the carousel component.
 The overview capture also writes all five built-in layout previews into
 `layout-previews/`, using the actual presets rather than the carousel's adjusted
-panel sizes. Use `just screenshots --layout-previews` to capture only these images.
+panel sizes. These app resources remain PNG for compatibility with Qt builds
+without the WebP image plugin. Use `just screenshots --layout-previews` to capture
+only these images; this mode does not require `cwebp`.
 
-| Scene                                        | Preset                | Website filename                          |
-| -------------------------------------------- | --------------------- | ----------------------------------------- |
-| Colored tags, subfolders, editor and preview | `subfolders`          | `screenshot.png`                          |
-| Minimal layout                               | `minimal`             | `screenshot-minimal.png`                  |
-| Preview above the editor, colored tags       | `full-vertical`       | `screenshot-vertical.png`                 |
-| Linked notes and relations graph             | `note-relations`      | `screenshot-note-relations.png`           |
-| Long note and document overview minimap      | `document-overview`   | `screenshot-document-overview.png`        |
-| Incoming links in the Backlinks tab          | `backlinks`           | `screenshot-backlinks.png`                |
-| Narrow one-column layout                     | `1col`                | `screenshot-1col.png`                     |
-| Dark mode, colored tags and subfolders       | `darkmode`            | `screenshot-darkmode.png`                 |
-| Distraction-free editing                     | `distraction-free`    | `screenshot-distraction-free-mode.png`    |
-| Current desktop icon theme                   | `full`                | `screenshot-freedesktop-theme.png`        |
-| Second workspace, selected in the toolbar    | `other-workspace`     | `screenshot-other-workspace.png`          |
-| Script settings of a demo script             | `scripting`           | `screenshot-qml.png`                      |
-| Russian user interface, notes and tags       | `russian`             | `screenshot-russian.png`                  |
-| Search across all notes                      | `search-all-notes`    | `screenshot-search-in-all-notes.png`      |
-| Search in the current note                   | `search-current-note` | `screenshot-search-in-current-note.png`   |
-| Several note folders in the settings         | `note-folders`        | `screenshot-settings-note-folders.png`    |
-| Diff dialog after an external note change    | `diff`                | `screenshot-diff.png`                     |
-| Temporary portable installation              | `portable`            | `screenshot-portable-mode.png`            |
-| Encrypted note, locked                       | `encrypted`           | `screenshot-encrypted-note.png`           |
-| Editing an encrypted note                    | `encrypted-unlocked`  | `screenshot-encrypted-note-decrypted.png` |
-| PDF export preview                           | `export-print`        | `screenshot-export-print.png`             |
-| CalDAV tasks                                 | `todo`                | `screenshot-todo.png`                     |
-| Nextcloud trash                              | `trash`               | `screenshot-trash.png`                    |
-| Nextcloud note versions                      | `versioning`          | `screenshot-versioning.png`               |
-| Nextcloud Deck cards with tags and Markdown  | `nextcloud-deck`      | `screenshot-nextcloud-deck.png`           |
-| LaTeX highlighting and offline math preview  | `latex-math`          | `screenshot-latex-math.png`               |
+| Scene                                        | Preset                | Website filename                           |
+| -------------------------------------------- | --------------------- | ------------------------------------------ |
+| Colored tags, subfolders, editor and preview | `subfolders`          | `screenshot.webp`                          |
+| Minimal layout                               | `minimal`             | `screenshot-minimal.webp`                  |
+| Preview above the editor, colored tags       | `full-vertical`       | `screenshot-vertical.webp`                 |
+| Linked notes and relations graph             | `note-relations`      | `screenshot-note-relations.webp`           |
+| Long note and document overview minimap      | `document-overview`   | `screenshot-document-overview.webp`        |
+| Incoming links in the Backlinks tab          | `backlinks`           | `screenshot-backlinks.webp`                |
+| Narrow one-column layout                     | `1col`                | `screenshot-1col.webp`                     |
+| Dark mode, colored tags and subfolders       | `darkmode`            | `screenshot-darkmode.webp`                 |
+| Distraction-free editing                     | `distraction-free`    | `screenshot-distraction-free-mode.webp`    |
+| Current desktop icon theme                   | `full`                | `screenshot-freedesktop-theme.webp`        |
+| Second workspace, selected in the toolbar    | `other-workspace`     | `screenshot-other-workspace.webp`          |
+| Script settings of a demo script             | `scripting`           | `screenshot-qml.webp`                      |
+| Russian user interface, notes and tags       | `russian`             | `screenshot-russian.webp`                  |
+| Search across all notes                      | `search-all-notes`    | `screenshot-search-in-all-notes.webp`      |
+| Search in the current note                   | `search-current-note` | `screenshot-search-in-current-note.webp`   |
+| Several note folders in the settings         | `note-folders`        | `screenshot-settings-note-folders.webp`    |
+| Diff dialog after an external note change    | `diff`                | `screenshot-diff.webp`                     |
+| Temporary portable installation              | `portable`            | `screenshot-portable-mode.webp`            |
+| Encrypted note, locked                       | `encrypted`           | `screenshot-encrypted-note.webp`           |
+| Editing an encrypted note                    | `encrypted-unlocked`  | `screenshot-encrypted-note-decrypted.webp` |
+| PDF export preview                           | `export-print`        | `screenshot-export-print.webp`             |
+| CalDAV tasks                                 | `todo`                | `screenshot-todo.webp`                     |
+| Nextcloud trash                              | `trash`               | `screenshot-trash.webp`                    |
+| Nextcloud note versions                      | `versioning`          | `screenshot-versioning.webp`               |
+| Nextcloud Deck cards with tags and Markdown  | `nextcloud-deck`      | `screenshot-nextcloud-deck.webp`           |
+| LaTeX highlighting and offline math preview  | `latex-math`          | `screenshot-latex-math.webp`               |
 
 How the newer scenes are set up, all inside the temporary profile:
 
@@ -153,8 +157,9 @@ whether it is automated.
 Publishing copies only the known overview filenames from the table above into
 both `webpage/src/.vuepress/public/screenshots/` (website carousel) and
 `screenshots/` (README and AppStream metadata), which are kept identical. All
-images are checked to be PNG files before anything is replaced, and unchanged
-images are skipped. Review the result with `git diff --stat` and commit it.
+images are checked for the expected format (WebP for screenshots, PNG for
+built-in layout previews) before anything is replaced, and unchanged images are
+skipped. Review the result with `git diff --stat` and commit it.
 Known images in `layout-previews/` are also copied into `src/images/layouts/`, for
 the welcome screen and layout preset dialog. PNG alpha is preserved byte-for-byte;
 no background color is added. To publish a previews-only capture, pass its directory
@@ -212,7 +217,7 @@ just screenshots-vm
 This boots a disposable QEMU VM with Plasma 6 Wayland, stock Breeze Light,
 Noto Sans 10 pt, a 1920×1200 virtual screen at 1× scaling, and the application's
 KDE build from the same pinned nixpkgs. It runs the existing overview capture
-script inside the guest, then copies all carousel PNGs, the five PNGs in
+script inside the guest, then copies all carousel WebPs, the five PNGs in
 `layout-previews/`, and `overview-coverage.json`
 into a new `build-screenshots/<timestamp>-vm/` directory. `vm-info.json` records
 the guest configuration. Review the images and publish with the usual recipe:

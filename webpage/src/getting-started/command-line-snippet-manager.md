@@ -3,12 +3,12 @@
 You can use the [QOwnNotes Command-line Snippet Manager](https://github.com/qownnotes/qc)
 to **execute command snippets stored in notes** in QOwnNotes from the command line.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 You can use **notes with a special tag** to store **command snippets**, which you can
 **execute from the command-line snippet manager**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Installation
 
@@ -44,7 +44,7 @@ with `qc configure`.
 
 ## Setup
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2)
 in the _Browser extension / command snippets_ (1) settings in QOwnNotes.

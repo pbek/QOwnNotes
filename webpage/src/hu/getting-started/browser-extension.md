@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # QOwnNotes Web Companion böngészőbővítmény
@@ -24,7 +24,7 @@ Lehetővé teszi a böngészőoldalak kivágását és a böngésző könyvjelz�
 
 ## Web clipper
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Kattintson a jobb gombbal egy weboldalra vagy a kiválasztott szövegre a ** web-clipper** funkció használatához. Itt új jegyzetet is létrehozhat az aktuális weboldal **képernyőkép** jével.
 
@@ -42,7 +42,7 @@ A webleíró is szkriptelhető! Vessen egy pillantást a [websocketRawDataHook](
 
 ## Könyvjelzők
 
-![bookmarks](/img/bookmarks.png)
+![bookmarks](/img/bookmarks.webp)
 
 Ha teljes irányítást szeretne a böngésző könyvjelzői felett, és **különböző böngészőkben és operációs rendszerekben használni szeretné őket**, akkor a QOwnNotes böngészőbővítmény az Ön számára készült.
 

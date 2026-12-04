@@ -48,32 +48,32 @@ SCENARIOS = {
 }
 # Website filenames are explicit so captures can be reviewed before publishing.
 OVERVIEW = {
-    "subfolders": "screenshot.png",
-    "minimal": "screenshot-minimal.png",
-    "full-vertical": "screenshot-vertical.png",
-    "note-relations": "screenshot-note-relations.png",
-    "document-overview": "screenshot-document-overview.png",
-    "backlinks": "screenshot-backlinks.png",
-    "1col": "screenshot-1col.png",
-    "darkmode": "screenshot-darkmode.png",
-    "distraction-free": "screenshot-distraction-free-mode.png",
-    "full": "screenshot-freedesktop-theme.png",
-    "other-workspace": "screenshot-other-workspace.png",
-    "scripting": "screenshot-qml.png",
-    "russian": "screenshot-russian.png",
-    "search-all-notes": "screenshot-search-in-all-notes.png",
-    "search-current-note": "screenshot-search-in-current-note.png",
-    "note-folders": "screenshot-settings-note-folders.png",
-    "diff": "screenshot-diff.png",
-    "portable": "screenshot-portable-mode.png",
-    "encrypted": "screenshot-encrypted-note.png",
-    "encrypted-unlocked": "screenshot-encrypted-note-decrypted.png",
-    "export-print": "screenshot-export-print.png",
-    "todo": "screenshot-todo.png",
-    "trash": "screenshot-trash.png",
-    "versioning": "screenshot-versioning.png",
-    "nextcloud-deck": "screenshot-nextcloud-deck.png",
-    "latex-math": "screenshot-latex-math.png",
+    "subfolders": "screenshot.webp",
+    "minimal": "screenshot-minimal.webp",
+    "full-vertical": "screenshot-vertical.webp",
+    "note-relations": "screenshot-note-relations.webp",
+    "document-overview": "screenshot-document-overview.webp",
+    "backlinks": "screenshot-backlinks.webp",
+    "1col": "screenshot-1col.webp",
+    "darkmode": "screenshot-darkmode.webp",
+    "distraction-free": "screenshot-distraction-free-mode.webp",
+    "full": "screenshot-freedesktop-theme.webp",
+    "other-workspace": "screenshot-other-workspace.webp",
+    "scripting": "screenshot-qml.webp",
+    "russian": "screenshot-russian.webp",
+    "search-all-notes": "screenshot-search-in-all-notes.webp",
+    "search-current-note": "screenshot-search-in-current-note.webp",
+    "note-folders": "screenshot-settings-note-folders.webp",
+    "diff": "screenshot-diff.webp",
+    "portable": "screenshot-portable-mode.webp",
+    "encrypted": "screenshot-encrypted-note.webp",
+    "encrypted-unlocked": "screenshot-encrypted-note-decrypted.webp",
+    "export-print": "screenshot-export-print.webp",
+    "todo": "screenshot-todo.webp",
+    "trash": "screenshot-trash.webp",
+    "versioning": "screenshot-versioning.webp",
+    "nextcloud-deck": "screenshot-nextcloud-deck.webp",
+    "latex-math": "screenshot-latex-math.webp",
 }
 STARTUP_ACTIONS = {
     "distraction-free": "actionToggle_distraction_free_mode",
@@ -171,7 +171,7 @@ WINDOW_WIDTHS = {"1col": 640}
 
 def overview_coverage():
     carousel = ROOT / "webpage/src/.vuepress/components/ScreenshotCarousel.vue"
-    filenames = re.findall(r'src="/screenshots/([^"/]+\.png)"', carousel.read_text())
+    filenames = re.findall(r'src="/screenshots/([^"/]+)"', carousel.read_text())
     return {filename: ("automated" if filename in OVERVIEW.values() else
                        "needs dedicated fixture") for filename in filenames}
 
@@ -181,6 +181,12 @@ def latest_overview_capture(base=ROOT / "build-screenshots"):
     if not captures:
         raise RuntimeError("No overview capture found; run `just screenshots --overview` first.")
     return captures[-1]
+
+
+def is_webp(image):
+    with image.open("rb") as file:
+        header = file.read(12)
+    return header[:4] == b"RIFF" and header[8:12] == b"WEBP"
 
 
 def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / "src/images/layouts"):
@@ -193,7 +199,10 @@ def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / 
     if not images and not previews:
         raise RuntimeError(f"No overview images or layout previews found in {source}.")
     # Validate everything first so a bad file never leaves a partial update behind.
-    for image in images + previews:
+    for image in images:
+        if not is_webp(image):
+            raise RuntimeError(f"Not a WebP image: {image}")
+    for image in previews:
         with image.open("rb") as file:
             if file.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
                 raise RuntimeError(f"Not a PNG image: {image}")
@@ -893,6 +902,16 @@ def activate(window):
     raise RuntimeError("Could not activate the demo window; capture cancelled.")
 
 
+def save_capture(image, output):
+    if output.suffix == ".webp":
+        # Encode in the temporary profile first so failures leave no review image behind.
+        encoded = image.with_suffix(".webp")
+        subprocess.run(["cwebp", "-quiet", "-lossless", "-exact", str(image), "-o", str(encoded)],
+                       check=True, timeout=45)
+        image = encoded
+    shutil.copyfile(image, output)
+
+
 def capture(args, preset, output, base, cloud_url=None):
     env, session = prepare_profile(base, preset, cloud_url,
                                    layout_preview=getattr(args, "layout_previews", False))
@@ -977,7 +996,7 @@ def capture(args, preset, output, base, cloud_url=None):
                 raise RuntimeError("Focus changed during capture; image discarded for privacy.")
             if not image.is_file() or image.stat().st_size == 0:
                 raise RuntimeError("Spectacle did not create an image.")
-            shutil.copyfile(image, output)
+            save_capture(image, output)
             print(output)
         except Exception:
             log.flush()
@@ -1036,6 +1055,8 @@ def main():
     for command in ("kdotool", "spectacle"):
         if not shutil.which(command):
             parser.error(f"{command} is required; run this from your KDE Plasma desktop.")
+    if not args.layout_previews and not shutil.which("cwebp"):
+        parser.error("cwebp (from libwebp) is required to save WebP screenshots.")
     imported = import_desktop_session(os.environ, systemd_environment())
     if imported:
         print("Using the Plasma session environment: " + ", ".join(imported), flush=True)
@@ -1050,7 +1071,7 @@ def main():
                      f"{expected}; rebuild with `just nix-build` or pass --any-version.")
     args.output = args.output.absolute()
     targets = [args.output / (LAYOUT_PREVIEWS[preset] if args.layout_previews else OVERVIEW[preset] if args.overview else
-                             f"qownnotes-{preset}.png") for preset in args.presets]
+                             f"qownnotes-{preset}.webp") for preset in args.presets]
     if any(path.exists() for path in targets):
         parser.error("Output images already exist; choose a new --output directory.")
     args.output.mkdir(parents=True, exist_ok=True)

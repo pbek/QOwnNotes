@@ -1,6 +1,6 @@
 ---
 title: Links to other notes or files are now possible in QOwnNotes
-image: /img/blog/QOwnNotes-Main-Screen-Linux_reference.png
+image: /img/blog/QOwnNotes-Main-Screen-Linux_reference.webp
 date: 2015-03-23T17:52:16+00:00
 order: 20150323175216
 ---
@@ -19,4 +19,4 @@ Examples:
 
 You will find the **new binaries** in the **[download area of the project page](http://www.bekerle.com/QOwnNotes#downloads)**.
 
-![Edit your notes with markdown highlighting, colored tags and subfolders](/img/blog/QOwnNotes-Main-Screen-Linux_reference.png "Edit your notes with markdown highlighting, colored tags and subfolders")
+![Edit your notes with markdown highlighting, colored tags and subfolders](/img/blog/QOwnNotes-Main-Screen-Linux_reference.webp "Edit your notes with markdown highlighting, colored tags and subfolders")

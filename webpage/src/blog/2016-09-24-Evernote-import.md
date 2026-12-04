@@ -1,6 +1,6 @@
 ---
 title: Evernote import
-image: /img/blog/Evernote-screenshot_reference.png
+image: /img/blog/Evernote-screenshot_reference.webp
 date: 2016-09-24T15:36:43+00:00
 order: 20160924153643
 ---
@@ -18,4 +18,4 @@ Formattings like bold and italic will be converted to markdown, as are headlines
 
 You can **download QOwnNotes** on the **[installation page](https://www.qownnotes.org/installation)**.
 
-![Evernote screenshot](/img/blog/Evernote-screenshot_reference.png "Evernote screenshot")
+![Evernote screenshot](/img/blog/Evernote-screenshot_reference.webp "Evernote screenshot")

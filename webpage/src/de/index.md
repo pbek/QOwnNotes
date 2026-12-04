@@ -1,7 +1,7 @@
 ---
 description: Open Source Markdown-Notiz-App für Linux, macOS und Windows, die zusammen mit Nextcloud Notes funktioniert
 home: true
-heroImage: /screenshots/screenshot.png
+heroImage: /screenshots/screenshot.webp
 heroText: QOwnNotes
 tagline: Kostenlose Open-Source-Markdown-Notizen für Klartextdateien mit Nextcloud / ownCloud-Integration
 actions:

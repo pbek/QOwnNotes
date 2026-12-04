@@ -1,12 +1,12 @@
 ---
-image: /screenshots/screenshot-note-relations.png
+image: /screenshots/screenshot-note-relations.webp
 ---
 
 # Panneau des relations entre les notes
 
 Le panneau de relation entre les notes montre les **relations entre la note courante et les notes qui lui sont liées** sur plusieurs niveaux de profondeur.
 
-![note-relations](/screenshots/screenshot-note-relations.png)
+![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - Des relations entre notes peuvent être créées en **créant des liens vers d’autres notes**, par exemple avec la boîte de dialogue _Lier une note_
 - Pour lier une note, la syntaxe est par exemple `[Ma note](chemin/vers/Ma%20note.md)`

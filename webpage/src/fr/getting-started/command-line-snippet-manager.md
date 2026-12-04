@@ -2,11 +2,11 @@
 
 Vous pouvez utiliser le [Gestionnaire de snippets en ligne de commande de QOwnNotes](https://github.com/qownnotes/qc) pour **exécuter des snippets stockés dans des notes** se trouvant dans QownNotes depuis la ligne de commande.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 Vous pouvez utiliser des **notes avec un tag spécifique** pour y stocker **des snippets de commandes** que vous pouvez **exécuter depuis le Gestionnaire de snippets en ligne de commande**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Installation
 
@@ -37,7 +37,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ## Configuration
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Avant d'utiliser le gestionnaire de snippets de commandes, vous devez activer le _serveur de socket Web_ (2) dans la section _Extension de navigateur / Snippets de commandes_ (1) dans les préférences de QOwnNotes.
 

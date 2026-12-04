@@ -19,7 +19,7 @@ There are different ways to search for notes:
 - Search operators can be combined, for example `n:w:note` searches for the
   whole word `note` only in the note name or file name
 
-![Searching](/img/searching.png)
+![Searching](/img/searching.webp)
 
 ::: tip
 Searching starts after typing at least two characters.

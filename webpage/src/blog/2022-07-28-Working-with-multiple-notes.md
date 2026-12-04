@@ -1,7 +1,7 @@
 ---
 title: Working with multiple notes
 description: How I work with multiple notes in QOwnNotes
-image: /assets/qownnotes-media-XVFduq.png
+image: /img/blog/qownnotes-media-XVFduq.webp
 date: 2022-07-28
 order: 20220728000000
 ---
@@ -22,4 +22,4 @@ I **don't use different instances** of QOwnNotes.
 
 This is a follow-up to a [question on GitHub on my workflow with notes](https://github.com/pbek/QOwnNotes/issues/2565#issuecomment-1197881078).
 
-![searching](./media/qownnotes-media-XVFduq.png)
+![searching](/img/blog/qownnotes-media-XVFduq.webp)

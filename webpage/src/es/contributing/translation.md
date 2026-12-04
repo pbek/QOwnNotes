@@ -10,7 +10,7 @@ Por favor, no intente editar los archivos de traducción en `src/languages` dire
 
 ## Únase a nosotros en Crowdin para traducir QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** es una plataforma popular de gestión de localización para aplicaciones móviles, web, software de escritorio y recursos relacionados.
 
@@ -54,7 +54,7 @@ Es necesario comprobar y utilizar las mismas traducciones para los términos cla
 
 Si `trashed` es `notas en la papelera` en español, siempre lo traduciría utilizando esta expresión. La excepción sería cuando gramaticalmente esté obligado a usar una alternativa, pero manténgalo simple.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 Para encontrar todas las expresiones idénticas, busque en Crowdin para ver si todas las apariciones de un término tienen la misma traducción. Si sabe más que ellos, puede sugerir una mejor traducción y votar a favor (o en contra) de la mejor traducción o más correcta.
 
@@ -66,23 +66,23 @@ Traduzca todas las apariciones de la forma más idéntica posible.
 
 Para el plural, por favor agregue la traducción apropiada, cada una en el bloque correspondiente.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Variables
 
 Las variables `%1` deben escribirse sin espacios; en los idiomas de derecha a izquierda puede o bien insertar las variables como aparecen originalmente, o escribirlas en su traducción.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Claves de acceso
 
 Utilice `&` delante de cualquier letra que deba usarse en un atajo. Puede ser igual que en el original pero no es obligatorio.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Contenedores personalizados
 

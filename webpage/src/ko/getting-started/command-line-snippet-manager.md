@@ -2,11 +2,11 @@
 
 [QOwnNotes 명령줄 스니펫 관리자](https://github.com/qownnotes/qc)를 사용하여 명령줄에서 QOwnNotes의 **노트에 저장된 명령 코드 조각을 실행**합니다.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 **특수 태그가 있는 노트**를 사용하여 **명령줄 스니펫 관리자에서 실행**할 수 있는 **명령 스니펫**을 저장할 수 있습니다.
 
-![명령](/img/commands.png)
+![명령](/img/commands.webp)
 
 ## 설치
 
@@ -37,7 +37,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ## 설정
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 스니펫 관리자를 사용하기 전에 QOwnNotes의 _브라우저 확장 / 명령 스니펫 _ (1) 설정에서 _웹 소켓 서버_ (2)를 활성화해야 합니다.
 

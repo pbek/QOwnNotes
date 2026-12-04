@@ -1,6 +1,6 @@
 ---
 title: QOwnNotes got featured in Linux Voice 25
-image: /img/blog/screenshot-linuxvoice25_reference.png
+image: /img/blog/screenshot-linuxvoice25_reference.webp
 date: 2016-03-25T06:46:50+00:00
 order: 20160325064650
 ---
@@ -22,4 +22,4 @@ OwnNote uses HTML in the database.
 
 Please read [Does QOwnNotes support ownNote](https://www.qownnotes.org/Knowledge-base/Does-QOwnNotes-support-ownNote) for more information.
 
-![screenshot-linuxvoice25](/img/blog/screenshot-linuxvoice25_reference.png "screenshot-linuxvoice25")
+![screenshot-linuxvoice25](/img/blog/screenshot-linuxvoice25_reference.webp "screenshot-linuxvoice25")

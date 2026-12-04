@@ -1,6 +1,6 @@
 ---
 title: Four new languages added to the website
-image: /img/blog/webpage-persian.png
+image: /img/blog/webpage-persian.webp
 description: Four new translations were integrated into the webpage!
 date: 2021-01-28
 order: 20210128000000
@@ -19,4 +19,4 @@ Four new translations were integrated into the webpage! A big thank you to all t
 
 If you want to help with the translation please visit the [Translation documentation](../contributing/translation.md).
 
-![Persian webpage](/img/blog/webpage-persian.png)
+![Persian webpage](/img/blog/webpage-persian.webp)

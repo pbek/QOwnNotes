@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # Rozszerzenie przeglądarki QOwnNotes Web Companion
@@ -24,7 +24,7 @@ Umożliwia wycinanie ze strony przeglądarki i zarządzanie zakładkami przeglą
 
 ## Schowek sieciowy
 
-![schowek sieciowy](/img/web-clipper.png)
+![schowek sieciowy](/img/web-clipper.webp)
 
 Aby użyć funkcji **wycinania fragmentów stron (web-clipper)**, kliknij prawym przyciskiem myszy stronę sieci Web lub zaznaczony tekst. W tym miejscu możesz też utworzyć nową notatkę ze **zrzutem ekranu** bieżącej strony sieci Web.
 
@@ -42,7 +42,7 @@ Nożyczki sieciowe są również skryptowalne! Spójrz na [websocketRawDataHook]
 
 ## Zakładki
 
-![zakładki](/img/bookmarks.png)
+![zakładki](/img/bookmarks.webp)
 
 Jeśli chcesz mieć pełną kontrolę nad zakładkami przeglądarki i **używać ich w różnych przeglądarkach i systemach operacyjnych**, rozszerzenie przeglądarki QOwnNotes jest dla Ciebie.
 

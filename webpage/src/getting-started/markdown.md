@@ -177,7 +177,7 @@ are using links in lists.
 
 ## LaTeX math
 
-![Highlighted LaTeX formulas in the QOwnNotes editor beside their rendered preview](/screenshots/screenshot-latex-math.png)
+![Highlighted LaTeX formulas in the QOwnNotes editor beside their rendered preview](/screenshots/screenshot-latex-math.webp)
 
 LaTeX math renders in the note preview by default, without a script or an
 internet connection. Write `$E = mc^2$` for inline math. For display math, put

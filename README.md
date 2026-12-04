@@ -70,7 +70,7 @@ may also work well (syncing notes via WebDAV).
 
 ## Screenshot
 
-![Screenhot](screenshots/screenshot.png)
+![Screenshot](screenshots/screenshot.webp)
 
 You can visit the [QOwnNotes project page](https://www.qownnotes.org) for more **screenshots**.
 

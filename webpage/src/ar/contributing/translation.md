@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## انضم إلينا على Crowdin لترجمة QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** هي منصة شهيرة لإدارة التوطينات لتطبيقات المحمول والويب والحواسيب والمحتويات المرتبطة.
 
@@ -54,7 +54,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 إذا كانت `trashed notes` تُترجم إلى `الملاحظات المهملة` في العربية، فعليك دوما ترجمتها بهذا التعبير. إلا أن تُلزمك قواعد اللغة باستخدام بديل، لكن أبقِ الأمور بسيطة.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 للعثور على جميع التعبيرات المتطابقة، ابحث في Crowdin لترى إن كانت جميع تواجدات مصطلحٍ ما لها نفس الترجمة بالفعل. ويمكنك اقتراح ترجمة أفضل والتصويت على الترجمات الأخرى.
 
@@ -66,23 +66,23 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 برجاء إضافة الترجمات المناسبة لصيغ الجمع كلها في خاناتها المناظرة.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### المتغيرات
 
 المتغيرات مثل `%1` يجب أن تكتب بغير مسافة. وفي اللغات التي تُكتب من اليمين إلى اليسار، يمكنك نسخ المتغيرات من النص الأصلي أو كتابتها في ترجمتك.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### مفاتيح الوصول
 
 استخدم علامة `&` أمام أي حرف يجب أن يُستخدم كمفتاح اختصار. يمكن أن يكون كما في الأصل لكن لا يُشترط ذلك.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### الحاويات المخصصة
 

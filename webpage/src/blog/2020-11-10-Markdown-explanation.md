@@ -1,7 +1,7 @@
 ---
 title: Markdown explanation
 description: If you are having troubles understanding Markdown the new Markdown page can you help improve your Markdown syntax skills.
-image: /img/blog/markdown.png
+image: /img/blog/markdown.webp
 date: 2020-11-10
 order: 20201110000001
 ---

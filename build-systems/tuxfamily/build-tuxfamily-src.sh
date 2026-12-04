@@ -104,7 +104,7 @@ tuxFamilyReadme="tuxfamily-readme.md"
 
 # generate the readme for tuxfamily with a screenshot from GitHub
 {
-  cat README.md | sed 's/screenshots\/screenshot.png/https:\/\/raw.githubusercontent.com\/pbek\/QOwnNotes\/main\/screenshots\/screenshot.png/g'
+  cat README.md | sed 's/screenshots\/screenshot.webp/https:\/\/raw.githubusercontent.com\/pbek\/QOwnNotes\/main\/screenshots\/screenshot.webp/g'
   echo
   echo
   cat CHANGELOG.md

@@ -1,6 +1,6 @@
 ---
 title: QOwnNotes review in British magazine Linux Format
-image: /img/blog/Linuf-Format-magazine_reference.png
+image: /img/blog/Linuf-Format-magazine_reference.webp
 date: 2016-07-11T11:00:42+00:00
 order: 20160711110042
 ---
@@ -15,4 +15,4 @@ With friendly permission from Neil from _Linux Format_ you can **download** the 
 
 [LXF213.hot.pdf](/media/blog/LXF213.hot.pdf) 376.23 kB You can also buy the full issue: [Buy Linux Format issue 213](https://www.myfavouritemagazines.co.uk/computer/linux-format-magazine-back-issues/Linux-Format-August-2016-Issue-213/)
 
-![Linuf-Format-magazine](/img/blog/Linuf-Format-magazine_reference.png "Linuf-Format-magazine")
+![Linuf-Format-magazine](/img/blog/Linuf-Format-magazine_reference.webp "Linuf-Format-magazine")

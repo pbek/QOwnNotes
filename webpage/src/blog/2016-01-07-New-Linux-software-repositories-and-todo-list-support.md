@@ -1,6 +1,6 @@
 ---
 title: New Linux software repositories and todo list support
-image: /img/blog/QOwnNotes-Todo-List_medium.png
+image: /img/blog/QOwnNotes-Todo-List_medium.webp
 date: 2016-01-07T08:15:55+00:00
 order: 20160107081555
 ---
@@ -17,7 +17,7 @@ You will **not get any update notifications** if you are using the software repo
 
 Visit the new **[installation page](https://www.qownnotes.org/installation)** for instructions on how to use them. There you will also find installation instructions for the other supported operating systems, like **OS X** and **Windows** and instructions on how you can **build QOwnNotes yourself**.
 
-![Manage your ownCloud or Calendar Plus todo lists](/img/blog/QOwnNotes-Todo-List_medium.png "Manage your ownCloud or Calendar Plus todo lists")
+![Manage your ownCloud or Calendar Plus todo lists](/img/blog/QOwnNotes-Todo-List_medium.webp "Manage your ownCloud or Calendar Plus todo lists")
 
 Furthermore, QOwnNotes got support for **managing your ownCloud todo lists**!
 

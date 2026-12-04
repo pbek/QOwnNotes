@@ -2,11 +2,11 @@
 
 با استفاده از [مدیر تکه کد خط فرمان QOwnNotes](https://github.com/qownnotes/qc) می توانید **تکه کدهای دستوری ذخیره شده در یادداشت ها** را در QOwnNotes و از طریق خط فرمان اجرا کنید.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 با استفاده از **یادداشت های دارای برچسب خاص** می توانید **تکه کدهای دستوری** را ذخیره کرده و **از مدیر تکه کد خط فرمان اجرا کنید**.
 
-![دستورات](/img/commands.png)
+![دستورات](/img/commands.webp)
 
 ## نصب
 
@@ -37,7 +37,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ## تنظیمات
 
-![توکن-سرور-سوکت](/img/socket-server-token.png)
+![توکن-سرور-سوکت](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

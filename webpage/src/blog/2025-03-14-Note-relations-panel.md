@@ -1,7 +1,7 @@
 ---
 title: Note relations panel
 description: There is a new panel to show the relations between notes in a graph.
-image: /screenshots/screenshot-note-relations.png
+image: /screenshots/screenshot-note-relations.webp
 date: 2025-03-14
 order: 20250314000000
 ---
@@ -12,7 +12,7 @@ order: 20250314000000
 
 The note relations panel shows the **relations between the current note and linked notes** several levels deep.
 
-![note-relations](/screenshots/screenshot-note-relations.png)
+![note-relations](/screenshots/screenshot-note-relations.webp)
 
 Relations between notes can be created by **linking to another note**, for example with the _Note link_ dialog.
 

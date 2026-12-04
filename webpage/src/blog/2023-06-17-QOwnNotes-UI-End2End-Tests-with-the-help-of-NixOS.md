@@ -1,7 +1,7 @@
 ---
 title: QOwnNotes UI End2End Tests with the help of NixOS
 description: There are now basic End2End tests for QOwnNotes with the help of the NixOS Test System.
-image: /assets/end2end-test.png
+image: /img/blog/end2end-test.webp
 date: 2023-06-17
 order: 20230617000000
 ---
@@ -25,4 +25,4 @@ nix-build . -A nixosTests.qownnotes
 
 Text is read via OCR from the screen and tested for validity.
 
-![end2end-test](./media/end2end-test.png)
+![end2end-test](/img/blog/end2end-test.webp)

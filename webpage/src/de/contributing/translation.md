@@ -10,7 +10,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ## Melde dich bei Crowdin an, um QOwnNotes zu übersetzen
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** ist eine beliebte Lokalisierungsverwaltungsplattform für mobile Apps, Web, Desktop-Software und zugehörige Assets.
 
@@ -54,7 +54,7 @@ Es ist notwendig, für die häufig verwendeten Schlüsselbegriffe die gleichen �
 
 Wenn `trashed notes` auf Deutsch mit `gelöschte Notizen` übersetzt wurde, verwenden Sie immer diesen Ausdruck. Eine Ausnahme davon ist, wenn du grammatikalisch oder sprachlich gebunden bist, eine Alternative zu verwenden.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 Um alle identischen Ausdrücke zu finden, durchsuche Crowdin, um zu sehen, ob alle Vorkommen eines Begriffs tatsächlich dieselbe Übersetzung haben. Du kannst eine bessere Übersetzung vorschlagen und über die anderen abstimmen.
 
@@ -66,23 +66,23 @@ Lokalisiere alle Vorkommen so identisch wie möglich.
 
 Füge bitte für den Plural jeweils die angemessene Übersetzung in den entsprechenden Block ein.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Variablen
 
 Die `%1`-Variablen müssen ohne Leerzeichen geschrieben werden. In linksläufigen Sprachen kannst du die Variablen entweder aus dem Original einfügen oder in deine Übersetzung schreiben.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Zugangsschlüssel
 
 Verwende `&` vor jedem Buchstaben, der in einer Verknüpfung verwendet werden soll, die dieselbe wie im Original sein kann, aber nicht muss.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Benutzerdefinierte Container
 

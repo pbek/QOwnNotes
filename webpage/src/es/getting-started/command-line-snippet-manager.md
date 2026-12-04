@@ -2,11 +2,11 @@
 
 Puede utilizar el [Gestor de fragmentos de comandos de terminal de QOwnNotes](https://github.com/qownnotes/qc) para **ejecutar comandos de órdenes almacenados en notas** en QOwnNotes desde los comandos de terminal.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 Puede utilizar **notas con una etiqueta especial** para almacenar **fragmentos de comandos**, que puede **ejecutar desde el gestor de fragmentos de comandos de terminal**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Instalación
 
@@ -37,7 +37,7 @@ De forma predeterminada, `fzf` se usa para buscar, pero puede usar `peco` config
 
 ## Configuración
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Antes de usar el gestor de fragmentos, debe habilitar el _servidor de zócalo web_ (2) en la configuración de _extensión del navegador/fragmentos de comandos_ (1) en QOwnNotes.
 

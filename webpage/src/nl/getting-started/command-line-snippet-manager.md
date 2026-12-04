@@ -2,11 +2,11 @@
 
 U kunt de [QOwnNotes Command-line Snippet Manager](https://github.com/qownnotes/qc) gebruiken om **opdrachtfragmenten uit te voeren die zijn opgeslagen in notities** in QOwnNotes vanaf de opdrachtregel.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 U kunt **notities met een speciale tag** gebruiken om **command snippets** op te slaan, die u **uit kunt voeren vanuit de command-line snippet manager**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Installatie
 
@@ -37,7 +37,7 @@ Standaard wordt `fzf` gebruikt om te zoeken, maar u kunt `peco` gebruiken door d
 
 ## Opstelling
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 

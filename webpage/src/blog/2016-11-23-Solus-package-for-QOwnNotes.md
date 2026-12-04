@@ -1,6 +1,6 @@
 ---
 title: Solus package for QOwnNotes
-image: /img/blog/Solus-Project_reference.png
+image: /img/blog/Solus-Project_reference.webp
 date: 2016-11-23T15:41:16+00:00
 order: 20161123154116
 ---
@@ -17,6 +17,6 @@ A big thank you to **Joshua Strobl** on [⚓ T1687 QOwnNotes](https://dev.solus-
 
 Edit 2016-11-25: QOwnNotes is now in the Solus **main repository**.
 
-![Solus Project](/img/blog/Solus-Project_reference.png "Solus Project")
+![Solus Project](/img/blog/Solus-Project_reference.webp "Solus Project")
 
 (image by [Solus Project](https://solus-project.com/))

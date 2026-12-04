@@ -7,14 +7,14 @@
     height="auto"
   >
     <v-carousel-item>
-      <img src="/screenshots/screenshot.png" alt="QOwnNotes screenshot" />
+      <img src="/screenshots/screenshot.webp" alt="QOwnNotes screenshot" />
       <div class="sheet">
         Edit your notes with markdown highlighting, colored tags and subfolders
       </div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-latex-math.png"
+        src="/screenshots/screenshot-latex-math.webp"
         alt="Highlighted LaTeX source next to rendered equations"
       />
       <div class="sheet">
@@ -22,27 +22,27 @@
       </div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-minimal.png" alt="Minimal view" />
+      <img src="/screenshots/screenshot-minimal.webp" alt="Minimal view" />
       <div class="sheet">
         Minimal default user interface that can be stripped even more
       </div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-vertical.png" alt="Vertical view" />
+      <img src="/screenshots/screenshot-vertical.webp" alt="Vertical view" />
       <div class="sheet">
         View your notes in a vertical markdown view by moving the panels
       </div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-note-relations.png"
+        src="/screenshots/screenshot-note-relations.webp"
         alt="Note relations"
       />
       <div class="sheet">Note relations panel</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-document-overview.png"
+        src="/screenshots/screenshot-document-overview.webp"
         alt="Document overview minimap"
       />
       <div class="sheet">
@@ -50,124 +50,127 @@
       </div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-backlinks.png" alt="Backlinks panel" />
+      <img src="/screenshots/screenshot-backlinks.webp" alt="Backlinks panel" />
       <div class="sheet">
         Discover notes that link to the current note with Backlinks
       </div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-portable-mode.png"
+        src="/screenshots/screenshot-portable-mode.webp"
         alt="Portable mode"
       />
       <div class="sheet">Portable mode for USB sticks</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-1col.png" alt="One column" />
+      <img src="/screenshots/screenshot-1col.webp" alt="One column" />
       <div class="sheet">All panels can be placed wherever you want</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-darkmode.png"
+        src="/screenshots/screenshot-darkmode.webp"
         alt="screenshot darkmode"
       />
       <div class="sheet">Dark mode</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-distraction-free-mode.png"
+        src="/screenshots/screenshot-distraction-free-mode.webp"
         alt="screenshot-distraction-free-mode"
       />
       <div class="sheet">Distraction free mode</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-encrypted-note-decrypted.png"
+        src="/screenshots/screenshot-encrypted-note-decrypted.webp"
         alt="Note encryption"
       />
       <div class="sheet">Optional AES note encryption (also scriptable)</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-encrypted-note.png"
+        src="/screenshots/screenshot-encrypted-note.webp"
         alt="Encrypted note"
       />
       <div class="sheet">Encrypted notes are still text</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-diff.png" alt="screenshot diff" />
+      <img src="/screenshots/screenshot-diff.webp" alt="screenshot diff" />
       <div class="sheet">
         Show the difference between notes when it was changed externally
       </div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-export-print.png"
+        src="/screenshots/screenshot-export-print.webp"
         alt="screenshot-export-print"
       />
       <div class="sheet">Note PDF export and printing</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-freedesktop-theme.png"
+        src="/screenshots/screenshot-freedesktop-theme.webp"
         alt="screenshot-freedesktop-theme"
       />
       <div class="sheet">Icons via Freedesktop theme</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-other-workspace.png"
+        src="/screenshots/screenshot-other-workspace.webp"
         alt="screenshot-other-workspace"
       />
       <div class="sheet">You can have different workspaces</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-qml.png" alt="screenshot-qml" />
+      <img src="/screenshots/screenshot-qml.webp" alt="screenshot-qml" />
       <div class="sheet">Scriptable</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-russian.png" alt="screenshot-russian" />
+      <img
+        src="/screenshots/screenshot-russian.webp"
+        alt="screenshot-russian"
+      />
       <div class="sheet">Translated to many languages</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-search-in-all-notes.png"
+        src="/screenshots/screenshot-search-in-all-notes.webp"
         alt="screenshot-search-in-all-notes"
       />
       <div class="sheet">Search over all notes</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-search-in-current-note.png"
+        src="/screenshots/screenshot-search-in-current-note.webp"
         alt="screenshot-search-in-current-note"
       />
       <div class="sheet">Search in the current note</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-settings-note-folders.png"
+        src="/screenshots/screenshot-settings-note-folders.webp"
         alt="screenshot-settings-note-folders"
       />
       <div class="sheet">Able to use multiple note folders</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-todo.png" alt="screenshot-todo" />
+      <img src="/screenshots/screenshot-todo.webp" alt="screenshot-todo" />
       <div class="sheet">Manage your Todo lists via CalDAV</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-nextcloud-deck.png"
+        src="/screenshots/screenshot-nextcloud-deck.webp"
         alt="Nextcloud Deck cards"
       />
       <div class="sheet">Manage your Nextcloud Deck cards</div>
     </v-carousel-item>
     <v-carousel-item>
-      <img src="/screenshots/screenshot-trash.png" alt="screenshot-trash" />
+      <img src="/screenshots/screenshot-trash.webp" alt="screenshot-trash" />
       <div class="sheet">Manage trashed notes on your Nextcloud server</div>
     </v-carousel-item>
     <v-carousel-item>
       <img
-        src="/screenshots/screenshot-versioning.png"
+        src="/screenshots/screenshot-versioning.webp"
         alt="screenshot-versioning"
       />
       <div class="sheet">

@@ -286,7 +286,7 @@ export default defineUserConfig({
             ? page.frontmatter.image.startsWith("http")
               ? page.frontmatter.image
               : `https://www.qownnotes.org${page.frontmatter.image}`
-            : "https://www.qownnotes.org/screenshots/screenshot.png";
+            : "https://www.qownnotes.org/screenshots/screenshot.webp";
         };
 
         const imageUrl = getImageUrl();

@@ -2,7 +2,7 @@
 title: QOwnNotes Mastodon page
 description: QOwnNotes now has its own Mastodon page.
 date: 2021-08-20
-image: /img/blog/mastodon.png
+image: /img/blog/mastodon.webp
 order: 20210820000001
 ---
 
@@ -16,4 +16,4 @@ Feel free to follow it there if you are into the [Fediverse](https://jointhefedi
 
 <https://social.qownnotes.org/@qownnotes>
 
-![Mastodon screenshot](/img/blog/mastodon.png "Mastodon screenshot")
+![Mastodon screenshot](/img/blog/mastodon.webp "Mastodon screenshot")

@@ -11,7 +11,7 @@ Er zijn verschillende manieren om naar notities te zoeken:
 - `w:note` or `word:note` will search for `note` as a whole word, excluding partial matches like `notebook`
 - Search operators can be combined, for example `n:w:note` searches for the whole word `note` only in the note name or file name
 
-![Zoeken](/img/searching.png)
+![Zoeken](/img/searching.webp)
 
 ::: tip
 Searching starts after typing at least two characters.

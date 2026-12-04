@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # QOnNotes 웹 지원 브라우저 확장
@@ -24,7 +24,7 @@ image: /img/bookmarks.png
 
 ## 웹 클리퍼
 
-![웹 클리퍼](/img/web-clipper.png)
+![웹 클리퍼](/img/web-clipper.webp)
 
 웹 페이지 또는 선택한 텍스트를 마우스 오른쪽 버튼으로 클릭하여 **웹 클리퍼** 기능을 사용합니다. 여기서 현재 웹 페이지의 **스냅샷** 으로 새 노트를 만들 수도 있습니다.
 
@@ -42,7 +42,7 @@ Firefox를 사용하는 경우 옵션을 활성화했는지 확인해야 합니�
 
 ## 북마크
 
-![북마크](/img/bookmarks.png)
+![북마크](/img/bookmarks.webp)
 
 브라우저 북마크를 완전히 제어하고 **다른 브라우저 및 운영 체제에서 사용하려면** QOnNotes 브라우저 확장자를 사용하십시오.
 

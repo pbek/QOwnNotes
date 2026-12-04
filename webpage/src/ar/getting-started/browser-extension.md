@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # إضافة المتصفح رفيقة ويب QOwnNotes
@@ -24,7 +24,7 @@ image: /img/bookmarks.png
 
 ## مقص الويب
 
-![مقص الويب](/img/web-clipper.png)
+![مقص الويب](/img/web-clipper.webp)
 
 انقر بزر الفأرة الأيمن على صفحة ويب أو حدد نصًّا حتى تستخدم وظيفة **مقص الويب**. يمكنك كذلك إنشاء ملاحظة جديدة **بلقطة شاشة** من صفحة الويب الحالية.
 
@@ -42,7 +42,7 @@ If you are using Firefox, you also need to make sure that you have turned on the
 
 ## الإشارات المرجعية
 
-![الإشارات المرجعية](/img/bookmarks.png)
+![الإشارات المرجعية](/img/bookmarks.webp)
 
 إذا أردت تحكمًا كاملًا في إشارات المتصفح المرجعية الخاصة بك وتريد **استخدامها عبر متصفحات وأنظمة تشغيل مختلفة** فإن إضافة متصفح QOwnNotes من أجلك.
 

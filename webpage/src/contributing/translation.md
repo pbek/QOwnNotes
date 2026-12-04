@@ -11,7 +11,7 @@ They are all generated automatically via [Crowdin](https://crowdin.com/project/q
 
 ## Join us on Crowdin to translate QOwnNotes
 
-![crowdin](/img/crowdin.png)
+![crowdin](/img/crowdin.webp)
 
 **Crowdin** is a popular Localization Management Platform for mobile apps, web,
 desktop software and related assets.
@@ -68,7 +68,7 @@ for example, "note" must be translated always in the same way.
 If `trashed notes` is `gelöschte Dateien` in German, you would always translate it using this expression.
 Exception would be when you grammatically are bound to use an alternative, but keep it simple.
 
-![screenshot](/img/crowdin/screenshot-7.png)
+![screenshot](/img/crowdin/screenshot-7.webp)
 
 In order to find all the identical expressions, search Crowdin to see if all the occurrences
 of a term indeed have the same translation, if you know better, and they don't you may
@@ -82,25 +82,25 @@ Localize all occurrences as identically as you can.
 
 For plural please add the appropriate translation each in the corresponding block.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Variables
 
 The `%1` variables need to be written without a space, in RTL languages you can either
 insert the variables from the original or write them into your translation.
 
-![screenshot](/img/crowdin/screenshot-1.png)
+![screenshot](/img/crowdin/screenshot-1.webp)
 
-![screenshot](/img/crowdin/screenshot-5.png)
+![screenshot](/img/crowdin/screenshot-5.webp)
 
-![screenshot](/img/crowdin/screenshot-3.png)
+![screenshot](/img/crowdin/screenshot-3.webp)
 
 ### Access keys
 
 Use `&` in front of any letter that should be used in a shortcut, can be the same
 as in original but does not have to.
 
-![screenshot](/img/crowdin/screenshot-4.png)
+![screenshot](/img/crowdin/screenshot-4.webp)
 
 ### Custom containers
 

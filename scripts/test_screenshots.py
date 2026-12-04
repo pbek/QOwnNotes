@@ -1,12 +1,15 @@
 """Tests for screenshot profile creation (no desktop or Qt required)."""
 
+from base64 import b64decode
 import configparser
 from contextlib import closing
 import http.client
 import json
 import os
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from urllib.error import HTTPError
@@ -16,6 +19,13 @@ from unittest.mock import patch
 
 import screenshots
 from screenshot_server import CALENDAR, demo_server
+
+
+# Two RGBA pixels: one transparent and one translucent.
+TINY_PNG = b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVQI12NgYGBgEDIJawAA"
+    "AhkBHSVmqxEAAAAASUVORK5CYII=")
+TINY_WEBP = b64decode("UklGRiAAAABXRUJQVlA4TBMAAAAvAQAAEA8wNCMxVgMY8KhARP8DAA==")
 
 
 def luminance(color):
@@ -76,6 +86,7 @@ class ScreenshotTests(unittest.TestCase):
                     patch.object(screenshots, "capture") as capture:
                 screenshots.main()
                 capture.assert_called_once()
+                self.assertEqual(capture.call_args.args[2], base / "images/qownnotes-minimal.webp")
 
     def test_read_only_demo_fixtures_get_writable_private_copies(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -255,10 +266,10 @@ class ScreenshotTests(unittest.TestCase):
         self.assertTrue(set(screenshots.OVERVIEW.values()).issubset(coverage))
         self.assertEqual(len(screenshots.OVERVIEW.values()),
                          len(set(screenshots.OVERVIEW.values())))
-        self.assertEqual(coverage["screenshot.png"], "automated")
-        self.assertEqual(coverage["screenshot-darkmode.png"], "automated")
-        self.assertEqual(coverage["screenshot-versioning.png"], "automated")
-        self.assertEqual(coverage["screenshot-latex-math.png"], "automated")
+        self.assertEqual(coverage["screenshot.webp"], "automated")
+        self.assertEqual(coverage["screenshot-darkmode.webp"], "automated")
+        self.assertEqual(coverage["screenshot-versioning.webp"], "automated")
+        self.assertEqual(coverage["screenshot-latex-math.webp"], "automated")
         self.assertTrue(all(status == "automated" for status in coverage.values()))
         self.assertEqual(len(coverage), 26)
         self.assertTrue(set(screenshots.OVERVIEW).issubset(screenshots.SCENARIOS))
@@ -268,9 +279,21 @@ class ScreenshotTests(unittest.TestCase):
             with self.subTest(filename=name):
                 image = screenshots.ROOT / "screenshots" / name
                 self.assertTrue(image.is_file(), image)
-                with image.open("rb") as file:
-                    self.assertEqual(file.read(len(screenshots.PNG_SIGNATURE)),
-                                     screenshots.PNG_SIGNATURE)
+                self.assertTrue(screenshots.is_webp(image), image)
+
+    @unittest.skipUnless(shutil.which("cwebp") and shutil.which("dwebp"),
+                         "libwebp tools required for a real encoding test")
+    def test_webp_capture_preserves_rgba_pixels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "capture.png"
+            source.write_bytes(TINY_PNG)
+            target = root / "images/capture.webp"
+            target.parent.mkdir()
+            screenshots.save_capture(source, target)
+            self.assertTrue(screenshots.is_webp(target))
+            decoded = subprocess.check_output(["dwebp", "-quiet", str(target), "-pam", "-o", "-"])
+            self.assertEqual(decoded.split(b"ENDHDR\n")[1], b"\x00\x00\x00\x00\x12\x34\x56\x80")
 
     def test_latex_scene_shows_the_editor_and_preview_without_sidebars(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -412,44 +435,44 @@ class ScreenshotTests(unittest.TestCase):
             capture = root / "build-screenshots/20260101-000000-000000"
             capture.mkdir(parents=True)
             (capture / "overview-coverage.json").write_text("{}\n")
-            image = screenshots.PNG_SIGNATURE + b"new"
-            (capture / "screenshot.png").write_bytes(image)
-            (capture / "unrelated.png").write_bytes(image)
+            image = TINY_WEBP
+            (capture / "screenshot.webp").write_bytes(image)
+            (capture / "unrelated.webp").write_bytes(image)
             destinations = (root / "website", root / "repository")
             for destination in destinations:
                 destination.mkdir()
-                (destination / "screenshot.png").write_bytes(b"old")
-                (destination / "screenshot-darkmode.png").write_bytes(b"old")
+                (destination / "screenshot.webp").write_bytes(b"old")
+                (destination / "screenshot-darkmode.webp").write_bytes(b"old")
             self.assertEqual(screenshots.latest_overview_capture(root / "build-screenshots"),
                              capture)
             screenshots.publish(capture, destinations)
             for destination in destinations:
-                self.assertEqual((destination / "screenshot.png").read_bytes(), image)
+                self.assertEqual((destination / "screenshot.webp").read_bytes(), image)
                 # Images removed from the capture during review are kept unchanged.
-                self.assertEqual((destination / "screenshot-darkmode.png").read_bytes(), b"old")
-                self.assertFalse((destination / "unrelated.png").exists())
+                self.assertEqual((destination / "screenshot-darkmode.webp").read_bytes(), b"old")
+                self.assertFalse((destination / "unrelated.webp").exists())
 
     def test_publish_rejects_invalid_images_without_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "capture").mkdir()
-            (root / "capture/screenshot.png").write_bytes(screenshots.PNG_SIGNATURE)
-            (root / "capture/screenshot-minimal.png").write_bytes(b"broken")
+            (root / "capture/screenshot.webp").write_bytes(TINY_WEBP)
+            (root / "capture/screenshot-minimal.webp").write_bytes(TINY_PNG)
             (root / "website").mkdir()
-            (root / "website/screenshot.png").write_bytes(b"old")
-            with self.assertRaises(RuntimeError):
+            (root / "website/screenshot.webp").write_bytes(b"old")
+            with self.assertRaisesRegex(RuntimeError, "Not a WebP image"):
                 screenshots.publish(root / "capture", (root / "website",))
-            self.assertEqual((root / "website/screenshot.png").read_bytes(), b"old")
+            self.assertEqual((root / "website/screenshot.webp").read_bytes(), b"old")
 
     def test_publish_creates_the_ignored_website_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             capture = root / "capture"
             capture.mkdir()
-            (capture / "screenshot.png").write_bytes(screenshots.PNG_SIGNATURE + b"demo")
+            (capture / "screenshot.webp").write_bytes(TINY_WEBP)
             target = root / "website/public/screenshots"
             screenshots.publish(capture, (target,))
-            self.assertTrue((target / "screenshot.png").is_file())
+            self.assertTrue((target / "screenshot.webp").is_file())
 
     def test_cloud_profiles_use_only_the_disposable_loopback_api(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -638,7 +661,7 @@ class ScreenshotTests(unittest.TestCase):
             self.assertEqual(len(published), 5)
             for preset in screenshots.PRESETS:
                 self.assertEqual((destination / f"{preset}.png").read_bytes(), image)
-            self.assertEqual(list((root / "website").glob("*.png")), [])
+            self.assertEqual(list((root / "website").iterdir()), [])
 
     def test_document_overview_has_a_long_note_and_guarded_automation(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -669,7 +692,7 @@ class ScreenshotTests(unittest.TestCase):
             for scene in ("document-overview", "backlinks"):
                 name = screenshots.OVERVIEW[scene]
                 self.assertEqual(screenshots.overview_coverage()[name], "automated")
-                (capture / name).write_bytes(screenshots.PNG_SIGNATURE + scene.encode())
+                (capture / name).write_bytes(TINY_WEBP)
             images = screenshots.publish(capture, destinations)
             self.assertEqual(len(images), 2)
             for image in images:

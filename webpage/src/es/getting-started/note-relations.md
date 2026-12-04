@@ -1,12 +1,12 @@
 ---
-image: /screenshots/screenshot-note-relations.png
+image: /screenshots/screenshot-note-relations.webp
 ---
 
 # Panel de relaciones de notas
 
 El panel de relaciones de notas muestra las **relaciones entre la nota actual y las notas enlazadas** en varios niveles de profundidad.
 
-![note-relations](/screenshots/screenshot-note-relations.png)
+![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - Las relaciones entre notas se pueden crear **enlazándolas a otra nota**, por ejemplo con el cuadro de diálogo _Enlazar nota_
 - La sintaxis para un enlace de nota es, por ejemplo, "[Mi nota](ruta/a/Mi%20nota.md)"

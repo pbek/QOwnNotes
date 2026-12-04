@@ -11,7 +11,7 @@
 - `w:note` 또는 `word:note`는 `note`라는 단어 전체를 검색하며, `notebook`과 같은 부분 일치는 제외합니다
 - 검색 연산자는 조합하여 사용할 수 있습니다. 예를 들어 `n:w:note`는 노트 이름이나 파일 이름에서 `note`라는 단어 전체를 검색합니다
 
-![검색](/img/searching.png)
+![검색](/img/searching.webp)
 
 ::: tip
 

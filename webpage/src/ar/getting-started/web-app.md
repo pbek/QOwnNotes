@@ -1,18 +1,18 @@
 ---
-image: /img/blog/web-application-settings.png
+image: /img/blog/web-application-settings.webp
 ---
 
 # تطبيق ويب QOwnNotes
 
 يمكنك إضافة صور من هاتفك المحمول إلى الملاحظة الحالية في QOwnNotes على حاسوبك عبر **تطبيق الويب** على [app.qownnotes.org](https://app.qownnotes.org/).
 
-![متصفح تطبيق ويب QOwnNotes](/img/blog/web-application-browser.png "أرسل صورًا من هاتفك المحمول إلى QOwnNotes على الحاسوب")
+![متصفح تطبيق ويب QOwnNotes](/img/blog/web-application-browser.webp "أرسل صورًا من هاتفك المحمول إلى QOwnNotes على الحاسوب")
 
 يتواصل تطبيق الويب على محمولك مع تطبيق QOwnNotes على حاسوبك عبر الإنترنت. التواصل بين QOwnNotes وخدمة الويب **مشفر**. لا صور يتم تخزينها على الخادم.
 
 توجد صفحة إعدادات **تطبيق الويب** لتفعيل دعم تطبيق الويب.
 
-![إعدادات تطبيق ويب QOwnNotes](/img/blog/web-application-settings.png "إعداد التواصل مع تطبيق الويب")
+![إعدادات تطبيق ويب QOwnNotes](/img/blog/web-application-settings.webp "إعداد التواصل مع تطبيق الويب")
 
 لا تنسَ **نسخ رمز الأمان** من صفحة إعدادات QOwnNotes إلى [app.qownnotes.org](https://app.qownnotes.org/) حتى تتمكن من التواصل مع نسختك المحلية من QOwnNotes. ويمكنك أيضا مسحه من رمز QR بمحمولك في تطبيق الويب.
 

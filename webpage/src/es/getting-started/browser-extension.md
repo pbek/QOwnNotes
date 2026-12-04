@@ -1,5 +1,5 @@
 ---
-image: /img/bookmarks.png
+image: /img/bookmarks.webp
 ---
 
 # Extensión del navegador QOwnNotes Web Companion
@@ -24,7 +24,7 @@ Permite recortar desde una página del navegador y administrar los marcadores de
 
 ## Web Clipper
 
-![web-clipper](/img/web-clipper.png)
+![web-clipper](/img/web-clipper.webp)
 
 Haga clic con el botón derecho en una página web o en el texto seleccionado para usar la funcionalidad **web-clipper**. Allí también puede crear una nueva nota con una ** captura de pantalla** de la página web actual.
 
@@ -42,7 +42,7 @@ Si utiliza Firefox, también debe cerciorarse de que ha activado el permiso opci
 
 ## Marcadores
 
-![bookmarks](/img/bookmarks.png)
+![bookmarks](/img/bookmarks.webp)
 
 Si desea tener un control total sobre los marcadores de su navegador y ** usarlos en diferentes navegadores y sistemas operativos **, entonces la extensión del navegador QOwnNotes es para usted.
 

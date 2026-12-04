@@ -2,11 +2,11 @@
 
 A [QOwnNotes Command-line Snippet Manager](https://github.com/qownnotes/qc) segítségével **futtathatja a jegyzetekben tárolt parancsrészleteket** a QOwnNotes alkalmazásban a parancssorból.
 
-![qc](/img/qc.png)
+![qc](/img/qc.webp)
 
 **Speciális címkével ellátott megjegyzések** segítségével tárolhatja a **parancsrészleteket**, amelyeket **a parancssori kódrészletkezelőből hajthat végre**.
 
-![commands](/img/commands.png)
+![commands](/img/commands.webp)
 
 ## Telepítés
 
@@ -37,7 +37,7 @@ Alapértelmezés szerint az `fzf` kifejezést használja a kereséshez, de haszn
 
 ## Beállítás
 
-![socket-server-token](/img/socket-server-token.png)
+![socket-server-token](/img/socket-server-token.webp)
 
 Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
 
