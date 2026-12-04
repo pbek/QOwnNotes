@@ -1,11 +1,11 @@
-#include "reactmarkdownhighlighter.h"
+#include "markdownsyntaxhighlighter.h"
 
 #include <QTextDocument>
 #include <QTimer>
 #include <algorithm>
 
-ReactMarkdownHighlighter::ReactMarkdownHighlighter(QTextDocument *document,
-                                                   HighlightingOptions highlightingOptions)
+MarkdownSyntaxHighlighter::MarkdownSyntaxHighlighter(QTextDocument *document,
+                                                     HighlightingOptions highlightingOptions)
     : MarkdownHighlighter(document, highlightingOptions) {
     if (document) {
         _contentsConnection = connect(document, &QTextDocument::contentsChange, this,
@@ -15,24 +15,28 @@ ReactMarkdownHighlighter::ReactMarkdownHighlighter(QTextDocument *document,
     }
 }
 
-ReactMarkdownHighlighter::~ReactMarkdownHighlighter() {
+MarkdownSyntaxHighlighter::~MarkdownSyntaxHighlighter() {
     // The base highlighter can modify the document while detaching from it.
     disconnect(_contentsConnection);
 }
 
-bool ReactMarkdownHighlighter::isReactState(int state) {
+bool MarkdownSyntaxHighlighter::isReactState(int state) {
     return state == Jsx || state == Tsx || state == Jsx + tildeOffset || state == Tsx + tildeOffset;
 }
 
-void ReactMarkdownHighlighter::highlightBlock(const QString &text) {
+void MarkdownSyntaxHighlighter::highlightBlock(const QString &text) {
     MarkdownHighlighter::highlightBlock(text);
     if (_markdownHighlightingEnabled) {
         highlightReactCode(text);
-        if (isReactState(currentBlockState())) highlightWhitespaceMarkers(text);
+        highlightMath(text);
+        if (isReactState(currentBlockState()) || currentBlockState() == DisplayMath ||
+            previousBlockState() == DisplayMath || text.contains(QLatin1Char('$'))) {
+            highlightWhitespaceMarkers(text);
+        }
     }
 }
 
-void ReactMarkdownHighlighter::highlightReactCode(const QString &text) {
+void MarkdownSyntaxHighlighter::highlightReactCode(const QString &text) {
     const int state = currentBlockState();
     const int previous = previousBlockState();
     if (!isCodeBlock(previous) && isCodeBlock(state)) {
@@ -74,7 +78,7 @@ void ReactMarkdownHighlighter::highlightReactCode(const QString &text) {
     }
 }
 
-QTextBlock ReactMarkdownHighlighter::findOpener(QTextBlock block, int state) {
+QTextBlock MarkdownSyntaxHighlighter::findOpener(QTextBlock block, int state) {
     for (auto previous = block.previous(); previous.isValid() && previous.userState() == state;
          previous = previous.previous()) {
         block = previous;
@@ -82,7 +86,7 @@ QTextBlock ReactMarkdownHighlighter::findOpener(QTextBlock block, int state) {
     return block;
 }
 
-void ReactMarkdownHighlighter::cacheFence(const QTextBlock &opener, int state) {
+void MarkdownSyntaxHighlighter::cacheFence(const QTextBlock &opener, int state) {
     const bool tilde = state >= CodeCpp + tildeOffset;
     const QLatin1String delimiter(tilde ? "~~~" : "```");
     QString code;
@@ -98,7 +102,7 @@ void ReactMarkdownHighlighter::cacheFence(const QTextBlock &opener, int state) {
     _fence = {opener, start, start + int(code.size()), converter.reactHighlights(code)};
 }
 
-void ReactMarkdownHighlighter::queueFenceRefresh(int position, int charsAdded) {
+void MarkdownSyntaxHighlighter::queueFenceRefresh(int position, int charsAdded) {
     _fence = {};
     if (!_markdownHighlightingEnabled) return;
     const auto first = document()->findBlock(position);
@@ -117,11 +121,11 @@ void ReactMarkdownHighlighter::queueFenceRefresh(int position, int charsAdded) {
     if (schedule && !_pendingFences.isEmpty()) {
         // A closing tag can change how earlier lines are parsed. Qt normally rehighlights
         // only the edited lines and later blocks whose state changed.
-        QTimer::singleShot(0, this, &ReactMarkdownHighlighter::refreshFences);
+        QTimer::singleShot(0, this, &MarkdownSyntaxHighlighter::refreshFences);
     }
 }
 
-void ReactMarkdownHighlighter::refreshFences() {
+void MarkdownSyntaxHighlighter::refreshFences() {
     QVector<QTextBlock> fences;
     fences.swap(_pendingFences);
     if (!_markdownHighlightingEnabled) return;
@@ -134,5 +138,84 @@ void ReactMarkdownHighlighter::refreshFences() {
              block = block.next()) {
             rehighlightBlock(block);
         }
+    }
+}
+
+void MarkdownSyntaxHighlighter::highlightMath(const QString &text) {
+    const int state = currentBlockState();
+    bool inDisplay = previousBlockState() == DisplayMath;
+    if ((!inDisplay && !text.contains(QLatin1Char('$'))) || isCodeBlock(state) ||
+        isCodeBlockEnd(state) || state == CodeBlockIndented || state == Comment ||
+        state == FrontmatterBlock || state == FrontmatterBlockEnd ||
+        (inDisplay && (text.trimmed().isEmpty() || isHeading(state) || state == HorizontalRule))) {
+        return;
+    }
+
+    // Consume escaped dollars and backslashes before looking for delimiter runs.
+    static const QRegularExpression delimiters(QStringLiteral(R"(\\[\\$]|\$++)"));
+    const auto isBoundary = [](QChar ch) { return ch.isSpace() || ch.isPunct() || ch.isSymbol(); };
+    const int blockNumber = currentBlock().blockNumber();
+    const bool hasComment = previousBlockState() == Comment || text.contains(QLatin1String("<!--"));
+    const bool hasNamedLink = text.contains(QLatin1String("]("));
+    int opener = -1;
+    int openerLength = 0;
+    auto matches = delimiters.globalMatch(text);
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const int start = match.capturedStart();
+        const int length = match.capturedLength();
+        const int end = start + length;
+        if (text.at(start) != QLatin1Char('$') || length > 2 ||
+            isPosInACodeSpan(blockNumber, start) || isPosInALink(blockNumber, start)) {
+            continue;
+        }
+        // The base highlighter masks named link destinations without recording a link range.
+        const QBrush foreground = format(start).foreground();
+        if ((hasComment && foreground == _formats[Comment].foreground()) ||
+            (hasNamedLink && foreground == _formats[MaskedSyntax].foreground())) {
+            continue;
+        }
+
+        // Like the preview, require matching delimiter lengths and a non-word
+        // boundary on the outside of each delimiter.
+        const bool canClose = end == text.size() || isBoundary(text.at(end));
+        if (canClose && inDisplay && length == 2) {
+            formatMath(text, 0, start);
+            setFormat(start, length, _formats[CodeType]);
+            inDisplay = false;
+        } else if (canClose && !inDisplay && length == openerLength) {
+            setFormat(opener, openerLength, _formats[CodeType]);
+            formatMath(text, opener + openerLength, start - opener - openerLength);
+            setFormat(start, length, _formats[CodeType]);
+            openerLength = 0;
+        } else if (!inDisplay && (start == 0 || isBoundary(text.at(start - 1)))) {
+            opener = start;
+            openerLength = length;
+        }
+    }
+
+    if (inDisplay) {
+        formatMath(text, 0, text.size());
+        setCurrentBlockState(DisplayMath);
+    } else if (openerLength == 2 && text.trimmed() == QLatin1String("$$")) {
+        // Keep highlighting a display formula while its closing delimiter is being typed.
+        setFormat(opener, openerLength, _formats[CodeType]);
+        setCurrentBlockState(DisplayMath);
+    }
+}
+
+void MarkdownSyntaxHighlighter::formatMath(const QString &text, int start, int length) {
+    if (length <= 0) return;
+    setFormat(start, length, _formats[CodeBlock]);
+
+    static const QRegularExpression tokens(
+        QStringLiteral(R"((\\(?:[A-Za-z]+|.))|([0-9]+(?:\.[0-9]+)?)|[{}\[\]()^_&+=*/<>|!-])"));
+    auto matches = tokens.globalMatch(text.mid(start, length));
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const auto state = match.capturedStart(1) >= 0   ? CodeKeyWord
+                           : match.capturedStart(2) >= 0 ? CodeNumLiteral
+                                                         : CodeOther;
+        setFormat(start + match.capturedStart(), match.capturedLength(), _formats[state]);
     }
 }

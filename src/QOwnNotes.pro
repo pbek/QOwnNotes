@@ -133,7 +133,7 @@ SOURCES += main.cpp\
     dialogs/nextclouddeckdialog.cpp \
     entities/cloudconnection.cpp \
     helpers/codetohtmlconverter.cpp \
-    helpers/reactmarkdownhighlighter.cpp \
+    helpers/markdownsyntaxhighlighter.cpp \
     helpers/qownspellchecker.cpp \
         mainwindow.cpp \
     libraries/diff_match_patch/diff_match_patch.cpp \
@@ -318,7 +318,7 @@ HEADERS  += mainwindow.h \
     entities/cloudconnection.h \
     helpers/LanguageCache.h \
     helpers/codetohtmlconverter.h \
-    helpers/reactmarkdownhighlighter.h \
+    helpers/markdownsyntaxhighlighter.h \
     helpers/qownspellchecker.h \
     threads/scriptthread.h \
     version.h \

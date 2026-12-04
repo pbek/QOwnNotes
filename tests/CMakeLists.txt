@@ -228,8 +228,8 @@ set(APP_SOURCE_FILES
     helpers/flowlayout.h
     helpers/notetabmenu.h
     helpers/codetohtmlconverter.h
-    helpers/reactmarkdownhighlighter.cpp
-    helpers/reactmarkdownhighlighter.h
+    helpers/markdownsyntaxhighlighter.cpp
+    helpers/markdownsyntaxhighlighter.h
     helpers/htmlentities.cpp
     helpers/htmlentities.h
     helpers/nomenuiconstyle.cpp

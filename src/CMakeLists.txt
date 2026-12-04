@@ -473,8 +473,8 @@ set(SOURCE_FILES
     helpers/qownspellchecker.h
     helpers/codetohtmlconverter.cpp
     helpers/codetohtmlconverter.h
-    helpers/reactmarkdownhighlighter.cpp
-    helpers/reactmarkdownhighlighter.h
+    helpers/markdownsyntaxhighlighter.cpp
+    helpers/markdownsyntaxhighlighter.h
     helpers/nomenuiconstyle.cpp
     helpers/nomenuiconstyle.h
     api/noteapi.cpp

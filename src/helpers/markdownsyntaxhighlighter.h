@@ -3,18 +3,23 @@
 #include "codetohtmlconverter.h"
 #include "libraries/qmarkdowntextedit/markdownhighlighter.h"
 
-class ReactMarkdownHighlighter : public MarkdownHighlighter {
+class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
    public:
-    explicit ReactMarkdownHighlighter(
+    explicit MarkdownSyntaxHighlighter(
         QTextDocument *document = nullptr,
         HighlightingOptions highlightingOptions = HighlightingOption::None);
-    ~ReactMarkdownHighlighter() override;
+    ~MarkdownSyntaxHighlighter() override;
 
    protected:
     void highlightBlock(const QString &text) override;
     void highlightReactCode(const QString &text);
+    void highlightMath(const QString &text);
 
    private:
+    // Keep display math distinct from the library's inline and code block states.
+    static constexpr int DisplayMath = 72;
+    void formatMath(const QString &text, int start, int length);
+
     // Keep these between the library's language states and its tilde offset.
     enum { Jsx = 280, Tsx = 282 };
     struct Fence {

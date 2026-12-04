@@ -6,6 +6,8 @@
   Inline `$...$` and display `$$...$$` formulas render without a script or an
   external tool. To turn it off, uncheck **Render LaTeX math in the preview**
   in **Settings → Preview** (for [#529](https://github.com/pbek/QOwnNotes/issues/529)).
+- Added editor syntax highlighting for inline and display LaTeX formulas
+  (for [#529](https://github.com/pbek/QOwnNotes/issues/529)).
 
 ## 26.12.1
 

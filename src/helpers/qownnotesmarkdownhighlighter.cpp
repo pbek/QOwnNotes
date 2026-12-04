@@ -40,7 +40,7 @@ constexpr qreal ENCRYPTED_TEXT_FONT_SCALE = 1.5;
 
 QOwnNotesMarkdownHighlighter::QOwnNotesMarkdownHighlighter(QTextDocument *parent,
                                                            HighlightingOptions highlightingOptions)
-    : ReactMarkdownHighlighter(parent, highlightingOptions) {
+    : MarkdownSyntaxHighlighter(parent, highlightingOptions) {
     _defaultNoteFileExt = Note::defaultNoteFileExtension();
     connect(MainWindow::instance(), &MainWindow::settingsChanged, this, [this]() {
         _defaultNoteFileExt = Note::defaultNoteFileExtension();
@@ -128,6 +128,7 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
         }
 #endif
 
+        highlightMath(text);
         highlightScriptingRules(ScriptingService::instance()->getHighlightingRules(), text);
 
         // Call the per-block highlightingHook in scripts (only invoked if at

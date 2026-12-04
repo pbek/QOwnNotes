@@ -187,9 +187,10 @@ $$
 $$
 ```
 
-Unsupported formulas are shown as source. To disable rendering, uncheck
-**Render LaTeX math in the preview** in **Settings → Preview**. This setting
-leaves the Markdown source and standard note exports unchanged.
+The editor highlights LaTeX commands, numbers, and operators in formulas.
+Unsupported formulas are shown as source in the preview. To disable rendering,
+uncheck **Render LaTeX math in the preview** in **Settings → Preview**. This
+does not affect editor highlighting, the Markdown source, or standard note exports.
 
 ## Images
 

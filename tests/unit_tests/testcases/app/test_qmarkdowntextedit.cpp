@@ -5,7 +5,7 @@
 #include <QTextLayout>
 #include <QtTest>
 
-#include "helpers/reactmarkdownhighlighter.h"
+#include "helpers/markdownsyntaxhighlighter.h"
 #include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "services/settingsservice.h"
 #include "utils/gui.h"
@@ -60,7 +60,7 @@ void TestQMarkdownTextEdit::testReactCodeBlockHighlighting() {
                                           "const plain = <Card />;\n"
                                           "```\n")
                                .arg(fence, language, declaration));
-    ReactMarkdownHighlighter highlighter(&document);
+    MarkdownSyntaxHighlighter highlighter(&document);
     highlighter.rehighlight();
     const auto colorAt = [&](int line, const QString &token) {
         const auto block = document.findBlockByNumber(line);
@@ -93,7 +93,7 @@ void TestQMarkdownTextEdit::testReactCodeBlockRehighlightsEarlierLines() {
                        "</Broken>;\n"
                        "```\n"));
     auto *document = editor.document();
-    ReactMarkdownHighlighter highlighter(document);
+    MarkdownSyntaxHighlighter highlighter(document);
     highlighter.rehighlight();
     const auto firstLine = document->findBlockByNumber(1);
     const auto cardColor = [&]() { return formatAt(firstLine, 14).foreground().color(); };
@@ -108,6 +108,87 @@ void TestQMarkdownTextEdit::testReactCodeBlockRehighlightsEarlierLines() {
 
     editor.undo();
     QTRY_COMPARE(cardColor(), plainColor);
+}
+
+void TestQMarkdownTextEdit::testLatexMathHighlighting() {
+    QTextDocument document(
+        QStringLiteral("Before $\\frac{x_1}{2} + \\$3$ and $$\\sqrt{4}$$ after.\n"
+                       "Costs $5 or $10.\n"
+                       "Escaped: \\$x$, code: `$\\alpha$`.\n"
+                       "Not math: x$y$ or $y$z or $$$y$$$.\n"
+                       "A [link](https://example.org/$x$) and <!-- $\\alpha$ -->.\n"
+                       "\n"
+                       "    $\\alpha$\n"
+                       "```\n"
+                       "$\\alpha$\n"
+                       "```\n"));
+    MarkdownSyntaxHighlighter highlighter(&document);
+    highlighter.rehighlight();
+    const auto formatOf = [&](int line, const QString &token) {
+        const auto block = document.findBlockByNumber(line);
+        return formatAt(block, block.text().indexOf(token));
+    };
+    const auto command = formatOf(0, QStringLiteral("\\frac"));
+    const auto number = formatOf(0, QStringLiteral("1"));
+    const auto grouping = formatOf(0, QStringLiteral("_"));
+    const auto delimiter = formatOf(0, QStringLiteral("$"));
+    QVERIFY(command.hasProperty(QTextFormat::ForegroundBrush));
+    QVERIFY(command.foreground() != number.foreground());
+    QVERIFY(command.foreground() != grouping.foreground());
+    QVERIFY(command.foreground() != delimiter.foreground());
+    QCOMPARE(formatOf(0, QStringLiteral("\\$")), command);
+    QCOMPARE(formatOf(0, QStringLiteral("\\sqrt")), command);
+    QCOMPARE(formatOf(0, QStringLiteral("4")), number);
+    QCOMPARE(formatOf(0, QStringLiteral("+")), grouping);
+    QCOMPARE(formatOf(0, QStringLiteral("$$")), delimiter);
+    for (const auto &token :
+         {QStringLiteral("Before"), QStringLiteral(" and "), QStringLiteral(" after")}) {
+        QVERIFY(formatOf(0, token).isEmpty());
+    }
+    for (const auto &token : {QStringLiteral("$5"), QStringLiteral("$10")}) {
+        QVERIFY(formatOf(1, token).isEmpty());
+    }
+    QVERIFY(formatOf(2, QStringLiteral("$x")).isEmpty());
+    QVERIFY(formatOf(2, QStringLiteral("\\alpha")) != command);
+    QVERIFY(formatOf(3, QStringLiteral("$y$")).isEmpty());
+    QVERIFY(formatOf(3, QStringLiteral("$$$")).isEmpty());
+    QVERIFY(formatOf(4, QStringLiteral("$x$")) != delimiter);
+    QVERIFY(formatOf(4, QStringLiteral("\\alpha")) != command);
+    QVERIFY(formatOf(6, QStringLiteral("\\alpha")) != command);
+    QVERIFY(formatOf(8, QStringLiteral("\\alpha")) != command);
+
+    highlighter.setMarkdownHighlightingEnabled(false);
+    QVERIFY(formatOf(0, QStringLiteral("\\frac")).isEmpty());
+}
+
+void TestQMarkdownTextEdit::testLatexDisplayMathRehighlighting() {
+    QPlainTextEdit editor;
+    editor.setPlainText(QStringLiteral("$$\n    \\frac{1}{2}\n$$ and $\\alpha$.\nProse\n"));
+    auto *document = editor.document();
+    MarkdownSyntaxHighlighter highlighter(document);
+    highlighter.rehighlight();
+    const auto body = document->findBlockByNumber(1);
+    const auto closing = document->findBlockByNumber(2);
+    const auto command = formatAt(body, 4);
+    QVERIFY(command.hasProperty(QTextFormat::ForegroundBrush));
+    QCOMPARE(formatAt(closing, 9), command);
+    QVERIFY(formatAt(closing, 3).isEmpty());
+    QVERIFY(formatAt(document->findBlockByNumber(3), 0).isEmpty());
+
+    // Changing either delimiter must update the continuation blocks without a full rehighlight.
+    QTextCursor cursor(closing);
+    cursor.setPosition(closing.position() + 2, QTextCursor::KeepAnchor);
+    cursor.removeSelectedText();
+    QVERIFY(!formatAt(document->findBlockByNumber(3), 0).isEmpty());
+    editor.undo();
+    QVERIFY(formatAt(document->findBlockByNumber(3), 0).isEmpty());
+
+    cursor = QTextCursor(document->firstBlock());
+    cursor.setPosition(2, QTextCursor::KeepAnchor);
+    cursor.insertText(QStringLiteral("Not display math"));
+    QVERIFY(formatAt(body, 4) != command);
+    editor.undo();
+    QCOMPARE(formatAt(body, 4), command);
 }
 
 void TestQMarkdownTextEdit::testEditorFontLigatures() {

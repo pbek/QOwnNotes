@@ -16,7 +16,7 @@
 #pragma once
 
 #include <entities/note.h>
-#include <helpers/reactmarkdownhighlighter.h>
+#include <helpers/markdownsyntaxhighlighter.h>
 #include <services/markdownlspclient.h>
 
 #include <QHash>
@@ -32,7 +32,7 @@ class LanguageFilter;
 }    // namespace Sonnet
 class QOwnSpellChecker;
 
-class QOwnNotesMarkdownHighlighter : public ReactMarkdownHighlighter {
+class QOwnNotesMarkdownHighlighter : public MarkdownSyntaxHighlighter {
     Q_OBJECT
 
    public:
