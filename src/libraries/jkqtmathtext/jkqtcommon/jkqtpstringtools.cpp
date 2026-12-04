@@ -1097,17 +1097,13 @@ QString jkqtp_backslashEscape(const QString &txt)
 }
 
 
-namespace JKQTCommon_private {
 #if (QT_VERSION>=QT_VERSION_CHECK(6, 0, 0))
+namespace JKQTCommon_private {
     thread_local QCache<QString, QRegularExpression> rxCache(500);
-#else
-    thread_local QCache<QString, QRegExp> rxCache(500);
-#endif
 }
 
 bool jkqtp_rxContains(const QString& text, const QString &regex, size_t offset, QStringList* caps)
 {
-#if (QT_VERSION>=QT_VERSION_CHECK(6, 0, 0))
     if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegularExpression(regex));
     QRegularExpression* rx=JKQTCommon_private::rxCache.object(regex);
     QSharedPointer<QRegularExpression> tempRX;
@@ -1118,24 +1114,11 @@ bool jkqtp_rxContains(const QString& text, const QString &regex, size_t offset, 
     const auto m=rx->match(text, offset);
     if (caps) *caps=m.capturedTexts();
     return m.hasMatch();
-#else
-    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
-    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
-    QSharedPointer<QRegExp> tempRX;
-    if (!rx) {
-        tempRX.reset(new QRegExp(regex));
-        rx=tempRX.data();
-    }
-    const bool res= rx->indexIn(text, offset)>=0;
-    if (caps) *caps=rx->capturedTexts();
-    return res;
-#endif
 }
 
 
 size_t jkqtp_rxIndexIn(const QString& text, const QString &regex, size_t offset, QStringList* caps)
 {
-#if (QT_VERSION>=QT_VERSION_CHECK(6, 0, 0))
     if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegularExpression(regex));
     QRegularExpression* rx=JKQTCommon_private::rxCache.object(regex);
     QSharedPointer<QRegularExpression> tempRX;
@@ -1147,24 +1130,11 @@ size_t jkqtp_rxIndexIn(const QString& text, const QString &regex, size_t offset,
     const qsizetype idx=text.indexOf(*rx, offset, &rmatch);
     if (caps) *caps=rmatch.capturedTexts();
     return idx;
-#else
-    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
-    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
-    QSharedPointer<QRegExp> tempRX;
-    if (!rx) {
-        tempRX.reset(new QRegExp(regex));
-        rx=tempRX.data();
-    }
-    const size_t idx = rx->indexIn(text, offset);
-    if (caps) *caps=rx->capturedTexts();
-    return idx;
-#endif
 }
 
 
 bool jkqtp_rxPartiallyMatchesAt(const QString& text, const QString &regex, size_t offset, QStringList* caps)
 {
-#if (QT_VERSION>=QT_VERSION_CHECK(6, 0, 0))
     if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegularExpression(regex));
     QRegularExpression* rx=JKQTCommon_private::rxCache.object(regex);
     QSharedPointer<QRegularExpression> tempRX;
@@ -1175,25 +1145,11 @@ bool jkqtp_rxPartiallyMatchesAt(const QString& text, const QString &regex, size_
     const auto m=rx->match(text, offset, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption);
     if (caps) *caps=m.capturedTexts();
     return m.hasMatch();
-#else
-    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
-    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
-    QSharedPointer<QRegExp> tempRX;
-    if (!rx) {
-        tempRX.reset(new QRegExp(regex));
-        rx=tempRX.data();
-    }
-    const bool res= (rx->indexIn(text, offset)==offset);
-    if (caps) *caps=rx->capturedTexts();
-    return res;
-#endif
 }
-
 
 
 bool jkqtp_rxExactlyMatches(const QString& text, const QString &regex, QStringList* caps)
 {
-#if (QT_VERSION>=QT_VERSION_CHECK(6, 0, 0))
     if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegularExpression(regex));
     QRegularExpression* rx=JKQTCommon_private::rxCache.object(regex);
     QSharedPointer<QRegularExpression> tempRX;
@@ -1204,7 +1160,67 @@ bool jkqtp_rxExactlyMatches(const QString& text, const QString &regex, QStringLi
     const auto m=rx->match(text);
     if (caps) *caps=m.capturedTexts();
     return m.hasMatch() && m.captured(0).size()==text.size();
+}
+
 #else
+// Qt 5 compatibility: Remove this entire QRegExp branch when Qt 5 support is dropped.
+namespace JKQTCommon_private {
+    thread_local QCache<QString, QRegExp> rxCache(500);
+}
+
+bool jkqtp_rxContains(const QString& text, const QString &regex, size_t offset, QStringList* caps)
+{
+    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
+    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
+    QSharedPointer<QRegExp> tempRX;
+    if (!rx) {
+        tempRX.reset(new QRegExp(regex));
+        rx=tempRX.data();
+    }
+    const bool res= rx->indexIn(text, offset)>=0;
+    if (caps) *caps=rx->capturedTexts();
+    return res;
+}
+
+
+size_t jkqtp_rxIndexIn(const QString& text, const QString &regex, size_t offset, QStringList* caps)
+{
+    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
+    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
+    QSharedPointer<QRegExp> tempRX;
+    if (!rx) {
+        tempRX.reset(new QRegExp(regex));
+        rx=tempRX.data();
+    }
+    const size_t idx = rx->indexIn(text, offset);
+    if (caps) *caps=rx->capturedTexts();
+    return idx;
+}
+
+
+bool jkqtp_rxPartiallyMatchesAt(const QString& text, const QString &regex, size_t offset, QStringList* caps)
+{
+    if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
+    QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
+    QSharedPointer<QRegExp> tempRX;
+    if (!rx) {
+        tempRX.reset(new QRegExp(regex));
+        rx=tempRX.data();
+    }
+    // QRegExp uses signed int offsets on Qt 5. Check the range before narrowing.
+    if (offset > static_cast<size_t>(text.size())) {
+        if (caps) caps->clear();
+        return false;
+    }
+    const int start = static_cast<int>(offset);
+    const bool res= (rx->indexIn(text, start)==start);
+    if (caps) *caps=rx->capturedTexts();
+    return res;
+}
+
+
+bool jkqtp_rxExactlyMatches(const QString& text, const QString &regex, QStringList* caps)
+{
     if (!JKQTCommon_private::rxCache.contains(regex)) JKQTCommon_private::rxCache.insert(regex, new QRegExp(regex));
     QRegExp* rx=JKQTCommon_private::rxCache.object(regex);
     QSharedPointer<QRegExp> tempRX;
@@ -1215,8 +1231,8 @@ bool jkqtp_rxExactlyMatches(const QString& text, const QString &regex, QStringLi
     const bool res= rx->exactMatch(text);
     if (caps) *caps=rx->capturedTexts();
     return res;
-#endif
 }
+#endif
 
 QString jkqtp_floattolatexunitqstr(double data, int past_comma, bool remove_trail0, double belowIsZero)
 {
