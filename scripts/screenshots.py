@@ -44,6 +44,7 @@ SCENARIOS = {
     "trash": "full",
     "versioning": "full",
     "nextcloud-deck": "full",
+    "latex-math": "full",
 }
 # Website filenames are explicit so captures can be reviewed before publishing.
 OVERVIEW = {
@@ -72,6 +73,7 @@ OVERVIEW = {
     "trash": "screenshot-trash.png",
     "versioning": "screenshot-versioning.png",
     "nextcloud-deck": "screenshot-nextcloud-deck.png",
+    "latex-math": "screenshot-latex-math.png",
 }
 STARTUP_ACTIONS = {
     "distraction-free": "actionToggle_distraction_free_mode",
@@ -109,6 +111,7 @@ SELECTED_NOTES = {
     "backlinks": "Connected ideas",
     "russian": "Немного места для идей",
     "portable": "Portable notes",
+    "latex-math": "A little math",
 }
 DEFAULT_SELECTED_NOTE = "A little room for ideas"
 RUSSIAN_TAG_NAMES = {1: "Идеи", 2: "Проекты", 3: "Личное", 4: "Чтение", 5: "Рабочее место"}
@@ -154,6 +157,7 @@ WINDOW_WIDTH = 1440
 WINDOW_HEIGHT = 960
 # The preview pane, so rendered Markdown has room to breathe.
 PREVIEW_WIDTH = 560
+LATEX_PREVIEW_WIDTH = 640
 DOCUMENT_OVERVIEW_WIDTH = 80
 GRAPH_WIDTH = 640
 VERTICAL_PREVIEW_HEIGHT = 400
@@ -520,7 +524,17 @@ def font_scale(desktop_config):
 
 def screenshot_window_state(scenario, preset, value, scale=1.0):
     data = decode_state(value)
-    if preset == "full":
+    if scenario == "latex-math":
+        # Give the highlighted source and the typeset preview the whole window.
+        for name in ("noteSubFolderDockWidget", "taggingDockWidget", "noteSearchDockWidget",
+                     "noteFolderDockWidget", "noteListDockWidget", "noteNavigationDockWidget",
+                     "noteTagDockWidget", "documentOverviewDockWidget"):
+            marker = dock_name(name)
+            data[find_once(data, marker, name) + len(marker)] = 0
+        preview_width = round(scale * LATEX_PREVIEW_WIDTH)
+        set_dock_geometry(data, "notePreviewDockWidget", 0, preview_width)
+        set_dock_area_width(data, 1, preview_width)
+    elif preset == "full":
         # Keep the minimap narrow beside the readable preview in the Full preset.
         # Change only the screenshot profile, not the application's built-in preset.
         graph = scenario == "note-relations"
@@ -576,8 +590,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     config = base / "config"
     (config / "PBE").mkdir(parents=True)
     notes = base / "Demo notes"
-    copy_demo_notes(ROOT / ("scripts/screenshot-notes-ru" if scenario == "russian" else
-                           "scripts/screenshot-notes"), notes)
+    fixture = {"russian": "screenshot-notes-ru", "latex-math": "screenshot-notes-latex"}
+    copy_demo_notes(ROOT / "scripts" / fixture.get(scenario, "screenshot-notes"), notes)
     if scenario == "portable":
         (notes / "Portable notes.md").write_text(
             "# Portable notes\n\n## Your notebook, wherever you go\n\n"
@@ -636,7 +650,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             target = notes / folder
             target.mkdir(parents=True, exist_ok=True)
             (notes / filename).rename(target / filename)
-    seed_demo_tags(notes, RUSSIAN_TAG_NAMES if scenario == "russian" else None)
+    if scenario != "latex-math":
+        seed_demo_tags(notes, RUSSIAN_TAG_NAMES if scenario == "russian" else None)
     # The most recently modified note is selected on a fresh profile.
     os.utime(notes / f"{selected_note(scenario)}.md", None)
 
@@ -693,6 +708,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
                 workspace_scenario, workspace_preset, values["windowState"],
                 font_scale(desktop_config))
         layouts[workspace] = values
+        if workspace_scenario == "latex-math":
+            values["noteSubFolderDockWidgetVisible"] = "false"
     layout = layouts[workspaces[0][0]]
     settings = (
         "[General]\n"
@@ -720,6 +737,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     if scenario == "russian":
         # An English spell checking dictionary would underline every Russian word.
         settings += "interfaceLanguage=ru\ncheckSpelling=false\n"
+    if scenario == "latex-math":
+        settings += "checkSpelling=false\n"
     if scenario == "diff":
         # Ask about every external change, even when the note was not edited in the app.
         settings += "notifyAllExternalModifications=true\n"
@@ -743,6 +762,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             "\n[Editor]\n"
             "CurrentSchemaKey=EditorColorSchema-cdbf28fc-1ddc-4d13-bb21-6a4043316a2f\n"
         )
+    math_preview_setting = "noteTextView.renderLatexMath=true\n" if scenario == "latex-math" else ""
     settings += (
         "\n[MessageBoxOverride]\n"
         "system-dark-mode=65536\n"
@@ -753,6 +773,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         "noteSubFolderTreeWidgetExpandState-1=Projects, Resources\n"
         # Show the Workspace tag below its expanded Projects parent tag.
         "tagTreeWidgetExpandState-1=2\n"
+        f"{math_preview_setting}"
         # Keep the demo offline through an unreachable proxy (QNetworkProxy::HttpProxy),
         # so no update notice or other network state can appear in the screenshots.
         "\n[networking]\n"

@@ -14,6 +14,7 @@ let
     cp ${../../scripts/screenshot_server.py} "$out/scripts/screenshot_server.py"
     cp -r ${../../scripts/screenshot-notes} "$out/scripts/screenshot-notes"
     cp -r ${../../scripts/screenshot-notes-ru} "$out/scripts/screenshot-notes-ru"
+    cp -r ${../../scripts/screenshot-notes-latex} "$out/scripts/screenshot-notes-latex"
     cp -r ${../../scripts/screenshot-scripts} "$out/scripts/screenshot-scripts"
     cp ${../../src/configurations/layouts.ini} "$out/src/configurations/layouts.ini"
     cp ${../../src/version.h} "$out/src/version.h"

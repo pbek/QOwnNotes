@@ -68,10 +68,10 @@ current Plasma desktop.
 
 ## Refreshing the website overview
 
-`just screenshots --overview` captures **all twenty-five scenes**
+`just screenshots --overview` captures **all twenty-six scenes**
 from the [overview carousel](https://www.qownnotes.org/getting-started/overview.html),
-including the **Nextcloud Deck dialog**, using website filenames in a new output
-directory. Capture and publishing do not change the carousel component.
+using website filenames in a new output directory. Capture and publishing do
+not change the carousel component.
 The overview capture also writes all five built-in layout previews into
 `layout-previews/`, using the actual presets rather than the carousel's adjusted
 panel sizes. Use `just screenshots --layout-previews` to capture only these images.
@@ -103,9 +103,14 @@ panel sizes. Use `just screenshots --layout-previews` to capture only these imag
 | Nextcloud trash                              | `trash`               | `screenshot-trash.png`                    |
 | Nextcloud note versions                      | `versioning`          | `screenshot-versioning.png`               |
 | Nextcloud Deck cards with tags and Markdown  | `nextcloud-deck`      | `screenshot-nextcloud-deck.png`           |
+| LaTeX highlighting and offline math preview  | `latex-math`          | `screenshot-latex-math.png`               |
 
 How the newer scenes are set up, all inside the temporary profile:
 
+- `latex-math` puts the editor and preview side by side with inline, single-line
+  display, and multiline equations, as well as literal dollars and a formula
+  that falls back to source. Use `just screenshots --presets latex-math` to
+  capture it on its own.
 - `document-overview` creates a long, structured note and scrolls into its middle
   so the minimap highlights the visible portion. `backlinks` creates three notes
   linking to a heading in the selected note, then selects the populated Backlinks

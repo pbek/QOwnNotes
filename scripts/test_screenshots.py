@@ -182,9 +182,11 @@ class ScreenshotTests(unittest.TestCase):
             self.assertEqual(sum(edit), sum(old_edit))
             self.assertGreater(edit[1], 300)
 
-    def test_every_scenario_has_colored_tags_and_valid_assignments(self):
+    def test_tagged_scenarios_have_colored_tags_and_valid_assignments(self):
         with tempfile.TemporaryDirectory() as directory:
             for scenario in screenshots.SCENARIOS:
+                if scenario == "latex-math":
+                    continue
                 with self.subTest(scenario=scenario):
                     base = Path(directory) / scenario
                     prepare_scenario(base, scenario)
@@ -256,8 +258,9 @@ class ScreenshotTests(unittest.TestCase):
         self.assertEqual(coverage["screenshot.png"], "automated")
         self.assertEqual(coverage["screenshot-darkmode.png"], "automated")
         self.assertEqual(coverage["screenshot-versioning.png"], "automated")
+        self.assertEqual(coverage["screenshot-latex-math.png"], "automated")
         self.assertTrue(all(status == "automated" for status in coverage.values()))
-        self.assertEqual(len(coverage), 25)
+        self.assertEqual(len(coverage), 26)
         self.assertTrue(set(screenshots.OVERVIEW).issubset(screenshots.SCENARIOS))
 
     def test_every_carousel_image_is_published_in_the_repository(self):
@@ -268,6 +271,23 @@ class ScreenshotTests(unittest.TestCase):
                 with image.open("rb") as file:
                     self.assertEqual(file.read(len(screenshots.PNG_SIGNATURE)),
                                      screenshots.PNG_SIGNATURE)
+
+    def test_latex_scene_shows_the_editor_and_preview_without_sidebars(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            _, session = prepare_scenario(base, "latex-math")
+            settings, state = window_state(base, session)
+            self.assertEqual(settings["layout-screenshot"]["centralWidget"], "note-edit")
+            self.assertTrue(settings["MainWindow"].getboolean("noteTextView.renderLatexMath"))
+            for name, visible in (("notePreviewDockWidget", 1),
+                                  ("noteListDockWidget", 0), ("documentOverviewDockWidget", 0)):
+                marker = screenshots.dock_name(name)
+                self.assertEqual(state[state.index(marker) + len(marker)], visible)
+            note = (base / "Demo notes" / "A little math.md").read_text()
+            self.assertFalse((base / "Demo notes" / "notes.sqlite").exists())
+            for example in (r"$\phi", r"$$\sum", "$$\n\\int", r"\$5",
+                            "`$x^2$`", r"$\notASupportedCommand"):
+                self.assertIn(example, note)
 
     def test_every_scenario_selects_an_existing_note(self):
         with tempfile.TemporaryDirectory() as directory:

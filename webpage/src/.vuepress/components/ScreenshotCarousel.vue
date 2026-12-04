@@ -13,6 +13,15 @@
       </div>
     </v-carousel-item>
     <v-carousel-item>
+      <img
+        src="/screenshots/screenshot-latex-math.png"
+        alt="Highlighted LaTeX source next to rendered equations"
+      />
+      <div class="sheet">
+        Write LaTeX with syntax highlighting and see formulas rendered offline
+      </div>
+    </v-carousel-item>
+    <v-carousel-item>
       <img src="/screenshots/screenshot-minimal.png" alt="Minimal view" />
       <div class="sheet">
         Minimal default user interface that can be stripped even more
