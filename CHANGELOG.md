@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.3
+
+- Fixed editor highlighting for fenced code blocks: fence-like lines with
+  trailing text stay inside the block, and longer backtick fences close it
+  (for [#226](https://github.com/pbek/qmarkdowntextedit/issues/226), thank you, @Rajvira10).
+
 ## 26.12.2
 
 - Added offline LaTeX math rendering in the note preview, enabled by default.

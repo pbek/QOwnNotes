@@ -24,6 +24,9 @@ class TestQMarkdownTextEdit : public QObject {
     void testCodeBlockLanguageAliases_data();
     void testCodeBlockLanguageAliases();
     void testCodeBlockInfoStrings();
+    void testClosingCodeFence_data();
+    void testClosingCodeFence();
+    void testTripleBacktickInlineCode();
     void testDigitPrefixedIndentedCodeBlock();
     void testListMarkerPrefixedIndentedCodeBlock();
     void testIndentedNestedListIsNotCodeBlock();

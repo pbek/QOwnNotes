@@ -497,6 +497,75 @@ void TestQMarkdownTextEdit::testCodeBlockInfoStrings() {
     QCOMPARE(editor.document()->firstBlock().userState(), int(MarkdownHighlighter::CodePython));
 }
 
+void TestQMarkdownTextEdit::testClosingCodeFence_data() {
+    QTest::addColumn<QString>("opener");
+    QTest::addColumn<QString>("fence");
+    QTest::addColumn<QString>("suffix");
+    QTest::addColumn<bool>("closes");
+
+    const QString backticks = QStringLiteral("```");
+    const QString tildes = QStringLiteral("~~~");
+    const QString python = backticks + QStringLiteral("python");
+    QTest::newRow("backticks-with-text") << python << backticks << QStringLiteral("text") << false;
+    QTest::newRow("backticks-with-space-and-text")
+        << backticks << backticks << QStringLiteral(" text") << false;
+    QTest::newRow("backticks-with-inline-like-text")
+        << python << backticks << QStringLiteral(" text```") << false;
+    QTest::newRow("backticks-with-nbsp")
+        << backticks << backticks << QString(QChar(0x00a0)) << false;
+    QTest::newRow("tildes-with-text") << tildes << tildes << QStringLiteral(" text") << false;
+    QTest::newRow("plain-backticks") << python << backticks << QString() << true;
+    QTest::newRow("backticks-with-whitespace")
+        << backticks << backticks << QStringLiteral(" \t") << true;
+    QTest::newRow("four-backticks") << backticks << backticks << QStringLiteral("`") << true;
+    QTest::newRow("six-backticks") << python << backticks << backticks << true;
+    QTest::newRow("longer-backticks-with-text")
+        << python << backticks << QStringLiteral("` text") << false;
+    QTest::newRow("longer-tildes-with-whitespace")
+        << tildes << tildes << QStringLiteral("~ \t") << true;
+}
+
+void TestQMarkdownTextEdit::testClosingCodeFence() {
+    QFETCH(QString, opener);
+    QFETCH(QString, fence);
+    QFETCH(QString, suffix);
+    QFETCH(bool, closes);
+
+    const QString remainingCode =
+        closes ? QString() : QStringLiteral("code after\n%1\n").arg(fence);
+    QMarkdownTextEdit editor;
+    editor.setPlainText(QStringLiteral("%1\ncode before\n%2%3\n%4\n# Outside code")
+                            .arg(opener, fence, suffix, remainingCode));
+
+    auto *document = editor.document();
+    const int codeState = document->firstBlock().userState();
+    QVERIFY(MarkdownHighlighter::isCodeBlock(codeState));
+    QCOMPARE(document->findBlockByNumber(1).userState(), codeState);
+
+    const int candidateState = document->findBlockByNumber(2).userState();
+    const int endState = fence.at(0) == QLatin1Char('`') ? MarkdownHighlighter::CodeBlockEnd
+                                                         : MarkdownHighlighter::CodeBlockTildeEnd;
+    if (closes) {
+        QCOMPARE(candidateState, endState);
+    } else {
+        QCOMPARE(candidateState, codeState);
+        QCOMPARE(document->findBlockByNumber(3).userState(), codeState);
+        QCOMPARE(document->findBlockByNumber(4).userState(), endState);
+    }
+    QCOMPARE(document->lastBlock().userState(), int(MarkdownHighlighter::H1));
+}
+
+void TestQMarkdownTextEdit::testTripleBacktickInlineCode() {
+    QMarkdownTextEdit editor;
+    editor.setPlainText(QStringLiteral("```inline```\n# Outside code"));
+
+    const auto firstBlock = editor.document()->firstBlock();
+    QVERIFY(!MarkdownHighlighter::isCodeBlock(firstBlock.userState()));
+    QVERIFY(formatAt(firstBlock, 3) != QTextCharFormat());
+    QVERIFY(formatAt(firstBlock, 3) != formatAt(firstBlock, 0));
+    QCOMPARE(editor.document()->lastBlock().userState(), int(MarkdownHighlighter::H1));
+}
+
 void TestQMarkdownTextEdit::testDigitPrefixedIndentedCodeBlock() {
     QMarkdownTextEdit editor;
     editor.setPlainText(
