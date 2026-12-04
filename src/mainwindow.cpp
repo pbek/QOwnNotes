@@ -56,6 +56,7 @@
 #include <utils/git.h>
 #include <utils/gui.h>
 #include <utils/listutils.h>
+#include <utils/mathpreview.h>
 #include <utils/misc.h>
 #include <utils/schema.h>
 #include <utils/startuptiming.h>
@@ -78,6 +79,7 @@
 #include <QDockWidget>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFontInfo>
 #include <QGraphicsView>
 #include <QGuiApplication>
 #include <QInputDialog>
@@ -4328,23 +4330,51 @@ void MainWindow::setNoteTextFromNote(Note *note, bool updateNoteTextViewOnly,
         ignorePreviewVisibility) {
         const bool decrypt = ui->noteTextEdit->isHidden();
 
-        const QString html = note->toMarkdownHtml(NoteFolder::currentLocalPath(),
-                                                  getMaxImageWidth(), false, decrypt);
+        QString html = note->toMarkdownHtml(NoteFolder::currentLocalPath(), getMaxImageWidth(),
+                                            false, decrypt);
+        const QString noteReference = noteFoldingReference(*note);
+        QColor mathColor;
+        int mathFontSize = 0;
+        QString mathStyle;
+        if (html.contains(QLatin1String("<x-equation")) &&
+            SettingsService()
+                .value(QLatin1String(Utils::MathPreview::settingKey),
+                       Utils::MathPreview::enabledByDefault)
+                .toBool()) {
+#ifdef USE_QLITEHTML
+            const QFont previewFont = _notePreviewWidget->defaultFont();
+            mathColor = _notePreviewWidget->palette().color(QPalette::Text);
+#else
+            const QFont previewFont = ui->noteTextView->font();
+            mathColor = ui->noteTextView->palette().color(QPalette::Text);
+#endif
+            if (Utils::Misc::isPreviewUseEditorStyles()) {
+                mathColor =
+                    Utils::Schema::schemaSettings->getForegroundColor(MarkdownHighlighter::NoState);
+            }
+            mathFontSize = QFontInfo(previewFont).pixelSize();
+            mathStyle = mathColor.name(QColor::HexArgb) + QString::number(mathFontSize);
+        }
 
         // Include the note identity so identical notes do not share disclosure state.
-        const QString hash = QString(
-            QCryptographicHash::hash((html + QChar(0) + noteFoldingReference(*note)).toUtf8(),
-                                     QCryptographicHash::Sha1)
-                .toHex());
+        const QString hash =
+            QString(QCryptographicHash::hash(
+                        (html + QChar(0) + noteReference + QChar(0) + mathStyle).toUtf8(),
+                        QCryptographicHash::Sha1)
+                        .toHex());
 
         // update the note preview if the text has changed
         // we use our hash because ui->noteTextView->toHtml() may return
         // a different text than before
         if (_notePreviewHash != hash) {
+            // Run after the note-to-HTML script hook and only in the preview path.
+            if (!mathStyle.isEmpty()) {
+                html = Utils::MathPreview::render(html, mathColor, mathFontSize);
+            }
 #ifdef USE_QLITEHTML
-            _notePreviewWidget->setHtml(html, noteFoldingReference(*note));
+            _notePreviewWidget->setHtml(html, noteReference);
 #else
-            ui->noteTextView->setHtml(html, noteFoldingReference(*note));
+            ui->noteTextView->setHtml(html, noteReference);
 #endif
             _notePreviewHash = hash;
         }

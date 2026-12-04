@@ -23,6 +23,7 @@
 #include "services/settingsservice.h"
 #include "ui_previewfontsettingswidget.h"
 #include "utils/gui.h"
+#include "utils/mathpreview.h"
 #include "utils/misc.h"
 
 PreviewFontSettingsWidget::PreviewFontSettingsWidget(QWidget *parent)
@@ -43,6 +44,11 @@ void PreviewFontSettingsWidget::readSettings() {
             .toBool());
     ui->noteTextViewUnderlineCheckBox->setChecked(
         settings.value(QStringLiteral("MainWindow/noteTextView.underline"), true).toBool());
+    ui->noteTextViewRenderLatexMathCheckBox->setChecked(
+        settings
+            .value(QLatin1String(Utils::MathPreview::settingKey),
+                   Utils::MathPreview::enabledByDefault)
+            .toBool());
     ui->noteTextViewUseEditorStylesCheckBox->setChecked(Utils::Misc::isPreviewUseEditorStyles());
     ui->noteTextViewRefreshDebounceTimeSpinBox->setValue(
         Utils::Misc::getPreviewRefreshDebounceTime());
@@ -100,6 +106,8 @@ void PreviewFontSettingsWidget::storeSettings() {
                       ui->noteTextViewIgnoreCodeFontSizeCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.underline"),
                       ui->noteTextViewUnderlineCheckBox->isChecked());
+    settings.setValue(QLatin1String(Utils::MathPreview::settingKey),
+                      ui->noteTextViewRenderLatexMathCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.useEditorStyles"),
                       ui->noteTextViewUseEditorStylesCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.useInternalExportStyling"),

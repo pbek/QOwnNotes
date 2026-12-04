@@ -64,6 +64,8 @@ find_package(
 # Botan (the tests always use the bundled Botan, like the qmake build did)
 add_subdirectory(${QON_SRC_DIR}/libraries/botan libraries/botan
                  EXCLUDE_FROM_ALL)
+add_subdirectory(${QON_SRC_DIR}/libraries/jkqtmathtext libraries/jkqtmathtext
+                 EXCLUDE_FROM_ALL)
 
 # qtkeychain, configured the same way as in src/CMakeLists.txt
 set(BUILD_SHARED_LIBS OFF)
@@ -293,6 +295,8 @@ set(APP_SOURCE_FILES
     utils/listutils.h
     utils/notefolderdetection.cpp
     utils/notefolderdetection.h
+    utils/mathpreview.cpp
+    utils/mathpreview.h
     utils/misc.cpp
     utils/misc.h
     utils/previewdetails.cpp
@@ -413,6 +417,7 @@ target_link_libraries(
           Qt${QT_VERSION_MAJOR}::Qml
           Qt${QT_VERSION_MAJOR}::PrintSupport
           Qt${QT_VERSION_MAJOR}::Concurrent
+          qon_mathtext
           Botan::Botan
           Google::DiffMatchPatch
           fakevim

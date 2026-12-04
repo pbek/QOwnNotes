@@ -120,19 +120,9 @@ TRANSLATIONS = languages/QOwnNotes_en.ts \
     languages/QOwnNotes_en_GB.ts
 
 CODECFORTR = UTF-8
-lessThan(QT_MAJOR_VERSION, 6) {
-    CONFIG += c++11
-
-    # for older Qt versions
-    win32-msvc {
-        QMAKE_CXXFLAGS += "/std:c++11"
-    } else {
-        QMAKE_CXXFLAGS += "-std=c++11"
-    }
-} else {
-    win32:CONFIG += entrypoint
-    CONFIG += c++17
-}
+# JKQTMathText requires C++17 on both Qt 5 and Qt 6.
+CONFIG += c++17
+greaterThan(QT_MAJOR_VERSION, 5):win32:CONFIG += entrypoint
 
 INCLUDEPATH += $$PWD/libraries $$PWD/libraries/diff_match_patch
 win32:LIBS += -luser32
@@ -209,6 +199,7 @@ SOURCES += main.cpp\
     services/mcpservice.cpp \
     services/settingsservice.cpp \
     dialogs/masterdialog.cpp \
+    utils/mathpreview.cpp \
     utils/misc.cpp \
     utils/previewdetails.cpp \
     utils/git.cpp \
@@ -395,6 +386,7 @@ HEADERS  += mainwindow.h \
     services/mcpservice.h \
     services/settingsservice.h \
     dialogs/masterdialog.h \
+    utils/mathpreview.h \
     utils/misc.h \
     utils/previewdetails.h \
     utils/git.h \
@@ -592,6 +584,7 @@ include(libraries/fakevim/fakevim.pri)
 include(libraries/singleapplication/singleapplication.pri)
 include(libraries/sonnet/src/core/sonnet-core.pri)
 include(libraries/qhotkey/qhotkey.pri)
+include(libraries/jkqtmathtext/jkqtmathtext.pri)
 
 # XDG Desktop Portal global shortcuts support for Wayland, KDE Plasma
 # activities, and KRunner search support on Linux (all use D-Bus)

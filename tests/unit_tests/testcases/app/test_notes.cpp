@@ -30,6 +30,7 @@
 #include <QTabBar>
 #include <QTabWidget>
 #include <QTemporaryDir>
+#include <QTextBrowser>
 #include <QTextStream>
 #include <QToolTip>
 #include <QTreeWidget>
@@ -52,9 +53,14 @@
 #include "services/settingsservice.h"
 #include "utils/directorycopy.h"
 #include "utils/gui.h"
+#include "utils/mathpreview.h"
 #include "utils/misc.h"
 #include "utils/urlhandler.h"
 #include "widgets/notedragtreewidget.h"
+
+#ifdef USE_QLITEHTML
+#include "widgets/htmlpreviewwidget.h"
+#endif
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
 #include <QRandomGenerator>
@@ -1643,6 +1649,84 @@ void TestNotes::testNoteToMarkdownHtml() {
     QString expectedBody = QStringLiteral("<h1>MyTestNote</h1>\n<p>Some text</p>");
 
     QVERIFY(html.contains(expectedBody));
+}
+
+void TestNotes::testLatexMathPreview() {
+    Note note;
+    note.setNoteText(
+        QStringLiteral("Inline $x^2 < y^2$.\n\n"
+                       "$$\n\\frac{1}{2}\n$$\n\n"
+                       "`$code$` and \\$escaped\\$.\n\n"
+                       "```text\n$fenced$\n```\n"));
+
+    const QString html = note.toMarkdownHtml(QString(), 980, false);
+    QVERIFY2(html.contains(QStringLiteral("<x-equation>x^2 &lt; y^2</x-equation>")),
+             qPrintable(html));
+    const QString preview = Utils::MathPreview::render(html, Qt::black, 16);
+    const QString imagePrefix = QStringLiteral("<img class=\"qon-math\" src=\"");
+    QCOMPARE(preview.count(imagePrefix), 2);
+    QVERIFY(preview.contains(QStringLiteral("<p align=\"center\">") + imagePrefix));
+    QVERIFY(preview.contains(QStringLiteral("alt=\"$x^2 &lt; y^2$\"")));
+    QVERIFY(preview.contains(QStringLiteral("$code$")));
+    QVERIFY(preview.contains(QStringLiteral("$escaped$")));
+    QVERIFY(preview.contains(QStringLiteral("$fenced$")));
+    QVERIFY(!note.toMarkdownHtml(QString(), 980, true).contains(imagePrefix));
+
+    const QRegularExpression formulaWidth(
+        QStringLiteral(R"re(<img class="qon-math" [^>]+width="(\d+)")re"));
+    const auto normal = formulaWidth.match(preview);
+    const auto larger = formulaWidth.match(Utils::MathPreview::render(html, Qt::black, 24));
+    QVERIFY(normal.hasMatch());
+    QVERIFY(larger.hasMatch());
+    QVERIFY(larger.captured(1).toInt() > normal.captured(1).toInt());
+
+    // Verify that the standard Qt preview can actually decode the embedded image.
+    const qsizetype start = preview.indexOf(imagePrefix) + imagePrefix.size();
+    const QUrl imageUrl(preview.mid(start, preview.indexOf(QChar('"'), start) - start));
+    QTextBrowser browser;
+    browser.setHtml(preview);
+    const QVariant resource = browser.document()->resource(QTextDocument::ImageResource, imageUrl);
+    QVERIFY(resource.isValid());
+    const QImage image = resource.canConvert<QImage>() ? resource.value<QImage>()
+                                                       : QImage::fromData(resource.toByteArray());
+    QVERIFY(!image.isNull());
+    bool hasInk = false;
+    for (int y = 0; y < image.height() && !hasInk; ++y) {
+        for (int x = 0; x < image.width() && !hasInk; ++x) {
+            hasInk = qAlpha(image.pixel(x, y)) > 0;
+        }
+    }
+    QVERIFY(hasInk);
+
+#ifdef USE_QLITEHTML
+    HtmlPreviewWidgetInternal litePreview(nullptr);
+    litePreview.resize(220, 120);
+    litePreview.setHtml(Utils::MathPreview::render(QStringLiteral("<p><x-equation>"
+                                                                  "x^2</x-equation></p>"),
+                                                   Qt::red, 20));
+    litePreview.show();
+    const QImage painted = litePreview.viewport()->grab().toImage();
+    bool hasRedInk = false;
+    for (int y = 0; y < painted.height() && !hasRedInk; ++y) {
+        for (int x = 0; x < painted.width() && !hasRedInk; ++x) {
+            const QRgb pixel = painted.pixel(x, y);
+            hasRedInk = qRed(pixel) > qGreen(pixel) + 64 && qRed(pixel) > qBlue(pixel) + 64;
+        }
+    }
+    QVERIFY(hasRedInk);
+#endif
+}
+
+void TestNotes::testLatexMathPreviewFallback() {
+    const QString preserved = QStringLiteral(
+        "<!-- <x-equation>x^2</x-equation> -->"
+        "<span title='<x-equation>x^2</x-equation>'>Text</span>"
+        "<img src=\"file:///formula.png\">");
+    const QString html = preserved + QStringLiteral(
+                                         "<p><x-equation>\\notASupportedCommand &lt; x"
+                                         "</x-equation></p>");
+    QCOMPARE(Utils::MathPreview::render(html, Qt::white, 18),
+             preserved + QStringLiteral("<p>$\\notASupportedCommand &lt; x$</p>"));
 }
 
 void TestNotes::testExportFontToMarkdownHtml() {

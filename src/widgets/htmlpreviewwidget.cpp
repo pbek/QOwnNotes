@@ -51,6 +51,17 @@ HtmlPreviewWidgetInternal::HtmlPreviewWidgetInternal(QWidget *parent) : QLiteHtm
 
 QByteArray HtmlPreviewWidgetInternal::resourceLoadCallBack(const QUrl &url) {
     if (!url.isValid()) return {};
+
+    // Rendered equations are embedded images and do not need a network reply.
+    if (url.scheme() == QLatin1String("data")) {
+        const QByteArray encoded = url.toEncoded();
+        const QByteArray prefix("data:image/png;base64,");
+        if (encoded.startsWith(prefix)) {
+            return QByteArray::fromBase64(
+                QByteArray::fromPercentEncoding(encoded.mid(prefix.size())));
+        }
+    }
+
     m_nam.get(QNetworkRequest(url));
 
     QEventLoop loop;

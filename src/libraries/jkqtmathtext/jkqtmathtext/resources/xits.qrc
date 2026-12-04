@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/JKQTMathText/fonts">
+        <file alias="xits-bold.otf">xits/XITS-Bold.otf</file>
+        <file alias="xits-bolditalic.otf">xits/XITS-BoldItalic.otf</file>
+        <file alias="xits-italic.otf">xits/XITS-Italic.otf</file>
+        <file alias="xits-math.otf">xits/XITSMath-Regular.otf</file>
+        <file alias="xits-mathbold.otf">xits/XITSMath-Bold.otf</file>
+        <file alias="xits-regular.otf">xits/XITS-Regular.otf</file>
+        <file alias="OFL.txt">xits/OFL.txt</file>
+        <file alias="JKQTMathText-LICENSE.txt">../../LICENSE</file>
+    </qresource>
+</RCC>

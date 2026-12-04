@@ -175,6 +175,22 @@ are using links in lists.
 - [Webpage name](https://www.example.com) #tag1 #tag2 some description and tags
 ```
 
+## LaTeX math
+
+LaTeX math renders in the note preview by default, without a script or an
+internet connection. Write `$E = mc^2$` for inline math. For display math, put
+`$$` on its own line before and after the formula:
+
+```markdown
+$$
+\frac{1}{2} + \frac{1}{2} = 1
+$$
+```
+
+Unsupported formulas are shown as source. To disable rendering, uncheck
+**Render LaTeX math in the preview** in **Settings → Preview**. This setting
+leaves the Markdown source and standard note exports unchanged.
+
 ## Images
 
 Images can be embedded into QOwnNotes. They will be shown in the preview.

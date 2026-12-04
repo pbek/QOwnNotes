@@ -304,6 +304,9 @@ find_package(
   Qml
   Concurrent)
 
+add_subdirectory(libraries/jkqtmathtext EXCLUDE_FROM_ALL)
+target_link_libraries(QOwnNotes PRIVATE qon_mathtext)
+
 if(QON_QT6_BUILD)
   find_package(Qt6 REQUIRED COMPONENTS Quick)
   target_link_libraries(QOwnNotes PRIVATE Qt6::Quick)
@@ -758,6 +761,7 @@ set(SOURCE_FILES
     managers/navigationmanager.h
     managers/notetreemanager.cpp
     managers/notetreemanager.h
+    utils/mathpreview.cpp
     utils/misc.cpp
     utils/misc.h
     utils/previewdetails.cpp

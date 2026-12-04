@@ -1,5 +1,12 @@
 # QOwnNotes Changelog
 
+## 26.12.2
+
+- Added offline LaTeX math rendering in the note preview, enabled by default.
+  Inline `$...$` and display `$$...$$` formulas render without a script or an
+  external tool. To turn it off, uncheck **Render LaTeX math in the preview**
+  in **Settings → Preview** (for [#529](https://github.com/pbek/QOwnNotes/issues/529)).
+
 ## 26.12.1
 
 - Added **Note → Navigation → Switch to note tab** for tabs 1–8 and the last

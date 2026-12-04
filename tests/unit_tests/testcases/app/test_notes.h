@@ -67,6 +67,8 @@ class TestNotes : public QObject {
     void testFinalNewlineOnSave_data();
     void testFinalNewlineOnSave();
     void testNoteToMarkdownHtml();
+    void testLatexMathPreview();
+    void testLatexMathPreviewFallback();
     void testExportFontToMarkdownHtml();
     void testBareUrlsToMarkdownHtml();
     void testFootnotesToMarkdownHtml();
