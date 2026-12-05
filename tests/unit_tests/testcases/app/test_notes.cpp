@@ -1359,7 +1359,9 @@ void TestNotes::testQuickOpenNote() {
     QCOMPARE(results->count(), 3);
 
     search->setText(duplicate.getFileName());
-    QCOMPARE(results->count(), 2);
+    // The longer filename still matches as a subsequence, but ranks last.
+    QCOMPARE(results->count(), 3);
+    QCOMPARE(results->item(2)->text(), prefix.getName());
     QTest::keyClick(search, Qt::Key_Down);
     QCOMPARE(results->currentRow(), 1);
     const auto expected = results->currentItem()->toolTip() == exact.getFileName()
