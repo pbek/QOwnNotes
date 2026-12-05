@@ -41,6 +41,7 @@ class TestNotes : public QObject {
     void testCopiedNotePath();
     void cleanupTestCase();
     void testNoteCreating();
+    void testQuickOpenNote();
     void testTagColorWithCachedSubfolderPath();
     void testNoteTabToolTips();
     void testNoteTabTagColors();

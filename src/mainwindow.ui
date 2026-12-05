@@ -1099,6 +1099,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <addaction name="actionEdit_encrypted_note"/>
      <addaction name="actionDecrypt_note"/>
     </widget>
+    <addaction name="actionQuick_open_note"/>
     <addaction name="action_New_note"/>
     <addaction name="actionNew_note_in_new_tab"/>
     <addaction name="action_Remove_note"/>
@@ -1532,6 +1533,18 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::AboutRole</enum>
+   </property>
+  </action>
+  <action name="actionQuick_open_note">
+   <property name="icon">
+    <iconset theme="document-open" resource="breeze-qownnotes.qrc">
+     <normaloff>:/icons/breeze-qownnotes/16x16/document-open.svg</normaloff>:/icons/breeze-qownnotes/16x16/document-open.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Quick &amp;Open Note…</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+O</string>
    </property>
   </action>
   <action name="action_New_note">

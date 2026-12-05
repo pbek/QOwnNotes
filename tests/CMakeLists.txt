@@ -194,6 +194,8 @@ set(APP_SOURCE_FILES
     dialogs/nextclouddeckdialog.cpp
     dialogs/nextclouddeckdialog.h
     dialogs/nextclouddeckdialog.ui
+    dialogs/quickopennotedialog.cpp
+    dialogs/quickopennotedialog.h
     dialogs/scriptrepositorydialog.cpp
     dialogs/scriptrepositorydialog.h
     dialogs/scriptrepositorydialog.ui
@@ -211,6 +213,8 @@ set(APP_SOURCE_FILES
     entities/commandsnippet.h
     entities/note.cpp
     entities/note.h
+    entities/notehistory.cpp
+    entities/notehistory.h
     entities/notefolder.cpp
     entities/notefolder.h
     entities/notesubfolder.cpp
@@ -234,6 +238,7 @@ set(APP_SOURCE_FILES
     helpers/htmlentities.h
     helpers/nomenuiconstyle.cpp
     helpers/nomenuiconstyle.h
+    libraries/fuzzy/kfuzzymatcher.cpp
     libraries/md4c/src/entity.c
     libraries/md4c/src/entity.h
     libraries/md4c/src/md4c-html.c

@@ -16,6 +16,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QLocale>
 #include <QMenu>
 #include <QMessageBox>
@@ -40,9 +41,11 @@
 
 #include "dialogs/joplinimportdialog.h"
 #include "dialogs/localtrashdialog.h"
+#include "dialogs/quickopennotedialog.h"
 #include "entities/bookmark.h"
 #include "entities/commandsnippet.h"
 #include "entities/notefolder.h"
+#include "entities/notehistory.h"
 #include "entities/notesubfolder.h"
 #include "entities/tag.h"
 #include "entities/trashitem.h"
@@ -1316,6 +1319,63 @@ Note TestNotes::createTestNote(const QString &name, int noteSubFolderId,
     }
 
     return note;
+}
+
+void TestNotes::testQuickOpenNote() {
+    const auto folder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Quick Open")));
+    const auto title = uniqueTestName(QStringLiteral("Quick open test"));
+    Note exact = createTestNote(title);
+    Note duplicate = createTestNote(title, folder.getId());
+    Note prefix = createTestNote(title + QStringLiteral(" extra"));
+    Note bodyOnly = createTestNote(uniqueTestName(QStringLiteral("Body only")), 0,
+                                   QStringLiteral("# Other heading\n\n") + title);
+    const auto cleanup = qScopeGuard([&] {
+        exact.remove();
+        duplicate.remove();
+        prefix.remove();
+        bodyOnly.remove();
+    });
+
+    NoteHistory history;
+    history.add(prefix, nullptr);
+    history.add(duplicate, nullptr);
+    QuickOpenNoteDialog dialog(history, exact.getId(), nullptr);
+    auto *search = dialog.findChild<QLineEdit *>();
+    auto *results = dialog.findChild<QListWidget *>();
+    QVERIFY(search);
+    QVERIFY(results);
+    QCOMPARE(results->count(), 2);
+    QCOMPARE(results->item(0)->text(), title);
+    QCOMPARE(results->item(0)->toolTip(), duplicate.relativeNoteFilePath(QStringLiteral("/")));
+
+    // Exact titles precede prefix matches; note bodies are not searched.
+    search->setText(title.toUpper());
+    QCOMPARE(results->count(), 3);
+    QCOMPARE(results->item(0)->text(), title);
+    QCOMPARE(results->item(1)->text(), title);
+    QCOMPARE(results->item(2)->text(), prefix.getName());
+
+    search->setText(QStringLiteral("qot") + title.mid(QStringLiteral("Quick open test").size()));
+    QCOMPARE(results->count(), 3);
+
+    search->setText(duplicate.getFileName());
+    QCOMPARE(results->count(), 2);
+    QTest::keyClick(search, Qt::Key_Down);
+    QCOMPARE(results->currentRow(), 1);
+    const auto expected = results->currentItem()->toolTip() == exact.getFileName()
+                              ? exact.getId()
+                              : duplicate.getId();
+    QTest::keyClick(search, Qt::Key_Return);
+    QCOMPARE(dialog.result(), int(QDialog::Accepted));
+    QCOMPARE(dialog.noteId(), expected);
+
+    QuickOpenNoteDialog emptyMatch(history, exact.getId(), nullptr);
+    search = emptyMatch.findChild<QLineEdit *>();
+    search->setText(QStringLiteral("nothing matches this query"));
+    QTest::keyClick(search, Qt::Key_Return);
+    QCOMPARE(emptyMatch.noteId(), 0);
+    QTest::keyClick(search, Qt::Key_Escape);
+    QCOMPARE(emptyMatch.result(), int(QDialog::Rejected));
 }
 
 void TestNotes::testDeferredCurrentNoteSave_data() {

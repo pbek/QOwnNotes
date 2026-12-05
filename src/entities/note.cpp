@@ -1735,6 +1735,22 @@ QVector<Note> Note::fetchAll(int limit, const QString &connectionName) {
     return noteList;
 }
 
+QVector<Note::FileEntry> Note::fetchFileEntries() {
+    QSqlQuery query(QSqlDatabase::database(QStringLiteral("memory")));
+    QVector<FileEntry> entries;
+    if (!query.exec(QStringLiteral("SELECT id, note_sub_folder_id, name, file_name FROM note "
+                                   "ORDER BY file_last_modified DESC, id DESC"))) {
+        qWarning() << __func__ << ": " << query.lastError();
+        return entries;
+    }
+
+    while (query.next()) {
+        entries.append({query.value(0).toInt(), query.value(1).toInt(), query.value(2).toString(),
+                        query.value(3).toString()});
+    }
+    return entries;
+}
+
 QVector<int> Note::fetchAllIds(int limit, int offset) {
     const QSqlDatabase db = QSqlDatabase::database(QStringLiteral("memory"));
     QSqlQuery query(db);

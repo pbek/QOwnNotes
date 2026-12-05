@@ -448,7 +448,8 @@ void NoteTabManager::on_noteEditTabWidget_currentChanged(int index) {
 
     // Allow the subfolder of the note to be selected in the subfolder list
     // See: https://github.com/pbek/QOwnNotes/issues/2861
-    if (SettingsService()
+    if (!_mainWindow->_preserveNoteFilters &&
+        SettingsService()
             .value(QStringLiteral("noteSubfoldersPanelTabsUnsetAllNotesSelection"))
             .toBool()) {
         _mainWindow->setShowNotesFromAllNoteSubFolders(false);

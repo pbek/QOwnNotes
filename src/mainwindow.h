@@ -672,6 +672,7 @@ class MainWindow : public QMainWindow {
     void updateToolbarMenu();
 
     void on_actionFind_action_triggered();
+    void on_actionQuick_open_note_triggered();
 
     void on_actionRedo_action_triggered();
 
@@ -1000,6 +1001,7 @@ class MainWindow : public QMainWindow {
     bool _isDefaultShortcutInitialized;
     QList<QShortcut *> _menuShortcuts;
     bool _showNotesFromAllNoteSubFolders;
+    bool _preserveNoteFilters = false;
     QVector<int> _buildNotesIndexBeforeNoteIdList;
     QVector<int> _buildNotesIndexBeforeNoteSubFolderIdList;
     QList<int> _buildNotesIndexAfterNoteIdList;

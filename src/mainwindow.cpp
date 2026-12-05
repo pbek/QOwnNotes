@@ -132,6 +132,7 @@
 #include "dialogs/linkdialog.h"
 #include "dialogs/notediffdialog.h"
 #include "dialogs/passworddialog.h"
+#include "dialogs/quickopennotedialog.h"
 #include "dialogs/serverbookmarksimportdialog.h"
 #include "dialogs/settingsdialog.h"
 #include "dialogs/storedattachmentsdialog.h"
@@ -3748,7 +3749,8 @@ void MainWindow::setCurrentNote(Note note, bool updateNoteText, bool updateSelec
     // if note subfolder was different than the current we will
     // switch to that note subfolder
     // TODO: don't switch if "All notes" was selected!
-    if (!_showNotesFromAllNoteSubFolders && !note.isInCurrentNoteSubFolder() &&
+    if (!_preserveNoteFilters && !_showNotesFromAllNoteSubFolders &&
+        !note.isInCurrentNoteSubFolder() &&
         !NoteSubFolder::isNoteSubfoldersPanelShowNotesRecursively()) {
         qDebug() << "Switching note subfolder";
         jumpToNoteSubFolder(note.getNoteSubFolderId());
@@ -3789,20 +3791,32 @@ void MainWindow::setCurrentNote(Note note, bool updateNoteText, bool updateSelec
     // find and set the current item
     if (updateSelectedNote) {
         QTreeWidgetItem *item = findNoteInNoteTreeWidget(note);
-        if (item != nullptr) {
+        if (_preserveNoteFilters) {
+            for (auto *ancestor = item; ancestor != nullptr; ancestor = ancestor->parent()) {
+                if (ancestor->isHidden()) {
+                    item = nullptr;
+                    break;
+                }
+            }
+        }
+        if (item != nullptr || _preserveNoteFilters) {
             const QSignalBlocker blocker(ui->noteTreeWidget);
             Q_UNUSED(blocker)
 
             // to avoid that multiple notes will be selected
             ui->noteTreeWidget->clearSelection();
 
-            for (QTreeWidgetItem *parent = item->parent(); parent != nullptr;
-                 parent = parent->parent()) {
-                parent->setExpanded(true);
-            }
+            if (item != nullptr) {
+                for (QTreeWidgetItem *parent = item->parent(); parent != nullptr;
+                     parent = parent->parent()) {
+                    parent->setExpanded(true);
+                }
 
-            ui->noteTreeWidget->setCurrentItem(item);
-            ui->noteTreeWidget->scrollToItem(item);
+                ui->noteTreeWidget->setCurrentItem(item);
+                ui->noteTreeWidget->scrollToItem(item);
+            } else {
+                ui->noteTreeWidget->setCurrentItem(nullptr);
+            }
         }
     }
 
@@ -7745,6 +7759,25 @@ void MainWindow::on_actionManage_layouts_triggered() {
  */
 void MainWindow::on_actionShow_all_panels_triggered() {
     _layoutManager->on_actionShow_all_panels_triggered();
+}
+
+void MainWindow::on_actionQuick_open_note_triggered() {
+    QuickOpenNoteDialog dialog(noteHistory, currentNote.getId(), this);
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    const Note note = Note::fetch(dialog.noteId());
+    if (!note.isFetched()) {
+        return;
+    }
+
+    // Keep the search and scope intact, even when selecting an existing editor tab.
+    const QScopedValueRollback<bool> preserveFilters(_preserveNoteFilters, true);
+    if (note.getId() != currentNote.getId()) {
+        setCurrentNote(note);
+    }
+    focusNoteTextEdit();
 }
 
 static void loadAllActions(QMenu *menu, QVector<QPair<QString, QAction *>> &outActions) {

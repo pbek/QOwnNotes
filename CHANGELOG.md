@@ -2,6 +2,9 @@
 
 ## 26.12.3
 
+- Added **Quick Open Note** (`Ctrl+O`, or `Cmd+O` on macOS) to open recent notes
+  or fuzzy-search titles and filenames across subfolders without changing the
+  current search or filters (for [#3870](https://github.com/pbek/QOwnNotes/issues/3870)).
 - Fixed editor highlighting for fenced code blocks: fence-like lines with
   trailing text stay inside the block, and longer backtick fences close it
   (for [#226](https://github.com/pbek/qmarkdowntextedit/issues/226), thank you, @Rajvira10).

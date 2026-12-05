@@ -123,6 +123,14 @@ class Note {
     static QVector<Note> fetchAll(int limit = -1,
                                   const QString &connectionName = QStringLiteral("memory"));
 
+    struct FileEntry {
+        int id;
+        int subfolderId;
+        QString name;
+        QString fileName;
+    };
+    static QVector<FileEntry> fetchFileEntries();
+
     static QVector<int> fetchAllNotTaggedIds();
 
     static int countAllNotTagged(int activeNoteSubFolderId = -1);

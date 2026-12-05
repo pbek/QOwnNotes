@@ -430,6 +430,8 @@ set(SOURCE_FILES
     dialogs/imagedialog.ui
     dialogs/commandbar.cpp
     dialogs/commandbar.h
+    dialogs/quickopennotedialog.cpp
+    dialogs/quickopennotedialog.h
     dialogs/attachmentdialog.cpp
     dialogs/attachmentdialog.h
     dialogs/attachmentdialog.ui
