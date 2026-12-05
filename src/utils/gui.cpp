@@ -333,6 +333,10 @@ void restoreHeaderWidths(QHeaderView *header, const QString &settingsKey) {
 }    // namespace
 
 void Utils::Gui::enableTouchScrolling(QAbstractScrollArea *scrollArea) {
+#ifdef Q_OS_MAC
+    // Let Cocoa handle trackpad gestures and momentum without a competing QScroller (#3867).
+    Q_UNUSED(scrollArea);
+#else
     // Only grab touch gestures so dragging with the mouse still selects text.
     QScroller::grabGesture(scrollArea->viewport(), QScroller::TouchGesture);
 
@@ -347,6 +351,7 @@ void Utils::Gui::enableTouchScrolling(QAbstractScrollArea *scrollArea) {
                                    QScrollerProperties::OvershootAlwaysOff);
         scroller->setScrollerProperties(properties);
     }
+#endif
 }
 
 Qt::SortOrder Utils::Gui::toQtOrder(int order) {

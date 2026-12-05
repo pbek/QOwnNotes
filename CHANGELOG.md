@@ -8,6 +8,8 @@
 - Added context-menu actions to collapse or expand all folders or a single folder
   branch in both the **Note list** in tree mode and the **Note subfolders** panel
   (for [#3868](https://github.com/pbek/QOwnNotes/issues/3868)).
+- Fixed jumpy trackpad scrolling and restored native scrolling momentum in the
+  note editor and preview on macOS (for [#3867](https://github.com/pbek/QOwnNotes/issues/3867)).
 
 ## 26.12.2
 

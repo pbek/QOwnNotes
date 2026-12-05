@@ -32,6 +32,9 @@ void TestTouchScrolling::testPlainTextScrollCoordinates_data() {
 }
 
 void TestTouchScrolling::testPlainTextScrollCoordinates() {
+#ifdef Q_OS_MAC
+    QSKIP("QScroller touch gestures are disabled on macOS");
+#endif
     QFETCH(bool, wrap);
     QFETCH(int, fontSize);
     QPlainTextEdit editor;
@@ -80,6 +83,9 @@ void TestTouchScrolling::testPlainTextScrollCoordinates() {
 }
 
 void TestTouchScrolling::testPreviewScrollCoordinates() {
+#ifdef Q_OS_MAC
+    QSKIP("QScroller touch gestures are disabled on macOS");
+#endif
     QTextBrowser preview;
     preview.resize(800, 240);
     preview.setPlainText(longText());
@@ -103,6 +109,9 @@ void TestTouchScrolling::testPreviewScrollCoordinates() {
 }
 
 void TestTouchScrolling::testTouchDrag() {
+#ifdef Q_OS_MAC
+    QSKIP("QScroller touch gestures are disabled on macOS");
+#endif
     QPlainTextEdit editor;
     editor.resize(800, 240);
     editor.setPlainText(longText());
@@ -139,6 +148,10 @@ void TestTouchScrolling::testMouseWheel() {
         QVERIFY(expected > 0);
         area.verticalScrollBar()->setValue(0);
         Utils::Gui::enableTouchScrolling(&area);
+#ifdef Q_OS_MAC
+        // grabbedGesture() creates a scroller even when no gesture was registered.
+        QVERIFY(!QScroller::hasScroller(area.viewport()));
+#endif
         sendWheel();
         QCOMPARE(area.verticalScrollBar()->value(), expected);
         QCOMPARE(QScroller::scroller(area.viewport())->state(), QScroller::Inactive);
