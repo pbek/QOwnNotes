@@ -1,16 +1,21 @@
 #include "test_notefrontmatter.h"
 
 #include <QComboBox>
+#include <QCompleter>
 #include <QDateEdit>
 #include <QDialogButtonBox>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QScopeGuard>
 #include <QTableWidget>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
+#include <QTreeWidget>
 
+#include "entities/note.h"
 #include "utils/notefrontmatter.h"
 #include "widgets/notepropertieswidget.h"
 
@@ -321,6 +326,137 @@ void TestNoteFrontMatter::panelTypedFields() {
     edit->click();
     QCOMPARE(editor.toPlainText(),
              QStringLiteral("---\nreviewed: true\ndue: 2028-03-01\n---\n# Body"));
+}
+
+void TestNoteFrontMatter::panelListItems() {
+    const QString original = QStringLiteral(
+        "---\ncolors: # header\n  - 'red'\n  - TRUE # keep\n  - 1.50\n  - 2028-02-29\n---\nBody");
+    QPlainTextEdit editor;
+    editor.setPlainText(original);
+    NotePropertiesWidget panel(&editor);
+    panel.setNoteState(QStringLiteral("first"), false);
+    panel.show();
+    auto *edit = panelButton(panel, QStringLiteral("&Edit…"));
+    auto *table = panel.findChild<QTableWidget *>();
+    QVERIFY(edit && table);
+    table->selectRow(0);
+
+    QTimer::singleShot(0, &panel, []() {
+        auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        QVERIFY(dialog);
+        const auto guard = qScopeGuard([dialog] {
+            if (dialog->isVisible()) dialog->reject();
+        });
+        auto *items = dialog->findChild<QTreeWidget *>(QStringLiteral("notePropertyList"));
+        QVERIFY(items && items->isVisible());
+        QCOMPARE(items->topLevelItemCount(), 4);
+        QCOMPARE(items->topLevelItem(0)->text(0), QStringLiteral("red"));
+        QCOMPARE(items->topLevelItem(1)->text(1), QStringLiteral("Boolean"));
+        dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save)->click();
+    });
+    edit->click();
+    QCOMPARE(editor.toPlainText(), original);
+    QVERIFY(!editor.document()->isUndoAvailable());
+
+    QTimer::singleShot(0, &panel, []() {
+        auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        QVERIFY(dialog);
+        const auto guard = qScopeGuard([dialog] {
+            if (dialog->isVisible()) dialog->reject();
+        });
+        auto *items = dialog->findChild<QTreeWidget *>(QStringLiteral("notePropertyList"));
+        auto *type = dialog->findChild<QComboBox *>(QStringLiteral("notePropertyListItemType"));
+        auto *value = dialog->findChild<QLineEdit *>(QStringLiteral("notePropertyListItemValue"));
+        auto *up = dialog->findChild<QToolButton *>(QStringLiteral("moveListItemUp"));
+        auto *remove = dialog->findChild<QPushButton *>(QStringLiteral("removeListItem"));
+        auto *add = dialog->findChild<QPushButton *>(QStringLiteral("addListItem"));
+        auto *save = dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save);
+        QVERIFY(items && type && value && up && remove && add);
+        items->setCurrentItem(items->topLevelItem(1));
+        QCOMPARE(type->currentData().toInt(), int(Type::Boolean));
+        up->click();
+        QCOMPARE(items->topLevelItem(0)->text(0), QStringLiteral("true"));
+        items->setCurrentItem(items->topLevelItem(1));
+        remove->click();
+        add->click();
+        QCOMPARE(items->topLevelItemCount(), 4);
+        QCOMPARE(type->currentData().toInt(), int(Type::Text));
+        value->setText(QStringLiteral("true, \"blue\""));
+        type->setCurrentIndex(type->findData(int(Type::Number)));
+        save->click();
+        QVERIFY(dialog->isVisible());
+        QCOMPARE(value->selectedText(), QStringLiteral("true, \"blue\""));
+        type->setCurrentIndex(type->findData(int(Type::Text)));
+        save->click();
+    });
+    edit->click();
+    QCOMPARE(editor.toPlainText(), QStringLiteral("---\ncolors: [true, 1.50, 2028-02-29, \"true, "
+                                                  "\\\"blue\\\"\"] # header\n  # keep\n---\nBody"));
+    editor.undo();
+    QCOMPARE(editor.toPlainText(), original);
+
+    QTimer::singleShot(0, &panel, []() {
+        auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        QVERIFY(dialog);
+        const auto guard = qScopeGuard([dialog] {
+            if (dialog->isVisible()) dialog->reject();
+        });
+        auto *items = dialog->findChild<QTreeWidget *>(QStringLiteral("notePropertyList"));
+        auto *remove = dialog->findChild<QPushButton *>(QStringLiteral("removeListItem"));
+        auto *add = dialog->findChild<QPushButton *>(QStringLiteral("addListItem"));
+        QVERIFY(items && remove && add);
+        while (items->topLevelItemCount() > 0) {
+            items->setCurrentItem(items->topLevelItem(0));
+            const int count = items->topLevelItemCount();
+            remove->click();
+            QCOMPARE(items->topLevelItemCount(), count - 1);
+        }
+        QVERIFY(!items->isVisible());
+        QVERIFY(add->isEnabled());
+        QVERIFY(!remove->isEnabled());
+        dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save)->click();
+    });
+    edit->click();
+    QCOMPARE(editor.toPlainText(), QStringLiteral("---\ncolors: [] # header\n  # keep\n---\nBody"));
+}
+
+void TestNoteFrontMatter::panelPropertyNameSuggestions() {
+    Note indexedNote;
+    indexedNote.setName(QStringLiteral("Test note property suggestions"));
+    indexedNote.setNoteText(QStringLiteral("---\nreview Status: draft\nstage: todo\n---\nBody"));
+    QVERIFY(indexedNote.store());
+    const auto cleanup = qScopeGuard([&indexedNote] { indexedNote.remove(false); });
+    QPlainTextEdit editor;
+    editor.setPlainText(QStringLiteral("---\nstage: done\n---\nBody"));
+    NotePropertiesWidget panel(&editor);
+    panel.setNoteState(QStringLiteral("first"), false);
+    panel.show();
+    auto *add = panelButton(panel, QStringLiteral("&Add…"));
+    QVERIFY(add);
+
+    QTimer::singleShot(0, &panel, []() {
+        auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        QVERIFY(dialog);
+        const auto guard = qScopeGuard([dialog] {
+            if (dialog->isVisible()) dialog->reject();
+        });
+        auto *name = dialog->findChild<QComboBox *>(QStringLiteral("notePropertyName"));
+        QVERIFY(name && name->isEditable());
+        QVERIFY(name->currentText().isEmpty());
+        QCOMPARE(name->findText(QStringLiteral("stage")), -1);
+        name->completer()->setCompletionPrefix(QStringLiteral("REVIEW ST"));
+        QCOMPARE(name->completer()->completionCount(), 1);
+        QVERIFY(name->completer()->setCurrentRow(0));
+        const QString suggestion = name->completer()->currentCompletion();
+        QCOMPARE(suggestion, QStringLiteral("review Status"));
+        const int index = name->findText(suggestion);
+        QVERIFY(index >= 0);
+        name->setCurrentIndex(index);
+        dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save)->click();
+    });
+    add->click();
+    QCOMPARE(editor.toPlainText(),
+             QStringLiteral("---\nstage: done\nreview Status: \"\"\n---\nBody"));
 }
 
 void TestNoteFrontMatter::panelRejectsStaleEdit() {

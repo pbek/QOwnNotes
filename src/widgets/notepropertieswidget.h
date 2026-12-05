@@ -33,7 +33,6 @@ class NotePropertiesWidget : public QWidget {
     void applyEdit(const Utils::NoteFrontMatter::Edit &edit);
     QString frontMatterSource() const;
     bool canEdit() const;
-    static QString typeLabel(Utils::NoteFrontMatter::Type type);
 
     QPlainTextEdit *_editor;
     QTableWidget *_table;

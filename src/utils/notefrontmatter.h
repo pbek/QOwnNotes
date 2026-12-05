@@ -20,6 +20,11 @@ class NoteFrontMatter {
         QString value;
     };
 
+    struct ListItem {
+        Type type;
+        QString value;
+    };
+
     struct Edit {
         int start = -1;
         int length = 0;
@@ -40,6 +45,11 @@ class NoteFrontMatter {
     // An empty old key adds a new property. An invalid edit leaves the source untouched.
     Edit setProperty(const QString &oldKey, const Property &property) const;
     Edit removeProperty(const QString &key) const;
+
+    // Decode the canonical value of a List property into its typed scalars.
+    static QVector<ListItem> listItems(const QString &value);
+    // Return a canonical list value, or a null string for an invalid item.
+    static QString encodeList(const QVector<ListItem> &items);
 
     // Find the body without interpreting the YAML, including when it is unsupported.
     static int bodyStart(const QString &source);

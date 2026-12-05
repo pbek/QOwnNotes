@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.5
+
+- In **Note properties**, edit, add, remove, and reorder individual list items
+  without writing YAML. The **Name** field also suggests property names already
+  used in the current note folder (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
+
 ## 26.12.4
 
 - Added a **Saved property views** panel with named tables, selectable columns,

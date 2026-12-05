@@ -14,5 +14,7 @@ class TestNoteFrontMatter : public QObject {
     void unsupportedYaml();
     void panelEdits();
     void panelTypedFields();
+    void panelListItems();
+    void panelPropertyNameSuggestions();
     void panelRejectsStaleEdit();
 };

@@ -10,6 +10,7 @@
 namespace Utils {
 namespace {
 using Type = NoteFrontMatter::Type;
+using ListItem = NoteFrontMatter::ListItem;
 
 // YAML limits implicit keys to 1024 characters.
 constexpr int maxKeyLength = 1024;
@@ -185,16 +186,11 @@ bool readScalar(const QString &line, int &pos, bool flow, Type &type, QString &v
     return true;
 }
 
-QString scalarSource(Type type, const QString &value) {
-    return type == Type::Text ? quote(value) : value;
-}
-
 QString listSource(const QStringList &items) {
     return QStringLiteral("[") + items.join(QStringLiteral(", ")) + QStringLiteral("]");
 }
 
-bool readList(const QString &line, int &pos, QString &value) {
-    QStringList items;
+bool readList(const QString &line, int &pos, QVector<ListItem> &items) {
     pos = skipSpace(line, pos + 1);
     while (pos < line.size() && line.at(pos) != u']') {
         Type type;
@@ -202,7 +198,7 @@ bool readList(const QString &line, int &pos, QString &value) {
         if (!readScalar(line, pos, true, type, item)) {
             return false;
         }
-        items.append(scalarSource(type, item));
+        items.append({type, item});
         pos = skipSpace(line, pos);
         if (pos >= line.size() || line.at(pos) != u',') {
             break;
@@ -213,7 +209,6 @@ bool readList(const QString &line, int &pos, QString &value) {
         return false;
     }
     ++pos;
-    value = listSource(items);
     return true;
 }
 
@@ -241,10 +236,11 @@ QString encodeValue(Type type, const QString &value) {
         case Type::Date:
             return isIsoDate(trimmed) ? trimmed : QString();
         case Type::List: {
-            QString list;
+            QVector<ListItem> items;
             int pos = 0;
-            return trimmed.startsWith(u'[') && readList(trimmed, pos, list) && pos == trimmed.size()
-                       ? list
+            return trimmed.startsWith(u'[') && readList(trimmed, pos, items) &&
+                           pos == trimmed.size()
+                       ? NoteFrontMatter::encodeList(items)
                        : QString();
         }
     }
@@ -252,6 +248,31 @@ QString encodeValue(Type type, const QString &value) {
 }
 
 }    // namespace
+
+QVector<NoteFrontMatter::ListItem> NoteFrontMatter::listItems(const QString &value) {
+    QVector<ListItem> items;
+    int pos = 0;
+    if (!value.startsWith(u'[') || !readList(value, pos, items) || pos != value.size()) {
+        return {};
+    }
+    return items;
+}
+
+QString NoteFrontMatter::encodeList(const QVector<ListItem> &items) {
+    QStringList encoded;
+    encoded.reserve(items.size());
+    for (const auto &item : items) {
+        if (item.type == Type::List) {
+            return {};
+        }
+        const QString value = encodeValue(item.type, item.value);
+        if (value.isEmpty()) {
+            return {};
+        }
+        encoded.append(value);
+    }
+    return listSource(encoded);
+}
 
 int NoteFrontMatter::bodyStart(const QString &source) {
     const int start = startAfterBom(source);
@@ -339,7 +360,7 @@ NoteFrontMatter::NoteFrontMatter(const QString &source) {
         int end = line.next;
         QString listTrivia;
         if (isBlockList) {
-            QStringList items;
+            QVector<ListItem> items;
             QString pendingTrivia;
             int indentation = -1;
             for (int itemPos = line.next; itemPos < closing;) {
@@ -366,7 +387,7 @@ NoteFrontMatter::NoteFrontMatter(const QString &source) {
                         return;
                     }
                     indentation = itemFirst;
-                    items.append(scalarSource(itemType, itemValue));
+                    items.append({itemType, itemValue});
                     listTrivia += pendingTrivia;
                     pendingTrivia.clear();
                     if (itemComment < item.size()) {
@@ -383,13 +404,15 @@ NoteFrontMatter::NoteFrontMatter(const QString &source) {
             if (items.isEmpty()) {
                 return;
             }
-            value = listSource(items);
+            value = encodeList(items);
             type = Type::List;
         } else {
             if (text.at(valueStart) == u'[') {
-                if (!readList(text, valueEnd, value)) {
+                QVector<ListItem> items;
+                if (!readList(text, valueEnd, items)) {
                     return;
                 }
+                value = encodeList(items);
                 type = Type::List;
             } else if (!readScalar(text, valueEnd, false, type, value)) {
                 return;
@@ -399,6 +422,9 @@ NoteFrontMatter::NoteFrontMatter(const QString &source) {
             }
         }
 
+        if (type == Type::List && value.isEmpty()) {
+            return;
+        }
         const int suffixStart = isBlockList ? colonEnd : valueEnd;
         entries.append({pos, int(rawKey.size()), end,
                         isBlockList ? text.left(colonEnd) + u' ' : text.left(valueStart),
