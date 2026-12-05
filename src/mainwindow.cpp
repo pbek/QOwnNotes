@@ -1448,7 +1448,7 @@ void MainWindow::initDockWidgets() {
     _savedPropertyViewsDockWidget->setObjectName(QStringLiteral("savedPropertyViewsDockWidget"));
     _savedPropertyViewsWidget = new SavedPropertyViewsWidget(_savedPropertyViewsDockWidget);
     _savedPropertyViewsDockWidget->setWidget(_savedPropertyViewsWidget);
-    addDockWidget(Qt::BottomDockWidgetArea, _savedPropertyViewsDockWidget);
+    addDockWidget(Qt::LeftDockWidgetArea, _savedPropertyViewsDockWidget, Qt::Vertical);
     _savedPropertyViewsDockWidget->hide();
     connect(_noteIndexManager, &NoteIndexManager::noteIndexChanged, _savedPropertyViewsWidget,
             &SavedPropertyViewsWidget::scheduleRefresh);

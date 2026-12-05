@@ -5,6 +5,8 @@
 - In **Note properties**, edit, add, remove, and reorder individual list items
   without writing YAML. The **Name** field also suggests property names already
   used in the current note folder (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
+- **Saved property views** now docks on the left by default. Existing saved
+  layouts keep their placement (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
 
 ## 26.12.4
 

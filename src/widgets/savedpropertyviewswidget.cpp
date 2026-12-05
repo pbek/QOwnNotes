@@ -228,10 +228,12 @@ class SavedPropertyViewDialog : public QDialog {
 
 SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(parent) {
     auto *layout = new QVBoxLayout(this);
-    auto *tools = new QHBoxLayout;
-    layout->addLayout(tools);
     _picker = new QComboBox(this);
     _picker->setAccessibleName(tr("Saved view"));
+    _picker->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    layout->addWidget(_picker);
+    auto *tools = new QHBoxLayout;
+    layout->addLayout(tools);
     _add = new QPushButton(
         QIcon::fromTheme(QStringLiteral("document-new"),
                          QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/document-new.svg"))),
@@ -244,18 +246,25 @@ SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(pa
         QIcon::fromTheme(QStringLiteral("edit-delete"),
                          QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/edit-delete.svg"))),
         tr("Delete"), this);
-    tools->addWidget(_picker, 1);
+    _add->setToolTip(tr("Create a saved property view"));
+    _edit->setToolTip(tr("Edit the selected view"));
+    _remove->setToolTip(tr("Delete the selected view"));
     tools->addWidget(_add);
     tools->addWidget(_edit);
     tools->addWidget(_remove);
+    tools->addStretch();
     _table = new QTableWidget(this);
+    _table->setAccessibleName(tr("Matching notes"));
     _table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     _table->setSelectionBehavior(QAbstractItemView::SelectRows);
     _table->setSelectionMode(QAbstractItemView::SingleSelection);
     _table->setAlternatingRowColors(true);
     _table->verticalHeader()->hide();
-    _table->horizontalHeader()->setStretchLastSection(true);
-    layout->addWidget(_table);
+    auto *header = _table->horizontalHeader();
+    header->setDefaultSectionSize(
+        header->fontMetrics().horizontalAdvance(QStringLiteral("0000-00-00")) + 16);
+    header->setStretchLastSection(true);
+    layout->addWidget(_table, 1);
     _status = new QLabel(this);
     _status->setWordWrap(true);
     layout->addWidget(_status);
@@ -336,6 +345,7 @@ void SavedPropertyViewsWidget::render() {
     const int index = _picker->currentIndex();
     View view;
     const bool valid = index >= 0 && readDefinition(_views.at(index), view);
+    _picker->setVisible(_picker->count() > 0);
     _add->setEnabled(!_folder.isEmpty() && !_loadFailed);
     _edit->setEnabled(valid);
     _remove->setEnabled(valid);
@@ -343,6 +353,10 @@ void SavedPropertyViewsWidget::render() {
     const QString selectedPath = selected ? selected->data(Qt::UserRole).toString() : QString();
     _table->setRowCount(0);
     _table->setColumnCount(valid ? view.columns.size() + 1 : 0);
+    _table->setVisible(valid);
+    _status->setAlignment(valid ? Qt::AlignLeading | Qt::AlignVCenter : Qt::AlignCenter);
+    _status->setSizePolicy(QSizePolicy::Preferred,
+                           valid ? QSizePolicy::Preferred : QSizePolicy::Expanding);
     if (!valid) {
         _status->setText(_loadFailed ? tr("Could not load saved views for this note folder.")
                          : index < 0 ? tr("Create a view to organize notes by their properties.")
@@ -382,9 +396,13 @@ void SavedPropertyViewsWidget::render() {
         _table->setItem(rowIndex, 0, note);
         for (int i = 0; i < view.columns.size(); ++i) {
             const auto property = row->properties.constFind(view.columns.at(i));
-            auto *item = new QTableWidgetItem(property != row->properties.cend() ? property->value
-                                              : row->available ? QString()
-                                                               : tr("Unavailable"));
+            const QString text = property != row->properties.cend()
+                                     ? property->value
+                                     : (row->available ? QString() : tr("Unavailable"));
+            auto *item = new QTableWidgetItem(text);
+            if (!text.isEmpty()) {
+                item->setToolTip(QStringLiteral("<p>%1</p>").arg(text.toHtmlEscaped()));
+            }
             _table->setItem(rowIndex, i + 1, item);
         }
         if (selectedPath == row->path) _table->setCurrentCell(rowIndex, 0);

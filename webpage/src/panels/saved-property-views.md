@@ -4,7 +4,8 @@ The **Saved property views** panel shows reusable tables of notes from the
 current note folder, including its indexed subfolders. You can choose which
 [note properties](note-properties.md) to show as columns, filter by their values,
 and set a sort order. Open it from **Window → Panels → Show Saved property views
-panel**.
+panel**. It docks on the left by default unless your saved layout places it
+elsewhere.
 
 ![Saved property views panel showing three draft notes sorted by priority, with status and review dates](/screenshots/panels/saved-property-views.webp)
 
