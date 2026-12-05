@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <QModelIndex>
 #include <QObject>
 #include <QPoint>
 #include <QVector>
@@ -43,7 +44,8 @@ class NoteTreeManager : public QObject {
     QTreeWidgetItem *firstVisibleNoteTreeWidgetItem();
     int getSelectedNotesCount() const;
     QVector<Note> selectedNotes();
-    void openNotesContextMenu(const QPoint globalPos, bool hasNotes, bool hasFolders = false);
+    void openNotesContextMenu(const QPoint globalPos, bool hasNotes, bool hasFolders = false,
+                              const QModelIndex &folder = {});
 
    public slots:
     void on_noteTreeWidget_currentItemChanged(QTreeWidgetItem *current, QTreeWidgetItem *previous);

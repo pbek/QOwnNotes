@@ -100,6 +100,74 @@ class TestableNoteDragTree : public NoteDragTreeWidget {
 };
 }    // namespace
 
+void TestNotes::testFolderExpansionActions_data() {
+    QTest::addColumn<bool>("noteTreeMode");
+    QTest::newRow("note-list-tree") << true;
+    QTest::newRow("subfolders-panel") << false;
+}
+
+void TestNotes::testFolderExpansionActions() {
+    QFETCH(bool, noteTreeMode);
+    TestableNoteDragTree tree;
+    auto *root = noteTreeMode ? new QTreeWidgetItem(&tree) : tree.invisibleRootItem();
+    auto *branch = new QTreeWidgetItem(root);
+    auto *nested = new QTreeWidgetItem(branch);
+    new QTreeWidgetItem(nested);
+    auto *sibling = new QTreeWidgetItem(root);
+    new QTreeWidgetItem(sibling);
+
+    QTreeWidgetItem *note = nullptr;
+    if (noteTreeMode) {
+        note = new QTreeWidgetItem(branch);
+        note->setData(0, Qt::UserRole + 1, MainWindow::NoteType);
+        tree.setCurrentItem(note);
+    }
+
+    QMenu menu;
+    tree.addFolderExpansionActions(menu, tree.indexFromItem(branch));
+    const auto actions = menu.actions();
+    QCOMPARE(actions.size(), 4);
+    auto action = [&actions](const QString &text) -> QAction * {
+        for (auto *entry : actions) {
+            if (entry->text() == text) {
+                return entry;
+            }
+        }
+        return nullptr;
+    };
+    auto *collapseAll = action(QStringLiteral("Collapse all folders"));
+    auto *expandAll = action(QStringLiteral("Expand all folders"));
+    auto *collapseBranch = action(QStringLiteral("Collapse this branch"));
+    auto *expandBranch = action(QStringLiteral("Expand this branch"));
+    QVERIFY(collapseAll && expandAll && collapseBranch && expandBranch);
+
+    expandAll->trigger();
+    QVERIFY(branch->isExpanded() && nested->isExpanded() && sibling->isExpanded());
+    if (noteTreeMode) {
+        QVERIFY(root->isExpanded());
+        QVERIFY(!note->isExpanded());
+    }
+
+    QSignalSpy collapsed(&tree, &QTreeWidget::itemCollapsed);
+    collapseBranch->trigger();
+    QCOMPARE(collapsed.count(), 2);
+    QVERIFY(!branch->isExpanded() && !nested->isExpanded() && sibling->isExpanded());
+
+    expandBranch->trigger();
+    QVERIFY(branch->isExpanded() && nested->isExpanded() && sibling->isExpanded());
+
+    collapseAll->trigger();
+    QVERIFY(!branch->isExpanded() && !nested->isExpanded() && !sibling->isExpanded());
+    if (noteTreeMode) {
+        QVERIFY(!root->isExpanded());
+        QCOMPARE(tree.currentItem(), note);
+    }
+
+    QMenu backgroundMenu;
+    tree.addFolderExpansionActions(backgroundMenu);
+    QCOMPARE(backgroundMenu.actions().size(), 2);
+}
+
 void TestNotes::testNoteDragMimeData() {
     NoteSubFolder parent;
     parent.setName(uniqueTestName(QString::fromUtf8("Drag café folder")));

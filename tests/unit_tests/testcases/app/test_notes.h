@@ -29,6 +29,8 @@ class TestNotes : public QObject {
 
    private Q_SLOTS:
     void initTestCase();
+    void testFolderExpansionActions_data();
+    void testFolderExpansionActions();
     void testNoteDragMimeData();
     void testNoteDragRejectsExternalDrops();
     void testNoteDragStartsWithoutConfirmation();

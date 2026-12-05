@@ -501,7 +501,7 @@ void NoteSubFolderTree::onItemExpanded(QTreeWidgetItem *item) {
     }
 }
 
-QMenu *NoteSubFolderTree::contextMenu(QTreeWidget *parent) {
+QMenu *NoteSubFolderTree::contextMenu(NoteDragTreeWidget *parent, const QModelIndex &branch) {
     QMenu *menu = new QMenu(parent);
 
     auto *mainWindow = MainWindow::instance();
@@ -575,6 +575,7 @@ QMenu *NoteSubFolderTree::contextMenu(QTreeWidget *parent) {
     });
 
     menu->addAction(mainWindow->reloadNoteFolderAction());
+    parent->addFolderExpansionActions(*menu, branch);
 
     return menu;
 }
@@ -611,8 +612,8 @@ QMenu *NoteSubFolderTree::buildMoveDestinationMenuTree(
 }
 
 void NoteSubFolderTree::onContextMenuRequested(QPoint pos) {
-    std::unique_ptr<QMenu> menu(contextMenu(this));
-    menu->exec(mapToGlobal(pos));
+    std::unique_ptr<QMenu> menu(contextMenu(this, indexAt(pos)));
+    menu->exec(viewport()->mapToGlobal(pos));
 }
 
 void NoteSubFolderTree::removeSelectedNoteSubFolders(QTreeWidget *parent) {

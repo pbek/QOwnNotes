@@ -6,13 +6,16 @@
 #include <QVector>
 
 class QDrag;
+class QMenu;
 
-// Shared drag support for the note list and the note subfolder panel.
+// Shared tree behavior for the note list and the note subfolder panel.
 class NoteDragTreeWidget : public QTreeWidget {
     Q_OBJECT
 
    public:
     explicit NoteDragTreeWidget(QWidget *parent = nullptr);
+
+    void addFolderExpansionActions(QMenu &menu, const QModelIndex &branch = {});
 
    signals:
     void saveRequested();

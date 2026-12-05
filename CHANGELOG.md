@@ -5,6 +5,9 @@
 - Fixed editor highlighting for fenced code blocks: fence-like lines with
   trailing text stay inside the block, and longer backtick fences close it
   (for [#226](https://github.com/pbek/qmarkdowntextedit/issues/226), thank you, @Rajvira10).
+- Added context-menu actions to collapse or expand all folders or a single folder
+  branch in both the **Note list** in tree mode and the **Note subfolders** panel
+  (for [#3868](https://github.com/pbek/QOwnNotes/issues/3868)).
 
 ## 26.12.2
 

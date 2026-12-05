@@ -23,7 +23,7 @@ class NoteSubFolderTree : public NoteDragTreeWidget {
 
     void reload();
 
-    static QMenu *contextMenu(QTreeWidget *parent);
+    static QMenu *contextMenu(NoteDragTreeWidget *parent, const QModelIndex &branch);
     static void removeSelectedNoteSubFolders(QTreeWidget *treeWidget);
     static void moveSelectedNoteSubFoldersToParent(QTreeWidget *treeWidget,
                                                    int destinationParentId);

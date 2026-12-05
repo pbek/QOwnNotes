@@ -460,16 +460,24 @@ void NoteTreeManager::on_noteTreeWidget_currentItemChanged(QTreeWidgetItem *curr
 }
 
 void NoteTreeManager::on_noteTreeWidget_customContextMenuRequested(const QPoint pos) {
-    auto *item = _ui->noteTreeWidget->itemAt(pos);
-
-    // if the user clicks at empty space, this is null and if it isn't handled
-    // QON crashes
-    if (item == nullptr) {
+    auto *tree = _ui->noteTreeWidget;
+    const QModelIndex index = tree->indexAt(pos);
+    const QPoint globalPos = tree->viewport()->mapToGlobal(pos);
+    if (!index.isValid()) {
+        if (NoteFolder::isCurrentNoteTreeEnabled()) {
+            QMenu menu(tree);
+            tree->addFolderExpansionActions(menu);
+            if (!menu.isEmpty()) {
+                menu.exec(globalPos);
+            }
+        }
         return;
     }
 
-    const QPoint globalPos = _ui->noteTreeWidget->mapToGlobal(pos);
-    const auto selectedItems = _ui->noteTreeWidget->selectedItems();
+    const QModelIndex row = index.sibling(index.row(), 0);
+    const QModelIndex folder =
+        row.data(Qt::UserRole + 1).toInt() == MainWindow::FolderType ? row : QModelIndex();
+    const auto selectedItems = tree->selectedItems();
 
     // Check if we have a mixed selection of notes and folders
     bool hasNotes = false;
@@ -489,15 +497,16 @@ void NoteTreeManager::on_noteTreeWidget_customContextMenuRequested(const QPoint 
     // If we have notes in the selection (with or without folders),
     // show the notes context menu (which now supports both notes and folders)
     if (hasNotes) {
-        openNotesContextMenu(globalPos, hasNotes, hasFolders);
-    } else if (hasFolders) {
+        openNotesContextMenu(globalPos, hasNotes, hasFolders, folder);
+    } else if (hasFolders || folder.isValid()) {
         // Only folders selected, show folder-specific context menu
-        std::unique_ptr<QMenu> menu(NoteSubFolderTree::contextMenu(_ui->noteTreeWidget));
+        std::unique_ptr<QMenu> menu(NoteSubFolderTree::contextMenu(tree, folder));
         menu->exec(globalPos);
     }
 }
 
-void NoteTreeManager::openNotesContextMenu(const QPoint globalPos, bool hasNotes, bool hasFolders) {
+void NoteTreeManager::openNotesContextMenu(const QPoint globalPos, bool hasNotes, bool hasFolders,
+                                           const QModelIndex &folder) {
     QMenu noteMenu;
     QAction *renameAction = nullptr;
     const QIcon moveIcon =
@@ -755,6 +764,10 @@ void NoteTreeManager::openNotesContextMenu(const QPoint globalPos, bool hasNotes
                 QStringLiteral("edit-select-all"),
                 QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/edit-select-all.svg"))),
             tr("Select &all notes"));
+    }
+
+    if (folder.isValid()) {
+        _ui->noteTreeWidget->addFolderExpansionActions(noteMenu, folder);
     }
 
     QAction *selectedItem = noteMenu.exec(globalPos);

@@ -5,6 +5,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QPainter>
+#include <QPersistentModelIndex>
 #include <QTimer>
 #include <QUrl>
 
@@ -20,6 +21,24 @@ class NoteDragMimeData : public QMimeData {
     QVector<int> folderIds;
     int noteFolderId = 0;
 };
+
+void setFolderBranchExpanded(QTreeWidget &tree, const QModelIndex &index, bool expanded) {
+    const int childCount = tree.model()->rowCount(index);
+    if (childCount == 0) {
+        return;
+    }
+
+    // Change each branch individually so the usual expansion-state signals are emitted.
+    if (expanded && index.isValid()) {
+        tree.setExpanded(index, true);
+    }
+    for (int row = 0; row < childCount; ++row) {
+        setFolderBranchExpanded(tree, tree.model()->index(row, 0, index), expanded);
+    }
+    if (!expanded && index.isValid()) {
+        tree.setExpanded(index, false);
+    }
+}
 }    // namespace
 
 NoteDragTreeWidget::NoteDragTreeWidget(QWidget *parent) : QTreeWidget(parent) {
@@ -28,6 +47,44 @@ NoteDragTreeWidget::NoteDragTreeWidget(QWidget *parent) : QTreeWidget(parent) {
     setDragDropMode(QAbstractItemView::DragDrop);
     setDefaultDropAction(Qt::CopyAction);
     setDropIndicatorShown(true);
+}
+
+void NoteDragTreeWidget::addFolderExpansionActions(QMenu &menu, const QModelIndex &branch) {
+    bool hasBranches = false;
+    for (int row = 0; row < topLevelItemCount(); ++row) {
+        if (topLevelItem(row)->childCount() > 0) {
+            hasBranches = true;
+            break;
+        }
+    }
+    if (!hasBranches) {
+        return;
+    }
+
+    if (!menu.isEmpty()) {
+        menu.addSeparator();
+    }
+    connect(menu.addAction(tr("Collapse all folders")), &QAction::triggered, this,
+            [this]() { setFolderBranchExpanded(*this, {}, false); });
+    connect(menu.addAction(tr("Expand all folders")), &QAction::triggered, this,
+            [this]() { setFolderBranchExpanded(*this, {}, true); });
+
+    // The tree may be rebuilt while the context menu is open.
+    const QPersistentModelIndex folder(branch.sibling(branch.row(), 0));
+    if (folder.isValid() && model()->hasChildren(folder)) {
+        connect(menu.addAction(tr("Collapse this branch")), &QAction::triggered, this,
+                [this, folder]() {
+                    if (folder.isValid()) {
+                        setFolderBranchExpanded(*this, folder, false);
+                    }
+                });
+        connect(menu.addAction(tr("Expand this branch")), &QAction::triggered, this,
+                [this, folder]() {
+                    if (folder.isValid()) {
+                        setFolderBranchExpanded(*this, folder, true);
+                    }
+                });
+    }
 }
 
 QStringList NoteDragTreeWidget::mimeTypes() const {
