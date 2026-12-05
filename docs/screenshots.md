@@ -219,7 +219,7 @@ tree mode. Capture just those images with:
 ```bash
 just screenshots --panels
 # Or refresh a single panel:
-just screenshots --presets panel-note-properties
+just screenshots --presets panel-saved-property-views
 just screenshots-publish build-screenshots/<timestamp>
 ```
 
@@ -227,6 +227,8 @@ Review the captures before publishing. The images go into `panels/` under the
 capture directory, with filenames matching the guide pages. The script reuses
 the standard demo notes and builds on them with fixtures such as multiple note
 folders, a graph of linked notes, front matter, and a script-provided dashboard.
+The Saved property views capture seeds a `Draft notes` view in the demo
+folder's `notes.sqlite`, using front matter to filter by status and sort by priority.
 The app's guarded screenshot helper makes the target panel visible and gives it
 a title while keeping the open note in view.
 

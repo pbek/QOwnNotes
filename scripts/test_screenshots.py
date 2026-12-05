@@ -405,6 +405,28 @@ class ScreenshotTests(unittest.TestCase):
                                   settings["MainWindow"]["noteSubFolderTreeWidgetExpandState-1"])
                     self.assertEqual(env["QOWNNOTES_SCREENSHOT_SCENE"], "panel:noteListDockWidget")
 
+    def test_saved_property_views_scene_seeds_a_filtered_table(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            scenario = "panel-saved-property-views"
+            screenshots.prepare_profile(base, scenario)
+            notes = base / "Demo notes"
+            with closing(sqlite3.connect(notes / "notes.sqlite")) as db:
+                (name, definition), = db.execute(
+                    "SELECT name, definition FROM savedPropertyView WHERE deleted = 0").fetchall()
+            self.assertEqual(name, "Draft notes")
+            view = json.loads(definition)
+            self.assertEqual(view["columns"], ["status", "priority", "review-date"])
+            self.assertEqual(view["filters"],
+                             [{"key": "status", "operator": 1, "type": 0, "value": "draft"}])
+            self.assertEqual(view["sort"], "priority")
+            self.assertFalse(view["descending"])
+            drafts = [path for path in notes.glob("*.md")
+                      if "\nstatus: draft\n" in path.read_text()]
+            self.assertEqual(len(drafts), 3)
+            self.assertIn(notes / f"{screenshots.selected_note(scenario)}.md", drafts)
+            self.assertIn("\nstatus: ready\n", (notes / "Reading journal.md").read_text())
+
     def test_note_tree_screenshot_is_published_on_the_subfolders_page(self):
         filename = screenshots.PANEL_CAPTURES["panel-note-tree"]
         page = (screenshots.ROOT / "webpage/src/panels/subfolders.md").read_text()

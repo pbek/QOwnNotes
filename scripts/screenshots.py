@@ -36,6 +36,7 @@ PANELS = {
     "note-relations": ("noteGraphicsViewDockWidget", "note-relations"),
     "document-overview": ("documentOverviewDockWidget", "document-overview"),
     "note-properties": ("notePropertiesDockWidget", "full"),
+    "saved-property-views": ("savedPropertyViewsDockWidget", "saved-property-views"),
     "log": ("logDockWidget", "full"),
     "scripting": ("scriptingDockWidget", "full"),
 }
@@ -306,6 +307,33 @@ def seed_demo_tags(notes, tag_names=None):
                     "note_sub_folder_path) VALUES (?, ?, ?)",
                     (tag_id, note.stem, "" if folder == "." else folder))
         db.commit()
+
+
+def seed_saved_property_views(notes):
+    """Add front matter and a saved view to the disposable note folder."""
+    for title, status, priority, date in (
+            ("A little room for ideas", "draft", 1, "2026-03-15"),
+            ("Project field notes", "draft", 2, "2026-03-21"),
+            ("Reading journal", "ready", 1, "2026-03-18"),
+            ("Weekend possibilities", "draft", 3, "2026-03-28")):
+        note = notes / f"{title}.md"
+        note.write_text(f"---\nstatus: {status}\npriority: {priority}\nreview-date: {date}\n"
+                        f"---\n\n{note.read_text()}")
+
+    definition = {
+        "version": 1,
+        "columns": ["status", "priority", "review-date"],
+        # SavedPropertyView encodes Equals as 1 and Text as 0.
+        "filters": [{"key": "status", "operator": 1, "type": 0, "value": "draft"}],
+        "sort": "priority",
+        "descending": False,
+    }
+    with closing(sqlite3.connect(notes / "notes.sqlite")) as db, db:
+        db.execute("""CREATE TABLE savedPropertyView (
+            id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, definition BLOB NOT NULL,
+            deleted INTEGER NOT NULL DEFAULT 0)""")
+        db.execute("INSERT INTO savedPropertyView (id, name, definition) VALUES (?, ?, ?)",
+                   ("demo-draft-notes", "Draft notes", json.dumps(definition).encode("utf-8")))
 
 
 def search_script(word, action):
@@ -692,6 +720,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
                         + note.read_text())
     if scenario != "latex-math":
         seed_demo_tags(notes, RUSSIAN_TAG_NAMES if scenario == "russian" else None)
+    if fixture_scene == "saved-property-views":
+        seed_saved_property_views(notes)
     # The most recently modified note is selected on a fresh profile.
     os.utime(notes / f"{selected_note(scenario)}.md", None)
 

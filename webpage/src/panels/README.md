@@ -16,6 +16,7 @@ it isn't listed as a dockable panel in the **Panels** menu.
 - [Tags](tags.md): filter the note list by topic.
 - [Note search](note-search.md): find a note by its name or contents.
 - [Note list](note-list.md): browse and open notes in the current view.
+- [Saved property views](saved-property-views.md): browse notes in reusable tables filtered by their properties.
 
 ## Work on the current note
 

@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QGraphicsScene>
 #include <QGraphicsView>
+#include <QHeaderView>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPlainTextEdit>
@@ -16,6 +17,7 @@
 #include <QScrollBar>
 #include <QSettings>
 #include <QTabWidget>
+#include <QTableWidget>
 #include <QTextDocument>
 #include <QTimer>
 #include <QTreeWidget>
@@ -90,6 +92,20 @@ bool finishPanel(MainWindow *window, QDockWidget *panel) {
         // Frame all linked notes in the smaller documentation window.
         graph->fitInView(graph->scene()->itemsBoundingRect().adjusted(-20, -20, 20, 20),
                          Qt::KeepAspectRatio);
+    } else if (panel->objectName() == QLatin1String("savedPropertyViewsDockWidget")) {
+        auto *table = panel->findChild<QTableWidget *>();
+        // Wait until the saved filter has matched the three draft notes.
+        if (!table || table->rowCount() != 3 || table->columnCount() != 4) {
+            return false;
+        }
+        // Keep every demo row visible even if the dock layout constrains its height.
+        table->setMinimumHeight(table->horizontalHeader()->height() +
+                                table->verticalHeader()->length() + 2 * table->frameWidth());
+        window->resizeDocks({panel}, {window->height() / 3}, Qt::Vertical);
+        table->setColumnWidth(0, table->viewport()->width() / 3);
+        for (int column : {1, 2}) {
+            table->setColumnWidth(column, table->viewport()->width() / 5);
+        }
     } else if (panel->objectName() == QLatin1String("logDockWidget")) {
         window->log(LogWidget::InfoLogType, QStringLiteral("Demo workspace opened"));
         window->log(LogWidget::ScriptingLogType, QStringLiteral("Reading dashboard: ready"));

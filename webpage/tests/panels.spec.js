@@ -37,6 +37,36 @@ test("the overview links to illustrated panel guides", async ({
     .toBeGreaterThan(0);
 });
 
+test("the Markdown guide links to the illustrated Saved property views guide", async ({
+  page,
+  config,
+}) => {
+  await page.goto(config.baseURL + "/getting-started/markdown.html");
+  const guide = page
+    .getByRole("main")
+    .getByRole("link", { name: "Saved property views panel", exact: true });
+  const guidePath = "/panels/saved-property-views.html";
+  await expect(guide).toHaveAttribute("href", guidePath);
+  await page.goto(config.baseURL + guidePath);
+  await expect(
+    page.getByRole("heading", { name: "Saved property views", exact: true }),
+  ).toBeVisible();
+  const screenshot = page.getByRole("img", {
+    name: /Saved property views panel/,
+  });
+  await expect(screenshot).toHaveAttribute(
+    "src",
+    "/screenshots/panels/saved-property-views.webp",
+  );
+  await expect
+    .poll(() =>
+      screenshot.evaluate(
+        (image) => /** @type {HTMLImageElement} */ (image).naturalWidth,
+      ),
+    )
+    .toBeGreaterThan(0);
+});
+
 test("the Subfolders guide illustrates both browsing modes", async ({
   page,
   config,

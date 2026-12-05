@@ -97,6 +97,7 @@ const panelNavItems = [
   "panels/tags",
   "panels/note-search",
   "panels/note-list",
+  "panels/saved-property-views",
   "panels/note-edit",
   "panels/note-preview",
   "panels/note-tags",

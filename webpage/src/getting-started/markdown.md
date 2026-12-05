@@ -479,19 +479,5 @@ You can still edit the YAML directly in the note editor. If the panel encounters
 malformed YAML or other constructs, such as nested mappings, it leaves the front
 matter untouched.
 
-Open **Window → Panels → Show Saved property views panel** to build a table
-from the current note folder, including its indexed subfolders. For example,
-create an **Unread books** view with an `author` column, an `Equals` filter on
-the text property `status` with value `unread`, and sorting by `author`.
-Double-click a row or press Enter to open the note.
-
-All filters must match. Text equality is case-sensitive; **Contains** ignores
-case. Numbers and dates are compared by value, and missing values sort last.
-Encrypted notes are excluded, and unsupported front matter does not match
-property filters.
-
-QOwnNotes saves the view definition in the note folder's `notes.sqlite`, not in
-the notes. Views travel with the folder if you sync that database. If two copies
-disagree about the same view, QOwnNotes keeps the conflicted database copy
-instead of choosing one version. Update all desktop installations that sync
-the folder before relying on this protection; older versions only merge tags.
+To browse and filter multiple notes by their properties, see the
+[Saved property views panel](/panels/saved-property-views.html).
