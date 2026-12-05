@@ -1,0 +1,63 @@
+#pragma once
+
+#include <QString>
+#include <QVector>
+
+namespace Utils {
+
+/**
+ * Source-preserving edits for a deliberately limited subset of YAML front matter.
+ * The parser must recognize the entire mapping before any edit is offered.
+ */
+class NoteFrontMatter {
+   public:
+    enum class Status { Absent, Supported, Unsupported };
+    enum class Type { Text, Number, Boolean, Date, List };
+
+    struct Property {
+        QString key;
+        Type type;
+        QString value;
+    };
+
+    struct Edit {
+        int start = -1;
+        int length = 0;
+        QString replacement;
+
+        bool isValid() const { return start >= 0; }
+    };
+
+    explicit NoteFrontMatter(const QString &source);
+
+    Status status() const { return _status; }
+    const QVector<Property> &properties() const { return _properties; }
+
+    // An empty old key adds a new property. An invalid edit leaves the source untouched.
+    Edit setProperty(const QString &oldKey, const Property &property) const;
+    Edit removeProperty(const QString &key) const;
+
+    // Find the body without interpreting the YAML, including when it is unsupported.
+    static int bodyStart(const QString &source);
+
+   private:
+    struct SourceEntry {
+        int start;
+        int keyLength;
+        int end;
+        QString prefix;
+        QString suffix;
+        QString comment;
+        QString listTrivia;
+    };
+
+    int indexOf(const QString &key) const;
+
+    Status _status = Status::Absent;
+    QVector<Property> _properties;
+    QVector<SourceEntry> _entries;
+    int _insertPosition = 0;
+    QString _lineBreak = QStringLiteral("\n");
+};
+
+}    // namespace Utils

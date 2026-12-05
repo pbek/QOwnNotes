@@ -2,6 +2,9 @@
 
 ## 26.12.3
 
+- Added a **Note properties** panel to add, edit, and remove text, numbers,
+  booleans, dates, and simple lists in a note's YAML front matter. The panel
+  leaves unsupported YAML untouched (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
 - Added **Quick Open Note** (`Ctrl+O`, or `Cmd+O` on macOS) to open recent notes
   or fuzzy-search titles and filenames across subfolders without changing the
   current search or filters (for [#3870](https://github.com/pbek/QOwnNotes/issues/3870)).

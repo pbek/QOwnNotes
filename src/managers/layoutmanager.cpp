@@ -251,9 +251,10 @@ void LayoutManager::restoreCurrentLayout() {
         _mainWindow->setCentralWidgetIdentifier(centralWidget);
     }
 
-    // Older layouts do not mention the overview dock. Do not carry its visibility
-    // from a newer Full layout into Minimal or an existing saved workspace.
+    // Older layouts do not mention these docks. Do not carry their visibility
+    // into an older saved workspace.
     _mainWindow->setDockWidgetVisible(QStringLiteral("documentOverviewDockWidget"), false);
+    _mainWindow->setDockWidgetVisible(QStringLiteral("notePropertiesDockWidget"), false);
     _mainWindow->restoreState(
         settings.value(QStringLiteral("layout-") + uuid + QStringLiteral("/windowState"))
             .toByteArray());

@@ -186,6 +186,7 @@ SOURCES += main.cpp\
     threads/scriptthread.cpp \
     widgets/graphicsview.cpp \
     widgets/documentoverviewwidget.cpp \
+    widgets/notepropertieswidget.cpp \
     widgets/qownnotesmarkdowntextedit.cpp \
     dialogs/passworddialog.cpp \
     services/metricsservice.cpp \
@@ -201,6 +202,7 @@ SOURCES += main.cpp\
     dialogs/masterdialog.cpp \
     utils/mathpreview.cpp \
     utils/misc.cpp \
+    utils/notefrontmatter.cpp \
     utils/previewdetails.cpp \
     utils/git.cpp \
     utils/gui.cpp \
@@ -376,6 +378,7 @@ HEADERS  += mainwindow.h \
     release.h \
     widgets/graphicsview.h \
     widgets/documentoverviewwidget.h \
+    widgets/notepropertieswidget.h \
     widgets/qownnotesmarkdowntextedit.h \
     dialogs/passworddialog.h \
     services/metricsservice.h \
@@ -389,6 +392,7 @@ HEADERS  += mainwindow.h \
     dialogs/masterdialog.h \
     utils/mathpreview.h \
     utils/misc.h \
+    utils/notefrontmatter.h \
     utils/previewdetails.h \
     utils/git.h \
     utils/gui.h \

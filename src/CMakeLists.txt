@@ -594,6 +594,8 @@ set(SOURCE_FILES
     widgets/qownnotesmarkdowntextedit.h
     widgets/documentoverviewwidget.cpp
     widgets/documentoverviewwidget.h
+    widgets/notepropertieswidget.cpp
+    widgets/notepropertieswidget.h
     widgets/navigationwidget.cpp
     widgets/navigationwidget.h
     widgets/loadingoverlaywidget.cpp
@@ -778,6 +780,8 @@ set(SOURCE_FILES
     utils/listutils.h
     utils/notefolderdetection.cpp
     utils/notefolderdetection.h
+    utils/notefrontmatter.cpp
+    utils/notefrontmatter.h
     utils/markdownformatting.cpp
     utils/markdownformatting.h
     utils/schema.cpp

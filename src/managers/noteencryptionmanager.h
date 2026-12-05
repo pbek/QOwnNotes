@@ -30,7 +30,7 @@ class NoteEncryptionManager : public QObject {
                                    QObject *parent = nullptr);
 
     void askForEncryptedNotePasswordIfNeeded(const QString &additionalText = QString());
-    void updateNoteEncryptionUI();
+    bool updateNoteEncryptionUI();
     void editEncryptedNote();
     void editEncryptedNoteAsync();
 

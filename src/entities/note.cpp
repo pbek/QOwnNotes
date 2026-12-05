@@ -5,6 +5,7 @@
 #include <services/scriptingservice.h>
 #include <utils/gui.h>
 #include <utils/misc.h>
+#include <utils/notefrontmatter.h>
 #include <utils/schema.h>
 #include <utils/startuptiming.h>
 
@@ -606,21 +607,9 @@ QString Note::extractLeadingEmoji(const QString &text) {
  * minimum prefix needed to find the first line is examined.
  */
 static QString noteHeadline(const QString &noteText) {
-    // Find the position in noteText where the actual headline starts,
-    // skipping over any YAML frontmatter or HTML comment block.
-    int startPos = 0;
-
-    if (noteText.startsWith(QLatin1String("---"))) {
-        // Skip YAML frontmatter: find the closing "---" on its own line
-        static const QRegularExpression reFrontmatter(
-            QStringLiteral(
-                R"(^---((\r\n)|(\n\r)|\r|\n).+?((\r\n)|(\n\r)|\r|\n)---((\r\n)|(\n\r)|\r|\n))"),
-            QRegularExpression::DotMatchesEverythingOption);
-        const QRegularExpressionMatch m = reFrontmatter.match(noteText);
-        if (m.hasMatch()) {
-            startPos = m.capturedEnd();
-        }
-    } else if (noteText.startsWith(QLatin1String("<!--"))) {
+    // Find the headline, skipping over any YAML front matter or HTML comment block.
+    int startPos = Utils::NoteFrontMatter::bodyStart(noteText);
+    if (startPos == 0 && noteText.startsWith(QLatin1String("<!--"))) {
         // Skip leading HTML comment block
         static const QRegularExpression reComment(
             QStringLiteral(R"(^<!--.+?-->((\r\n)|(\n\r)|\r|\n))"),
@@ -3076,14 +3065,8 @@ bool Note::modifyNoteTextFileNameFromQMLHook() {
 bool Note::handleNoteTextFileName() {
     QString noteText = _noteText;
 
-    // remove frontmatter from start of Markdown text
-    if (noteText.startsWith(QLatin1String("---"))) {
-        static const QRegularExpression re(
-            QStringLiteral(
-                R"(^---((\r\n)|(\n\r)|\r|\n).+?((\r\n)|(\n\r)|\r|\n)---((\r\n)|(\n\r)|\r|\n))"),
-            QRegularExpression::DotMatchesEverythingOption);
-        noteText.remove(re);
-    }
+    // Remove front matter before deriving the filename.
+    noteText.remove(0, Utils::NoteFrontMatter::bodyStart(noteText));
 
     // remove html comment from start of Markdown text
     if (noteText.startsWith(QLatin1String("<!--"))) {
@@ -4407,14 +4390,8 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     windowsSlash = "/";
 #endif
 
-    // remove frontmatter from Markdown text
-    if (str.startsWith(QLatin1String("---"))) {
-        static const QRegularExpression re(
-            QStringLiteral(
-                R"(^---((\r\n)|(\n\r)|\r|\n).+?((\r\n)|(\n\r)|\r|\n)---((\r\n)|(\n\r)|\r|\n))"),
-            QRegularExpression::DotMatchesEverythingOption);
-        str.remove(re);
-    }
+    // Hide front matter from the preview even when its YAML is unsupported by the panel.
+    str.remove(0, Utils::NoteFrontMatter::bodyStart(str));
 
     // Mask code blocks and inline code to prevent link transformations from
     // modifying content inside them (e.g., <stdio.h> being converted to a link)

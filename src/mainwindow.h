@@ -93,6 +93,7 @@ class QOwnNotesMarkdownTextEdit;
 class CommandBar;
 class WaitingSpinnerWidget;
 class NoteFilePathLabel;
+class NotePropertiesWidget;
 class NoteRelationScene;
 struct TagHeader;
 
@@ -1020,6 +1021,8 @@ class MainWindow : public QMainWindow {
     QDockWidget *_scriptingDockWidget;
     QDockWidget *_noteGraphicsViewDockWidget;
     QDockWidget *_documentOverviewDockWidget;
+    QDockWidget *_notePropertiesDockWidget;
+    NotePropertiesWidget *_notePropertiesWidget = nullptr;
     class LogWidget *_logWidget;
     QWidget *_taggingDockTitleBarWidget;
     QWidget *_noteSubFolderDockTitleBarWidget;

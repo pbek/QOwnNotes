@@ -139,6 +139,8 @@ set(TEST_SOURCE_FILES
     ${QON_TESTS_DIR}/testcases/app/test_nextclouddeckdialog.h
     ${QON_TESTS_DIR}/testcases/app/test_notefolderdetection.cpp
     ${QON_TESTS_DIR}/testcases/app/test_notefolderdetection.h
+    ${QON_TESTS_DIR}/testcases/app/test_notefrontmatter.cpp
+    ${QON_TESTS_DIR}/testcases/app/test_notefrontmatter.h
     ${QON_TESTS_DIR}/testcases/app/test_notes.cpp
     ${QON_TESTS_DIR}/testcases/app/test_notes.h
     ${QON_TESTS_DIR}/testcases/app/test_openaiservice.cpp
@@ -300,6 +302,8 @@ set(APP_SOURCE_FILES
     utils/listutils.h
     utils/notefolderdetection.cpp
     utils/notefolderdetection.h
+    utils/notefrontmatter.cpp
+    utils/notefrontmatter.h
     utils/mathpreview.cpp
     utils/mathpreview.h
     utils/misc.cpp
@@ -321,6 +325,8 @@ set(APP_SOURCE_FILES
     widgets/loadingoverlaywidget.h
     widgets/nextclouddecklabeldelegate.cpp
     widgets/nextclouddecklabeldelegate.h
+    widgets/notepropertieswidget.cpp
+    widgets/notepropertieswidget.h
     widgets/tagchipswidget.cpp
     widgets/tagchipswidget.h
     widgets/timepickerbutton.cpp

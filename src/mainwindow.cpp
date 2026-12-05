@@ -63,6 +63,7 @@
 #include <widgets/documentoverviewwidget.h>
 #include <widgets/logwidget.h>
 #include <widgets/notefilepathlabel.h>
+#include <widgets/notepropertieswidget.h>
 #include <widgets/notesubfoldertree.h>
 #include <widgets/notetreewidgetitem.h>
 
@@ -1434,6 +1435,13 @@ void MainWindow::initDockWidgets() {
     _documentOverviewDockTitleBarWidget = _documentOverviewDockWidget->titleBarWidget();
     addDockWidget(Qt::RightDockWidgetArea, _documentOverviewDockWidget, Qt::Horizontal);
     _documentOverviewDockWidget->hide();
+
+    _notePropertiesDockWidget = new QDockWidget(tr("Note properties"), this);
+    _notePropertiesDockWidget->setObjectName(QStringLiteral("notePropertiesDockWidget"));
+    _notePropertiesWidget = new NotePropertiesWidget(ui->noteTextEdit, _notePropertiesDockWidget);
+    _notePropertiesDockWidget->setWidget(_notePropertiesWidget);
+    addDockWidget(Qt::RightDockWidgetArea, _notePropertiesDockWidget);
+    _notePropertiesDockWidget->hide();
 
     _logDockWidget = new QDockWidget(tr("Log"), this);
     _logDockWidget->setObjectName(QStringLiteral("logDockWidget"));
@@ -3844,7 +3852,8 @@ void MainWindow::setCurrentNote(Note note, bool updateNoteText, bool updateSelec
         ui->noteTextEdit->closeMarkdownLspDocument();
     }
 
-    updateNoteEncryptionUI();
+    _notePropertiesWidget->setNoteState(currentNoteReference,
+                                        _noteEncryptionManager->updateNoteEncryptionUI());
     // we also need to do this in on_noteTreeWidget_itemSelectionChanged
     // because of different timings
     reloadCurrentNoteTags();
@@ -4561,6 +4570,7 @@ void MainWindow::unsetCurrentNote() {
 
     // set the note text edits to readonly
     setNoteTextEditReadOnly(true);
+    _notePropertiesWidget->setNoteState(QString(), false);
 }
 
 QString MainWindow::noteFoldingReference(const Note &note) const {
@@ -5815,7 +5825,12 @@ void MainWindow::on_action_Encrypt_note_triggered() {
 /**
  * Enables or disables the encrypt note buttons
  */
-void MainWindow::updateNoteEncryptionUI() { _noteEncryptionManager->updateNoteEncryptionUI(); }
+void MainWindow::updateNoteEncryptionUI() {
+    const bool encrypted = _noteEncryptionManager->updateNoteEncryptionUI();
+    if (_notePropertiesWidget != nullptr) {
+        _notePropertiesWidget->setNoteEncrypted(encrypted);
+    }
+}
 
 /**
  * Attempt to decrypt note text
@@ -6899,6 +6914,7 @@ void MainWindow::restoreDockWidgetTitleBars() {
     }
     _noteGraphicsViewDockWidget->setTitleBarWidget(_noteGraphicsViewDockTitleBarWidget);
     _documentOverviewDockWidget->setTitleBarWidget(_documentOverviewDockTitleBarWidget);
+    _notePropertiesDockWidget->setTitleBarWidget(nullptr);
     _logDockWidget->setTitleBarWidget(_logDockTitleBarWidget);
     _scriptingDockWidget->setTitleBarWidget(_scriptingDockTitleBarWidget);
 

@@ -1781,6 +1781,27 @@ void TestNotes::testNoteToMarkdownHtml() {
     QVERIFY(html.contains(expectedBody));
 }
 
+void TestNotes::testFrontMatterInTitleAndPreview() {
+    const QString title = uniqueTestName(QStringLiteral("Front matter heading"));
+    const QString body = QStringLiteral("# ") + title + QStringLiteral("\nBody");
+    Note note;
+    note.setNoteText(QStringLiteral("---\nstatus: unread\n---\n") + body);
+    note.handleNoteTextFileName();
+    const QString fileName = note.getFileName();
+    QCOMPARE(note.getName(), title);
+    const QString html = note.toMarkdownHtml(QString(), 980, true);
+    QVERIFY(html.contains(QStringLiteral("<h1>") + title + QStringLiteral("</h1>")));
+    QVERIFY(!html.contains(QStringLiteral("status: unread")));
+
+    for (const QString &header : {QStringLiteral("---\n---\n"),
+                                  QStringLiteral("---\nunsupported: {nested: value}\n---\n")}) {
+        note.setNoteText(header + body);
+        QVERIFY(!note.handleNoteTextFileName());
+        QCOMPARE(note.getFileName(), fileName);
+        QCOMPARE(note.toMarkdownHtml(QString(), 980, true), html);
+    }
+}
+
 void TestNotes::testLatexMathPreview() {
     Note note;
     note.setNoteText(

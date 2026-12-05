@@ -130,9 +130,9 @@ void NoteEncryptionManager::on_action_Encrypt_note_triggered() {
 }
 
 /**
- * Enables or disables the encrypt note buttons
+ * Updates the encrypt note buttons and returns whether the note is encrypted.
  */
-void NoteEncryptionManager::updateNoteEncryptionUI() {
+bool NoteEncryptionManager::updateNoteEncryptionUI() {
     Note &currentNote = _mainWindow->currentNote;
     currentNote.refetch();
     const bool hasEncryptedNoteText = currentNote.hasEncryptedNoteText();
@@ -157,6 +157,7 @@ void NoteEncryptionManager::updateNoteEncryptionUI() {
             _ui->encryptedNoteTextEdit->setSpellCheckingEnabled(checkSpellingEnabled);
         }
     }
+    return hasEncryptedNoteText;
 }
 
 /**

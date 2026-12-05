@@ -467,3 +467,13 @@ Some text
 ```
 
 The filename of this example note would be `Note headline starts here.md`.
+
+To edit simple YAML front matter, open **Window → Panels → Show Note properties
+panel**. Use **Add**, **Edit**, or **Remove** to change a property. The panel
+supports text, decimal numbers, booleans (`true` or `false`), dates (`YYYY-MM-DD`),
+and lists of these values. For example, enter `["red", "blue"]` for a list of text
+values. Changes go into the Markdown source and can be undone in the note editor.
+
+You can still edit the YAML directly in the note editor. If the panel encounters
+malformed YAML or other constructs, such as nested mappings, it leaves the front
+matter untouched.
