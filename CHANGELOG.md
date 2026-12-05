@@ -6,6 +6,13 @@
   filters, and sorting for the current note folder. View definitions are saved
   in the folder's `notes.sqlite`; note properties stay in Markdown
   (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
+- There was a new release of [QOwnNotes for Nextcloud](https://github.com/qownnotes/qownnotes-nextcloud),
+  [v26.12.0](https://github.com/qownnotes/qownnotes-nextcloud/releases/tag/v26.12.0)
+  - YAML front matter is highlighted in the note editor, and note names are preserved
+    when adding front matter
+- There was a new release of [QOwnNotes for Nextcloud](https://github.com/qownnotes/qownnotes-nextcloud),
+  [v26.12.1](https://github.com/qownnotes/qownnotes-nextcloud/releases/tag/v26.12.1)
+  - YAML front matter is now hidden from the note preview
 
 ## 26.12.3
 
