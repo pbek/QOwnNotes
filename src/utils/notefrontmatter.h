@@ -25,6 +25,10 @@ class NoteFrontMatter {
         int length = 0;
         QString replacement;
 
+        Edit() = default;
+        Edit(int start, int length, const QString &replacement)
+            : start(start), length(length), replacement(replacement) {}
+
         bool isValid() const { return start >= 0; }
     };
 

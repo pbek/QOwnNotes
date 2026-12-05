@@ -329,7 +329,11 @@ void NotePropertiesWidget::editProperty(bool add) {
         values->currentWidget()->setAccessibleDescription(hint->text());
         feedback->hide();
     };
-    connect(type, qOverload<int>(&QComboBox::currentIndexChanged), &dialog, updateEditor);
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    connect(type, QOverload<int>::of(&QComboBox::currentIndexChanged), &dialog, updateEditor);
+#else
+    connect(type, &QComboBox::currentIndexChanged, &dialog, updateEditor);
+#endif
     connect(key, &QLineEdit::textChanged, feedback, &QWidget::hide);
     connect(value, &QLineEdit::textChanged, feedback, &QWidget::hide);
 
