@@ -621,6 +621,7 @@ void NoteIndexManager::loadNoteDirectoryList() {
             _ui->noteTreeWidget->setCurrentItem(folderItem);
         }
     }
+    emit noteIndexChanged();
 }
 
 /**
@@ -742,6 +743,7 @@ void NoteIndexManager::removeConflictedNotesDatabaseCopies() {
 
     while (it.hasNext()) {
         const QString &file = it.next();
+        bool preserveConflictCopy = false;
         qDebug() << "Found conflicting note folder database: " << file;
 
         // check if conflicted database copy is the same as the current note
@@ -752,12 +754,19 @@ void NoteIndexManager::removeConflictedNotesDatabaseCopies() {
                     ? tr("Removed duplicate conflicted database: %1").arg(file)
                     : tr("Could not remove duplicate conflicted database: %1").arg(file),
                 QStringLiteral("🗄️"), 4000);
-        } else if (DatabaseService::mergeNoteFolderDatabase(file)) {
+        } else if (DatabaseService::mergeNoteFolderDatabase(file, preserveConflictCopy)) {
+            emit noteIndexChanged();
             _mainWindow->showStatusBarMessage(
                 QFile::remove(file)
                     ? tr("Removed merged conflicted database: %1").arg(file)
                     : tr("Could not remove merged conflicted database: %1").arg(file),
                 QStringLiteral("🗄️"), 4000);
+        } else if (preserveConflictCopy) {
+            emit noteIndexChanged();
+            _mainWindow->showStatusBarMessage(
+                tr("Kept conflicted database copy to avoid losing saved property views: %1")
+                    .arg(QFileInfo(file).fileName()),
+                QStringLiteral("🗄️"), 7000);
         } else {
             files << file;
         }
@@ -905,6 +914,7 @@ void NoteIndexManager::notesWereModified(const QString &str) {
                     if (_mainWindow->currentNote.storeNoteTextFileToDisk()) {
                         _mainWindow->updateCurrentNoteTextHash();
                         _ui->noteTextEdit->document()->setModified(false);
+                        emit noteIndexChanged();
                     }
                 } break;
 
@@ -1472,6 +1482,7 @@ void NoteIndexManager::storeUpdatedNotesToDisk() {
                                     &currentNoteTextChanged, skipCurrentNote);
 
     if (count > 0) {
+        emit noteIndexChanged();
         _mainWindow->_noteViewNeedsUpdate = true;
 
         MetricsService::instance()->sendEventIfEnabled(

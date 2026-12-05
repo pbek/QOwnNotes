@@ -94,6 +94,7 @@ class CommandBar;
 class WaitingSpinnerWidget;
 class NoteFilePathLabel;
 class NotePropertiesWidget;
+class SavedPropertyViewsWidget;
 class NoteRelationScene;
 struct TagHeader;
 
@@ -1022,7 +1023,9 @@ class MainWindow : public QMainWindow {
     QDockWidget *_noteGraphicsViewDockWidget;
     QDockWidget *_documentOverviewDockWidget;
     QDockWidget *_notePropertiesDockWidget;
+    QDockWidget *_savedPropertyViewsDockWidget;
     NotePropertiesWidget *_notePropertiesWidget = nullptr;
+    SavedPropertyViewsWidget *_savedPropertyViewsWidget = nullptr;
     class LogWidget *_logWidget;
     QWidget *_taggingDockTitleBarWidget;
     QWidget *_noteSubFolderDockTitleBarWidget;

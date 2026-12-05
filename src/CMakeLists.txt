@@ -596,6 +596,8 @@ set(SOURCE_FILES
     widgets/documentoverviewwidget.h
     widgets/notepropertieswidget.cpp
     widgets/notepropertieswidget.h
+    widgets/savedpropertyviewswidget.cpp
+    widgets/savedpropertyviewswidget.h
     widgets/navigationwidget.cpp
     widgets/navigationwidget.h
     widgets/loadingoverlaywidget.cpp
@@ -784,6 +786,10 @@ set(SOURCE_FILES
     utils/notefolderdetection.h
     utils/notefrontmatter.cpp
     utils/notefrontmatter.h
+    utils/savedpropertyview.cpp
+    utils/savedpropertyview.h
+    services/savedpropertyviewstore.cpp
+    services/savedpropertyviewstore.h
     utils/markdownformatting.cpp
     utils/markdownformatting.h
     utils/schema.cpp

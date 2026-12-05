@@ -53,6 +53,9 @@ class NoteIndexManager : public QObject {
     bool noteDirectoryWatcherAddPath(const QString &path);
     void connectFileWatcher(bool delayed = false);
 
+   signals:
+    void noteIndexChanged();
+
    public slots:
     void notesWereModified(const QString &str);
     void notesDirectoryWasModified(const QString &str);

@@ -21,6 +21,7 @@
 #include "testcases/app/test_openaiservice.h"
 #include "testcases/app/test_previewdetails.h"
 #include "testcases/app/test_qmarkdowntextedit.h"
+#include "testcases/app/test_savedpropertyview.h"
 #include "testcases/app/test_script.h"
 #include "testcases/app/test_searchwidgets.h"
 #include "testcases/app/test_settingsservice.h"
@@ -79,6 +80,7 @@ int main(int argc, char *argv[]) {
                          QTest::qExec(new TestUtilsMisc(), argc, argv) +
                          QTest::qExec(new TestNoteFolderDetection(), argc, argv) +
                          QTest::qExec(new TestNoteFrontMatter(), argc, argv) +
+                         QTest::qExec(new TestSavedPropertyView(), argc, argv) +
                          QTest::qExec(new TestPreviewDetails(), argc, argv) +
 #ifdef LANGUAGETOOL_ENABLED
                          QTest::qExec(new TestLanguageTool(), argc, argv) +

@@ -22,7 +22,7 @@ class DatabaseService {
     static QSqlDatabase getNoteFolderDatabase();
     static void closeDatabaseConnection(QSqlDatabase& db, QSqlQuery& query);
     static QString getNoteFolderDatabasePath();
-    static bool mergeNoteFolderDatabase(const QString& path);
+    static bool mergeNoteFolderDatabase(const QString& path, bool& preserveConflictCopy);
     static QByteArray generateDatabaseTableSha1Signature(QSqlDatabase& db, const QString& table);
     static bool checkDiskDatabaseIntegrity();
     static QString generateConnectionName();

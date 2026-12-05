@@ -20,6 +20,7 @@
 #include "cloudservice.h"
 #include "entities/calendaritem.h"
 #include "mainwindow.h"
+#include "services/savedpropertyviewstore.h"
 #include "services/settingsservice.h"
 #include "services/websocketserverservice.h"
 
@@ -1206,13 +1207,15 @@ QString DatabaseService::getAppData(const QString& name, const QString& connecti
  * @param path
  * @return
  */
-bool DatabaseService::mergeNoteFolderDatabase(const QString& path) {
+bool DatabaseService::mergeNoteFolderDatabase(const QString& path, bool& preserveConflictCopy) {
+    preserveConflictCopy = true;
     const QString connectionName = QStringLiteral("note_folder_merge");
     QSqlDatabase mergeDB =
         QSqlDatabase::contains(connectionName)
             ? QSqlDatabase::database(connectionName)
             : QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connectionName);
     mergeDB.setDatabaseName(path);
+    mergeDB.setConnectOptions(QStringLiteral("QSQLITE_OPEN_READONLY"));
 
     if (!mergeDB.open()) {
         QMessageBox::critical(nullptr, QWidget::tr("Cannot open database"),
@@ -1225,6 +1228,11 @@ bool DatabaseService::mergeNoteFolderDatabase(const QString& path) {
         return false;
     }
 
+    auto target = getNoteFolderDatabase();
+    const auto viewMerge = SavedPropertyViewStore::merge(target, mergeDB);
+    QSqlQuery query(target);
+    closeDatabaseConnection(target, query);
+    preserveConflictCopy = viewMerge != SavedPropertyViewStore::MergeResult::Merged;
     const bool isTagsMerged = Tag::mergeFromDatabase(mergeDB);
     mergeDB.close();
     mergeDB = QSqlDatabase();
@@ -1234,7 +1242,7 @@ bool DatabaseService::mergeNoteFolderDatabase(const QString& path) {
     // QOwnNotes itself
     // We can ignore the trashItem table, because QOwnNotes will manage the
     // trashed notes itself
-    return isTagsMerged;
+    return isTagsMerged && !preserveConflictCopy;
 }
 
 /**

@@ -187,6 +187,7 @@ SOURCES += main.cpp\
     widgets/graphicsview.cpp \
     widgets/documentoverviewwidget.cpp \
     widgets/notepropertieswidget.cpp \
+    widgets/savedpropertyviewswidget.cpp \
     widgets/qownnotesmarkdowntextedit.cpp \
     dialogs/passworddialog.cpp \
     services/metricsservice.cpp \
@@ -203,6 +204,8 @@ SOURCES += main.cpp\
     utils/mathpreview.cpp \
     utils/misc.cpp \
     utils/notefrontmatter.cpp \
+    utils/savedpropertyview.cpp \
+    services/savedpropertyviewstore.cpp \
     utils/unlinkedmentions.cpp \
     utils/previewdetails.cpp \
     utils/git.cpp \
@@ -380,6 +383,7 @@ HEADERS  += mainwindow.h \
     widgets/graphicsview.h \
     widgets/documentoverviewwidget.h \
     widgets/notepropertieswidget.h \
+    widgets/savedpropertyviewswidget.h \
     widgets/qownnotesmarkdowntextedit.h \
     dialogs/passworddialog.h \
     services/metricsservice.h \
@@ -394,6 +398,8 @@ HEADERS  += mainwindow.h \
     utils/mathpreview.h \
     utils/misc.h \
     utils/notefrontmatter.h \
+    utils/savedpropertyview.h \
+    services/savedpropertyviewstore.h \
     utils/unlinkedmentions.h \
     utils/previewdetails.h \
     utils/git.h \

@@ -1,5 +1,12 @@
 # QOwnNotes Changelog
 
+## 26.12.4
+
+- Added a **Saved property views** panel with named tables, selectable columns,
+  filters, and sorting for the current note folder. View definitions are saved
+  in the folder's `notes.sqlite`; note properties stay in Markdown
+  (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
+
 ## 26.12.3
 
 - The **Backlinks** panel now shows **Unlinked mentions** of the current note

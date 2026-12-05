@@ -66,6 +66,7 @@
 #include <widgets/notepropertieswidget.h>
 #include <widgets/notesubfoldertree.h>
 #include <widgets/notetreewidgetitem.h>
+#include <widgets/savedpropertyviewswidget.h>
 
 #include <QAbstractEventDispatcher>
 #include <QActionGroup>
@@ -1442,6 +1443,27 @@ void MainWindow::initDockWidgets() {
     _notePropertiesDockWidget->setWidget(_notePropertiesWidget);
     addDockWidget(Qt::RightDockWidgetArea, _notePropertiesDockWidget);
     _notePropertiesDockWidget->hide();
+
+    _savedPropertyViewsDockWidget = new QDockWidget(tr("Saved property views"), this);
+    _savedPropertyViewsDockWidget->setObjectName(QStringLiteral("savedPropertyViewsDockWidget"));
+    _savedPropertyViewsWidget = new SavedPropertyViewsWidget(_savedPropertyViewsDockWidget);
+    _savedPropertyViewsDockWidget->setWidget(_savedPropertyViewsWidget);
+    addDockWidget(Qt::BottomDockWidgetArea, _savedPropertyViewsDockWidget);
+    _savedPropertyViewsDockWidget->hide();
+    connect(_noteIndexManager, &NoteIndexManager::noteIndexChanged, _savedPropertyViewsWidget,
+            &SavedPropertyViewsWidget::scheduleRefresh);
+    connect(_savedPropertyViewsWidget, &SavedPropertyViewsWidget::noteActivated, this,
+            [this](const QString &path) {
+                const Note note = Note::fetchByRelativeFilePath(path);
+                if (!note.isFetched() || !note.fileExists() ||
+                    !NoteFolder::isCurrentNotePathAllowed(note.fullNoteFilePath())) {
+                    _savedPropertyViewsWidget->scheduleRefresh();
+                    return;
+                }
+                const QScopedValueRollback<bool> preserveFilters(_preserveNoteFilters, true);
+                if (note.getId() != currentNote.getId()) setCurrentNote(note);
+                focusNoteTextEdit();
+            });
 
     _logDockWidget = new QDockWidget(tr("Log"), this);
     _logDockWidget->setObjectName(QStringLiteral("logDockWidget"));
@@ -3339,6 +3361,7 @@ void MainWindow::updateNoteTextFromDisk(Note note) {
     note.setHasDirtyData(false);
     note.store();
     this->currentNote = note;
+    if (_savedPropertyViewsWidget) _savedPropertyViewsWidget->scheduleRefresh();
     updateCurrentNoteTextHash();
     updateNoteEncryptionUI();
 
@@ -6916,6 +6939,7 @@ void MainWindow::restoreDockWidgetTitleBars() {
     _noteGraphicsViewDockWidget->setTitleBarWidget(_noteGraphicsViewDockTitleBarWidget);
     _documentOverviewDockWidget->setTitleBarWidget(_documentOverviewDockTitleBarWidget);
     _notePropertiesDockWidget->setTitleBarWidget(nullptr);
+    _savedPropertyViewsDockWidget->setTitleBarWidget(nullptr);
     _logDockWidget->setTitleBarWidget(_logDockTitleBarWidget);
     _scriptingDockWidget->setTitleBarWidget(_scriptingDockTitleBarWidget);
 

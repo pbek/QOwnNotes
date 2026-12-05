@@ -255,6 +255,7 @@ void LayoutManager::restoreCurrentLayout() {
     // into an older saved workspace.
     _mainWindow->setDockWidgetVisible(QStringLiteral("documentOverviewDockWidget"), false);
     _mainWindow->setDockWidgetVisible(QStringLiteral("notePropertiesDockWidget"), false);
+    _mainWindow->setDockWidgetVisible(QStringLiteral("savedPropertyViewsDockWidget"), false);
     _mainWindow->restoreState(
         settings.value(QStringLiteral("layout-") + uuid + QStringLiteral("/windowState"))
             .toByteArray());
