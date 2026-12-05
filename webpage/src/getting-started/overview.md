@@ -58,7 +58,7 @@ Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect
   - Includes **inline image previews**, **Markdown heading folding**, and optional hiding of Markdown formatting syntax
 - **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
 - **Theming support** for the **Markdown syntax highlighting**
-- All **panels can be placed wherever you want**, they can even **float** or **stack** (fully dockable)
+- [Panels](/panels/) can be rearranged, floated, or stacked to fit your workspace
 - Support for **freedesktop theme icons**, you can use QOwnNotes with your **native desktop icons** and with your favorite **dark desktop theme**
 - **Distraction free mode**, **Full-screen mode** and **Typewriter mode**
 - **Line numbers**

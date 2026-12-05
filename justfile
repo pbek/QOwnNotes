@@ -132,12 +132,12 @@ nix-run:
 screenshots *args:
     python3 ./scripts/screenshots.py {{ args }}
 
-# Publish reviewed carousel screenshots and built-in layout previews
+# Publish reviewed carousel screenshots, panel screenshots, and built-in layout previews
 [group('screenshots')]
 screenshots-publish capture_dir="":
     python3 ./scripts/screenshots.py --publish {{ capture_dir }}
 
-# Capture all overview scenes in an isolated Plasma VM, with fresh images on each run
+# Capture screenshots in an isolated Plasma VM (QON_SCREENSHOT_MODE=panels or a list of panel presets)
 [group('screenshots')]
 screenshots-vm *args:
     #!/usr/bin/env bash
@@ -161,7 +161,7 @@ screenshots-vm-interactive:
     #!/usr/bin/env bash
     set -euo pipefail
     driver=$(nix build '{{ nixBuildFlake }}#checks.x86_64-linux.screenshots.driverInteractive' --no-link --print-out-paths -L)
-    echo "Run start_all() to boot Plasma, or test_script() to capture the overview."
+    echo "Run start_all() to boot Plasma, or test_script() to capture screenshots."
     "$driver/bin/nixos-test-driver"
 
 # Build the application for nix with the nixpkgs of the running system instead of the

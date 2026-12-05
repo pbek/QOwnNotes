@@ -7,6 +7,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -375,6 +376,41 @@ class ScreenshotTests(unittest.TestCase):
             self.assertEqual(settings["General"]["currentNoteFolderId"], str(folders[0][0]))
             self.assertEqual(settings["General"]["notesPath"], folders[0][2])
 
+    def test_note_folder_panel_uses_default_selector_with_multiple_folders(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            _, session = screenshots.prepare_profile(base, "panel-note-folder")
+            with self.app_database(base, session) as db:
+                folders = db.execute("SELECT name FROM noteFolder ORDER BY priority").fetchall()
+            self.assertEqual(folders, [("Everyday notes",), ("Work",), ("Journal",)])
+            settings = configparser.ConfigParser(interpolation=None)
+            settings.read(base / f"config/PBE/QOwnNotes-{session}.conf")
+            self.assertFalse(settings.getboolean("General", "useNoteFolderButtons", fallback=False))
+
+    def test_note_tree_is_a_separate_subfolder_scene(self):
+        for scenario in ("panel-subfolders", "panel-note-tree"):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                env, session = screenshots.prepare_profile(base, scenario)
+                settings = configparser.ConfigParser(interpolation=None)
+                settings.read(base / f"config/PBE/QOwnNotes-{session}.conf")
+                is_tree = scenario == "panel-note-tree"
+                self.assertEqual(settings.getboolean("General", "enableNoteTree", fallback=False),
+                                 is_tree)
+                self.assertTrue(settings.getboolean("General", "showNoteSubFolders"))
+                self.assertTrue((base / "Demo notes/Projects/Small adventures/Project field notes.md")
+                                .is_file())
+                if is_tree:
+                    self.assertIn("Projects/Small adventures",
+                                  settings["MainWindow"]["noteSubFolderTreeWidgetExpandState-1"])
+                    self.assertEqual(env["QOWNNOTES_SCREENSHOT_SCENE"], "panel:noteListDockWidget")
+
+    def test_note_tree_screenshot_is_published_on_the_subfolders_page(self):
+        filename = screenshots.PANEL_CAPTURES["panel-note-tree"]
+        page = (screenshots.ROOT / "webpage/src/panels/subfolders.md").read_text()
+        self.assertIn(f"](/screenshots/{filename})", page)
+        self.assertTrue(screenshots.is_webp(screenshots.ROOT / "screenshots" / filename))
+
     def test_other_workspace_scene_has_two_workspaces(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
@@ -617,28 +653,83 @@ class ScreenshotTests(unittest.TestCase):
                 offset += length + 12
             self.assertEqual(zlib.decompress(compressed)[4], 0, preset)
 
-    def test_overview_workflow_also_captures_all_layout_previews(self):
+    def test_full_and_panel_only_capture_workflows(self):
+        for mode in ("--overview", "--panels"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                binary = base / "QOwnNotes"
+                binary.touch()
+                output = base / "images"
+                calls = []
+                def capture(args, preset, target, profile, cloud_url=None):
+                    self.assertTrue(target.parent.is_dir())
+                    calls.append((preset, target.relative_to(output).as_posix(), args.layout_previews))
+                with patch("sys.argv", ["screenshots.py", "--binary", str(binary), mode,
+                                        "--output", str(output), "--settle", "0"]), \
+                        patch.dict(os.environ, {"KDE_SESSION_VERSION": "6"}), \
+                        patch.object(screenshots.shutil, "which", return_value="/fake/tool"), \
+                        patch.object(screenshots, "systemd_environment", return_value={}), \
+                        patch.object(screenshots, "binary_version", return_value=screenshots.source_version()), \
+                        patch.object(screenshots, "run", return_value=""), \
+                        patch.object(screenshots, "capture", side_effect=capture):
+                    screenshots.main()
+                panels = [(preset, filename, False) for preset, filename in
+                          screenshots.PANEL_CAPTURES.items()]
+                if mode == "--overview":
+                    overview = [(preset, filename, False) for preset, filename in
+                                screenshots.OVERVIEW.items()]
+                    previews = [(preset, filename, True) for preset, filename in
+                                screenshots.LAYOUT_PREVIEWS.items()]
+                    self.assertEqual(calls, overview + panels + previews)
+                else:
+                    self.assertEqual(calls, panels)
+                    self.assertFalse((output / "overview-coverage.json").exists())
+                self.assertEqual(json.loads((output / "panel-coverage.json").read_text()),
+                                 screenshots.PANEL_CAPTURES)
+
+    def test_every_builtin_dock_has_a_panel_scene_and_documentation(self):
+        source = (screenshots.ROOT / "src/mainwindow.cpp").read_text()
+        docks = set(re.findall(r'setObjectName\(QStringLiteral\("(\w+DockWidget)"\)\)', source))
+        self.assertEqual({name for name, _ in screenshots.PANELS.values()}, docks)
+        website = screenshots.ROOT / "webpage/src"
+        sidebar = (website / ".vuepress/config.js").read_text()
+        for slug, (name, _) in screenshots.PANELS.items():
+            scenario = f"panel-{slug}"
+            filename = screenshots.PANEL_CAPTURES[scenario]
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as directory:
+                env, _ = prepare_scenario(Path(directory), scenario)
+                self.assertEqual(env["QOWNNOTES_SCREENSHOT_SCENE"], f"panel:{name}")
+                page = (website / f"panels/{slug}.md").read_text()
+                self.assertIn(f"](/screenshots/{filename})", page)
+                self.assertIn(f'"panels/{slug}"', sidebar)
+                self.assertTrue(screenshots.is_webp(screenshots.ROOT / "screenshots" / filename))
+
+    def test_panel_publishing_preserves_known_paths_in_both_asset_trees(self):
         with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
-            binary = base / "QOwnNotes"
-            binary.touch()
-            output = base / "images"
-            calls = []
-            def capture(args, preset, target, profile, cloud_url=None):
-                calls.append((preset, target.relative_to(output).as_posix(), args.layout_previews))
-            with patch("sys.argv", ["screenshots.py", "--binary", str(binary), "--overview",
-                                    "--output", str(output), "--settle", "0"]), \
-                    patch.dict(os.environ, {"KDE_SESSION_VERSION": "6"}), \
-                    patch.object(screenshots.shutil, "which", return_value="/fake/tool"), \
-                    patch.object(screenshots, "systemd_environment", return_value={}), \
-                    patch.object(screenshots, "binary_version", return_value=screenshots.source_version()), \
-                    patch.object(screenshots, "run", return_value=""), \
-                    patch.object(screenshots, "capture", side_effect=capture):
-                screenshots.main()
-            self.assertEqual(len(calls), len(screenshots.OVERVIEW) + 5)
-            self.assertEqual(calls[-5:], [(preset, filename, True) for preset, filename in
-                                         screenshots.LAYOUT_PREVIEWS.items()])
-            self.assertTrue(all(not call[2] for call in calls[:-5]))
+            root = Path(directory)
+            capture = root / "capture"
+            (capture / "panels").mkdir(parents=True)
+            image = capture / screenshots.PANEL_CAPTURES["panel-note-properties"]
+            image.write_bytes(TINY_WEBP)
+            (capture / "panels/unknown.webp").write_bytes(TINY_WEBP)
+            website, repository = root / "website", root / "repository"
+            self.assertEqual(screenshots.publish(capture, (website, repository)), [image])
+            for destination in (website, repository):
+                target = destination / image.relative_to(capture)
+                self.assertEqual(list(target.parent.iterdir()), [target])
+                self.assertEqual(target.read_bytes(), TINY_WEBP)
+
+    def test_invalid_panel_image_aborts_before_publishing_other_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            capture = root / "capture"
+            (capture / "panels").mkdir(parents=True)
+            (capture / screenshots.PANEL_CAPTURES["panel-note-properties"]).write_bytes(TINY_PNG)
+            (capture / screenshots.OVERVIEW["subfolders"]).write_bytes(TINY_WEBP)
+            website = root / "website"
+            with self.assertRaisesRegex(RuntimeError, "Not a WebP image"):
+                screenshots.publish(capture, (website,))
+            self.assertFalse(website.exists())
 
     def test_layout_preview_publishing_preserves_transparent_png_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -661,7 +752,7 @@ class ScreenshotTests(unittest.TestCase):
             self.assertEqual(len(published), 5)
             for preset in screenshots.PRESETS:
                 self.assertEqual((destination / f"{preset}.png").read_bytes(), image)
-            self.assertEqual(list((root / "website").iterdir()), [])
+            self.assertFalse((root / "website").exists())
 
     def test_document_overview_has_a_long_note_and_guarded_automation(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -3,6 +3,7 @@
   pkgs,
   qownnotes,
   captureRun ? "",
+  captureMode ? "",
   ...
 }:
 
@@ -120,6 +121,10 @@ in
 
     # A nonce changes only the driver, not the VM closure or application build.
     capture_run = ${builtins.toJSON captureRun}
+    capture_mode = ${builtins.toJSON captureMode}
+    selected_panels = capture_mode.split() if capture_mode.startswith("panel-") else []
+    assert all(scene.startswith("panel-") for scene in selected_panels)
+    panels_only = bool(selected_panels) or capture_mode == "panels"
     desktop_env = "env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
     def alice(command):
         return "su - alice -c " + shlex.quote(desktop_env + " " + command)
@@ -140,9 +145,11 @@ in
     machine.succeed(alice("kscreen-doctor output.1.mode.1920x1200 output.1.scale.1"))
     machine.succeed(alice("kscreen-doctor -o"))
 
-    command = "${pkgs.python3}/bin/python3 ${fixtures}/scripts/screenshots.py --binary ${qownnotes}/bin/QOwnNotes --overview --output /home/alice/screenshots --width 1440 --height 960 --settle 6"
+    mode = ("--presets " + shlex.join(selected_panels) if selected_panels
+            else "--panels" if panels_only else "--overview")
+    command = "${pkgs.python3}/bin/python3 ${fixtures}/scripts/screenshots.py --binary ${qownnotes}/bin/QOwnNotes " + mode + " --output /home/alice/screenshots --width 1440 --height 960 --settle 6"
     try:
-        machine.succeed(alice(command) + " > /home/alice/capture.log 2>&1", timeout=timedelta(seconds=900))
+        machine.succeed(alice(command) + " > /home/alice/capture.log 2>&1", timeout=timedelta(seconds=1200))
     except Exception:
         machine.screenshot("capture-failure")
         # Retain completed scenes in the kept build directory when a later capture fails.
@@ -153,15 +160,22 @@ in
         print(machine.succeed("cat /home/alice/capture.log"))
         machine.copy_from_machine("/home/alice/capture.log")
 
-    machine.succeed("test -s /home/alice/screenshots/overview-coverage.json")
     machine.copy_from_machine("/home/alice/screenshots")
     output = Path(driver.out_dir) / "screenshots"
     images = list(output.glob("*.webp"))
-    coverage = json.loads((output / "overview-coverage.json").read_text())
-    expected = {name for name, status in coverage.items() if status == "automated"}
+    expected = set()
+    if not panels_only:
+        coverage = json.loads((output / "overview-coverage.json").read_text())
+        expected = {name for name, status in coverage.items() if status == "automated"}
     assert {image.name for image in images} == expected, "Overview images do not match coverage"
     assert not list(output.glob("*.png")), "Unexpected PNG overview images"
-    for image in images:
+    panels = list((output / "panels").glob("*.webp"))
+    if selected_panels:
+        expected_panels = {f"panels/{scene.removeprefix('panel-')}.webp" for scene in selected_panels}
+    else:
+        expected_panels = set(json.loads((output / "panel-coverage.json").read_text()).values())
+    assert expected_panels and {image.relative_to(output).as_posix() for image in panels} == expected_panels, "Panel images do not match coverage"
+    for image in images + panels:
         data = image.read_bytes()
         assert data[:4] == b"RIFF" and data[8:16] == b"WEBPVP8L", f"Not lossless WebP: {image}"
         assert data[20] == 0x2f, f"Invalid lossless WebP header: {image}"
@@ -170,7 +184,8 @@ in
         width, height = (dimensions & 0x3fff) + 1, ((dimensions >> 14) & 0x3fff) + 1
         assert width >= 320 and height >= 240, f"Unexpectedly small screenshot: {image}"
     previews = list((output / "layout-previews").glob("*.png"))
-    assert {image.stem for image in previews} == {"minimal", "full", "preview-only", "full-vertical", "1col"}
+    expected_previews = set() if panels_only else {"minimal", "full", "preview-only", "full-vertical", "1col"}
+    assert {image.stem for image in previews} == expected_previews
     for image in previews:
         data = image.read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n"), image

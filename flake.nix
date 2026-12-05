@@ -202,6 +202,7 @@
           _module.args = {
             qownnotes = self.packages.x86_64-linux.qownnotes-qt6-kde;
             captureRun = builtins.getEnv "QON_SCREENSHOT_RUN";
+            captureMode = builtins.getEnv "QON_SCREENSHOT_MODE";
           };
         };
         qownnotes-kde = self.packages.x86_64-linux.qownnotes-qt6-kde.overrideAttrs (old: {

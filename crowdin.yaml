@@ -41,5 +41,7 @@ files:
     translation: "/webpage/src/%two_letters_code%/getting-started/%original_file_name%"
   - source: "/webpage/src/installation/*.md"
     translation: "/webpage/src/%two_letters_code%/installation/%original_file_name%"
+  - source: "/webpage/src/panels/*.md"
+    translation: "/webpage/src/%two_letters_code%/panels/%original_file_name%"
   - source: "/webpage/src/scripting/*.md"
     translation: "/webpage/src/%two_letters_code%/scripting/%original_file_name%"

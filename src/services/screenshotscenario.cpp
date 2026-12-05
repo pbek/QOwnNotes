@@ -3,8 +3,11 @@
 #include <QAction>
 #include <QApplication>
 #include <QDir>
+#include <QDockWidget>
 #include <QFile>
 #include <QFileInfo>
+#include <QGraphicsScene>
+#include <QGraphicsView>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPlainTextEdit>
@@ -20,6 +23,80 @@
 #include "dialogs/passworddialog.h"
 #include "entities/notefolder.h"
 #include "mainwindow.h"
+
+namespace {
+QDockWidget *showPanel(MainWindow *window, const QString &name) {
+    auto *panel = window->findChild<QDockWidget *>(name);
+    if (!panel) {
+        return nullptr;
+    }
+
+    auto *list = window->findChild<QDockWidget *>(QStringLiteral("noteListDockWidget"));
+    const bool subfolders = name == QLatin1String("noteSubFolderDockWidget");
+    const bool withList = list && (name == QLatin1String("noteSearchDockWidget") ||
+                                   name == QLatin1String("noteFolderDockWidget") || subfolders);
+    for (auto *dock : window->findChildren<QDockWidget *>()) {
+        if (dock != panel && (!withList || dock != list)) {
+            dock->hide();
+        }
+    }
+    // Keep the editor as context, but give the featured panel its own visible title.
+    // The Note edit scene starts with the editor itself in a dock.
+    panel->setTitleBarWidget(nullptr);
+    const auto area = name == QLatin1String("noteTagDockWidget") ? Qt::BottomDockWidgetArea
+                                                                 : window->dockWidgetArea(panel);
+    window->addDockWidget(area, panel);
+    panel->show();
+    if (withList) {
+        window->splitDockWidget(panel, list, Qt::Vertical);
+        list->show();
+        if (subfolders) {
+            list->setTitleBarWidget(nullptr);
+            window->resizeDocks({panel, list}, {1, 1}, Qt::Vertical);
+        }
+    }
+
+    if (area != Qt::BottomDockWidgetArea && name != QLatin1String("noteEditDockWidget")) {
+        int width = window->width() / 3;
+        if (name == QLatin1String("noteGraphicsViewDockWidget") ||
+            name == QLatin1String("notePreviewDockWidget") ||
+            name == QLatin1String("logDockWidget")) {
+            width = window->width() / 2;
+        } else if (name == QLatin1String("documentOverviewDockWidget")) {
+            width = qMax(100, panel->fontMetrics().horizontalAdvance(panel->windowTitle()) + 48);
+        }
+        window->resizeDocks({panel}, {width}, Qt::Horizontal);
+    }
+    return panel;
+}
+
+bool finishPanel(MainWindow *window, QDockWidget *panel) {
+    if (!panel->isVisible() || !panel->widget() || !panel->widget()->isVisible()) {
+        return false;
+    }
+    if (panel->objectName() == QLatin1String("documentOverviewDockWidget")) {
+        auto *edit = window->findChild<QPlainTextEdit *>(QStringLiteral("noteTextEdit"));
+        if (!edit) {
+            return false;
+        }
+        auto *scroll = edit->verticalScrollBar();
+        scroll->setValue(scroll->maximum() / 2);
+    } else if (panel->objectName() == QLatin1String("noteGraphicsViewDockWidget")) {
+        auto *graph = qobject_cast<QGraphicsView *>(panel->widget());
+        // The demo graph is populated asynchronously: four notes and three links.
+        if (!graph || !graph->scene() || graph->scene()->items().size() < 7) {
+            return false;
+        }
+        // Frame all linked notes in the smaller documentation window.
+        graph->fitInView(graph->scene()->itemsBoundingRect().adjusted(-20, -20, 20, 20),
+                         Qt::KeepAspectRatio);
+    } else if (panel->objectName() == QLatin1String("logDockWidget")) {
+        window->log(LogWidget::InfoLogType, QStringLiteral("Demo workspace opened"));
+        window->log(LogWidget::ScriptingLogType, QStringLiteral("Reading dashboard: ready"));
+    }
+    return true;
+}
+}    // namespace
 
 void ScreenshotScenario::initialize(MainWindow *window) {
     const QString scene = qEnvironmentVariable("QOWNNOTES_SCREENSHOT_SCENE");
@@ -42,21 +119,44 @@ void ScreenshotScenario::initialize(MainWindow *window) {
         }
     };
     QTimer::singleShot(2000, window, [window, scene, root, ready]() {
-        if (scene == QStringLiteral("layout-preview")) {
+        const QString panelName =
+            scene.startsWith(QLatin1String("panel:")) ? scene.mid(6) : QString();
+        if (scene == QStringLiteral("layout-preview") || !panelName.isEmpty()) {
             auto *timer = new QTimer(window);
             timer->setInterval(200);
-            QObject::connect(timer, &QTimer::timeout, window, [window, root, timer, ready]() {
+            auto arrange = [window, root, timer, ready, panelName]() {
                 if (!QFile::exists(root + QStringLiteral("/scene-resized")) ||
                     !window->getCurrentNote().exists()) {
                     return;
                 }
+                timer->stop();
+                timer->deleteLater();
+                QDockWidget *panel = nullptr;
+                if (!panelName.isEmpty()) {
+                    panel = showPanel(window, panelName);
+                    if (!panel) {
+                        return;
+                    }
+                }
                 // Refill the editor/preview after the preset's dock geometry has settled.
                 window->setCurrentNote(window->getCurrentNote());
                 window->update();
-                timer->stop();
-                timer->deleteLater();
-                QTimer::singleShot(1000, window, ready);
-            });
+                if (!panel) {
+                    QTimer::singleShot(1000, window, ready);
+                    return;
+                }
+                auto *finishTimer = new QTimer(panel);
+                auto finish = [window, panel, finishTimer, ready]() {
+                    if (finishPanel(window, panel)) {
+                        finishTimer->stop();
+                        finishTimer->deleteLater();
+                        ready();
+                    }
+                };
+                QObject::connect(finishTimer, &QTimer::timeout, panel, finish);
+                finishTimer->start(500);
+            };
+            QObject::connect(timer, &QTimer::timeout, window, arrange);
             timer->start();
             return;
         }

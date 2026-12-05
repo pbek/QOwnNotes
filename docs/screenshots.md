@@ -33,6 +33,7 @@ just screenshots --presets full preview-only --output /tmp/opencode/demo-shots
 just screenshots --binary /path/to/QOwnNotes --settle 8
 just screenshots --presets subfolders darkmode
 just screenshots --overview
+just screenshots --panels
 just screenshots --layout-previews
 ```
 
@@ -74,7 +75,8 @@ current Plasma desktop.
 from the [overview carousel](https://www.qownnotes.org/getting-started/overview.html),
 using website filenames in a new output directory. Capture and publishing do
 not change the carousel component.
-The overview capture also writes all five built-in layout previews into
+The overview capture also writes [panel screenshots](#refreshing-the-panel-documentation)
+into `panels/` and all five built-in layout previews into
 `layout-previews/`, using the actual presets rather than the carousel's adjusted
 panel sizes. These app resources remain PNG for compatibility with Qt builds
 without the WebP image plugin. Use `just screenshots --layout-previews` to capture
@@ -141,7 +143,7 @@ The capture command does not modify website assets or remove any carousel entrie
 `overview-coverage.json` lists every screenshot referenced by the carousel and
 whether it is automated.
 
-### Replacing the carousel screenshots
+### Publishing reviewed screenshots
 
 1. Capture: `just screenshots --overview`
 2. Review the images in the new `build-screenshots/<timestamp>/` directory and
@@ -154,9 +156,11 @@ whether it is automated.
    just screenshots-publish build-screenshots/<timestamp>      # a specific capture
    ```
 
-Publishing copies only the known overview filenames from the table above into
+Publishing copies the known carousel filenames from the table above into
 both `webpage/src/.vuepress/public/screenshots/` (website carousel) and
-`screenshots/` (README and AppStream metadata), which are kept identical. All
+`screenshots/` (README and AppStream metadata), which are kept identical.
+It copies panel screenshots into the `panels/` subdirectory of both trees; the
+website build uses the tracked copies from `screenshots/panels/`. All
 images are checked for the expected format (WebP for screenshots, PNG for
 built-in layout previews) before anything is replaced, and unchanged images are
 skipped. Review the result with `git diff --stat` and commit it.
@@ -206,19 +210,46 @@ profile before automating anything. Capture waits for the helper's readiness fil
 instead of photographing a loading overlay; an older binary fails with a rebuild
 message even if its release version is identical.
 
+## Refreshing the panel documentation
+
+The website's [Panels section](https://www.qownnotes.org/panels/) has a guide
+and screenshot for every built-in dock panel, plus a separate capture for Note
+tree mode. Capture just those images with:
+
+```bash
+just screenshots --panels
+# Or refresh a single panel:
+just screenshots --presets panel-note-properties
+just screenshots-publish build-screenshots/<timestamp>
+```
+
+Review the captures before publishing. The images go into `panels/` under the
+capture directory, with filenames matching the guide pages. The script reuses
+the standard demo notes and builds on them with fixtures such as multiple note
+folders, a graph of linked notes, front matter, and a script-provided dashboard.
+The app's guarded screenshot helper makes the target panel visible and gives it
+a title while keeping the open note in view.
+
+When adding a built-in panel, register its dock object name and fixture in
+`PANELS` in `scripts/screenshots.py`, then add its guide and sidebar entry.
+
 ## Capturing in an isolated NixOS VM
 
 On an x86_64 Linux host with Nix and read/write access to `/dev/kvm`:
 
 ```bash
 just screenshots-vm
+# Or use the same fixed Plasma theme to refresh just the panel images:
+QON_SCREENSHOT_MODE=panels just screenshots-vm
+# Or refresh selected panel images:
+QON_SCREENSHOT_MODE="panel-subfolders panel-note-tree" just screenshots-vm
 ```
 
 This boots a disposable QEMU VM with Plasma 6 Wayland, stock Breeze Light,
 Noto Sans 10 pt, a 1920×1200 virtual screen at 1× scaling, and the application's
 KDE build from the same pinned nixpkgs. It runs the existing overview capture
-script inside the guest, then copies all carousel WebPs, the five PNGs in
-`layout-previews/`, and `overview-coverage.json`
+script inside the guest, then copies the carousel and panel WebPs, the five PNGs in
+`layout-previews/`, and the coverage manifests
 into a new `build-screenshots/<timestamp>-vm/` directory. `vm-info.json` records
 the guest configuration. Review the images and publish with the usual recipe:
 

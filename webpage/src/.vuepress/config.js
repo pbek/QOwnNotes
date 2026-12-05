@@ -90,6 +90,24 @@ const editorNavItems = [
   "editor/time-formats",
 ];
 
+const panelNavItems = [
+  "panels/",
+  "panels/note-folder",
+  "panels/subfolders",
+  "panels/tags",
+  "panels/note-search",
+  "panels/note-list",
+  "panels/note-edit",
+  "panels/note-preview",
+  "panels/note-tags",
+  "panels/note-properties",
+  "panels/navigation",
+  "panels/document-overview",
+  "panels/note-relations",
+  "panels/log",
+  "panels/scripting",
+];
+
 const scriptingNavItems = [
   "scripting/",
   "scripting/methods-and-objects",
@@ -428,6 +446,7 @@ export default defineUserConfig({
             children: installationNavItems,
           },
           { text: "Editor", collapsible: true, children: editorNavItems },
+          { text: "Panels", collapsible: true, children: panelNavItems },
           { text: "Scripting", collapsible: true, children: scriptingNavItems },
           {
             text: "Contributing",

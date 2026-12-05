@@ -21,6 +21,27 @@ from screenshot_server import CALENDAR, demo_server
 ROOT = Path(__file__).resolve().parent.parent
 PRESETS = ("minimal", "full", "preview-only", "full-vertical", "1col")
 LAYOUT_PREVIEWS = {preset: f"layout-previews/{preset}.png" for preset in PRESETS}
+# Each panel has its own capture, with shared fixtures where applicable.
+# Entries map a scene slug to (dock object name, fixture scenario).
+PANELS = {
+    "subfolders": ("noteSubFolderDockWidget", "subfolders"),
+    "tags": ("taggingDockWidget", "full"),
+    "note-search": ("noteSearchDockWidget", "search-all-notes"),
+    "note-folder": ("noteFolderDockWidget", "note-folders"),
+    "note-list": ("noteListDockWidget", "full"),
+    "navigation": ("noteNavigationDockWidget", "full"),
+    "note-edit": ("noteEditDockWidget", "full"),
+    "note-tags": ("noteTagDockWidget", "full"),
+    "note-preview": ("notePreviewDockWidget", "full"),
+    "note-relations": ("noteGraphicsViewDockWidget", "note-relations"),
+    "document-overview": ("documentOverviewDockWidget", "document-overview"),
+    "note-properties": ("notePropertiesDockWidget", "full"),
+    "log": ("logDockWidget", "full"),
+    "scripting": ("scriptingDockWidget", "full"),
+}
+# Note tree mode is another view of the Note list, not a separate dock.
+PANEL_SCENES = {**PANELS, "note-tree": ("noteListDockWidget", "subfolders")}
+PANEL_CAPTURES = {f"panel-{slug}": f"panels/{slug}.webp" for slug in PANEL_SCENES}
 SCENARIOS = {
     **{preset: preset for preset in PRESETS},
     "subfolders": "full",
@@ -45,6 +66,7 @@ SCENARIOS = {
     "versioning": "full",
     "nextcloud-deck": "full",
     "latex-math": "full",
+    **{f"panel-{slug}": "full-vertical" if slug == "note-edit" else "full" for slug in PANEL_SCENES},
 }
 # Website filenames are explicit so captures can be reviewed before publishing.
 OVERVIEW = {
@@ -155,6 +177,9 @@ TAGS = {
 # with the same proportions instead of cramped panels.
 WINDOW_WIDTH = 1440
 WINDOW_HEIGHT = 960
+# Keep the featured panel readable when the screenshot is scaled to a documentation page.
+PANEL_WINDOW_WIDTH = 1040
+PANEL_WINDOW_HEIGHT = 620
 # The preview pane, so rendered Markdown has room to breathe.
 PREVIEW_WIDTH = 560
 LATEX_PREVIEW_WIDTH = 640
@@ -190,48 +215,47 @@ def is_webp(image):
 
 
 def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / "src/images/layouts"):
-    """Publish reviewed carousel images and built-in layout previews without flattening alpha."""
+    """Publish reviewed website images and layout previews without flattening alpha."""
     source = source.absolute()
     if not source.is_dir():
         raise RuntimeError(f"Capture directory not found: {source}")
     images = [source / name for name in OVERVIEW.values() if (source / name).is_file()]
+    panels = [source / name for name in PANEL_CAPTURES.values() if (source / name).is_file()]
     previews = [source / name for name in LAYOUT_PREVIEWS.values() if (source / name).is_file()]
-    if not images and not previews:
-        raise RuntimeError(f"No overview images or layout previews found in {source}.")
+    if not images and not panels and not previews:
+        raise RuntimeError(f"No overview images, panel images, or layout previews found in {source}.")
     # Validate everything first so a bad file never leaves a partial update behind.
-    for image in images:
+    for image in images + panels:
         if not is_webp(image):
             raise RuntimeError(f"Not a WebP image: {image}")
     for image in previews:
         with image.open("rb") as file:
             if file.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
                 raise RuntimeError(f"Not a PNG image: {image}")
-    for destination in destinations:
-        destination.mkdir(parents=True, exist_ok=True)
-    if previews:
-        layout_destination.mkdir(parents=True, exist_ok=True)
     print(f"Publishing from {source}", flush=True)
-    for image in images:
-        for destination in destinations:
-            target = destination / image.name
-            if target.is_file() and target.read_bytes() == image.read_bytes():
-                continue
-            shutil.copyfile(image, target)
-            print(f"Replaced {target}")
-    for image in previews:
-        target = layout_destination / image.name
+    # The website build copies the repository's screenshots tree into public assets.
+    files = [(image, destination / image.relative_to(source))
+             for image in images + panels for destination in destinations]
+    files += [(image, layout_destination / image.name) for image in previews]
+    for image, target in files:
         if target.is_file() and target.read_bytes() == image.read_bytes():
             continue
+        target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(image, target)
         print(f"Replaced {target}")
     skipped = sorted(set(OVERVIEW.values()) - {image.name for image in images})
-    if skipped:
+    if images and skipped:
         print("Kept existing: " + ", ".join(skipped))
-    return images + previews
+    return images + panels + previews
+
+
+def fixture_scenario(scenario):
+    panel = PANEL_SCENES.get(scenario.removeprefix("panel-")) if scenario in PANEL_CAPTURES else None
+    return panel[1] if panel else scenario
 
 
 def selected_note(scenario):
-    return SELECTED_NOTES.get(scenario, DEFAULT_SELECTED_NOTE)
+    return SELECTED_NOTES.get(fixture_scenario(scenario), DEFAULT_SELECTED_NOTE)
 
 
 def seed_demo_tags(notes, tag_names=None):
@@ -593,6 +617,8 @@ def copy_demo_notes(source, target):
 
 def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     scenario = preset
+    fixture_scene = fixture_scenario(scenario)
+    panel = scenario.removeprefix("panel-") if scenario in PANEL_CAPTURES else None
     if cloud_url:
         url_port(cloud_url)
     preset = SCENARIOS[scenario]
@@ -609,7 +635,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             "Settings and application data stay beside the executable.\n\n"
             "- [x] Keep your notes together\n- [x] Take your workspace with you\n"
             "- [ ] Start your next small adventure\n")
-    if scenario == "document-overview":
+    if fixture_scene == "document-overview":
         (notes / f"{selected_note(scenario)}.md").write_text(
             "# A notebook for small adventures\n\n"
             "A place to collect ideas, follow a thread, and make room for what matters.\n\n" +
@@ -629,7 +655,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
                     ("A simple daily rhythm", "Reflect, make something, and leave room to grow."),
                     ("Look back", "Small steps add up to something worth keeping."),
                     ("The next adventure", "Everything starts with a note."))))
-    if scenario in ("note-relations", "backlinks"):
+    if fixture_scene in ("note-relations", "backlinks"):
         for old, new in (("A little room for ideas", "Connected ideas"),
                          ("Project field notes", "Projects"),
                          ("Reading journal", "Reading"),
@@ -651,7 +677,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
                 with (notes / f"{name}.md").open("a") as note:
                     note.write(f"\n## Follow a thread\n\n{context}\n\n"
                                "See [Connected ideas](Connected%20ideas.md#follow-a-thread).\n")
-    if scenario in ("subfolders", "darkmode"):
+    if fixture_scene in ("subfolders", "darkmode"):
         for filename, folder in (
                 ("Project field notes.md", "Projects/Small adventures"),
                 ("Reading journal.md", "Resources/Reading"),
@@ -659,6 +685,11 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             target = notes / folder
             target.mkdir(parents=True, exist_ok=True)
             (notes / filename).rename(target / filename)
+    if panel == "note-properties":
+        note = notes / f"{selected_note(scenario)}.md"
+        note.write_text("---\nstatus: draft\npriority: 2\nreviewed: false\n"
+                        "review-date: 2026-03-15\ntopics: [ideas, writing]\n---\n\n"
+                        + note.read_text())
     if scenario != "latex-math":
         seed_demo_tags(notes, RUSSIAN_TAG_NAMES if scenario == "russian" else None)
     # The most recently modified note is selected on a fresh profile.
@@ -666,11 +697,28 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
 
     session = "Demo"
     scripts = []
-    if scenario in SEARCHES:
+    if fixture_scene in SEARCHES:
         script = base / "scripts/search.qml"
         script.parent.mkdir()
-        script.write_text(search_script(*SEARCHES[scenario]))
+        script.write_text(search_script(*SEARCHES[fixture_scene]))
         scripts.append(("Search demo", script))
+    if panel == "note-tree":
+        # A fresh tree can select a folder rather than a note on startup.
+        script = base / "scripts/select-demo-note.qml"
+        script.parent.mkdir()
+        filename = json.dumps(f"{selected_note(scenario)}.md")
+        script.write_text(
+            "import QtQml 2.0\nimport QOwnNotesTypes 1.0\n\n"
+            "Script {\n    property QtObject timer: Timer {\n"
+            "        interval: 1500\n        running: true\n"
+            f"        onTriggered: script.setCurrentNote(script.fetchNoteByFileName({filename}, 0))\n"
+            "    }\n}\n")
+        scripts.append(("Select demo note", script))
+    if panel == "scripting":
+        script = base / "scripts/reading-dashboard.qml"
+        script.parent.mkdir()
+        shutil.copyfile(ROOT / "scripts/screenshot-scripts" / script.name, script)
+        scripts.append(("Reading dashboard", script))
     if scenario == "scripting":
         # The settings show the script path, so it must not point into the user's home.
         script = base / "scripts/daily-journal.qml"
@@ -682,7 +730,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         if not cloud_url:
             raise RuntimeError(f"{scenario} requires a disposable demo server.")
         note_folders.append(("Everyday notes", notes, "Notes/"))
-    if scenario == "note-folders":
+    if fixture_scene == "note-folders":
         note_folders.append(("Everyday notes", notes, "Notes"))
         for name, directory, note in EXTRA_NOTE_FOLDERS:
             (base / directory).mkdir()
@@ -737,12 +785,14 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         # pixels (too short for its buttons with desktop scaling) while the layout loads.
         "dockWasInitializedOnce=true\n"
     )
-    if scenario in ("subfolders", "darkmode"):
+    if fixture_scene in ("subfolders", "darkmode"):
         settings += (
             "showNoteSubFolders=true\n"
             "noteSubfoldersPanelDisplayAsFullTree=true\n"
             "noteSubfoldersPanelShowNotesRecursively=true\n"
         )
+    if panel == "note-tree":
+        settings += "enableNoteTree=true\n"
     if scenario == "russian":
         # An English spell checking dictionary would underline every Russian word.
         settings += "interfaceLanguage=ru\ncheckSpelling=false\n"
@@ -753,6 +803,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         settings += "notifyAllExternalModifications=true\n"
     if note_folders:
         settings += "currentNoteFolderId=1\n"
+    if panel == "log":
+        settings += "\n[LogWidget]\nwarningLog=false\nstatusLog=false\ninfoLog=true\n"
     if scenario in CLOUD_SCENES:
         settings += (
             "\n[ownCloud]\nsupportEnabled=true\n"
@@ -772,6 +824,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             "CurrentSchemaKey=EditorColorSchema-cdbf28fc-1ddc-4d13-bb21-6a4043316a2f\n"
         )
     math_preview_setting = "noteTextView.renderLatexMath=true\n" if scenario == "latex-math" else ""
+    expanded_subfolders = ("Personal, Projects, Projects/Small adventures, Resources, Resources/Reading"
+                           if panel == "note-tree" else "Projects, Resources")
     settings += (
         "\n[MessageBoxOverride]\n"
         "system-dark-mode=65536\n"
@@ -779,7 +833,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         "linux-dark-mode=65536\n"
         "linux-light-mode=65536\n"
         "\n[MainWindow]\n"
-        "noteSubFolderTreeWidgetExpandState-1=Projects, Resources\n"
+        f"noteSubFolderTreeWidgetExpandState-1={expanded_subfolders}\n"
         # Show the Workspace tag below its expanded Projects parent tag.
         "tagTreeWidgetExpandState-1=2\n"
         f"{math_preview_setting}"
@@ -827,6 +881,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     env["QOWNNOTES_SCREENSHOT_ROOT"] = str(base)
     if layout_preview:
         env["QOWNNOTES_SCREENSHOT_SCENE"] = "layout-preview"
+    elif panel:
+        env["QOWNNOTES_SCREENSHOT_SCENE"] = f"panel:{PANEL_SCENES[panel][0]}"
     elif scenario in NATIVE_SCENES:
         env["QOWNNOTES_SCREENSHOT_SCENE"] = scenario
     return env, session
@@ -912,6 +968,16 @@ def save_capture(image, output):
     shutil.copyfile(image, output)
 
 
+def wait_for_scene(process, base, scene):
+    deadline = time.monotonic() + 45
+    while not (base / "scene-ready").is_file() and time.monotonic() < deadline:
+        if process.poll() is not None:
+            break
+        time.sleep(0.2)
+    if not (base / "scene-ready").is_file():
+        raise RuntimeError(f"The {scene} fixture did not become ready; rebuild with `just nix-build`.")
+
+
 def capture(args, preset, output, base, cloud_url=None):
     env, session = prepare_profile(base, preset, cloud_url,
                                    layout_preview=getattr(args, "layout_previews", False))
@@ -933,13 +999,7 @@ def capture(args, preset, output, base, cloud_url=None):
                 raise RuntimeError("The demo window did not appear.")
             time.sleep(args.settle)
             if preset in NATIVE_SCENES:
-                deadline = time.monotonic() + 45
-                while not (base / "scene-ready").is_file() and time.monotonic() < deadline:
-                    if process.poll() is not None:
-                        break
-                    time.sleep(0.2)
-                if not (base / "scene-ready").is_file():
-                    raise RuntimeError(f"The {preset} fixture did not become ready; rebuild with `just nix-build`.")
+                wait_for_scene(process, base, preset)
             title = run("kdotool", "getwindowname", window)
             if (selected_note(preset) not in title or
                     run("kdotool", "getwindowpid", window) != str(process.pid)):
@@ -949,21 +1009,18 @@ def capture(args, preset, output, base, cloud_url=None):
             # Only the diff scene needs an active, resized main window before opening its dialog.
             if not dialog_title or preset == "diff":
                 run("kdotool", "windowstate", "--remove", "MAXIMIZED", window)
-                width = args.width
+                width, height = args.width, args.height
                 if preset in WINDOW_WIDTHS:
                     width = min(width, round(WINDOW_WIDTHS[preset] * args.scale))
-                run("kdotool", "windowsize", window, str(width), str(args.height))
+                if preset in PANEL_CAPTURES:
+                    width = min(width, round(PANEL_WINDOW_WIDTH * args.scale))
+                    height = min(height, round(PANEL_WINDOW_HEIGHT * args.scale))
+                run("kdotool", "windowsize", window, str(width), str(height))
                 activate(window)
-                if getattr(args, "layout_previews", False):
-                    # Refill and repaint the note after restoring/resizing older dock states.
+                if getattr(args, "layout_previews", False) or preset in PANEL_CAPTURES:
+                    # Let the helper arrange the docks against the final window size.
                     (base / "scene-resized").touch()
-                    deadline = time.monotonic() + 45
-                    while not (base / "scene-ready").is_file() and time.monotonic() < deadline:
-                        if process.poll() is not None:
-                            break
-                        time.sleep(0.2)
-                    if not (base / "scene-ready").is_file():
-                        raise RuntimeError("Layout preview did not become ready; rebuild with `just nix-build`.")
+                    wait_for_scene(process, base, preset)
             if preset == "diff":
                 # Change the note behind the app's back while it is active, so it asks
                 # about the change in a dialog instead of a desktop notification.
@@ -1022,13 +1079,15 @@ def main():
     selection.add_argument("--presets", nargs="+", choices=SCENARIOS,
                            default=None)
     selection.add_argument("--overview", action="store_true",
-                           help="Capture carousel scenes and all five built-in layout previews")
+                           help="Capture the carousel, panel documentation, and built-in layout previews")
+    selection.add_argument("--panels", action="store_true",
+                           help="Capture all built-in panels for the website")
     selection.add_argument("--layout-previews", action="store_true",
                            help="Capture all five unmodified built-in layout presets with transparent margins")
     selection.add_argument("--publish", type=Path, nargs="?", metavar="CAPTURE_DIR",
                            const=False,
                            help="Replace website and repository screenshots with reviewed "
-                                "images from an overview capture (default: the latest one)")
+                                 "images from a capture (default: the latest overview capture)")
     parser.add_argument("--any-version", action="store_true",
                         help="Allow a binary whose version differs from src/version.h")
     parser.add_argument("--width", type=int,
@@ -1044,8 +1103,15 @@ def main():
     if args.publish is not None:
         publish(args.publish or latest_overview_capture())
         return
-    args.presets = (list(PRESETS) if args.layout_previews else list(OVERVIEW) if args.overview else args.presets or
-                    ["minimal", "full", "preview-only", "subfolders", "darkmode"])
+    if args.layout_previews:
+        captures = LAYOUT_PREVIEWS
+    elif args.overview:
+        captures = {**OVERVIEW, **PANEL_CAPTURES}
+    elif args.panels:
+        captures = PANEL_CAPTURES
+    else:
+        captures = {preset: PANEL_CAPTURES.get(preset, f"qownnotes-{preset}.webp")
+                    for preset in args.presets or ("minimal", "full", "preview-only", "subfolders", "darkmode")}
     args.scale = font_scale(Path(os.environ.get("XDG_CONFIG_HOME",
                                                 Path.home() / ".config")))
     args.width = args.width or round(WINDOW_WIDTH * args.scale)
@@ -1070,20 +1136,21 @@ def main():
         parser.error(f"{args.binary} is version {actual or 'unknown'}, but the source is "
                      f"{expected}; rebuild with `just nix-build` or pass --any-version.")
     args.output = args.output.absolute()
-    targets = [args.output / (LAYOUT_PREVIEWS[preset] if args.layout_previews else OVERVIEW[preset] if args.overview else
-                             f"qownnotes-{preset}.webp") for preset in args.presets]
+    targets = [args.output / name for name in captures.values()]
     if any(path.exists() for path in targets):
         parser.error("Output images already exist; choose a new --output directory.")
-    args.output.mkdir(parents=True, exist_ok=True)
     if args.layout_previews or args.overview:
         preview_directory = args.output / "layout-previews"
         if preview_directory.exists() and any(preview_directory.iterdir()):
             parser.error("Layout preview images already exist; choose a new --output directory.")
-        preview_directory.mkdir(exist_ok=True)
+        preview_directory.mkdir(parents=True, exist_ok=True)
+    for path in targets:
+        path.parent.mkdir(parents=True, exist_ok=True)
     if args.overview:
         coverage = overview_coverage()
         pending = sum(status != "automated" for status in coverage.values())
-        print(f"Overview: capturing {len(OVERVIEW)} scenes; {pending} still need "
+        print(f"Overview: capturing {len(OVERVIEW)} carousel scenes and {len(PANEL_CAPTURES)} panel scenes; "
+              f"{pending} carousel scenes still need "
               "dedicated fixtures (see docs/screenshots.md).", flush=True)
     try:
         active = run("kdotool", "getactivewindow")
@@ -1094,7 +1161,7 @@ def main():
           f"(desktop font scale {args.scale:g})", flush=True)
     print("Capturing demo windows. Please avoid switching focus until finished.", flush=True)
     try:
-        for preset, output in zip(args.presets, targets):
+        for preset, output in zip(captures, targets):
             temporary_root = "/tmp/opencode" if Path("/tmp/opencode").is_dir() else None
             with tempfile.TemporaryDirectory(prefix="qownnotes-screenshot-",
                                               dir=temporary_root) as directory:
@@ -1116,6 +1183,9 @@ def main():
         if args.overview:
             (args.output / "overview-coverage.json").write_text(
                 json.dumps(coverage, indent=2) + "\n")
+        if args.overview or args.panels:
+            (args.output / "panel-coverage.json").write_text(
+                json.dumps(PANEL_CAPTURES, indent=2) + "\n")
     finally:
         if active:
             subprocess.run(["kdotool", "windowactivate", active], timeout=30, check=False)
