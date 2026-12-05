@@ -25,9 +25,11 @@
 #include <widgets/navigationwidget.h>
 #include <widgets/qownnotesmarkdowntextedit.h>
 
+#include <QFutureWatcher>
 #include <QLabel>
 #include <QMessageBox>
 #include <QRegularExpression>
+#include <QScopedValueRollback>
 #include <QScrollBar>
 #include <QSqlDatabase>
 #include <QSqlQuery>
@@ -40,8 +42,76 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+namespace {
+struct BacklinkResults {
+    QHash<Note, QSet<LinkHit>> backlinks;
+    QVector<UnlinkedMentions::Source> mentions;
+};
+
+QVector<UnlinkedMentions::Source> findMentions(const Note &target, const QSqlDatabase &db) {
+    const auto pattern = UnlinkedMentions::titlePattern(target.getName());
+    QSqlQuery query(db);
+    // The in-memory note table holds the active note folder, including its subfolders.
+    query.prepare(
+        QStringLiteral("SELECT id, note_sub_folder_id, file_name, name, note_text "
+                       "FROM note WHERE id != :id ORDER BY name, file_name, id"));
+    query.bindValue(QStringLiteral(":id"), target.getId());
+    QVector<UnlinkedMentions::Source> sources;
+    if (pattern.pattern().isEmpty() || !query.exec()) {
+        return sources;
+    }
+
+    while (query.next()) {
+        const auto text = UnlinkedMentions::normalizedText(query.value(4).toString());
+        auto hits = UnlinkedMentions::find(text, pattern);
+        // Never index or modify the contents of encrypted notes through this panel.
+        if (!hits.isEmpty() && Note::parseEncryptedNoteText(text).isEmpty()) {
+            sources.append({query.value(0).toInt(), query.value(1).toInt(),
+                            query.value(2).toString(), query.value(3).toString(),
+                            UnlinkedMentions::textHash(text), std::move(hits)});
+        }
+    }
+    return sources;
+}
+
+bool sameBacklinkTarget(const Note &a, const Note &b) {
+    return a.isSameFile(b) && a.getFileName() == b.getFileName() && a.getName() == b.getName();
+}
+
+QString mentionLink(const Note &source, const Note &target, const QString &text) {
+    if (Note::isWikiLinkSupportEnabled()) {
+        const auto name = target.getName();
+        const auto resolved = Note::resolveWikiLink(name, source.getNoteSubFolderId());
+        static const QRegularExpression reserved(QStringLiteral(R"([\[\]#|])"));
+        if (resolved.isSameFile(target) && !name.contains(reserved)) {
+            const auto alias = text == name ? QString() : QStringLiteral("|") + text;
+            return QStringLiteral("[[%1%2]]").arg(name, alias);
+        }
+    }
+
+    // If a wiki name is ambiguous or cannot represent the title, use the normal note URL.
+    QString label;
+    const auto markdownPunctuation = QStringLiteral("\\[]`*_~<>");
+    for (const auto ch : text) {
+        if (markdownPunctuation.contains(ch)) {
+            label += QLatin1Char('\\');
+        }
+        label += ch;
+    }
+    return QStringLiteral("[%1](%2)").arg(label, source.getNoteUrlForLinkingTo(target));
+}
+}    // namespace
+
 NavigationManager::NavigationManager(MainWindow *mainWindow, Ui::MainWindow *ui, QObject *parent)
-    : QObject(parent), _mainWindow(mainWindow), _ui(ui) {}
+    : QObject(parent), _mainWindow(mainWindow), _ui(ui) {
+    _backlinkScanTimer.setSingleShot(true);
+    _backlinkScanTimer.setInterval(400);
+    connect(&_backlinkScanTimer, &QTimer::timeout, this, &NavigationManager::scanBacklinks);
+    connect(_ui->backlinkWidget, &BacklinkWidget::mentionActivated, this,
+            &NavigationManager::activateMention);
+    connect(_ui->backlinkWidget, &BacklinkWidget::mentionsRequested, this,
+            &NavigationManager::updateBacklinkNavigationTab);
+}
 
 /**
  * Starts the parsing for the navigation widget
@@ -109,62 +179,126 @@ void NavigationManager::updateFileNavigationTab() {
 }
 
 void NavigationManager::updateBacklinkNavigationTab() {
-    const Note note = _mainWindow->currentNote;
-    const QString cacheKey = backlinkNavigationCacheKey();
-    const bool backlinkTabVisible = _ui->navigationTabWidget->indexOf(_ui->backlinkTab) >= 0;
-    if (!backlinkTabVisible && !_lastBacklinkNavigationCacheKey.isEmpty() &&
-        (_lastBacklinkNavigationCacheKey == cacheKey)) {
-        return;
+    const auto &active = _mainWindow->currentNote;
+    const int folderId = NoteFolder::currentNoteFolderId();
+    // Keep the original target visible while the user visits results from this panel.
+    if (folderId != _backlinkFolderId || active.getId() != _mentionSourceId) {
+        _mentionSourceId = 0;
+    }
+    const Note note = _mentionSourceId > 0 ? _backlinkTarget : active;
+    const bool targetChanged =
+        folderId != _backlinkFolderId || !sameBacklinkTarget(_backlinkTarget, note);
+    if (targetChanged) {
+        _mentionSourceId = 0;
+        _backlinkFolderId = folderId;
+        _backlinkTarget = active;
+        _lastBacklinkNavigationCacheKey.clear();
+        _lastMentionCacheKey.clear();
+        _backlinks.clear();
+        _mentions.clear();
+        const auto token = ++_backlinkTargetToken;
+        // A tree selection can trigger this change; don't delete its item mid-signal.
+        QTimer::singleShot(0, this, [this, token] {
+            if (token == _backlinkTargetToken) {
+                showBacklinkResults();
+            }
+        });
     }
 
-    _lastBacklinkNavigationCacheKey = cacheKey;
-    Note noteCopy(note);
-    const quint64 requestId = ++_mainWindow->_backlinkNavigationUpdateRequestId;
-    QPointer<MainWindow> window(_mainWindow);
-    NavigationManager *navManager = this;
-
-    QFuture<void> future = QtConcurrent::run([window, navManager, noteCopy, requestId]() mutable {
-        const QString connectionName = DatabaseService::generateConnectionName();
-        QHash<Note, QSet<LinkHit>> backlinks;
-
-        {
-            QSqlDatabase db = DatabaseService::createSharedMemoryDatabase(connectionName);
-            db.open();
-            DatabaseService::applySharedMemoryDatabasePragmas(db);
-            backlinks = noteCopy.findReverseLinkNotes(connectionName);
-            db.close();
-        }
-
-        QSqlDatabase::removeDatabase(connectionName);
-
-        if (window.isNull()) {
-            return;
-        }
-
-        auto updateBacklinks = [window, navManager, requestId, backlinks]() {
-            if (window.isNull() || (requestId != window->_backlinkNavigationUpdateRequestId)) {
-                return;
-            }
-
-            window->ui->backlinkWidget->setBacklinks(backlinks);
-            navManager->setOptionalNavigationTabVisible(window->ui->backlinkTab,
-                                                        MainWindow::tr("Backlinks"), 2,
-                                                        window->ui->backlinkWidget->hasBacklinks());
-        };
-
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 10, 0))
-        QMetaObject::invokeMethod(window, updateBacklinks, Qt::QueuedConnection);
-#else
-        QTimer::singleShot(0, window, updateBacklinks);
-#endif
-    });
-    Q_UNUSED(future)
+    if (!_backlinkTarget.isFetched()) {
+        _backlinkScanTimer.stop();
+        setOptionalNavigationTabVisible(_ui->backlinkTab, tr("Backlinks"), 2, false);
+        return;
+    }
+    _backlinkScanTimer.start();
 }
 
-QString NavigationManager::backlinkNavigationCacheKey() const {
-    const Note note = _mainWindow->currentNote;
-    QStringList keyParts{QString::number(note.getId()), QString::number(note.getNoteSubFolderId()),
-                         note.getFileName(), note.getName()};
+void NavigationManager::showBacklinkResults() {
+    const bool hasTarget = _backlinkTarget.isFetched();
+    _ui->backlinkWidget->setResults(_backlinks, _mentions, _backlinkTarget.getName(),
+                                    hasTarget ? _backlinkTargetToken : 0,
+                                    !_lastMentionCacheKey.isEmpty());
+    // Keep the tab reachable even when the note has no linked mentions.
+    setOptionalNavigationTabVisible(_ui->backlinkTab, tr("Backlinks"), 2, hasTarget);
+    _ui->backlinkWidget->filterResults(_ui->navigationLineEdit->text());
+}
+
+void NavigationManager::scanBacklinks() {
+    if (!_backlinkTarget.isFetched() || _backlinkFolderId != NoteFolder::currentNoteFolderId()) {
+        return;
+    }
+    if (_backlinkScanRunning) {
+        _backlinkScanPending = true;
+        return;
+    }
+    _backlinkScanPending = false;
+    if (_mentionSourceId > 0 &&
+        !sameBacklinkTarget(_backlinkTarget, Note::fetch(_backlinkTarget.getId()))) {
+        _mentionSourceId = 0;
+        updateBacklinkNavigationTab();
+        return;
+    }
+    // Check note metadata only after editing pauses. Changes to the target text
+    // itself don't invalidate results unless its title or file identity also changes.
+    const auto cacheKey = backlinkNavigationCacheKey(_backlinkTarget);
+    const bool scanLinks = _lastBacklinkNavigationCacheKey != cacheKey;
+    const bool scanMentions =
+        _ui->backlinkWidget->shouldScanMentions() && _lastMentionCacheKey != cacheKey;
+    if (!scanLinks && !scanMentions) {
+        return;
+    }
+    _backlinkScanRunning = true;
+    const auto targetToken = _backlinkTargetToken;
+    auto *watcher = new QFutureWatcher<BacklinkResults>(this);
+    connect(watcher, &QFutureWatcher<BacklinkResults>::finished, this,
+            [this, watcher, targetToken, cacheKey, scanLinks, scanMentions] {
+                watcher->deleteLater();
+                _backlinkScanRunning = false;
+                if (targetToken == _backlinkTargetToken &&
+                    _backlinkFolderId == NoteFolder::currentNoteFolderId()) {
+                    auto results = watcher->result();
+                    if (scanLinks) {
+                        _lastBacklinkNavigationCacheKey = cacheKey;
+                        _backlinks = std::move(results.backlinks);
+                    }
+                    if (scanMentions) {
+                        _lastMentionCacheKey = cacheKey;
+                        _mentions = std::move(results.mentions);
+                        if (_mentionSourceId > 0 && _mentions.isEmpty()) {
+                            _mentionSourceId = 0;
+                            updateBacklinkNavigationTab();
+                            return;
+                        }
+                    }
+                    showBacklinkResults();
+                }
+                if (_backlinkScanPending && !_backlinkScanTimer.isActive()) {
+                    scanBacklinks();
+                }
+            });
+    watcher->setFuture(
+        QtConcurrent::run([note = _backlinkTarget, scanLinks, scanMentions]() mutable {
+            const QString connectionName = DatabaseService::generateConnectionName();
+            BacklinkResults results;
+            {
+                QSqlDatabase db = DatabaseService::createSharedMemoryDatabase(connectionName);
+                if (db.open()) {
+                    DatabaseService::applySharedMemoryDatabasePragmas(db);
+                    if (scanLinks) {
+                        results.backlinks = note.findReverseLinkNotes(connectionName);
+                    }
+                    if (scanMentions) {
+                        results.mentions = findMentions(note, db);
+                    }
+                }
+            }
+            QSqlDatabase::removeDatabase(connectionName);
+            return results;
+        }));
+}
+
+QString NavigationManager::backlinkNavigationCacheKey(const Note &note) const {
+    QStringList keyParts{QString::number(Note::isWikiLinkSupportEnabled())};
 
     const QSqlDatabase db = QSqlDatabase::database(QStringLiteral("memory"), false);
     if (!db.isValid() || !db.isOpen()) {
@@ -182,6 +316,78 @@ QString NavigationManager::backlinkNavigationCacheKey() const {
     }
 
     return keyParts.join(QLatin1Char('|'));
+}
+
+void NavigationManager::activateMention(const UnlinkedMentions::Source &source,
+                                        const UnlinkedMentions::Hit &hit, quint64 targetToken,
+                                        bool convert) {
+    const Note target = Note::fetch(_backlinkTarget.getId());
+    const Note sourceNote = Note::fetch(source.noteId);
+    const auto reportStale = [this] {
+        _mainWindow->showStatusBarMessage(tr("This mention changed. Please select it again."),
+                                          5000);
+        _lastBacklinkNavigationCacheKey.clear();
+        _lastMentionCacheKey.clear();
+        updateBacklinkNavigationTab();
+    };
+    if (targetToken != _backlinkTargetToken ||
+        _backlinkFolderId != NoteFolder::currentNoteFolderId() || !target.isFetched() ||
+        !sameBacklinkTarget(target, _backlinkTarget) || !sourceNote.isFetched() ||
+        sourceNote.getNoteSubFolderId() != source.subfolderId ||
+        sourceNote.getFileName() != source.fileName) {
+        reportStale();
+        return;
+    }
+
+    if (_mainWindow->currentNote.getId() != source.noteId) {
+        _mentionSourceId = source.noteId;
+        const QScopedValueRollback<bool> preserveFilters(_mainWindow->_preserveNoteFilters, true);
+        _mainWindow->setCurrentNote(sourceNote);
+    }
+    auto *editor = _mainWindow->activeNoteTextEdit();
+    const auto matchesSnapshot = [&] {
+        return _backlinkTargetToken == targetToken &&
+               NoteFolder::currentNoteFolderId() == _backlinkFolderId &&
+               _mainWindow->currentNote.isSameFile(sourceNote) &&
+               _mainWindow->currentNote.getFileName() == source.fileName &&
+               _mainWindow->activeNoteTextEdit() == editor &&
+               !_mainWindow->currentNote.hasEncryptedNoteText() &&
+               UnlinkedMentions::textHash(UnlinkedMentions::normalizedText(
+                   editor->document()->toRawText())) == source.textHash;
+    };
+    if (!matchesSnapshot()) {
+        reportStale();
+        return;
+    }
+
+    QTextCursor cursor(editor->document());
+    cursor.setPosition(hit.position);
+    cursor.setPosition(hit.position + hit.text.size(), QTextCursor::KeepAnchor);
+    editor->setTextCursor(cursor);
+    editor->ensureCursorVisible();
+    if (convert && _mainWindow->doNoteEditingCheck()) {
+        // The editing check can run a modal dialog; recheck before applying the edit.
+        if (!matchesSnapshot() || !sameBacklinkTarget(target, Note::fetch(target.getId()))) {
+            reportStale();
+            return;
+        }
+        if (editor->isReadOnly()) {
+            return;
+        }
+        // A file watcher may not have reported an external change yet.
+        Note diskNote = _mainWindow->currentNote;
+        if (!diskNote.getHasDirtyData() &&
+            (!diskNote.updateNoteTextFromDisk() ||
+             UnlinkedMentions::textHash(UnlinkedMentions::normalizedText(diskNote.getNoteText())) !=
+                 source.textHash)) {
+            reportStale();
+            return;
+        }
+        cursor.insertText(mentionLink(sourceNote, target, hit.text));
+        editor->setTextCursor(cursor);
+        editor->setFocus();
+        updateBacklinkNavigationTab();
+    }
 }
 
 void NavigationManager::selectNavigationItemAtPosition(int position) {
@@ -472,8 +678,7 @@ void NavigationManager::on_navigationLineEdit_textChanged(const QString &arg1) {
                                               Utils::Gui::panelFilterSearchFlags());
     }
     if (_ui->navigationTabWidget->indexOf(_ui->backlinkTab) >= 0) {
-        Utils::Gui::searchForTextInTreeWidget(_ui->backlinkWidget, arg1,
-                                              Utils::Gui::panelFilterSearchFlags());
+        _ui->backlinkWidget->filterResults(arg1);
     }
 }
 

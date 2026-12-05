@@ -2,6 +2,11 @@
 
 ## 26.12.3
 
+- The **Backlinks** panel now shows **Unlinked mentions** of the current note
+  across the active note folder. Expand the section to search, then select a
+  result to jump to it, or right-click
+  it and choose **Link this mention** to link just that occurrence
+  (for [#3871](https://github.com/pbek/QOwnNotes/issues/3871)).
 - Added a **Note properties** panel to add, edit, and remove text, numbers,
   booleans, dates, and simple lists in a note's YAML front matter. The panel
   leaves unsupported YAML untouched (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).

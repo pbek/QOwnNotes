@@ -16,6 +16,7 @@
 #include <QTreeWidget>
 
 #include "entities/note.h"
+#include "utils/unlinkedmentions.h"
 
 class QTreeWidgetItem;
 
@@ -25,14 +26,29 @@ class BacklinkWidget : public QTreeWidget {
    public:
     explicit BacklinkWidget(QWidget *parent = 0);
 
-    void findBacklinks(Note note);
-    void setBacklinks(const QHash<Note, QSet<LinkHit>> &reverseLinkNotes);
-    bool hasBacklinks() const;
+    void setResults(const QHash<Note, QSet<LinkHit>> &reverseLinkNotes,
+                    QVector<UnlinkedMentions::Source> mentions = {}, const QString &title = {},
+                    quint64 targetToken = 0, bool mentionsLoaded = false);
+    bool shouldScanMentions() const;
+    void filterResults(const QString &text);
+
+   protected:
+    void contextMenuEvent(QContextMenuEvent *event) override;
+    void showEvent(QShowEvent *event) override;
 
    private slots:
     void onCurrentItemChanged(QTreeWidgetItem *current, QTreeWidgetItem *previous);
     void onItemClicked(QTreeWidgetItem *current, int column);
 
+   private:
+    void activateItem(QTreeWidgetItem *item);
+    QVector<UnlinkedMentions::Source> _mentions;
+    QTreeWidgetItem *_mentionSection = nullptr;
+    quint64 _targetToken = 0;
+
    signals:
-    void noteClicked(int position, const QString &markdown);
+    void noteClicked(int noteId, const QString &markdown);
+    void mentionsRequested();
+    void mentionActivated(const UnlinkedMentions::Source &source, const UnlinkedMentions::Hit &hit,
+                          quint64 targetToken, bool convert);
 };

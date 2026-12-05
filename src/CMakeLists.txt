@@ -768,6 +768,8 @@ set(SOURCE_FILES
     utils/mathpreview.cpp
     utils/misc.cpp
     utils/misc.h
+    utils/unlinkedmentions.cpp
+    utils/unlinkedmentions.h
     utils/previewdetails.cpp
     utils/previewdetails.h
     utils/git.cpp

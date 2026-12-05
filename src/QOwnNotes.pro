@@ -203,6 +203,7 @@ SOURCES += main.cpp\
     utils/mathpreview.cpp \
     utils/misc.cpp \
     utils/notefrontmatter.cpp \
+    utils/unlinkedmentions.cpp \
     utils/previewdetails.cpp \
     utils/git.cpp \
     utils/gui.cpp \
@@ -393,6 +394,7 @@ HEADERS  += mainwindow.h \
     utils/mathpreview.h \
     utils/misc.h \
     utils/notefrontmatter.h \
+    utils/unlinkedmentions.h \
     utils/previewdetails.h \
     utils/git.h \
     utils/gui.h \

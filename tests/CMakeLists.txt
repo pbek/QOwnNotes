@@ -307,6 +307,7 @@ set(APP_SOURCE_FILES
     utils/mathpreview.cpp
     utils/mathpreview.h
     utils/misc.cpp
+    utils/unlinkedmentions.cpp
     utils/misc.h
     utils/previewdetails.cpp
     utils/previewdetails.h
@@ -331,6 +332,8 @@ set(APP_SOURCE_FILES
     widgets/tagchipswidget.h
     widgets/timepickerbutton.cpp
     widgets/timepickerbutton.h
+    widgets/backlinkwidget.cpp
+    widgets/backlinkwidget.h
     widgets/navigationwidget.cpp
     widgets/navigationwidget.h
     widgets/notepreviewwidget.cpp

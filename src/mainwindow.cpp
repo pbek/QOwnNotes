@@ -3896,6 +3896,7 @@ void MainWindow::setCurrentNote(Note note, bool updateNoteText, bool updateSelec
 
     // Update bookmark display for the current note
     updateNoteBookmarkDisplay();
+    _navigationManager->updateBacklinkNavigationTab();
 }
 
 void MainWindow::updateNoteGraphicsView() {

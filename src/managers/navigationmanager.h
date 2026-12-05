@@ -15,6 +15,10 @@
 #pragma once
 
 #include <QObject>
+#include <QTimer>
+
+#include "entities/note.h"
+#include "utils/unlinkedmentions.h"
 
 class MainWindow;
 class QOwnNotesMarkdownTextEdit;
@@ -51,12 +55,26 @@ class NavigationManager : public QObject {
     void on_actionJump_to_navigation_panel_triggered();
 
    private:
-    QString backlinkNavigationCacheKey() const;
+    QString backlinkNavigationCacheKey(const Note &note) const;
+    void scanBacklinks();
+    void showBacklinkResults();
+    void activateMention(const UnlinkedMentions::Source &source, const UnlinkedMentions::Hit &hit,
+                         quint64 targetToken, bool convert);
     void updateNoteTextStatistics(QOwnNotesMarkdownTextEdit *textEdit);
 
     MainWindow *_mainWindow;
     Ui::MainWindow *_ui;
+    QTimer _backlinkScanTimer;
     QString _lastBacklinkNavigationCacheKey;
+    QString _lastMentionCacheKey;
+    QHash<Note, QSet<LinkHit>> _backlinks;
+    QVector<UnlinkedMentions::Source> _mentions;
+    Note _backlinkTarget;
+    int _backlinkFolderId = 0;
+    int _mentionSourceId = 0;
+    quint64 _backlinkTargetToken = 0;
+    bool _backlinkScanRunning = false;
+    bool _backlinkScanPending = false;
     QOwnNotesMarkdownTextEdit *_lastStatisticsTextEdit = nullptr;
     int _lastStatisticsNoteId = 0;
     int _lastStatisticsRevision = -1;

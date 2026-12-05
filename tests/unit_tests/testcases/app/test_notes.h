@@ -127,6 +127,9 @@ class TestNotes : public QObject {
 
     /* Wiki-link backlink tests (issue #3535) */
     void testWikiLinkBacklinksShowInBacklinkPanel();
+    void testUnlinkedMentionBoundariesAndOffsets();
+    void testUnlinkedMentionsSkipLinksAndCode();
+    void testUnlinkedMentionsRequestedOnlyWhenVisibleAndExpanded();
 
     /* Markdown link refactoring tests (issue #705) */
     void testMarkdownLinkTitleUpdatedOnNoteRename();

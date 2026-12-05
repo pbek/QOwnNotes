@@ -1092,7 +1092,6 @@ class MainWindow : public QMainWindow {
     bool _scriptUpdateFound = false;
     QAction *_lastTriggeredAction = nullptr;
     quint64 _fileNavigationUpdateRequestId = 0;
-    quint64 _backlinkNavigationUpdateRequestId = 0;
 
     // Manager instances
     SpellCheckManager *_spellCheckManager = nullptr;

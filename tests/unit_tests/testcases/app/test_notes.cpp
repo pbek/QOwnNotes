@@ -32,6 +32,7 @@
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTextBrowser>
+#include <QTextDocument>
 #include <QTextStream>
 #include <QToolTip>
 #include <QTreeWidget>
@@ -58,7 +59,9 @@
 #include "utils/gui.h"
 #include "utils/mathpreview.h"
 #include "utils/misc.h"
+#include "utils/unlinkedmentions.h"
 #include "utils/urlhandler.h"
+#include "widgets/backlinkwidget.h"
 #include "widgets/notedragtreewidget.h"
 
 #ifdef USE_QLITEHTML
@@ -87,6 +90,84 @@ QString TestNotes::uniqueTestName(const QString &baseName) const {
     // QUuid::WithoutBraces was introduced in Qt 5.11; strip the surrounding braces manually
     return baseName + QStringLiteral("-") + QUuid::createUuid().toString().mid(1, 36);
 #endif
+}
+
+void TestNotes::testUnlinkedMentionsRequestedOnlyWhenVisibleAndExpanded() {
+    BacklinkWidget widget;
+    QSignalSpy requests(&widget, &BacklinkWidget::mentionsRequested);
+    widget.setResults({}, {}, QStringLiteral("Atlas"), 1);
+    QCOMPARE(widget.topLevelItemCount(), 1);
+    widget.show();
+    widget.filterResults(QStringLiteral("Atlas"));
+    QVERIFY(!widget.shouldScanMentions());
+    QCOMPARE(requests.size(), 0);
+
+    widget.topLevelItem(0)->setExpanded(true);
+    QVERIFY(widget.shouldScanMentions());
+    QCOMPARE(requests.size(), 1);
+    widget.setResults({}, {}, QStringLiteral("Atlas"), 1, true);
+    QVERIFY(widget.shouldScanMentions());
+    QCOMPARE(requests.size(), 1);
+
+    widget.hide();
+    QVERIFY(!widget.shouldScanMentions());
+    widget.show();
+    QCOMPARE(requests.size(), 2);
+    widget.setResults({}, {}, QStringLiteral("Another note"), 2);
+    QVERIFY(!widget.shouldScanMentions());
+    QCOMPARE(requests.size(), 2);
+}
+
+void TestNotes::testUnlinkedMentionBoundariesAndOffsets() {
+    const auto text = UnlinkedMentions::normalizedText(
+        QStringLiteral("🐈 café; cafés; décafé; café_2;\r\n**CAFÉ** and café"));
+    const auto hits =
+        UnlinkedMentions::find(text, UnlinkedMentions::titlePattern(QStringLiteral("café")));
+    QCOMPARE(hits.size(), 3);
+    QCOMPARE(hits.at(0).position, text.indexOf(QStringLiteral("café")));
+    QCOMPARE(hits.at(1).position, text.indexOf(QStringLiteral("CAFÉ")));
+    QCOMPARE(hits.at(1).text, QStringLiteral("CAFÉ"));
+    QCOMPARE(hits.at(2).position, text.lastIndexOf(QStringLiteral("café")));
+    QCOMPARE(hits.at(2).snippet, QStringLiteral("**CAFÉ** and ‹café›"));
+
+    QTextDocument document;
+    document.setPlainText(text);
+    QCOMPARE(UnlinkedMentions::normalizedText(document.toRawText()), text);
+    QTextCursor cursor(&document);
+    cursor.setPosition(hits.at(2).position);
+    cursor.setPosition(hits.at(2).position + hits.at(2).text.size(), QTextCursor::KeepAnchor);
+    QCOMPARE(cursor.selectedText(), QStringLiteral("café"));
+
+    const auto cpp = UnlinkedMentions::find(QStringLiteral("XC++ C++17"),
+                                            UnlinkedMentions::titlePattern(QStringLiteral("C++")));
+    QCOMPARE(cpp.size(), 1);
+    QCOMPARE(cpp.at(0).position, 5);
+}
+
+void TestNotes::testUnlinkedMentionsSkipLinksAndCode() {
+    const auto text = QStringLiteral(
+        "[Project Atlas](https://example.com/a_(b))\n"
+        "[**Project Atlas**][ref] ![Project Atlas](pic.png) [[Project Atlas|alias]]\n"
+        "<Project Atlas.md> <a href=\"url\">Project Atlas</a> <code>Project Atlas</code>\n"
+        "`Project Atlas` `` ` Project Atlas ``\n\n"
+        "[ref]: <Project Atlas.md> \"Project Atlas\"\n\n"
+        "    Project Atlas\n\n"
+        "> ~~~ text\n> Project Atlas\n> ~~~\n\n"
+        "```md\nProject Atlas\n````\n\n"
+        "<pre>Project Atlas</pre>\n\n"
+        "Project Atlas and Project Atlas");
+    const auto pattern = UnlinkedMentions::titlePattern(QStringLiteral("Project Atlas"));
+    const auto hits = UnlinkedMentions::find(text, pattern);
+    QCOMPARE(hits.size(), 2);
+    QCOMPARE(hits.at(0).position, text.lastIndexOf(QLatin1Char('\n')) + 1);
+    QCOMPARE(hits.at(1).position, text.lastIndexOf(QStringLiteral("Project Atlas")));
+    QVERIFY(hits.at(0).snippet != hits.at(1).snippet);
+
+    const auto urlText = QStringLiteral("<note://Atlas> https://example.com/Atlas Atlas");
+    const auto urls =
+        UnlinkedMentions::find(urlText, UnlinkedMentions::titlePattern(QStringLiteral("Atlas")));
+    QCOMPARE(urls.size(), 1);
+    QCOMPARE(urls.at(0).position, urlText.lastIndexOf(QStringLiteral("Atlas")));
 }
 
 namespace {
