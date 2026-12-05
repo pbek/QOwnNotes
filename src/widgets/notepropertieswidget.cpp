@@ -7,6 +7,7 @@
 #include <QEvent>
 #include <QFormLayout>
 #include <QHeaderView>
+#include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -28,9 +29,19 @@ NotePropertiesWidget::NotePropertiesWidget(QPlainTextEdit *editor, QWidget *pare
       _editor(editor),
       _table(new QTableWidget(this)),
       _status(new QLabel(this)),
-      _add(new QPushButton(tr("&Add…"), this)),
-      _edit(new QPushButton(tr("&Edit…"), this)),
-      _remove(new QPushButton(tr("&Remove"), this)),
+      _add(new QPushButton(
+          QIcon::fromTheme(QStringLiteral("list-add"),
+                           QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/list-add.svg"))),
+          tr("&Add…"), this)),
+      _edit(new QPushButton(
+          QIcon::fromTheme(
+              QStringLiteral("document-edit"),
+              QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/document-edit.svg"))),
+          tr("&Edit…"), this)),
+      _remove(new QPushButton(
+          QIcon::fromTheme(QStringLiteral("list-remove"),
+                           QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/list-remove.svg"))),
+          tr("&Remove"), this)),
       _refreshTimer(new QTimer(this)) {
     _table->setColumnCount(3);
     _table->setHorizontalHeaderLabels({tr("Property"), tr("Type"), tr("Value")});
