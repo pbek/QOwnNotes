@@ -13,6 +13,11 @@ struct Record {
     QString name;
     QByteArray definition;
     bool deleted = false;
+
+    Record() = default;
+    Record(const QString &id, const QString &name, const QByteArray &definition,
+           bool deleted = false)
+        : id(id), name(name), definition(definition), deleted(deleted) {}
 };
 
 // All functions use an open note-folder connection, not the in-memory note index.

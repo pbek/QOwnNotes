@@ -174,8 +174,8 @@ class SavedPropertyViewDialog : public QDialog {
                                           ? QStringLiteral("YYYY-MM-DD")
                                           : QString());
         };
-        connect(op, qOverload<int>(&QComboBox::currentIndexChanged), row, updateInputs);
-        connect(type, qOverload<int>(&QComboBox::currentIndexChanged), row,
+        connect(op, QOverload<int>::of(&QComboBox::currentIndexChanged), row, updateInputs);
+        connect(type, QOverload<int>::of(&QComboBox::currentIndexChanged), row,
                 [op, updateInputs] { updateInputs(op->currentIndex()); });
         op->setCurrentIndex(int(filter.op));
         updateInputs(op->currentIndex());
@@ -263,7 +263,7 @@ SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(pa
     _refreshTimer.setSingleShot(true);
     _refreshTimer.setInterval(100);
     connect(&_refreshTimer, &QTimer::timeout, this, &SavedPropertyViewsWidget::refresh);
-    connect(_picker, qOverload<int>(&QComboBox::currentIndexChanged), this,
+    connect(_picker, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             &SavedPropertyViewsWidget::render);
     connect(_add, &QPushButton::clicked, this, [this] { edit(true); });
     connect(_edit, &QPushButton::clicked, this, [this] { edit(false); });
