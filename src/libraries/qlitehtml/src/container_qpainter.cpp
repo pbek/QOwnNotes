@@ -30,6 +30,8 @@
 #include "container_qpainter_p.h"
 #include "element_checkbox.h"
 
+#include <litehtml/el_text.h>
+
 #if QT_CONFIG(clipboard)
 #include <QClipboard>
 #endif
@@ -45,6 +47,7 @@
 #include <QPalette>
 #include <QRegularExpression>
 #include <QScreen>
+#include <QTextBoundaryFinder>
 #include <QTextLayout>
 #include <QUrl>
 
@@ -150,6 +153,46 @@ static int findChild(const litehtml::element::ptr &child, const litehtml::elemen
         if (parent->get_child(i) == child)
             return i;
     return -1;
+}
+
+static bool continuesWord(const litehtml::element::ptr &element)
+{
+    const auto *text = dynamic_cast<const litehtml::el_text *>(element.get());
+    return text && text->continues_word();
+}
+
+static void expandWordSelection(Selection::Element &start, Selection::Element &end)
+{
+    // URL fragments are laid out separately but still form one selectable word.
+    if (start.index < 0 && continuesWord(start.element)) {
+        const auto parent = start.element->parent();
+        int i = findChild(start.element, parent);
+        while (i > 0 && continuesWord(start.element))
+            start.element = parent->get_child(--i);
+    }
+
+    if (end.index < 0) {
+        const auto parent = end.element->parent();
+        if (!parent)
+            return;
+        const int index = findChild(end.element, parent);
+        if (index < 0)
+            return;
+        for (int i = index + 1; i < int(parent->get_children_count()); ++i) {
+            const auto next = parent->get_child(i);
+            if (!continuesWord(next))
+                break;
+            end.element = next;
+        }
+    }
+}
+
+std::pair<Selection::Element, Selection::Element> Selection::orderedEndpoints() const
+{
+    auto endpoints = getStartAndEnd(startElem, endElem);
+    if (mode == Mode::Word)
+        expandWordSelection(endpoints.first, endpoints.second);
+    return endpoints;
 }
 
 // 1) stops right away if element == stop, otherwise stops whenever stop element is encountered
@@ -480,7 +523,7 @@ void Selection::update()
         // start and end elements could be reversed or children of each other
         Selection::Element start;
         Selection::Element end;
-        std::tie(start, end) = getStartAndEnd(startElem, endElem);
+        std::tie(start, end) = orderedEndpoints();
 
         selection.clear();
         text.clear();
@@ -598,6 +641,51 @@ void DocumentContainerPrivate::delete_font(litehtml::uint_ptr hFont)
 {
     auto font = reinterpret_cast<Font *>(hFont);
     delete font;
+}
+
+void DocumentContainerPrivate::split_link_text(
+    const char *text,
+    const std::function<void(const litehtml::tchar_t *, bool)> &onWord,
+    const std::function<void(const litehtml::tchar_t *)> &onSpace)
+{
+    const auto splitUrl = [&onWord](const litehtml::tchar_t *word) {
+        const QString url = QString::fromUtf8(word);
+        constexpr int maxRunLength = 10;
+        if (url.size() <= maxRunLength
+            || !(url.startsWith(QLatin1String("https://"), Qt::CaseInsensitive)
+                 || url.startsWith(QLatin1String("http://"), Qt::CaseInsensitive)
+                 || url.startsWith(QLatin1String("ftp://"), Qt::CaseInsensitive)
+                 || url.startsWith(QLatin1String("www."), Qt::CaseInsensitive))) {
+            onWord(word, false);
+            return;
+        }
+
+        // Litehtml can wrap between text runs, but not inside one. Prefer URL
+        // separators, and split long runs at grapheme boundaries without adding
+        // characters that would affect copying or searching for the URL.
+        QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, url);
+        int start = 0;
+        int separator = 0;
+        int graphemes = 0;
+        while (true) {
+            const auto end = finder.toNextBoundary();
+            if (end < 0)
+                break;
+            const QChar last = url.at(end - 1);
+            if (last == QLatin1Char('?') || last == QLatin1Char('&') || last == QLatin1Char('#')
+                || (last == QLatin1Char('/') && (end == url.size() || url.at(end) != last))) {
+                separator = end;
+            }
+            if (++graphemes == maxRunLength || end == url.size()) {
+                const auto split = end == url.size() || separator <= start ? end : separator;
+                onWord(url.mid(start, split - start).toUtf8().constData(), start != 0);
+                start = split;
+                finder.setPosition(split);
+                graphemes = 0;
+            }
+        }
+    };
+    split_text(text, splitUrl, onSpace);
 }
 
 int DocumentContainerPrivate::text_width(const litehtml::tchar_t *text, litehtml::uint_ptr hFont)
@@ -1588,10 +1676,9 @@ QString DocumentContainer::selectedHtml() const
         return QString();
     }
 
-    // Get ordered start and end elements (same logic as Selection::update)
     Selection::Element start;
     Selection::Element end;
-    std::tie(start, end) = getStartAndEnd(sel.startElem, sel.endElem);
+    std::tie(start, end) = sel.orderedEndpoints();
 
     QString bodyHtml;
     QVector<ElementContext> parentStack;
@@ -1676,7 +1763,7 @@ void DocumentContainer::findText(const QRegularExpression &expression,
         // non-incremental at end (forward search) or beginning (backward search)
         Selection::Element start;
         Selection::Element end;
-        std::tie(start, end) = getStartAndEnd(d->m_selection.startElem, d->m_selection.endElem);
+        std::tie(start, end) = d->m_selection.orderedEndpoints();
         Selection::Element searchStart;
         if (incremental || backward) {
             if (start.index < 0) // fully selected

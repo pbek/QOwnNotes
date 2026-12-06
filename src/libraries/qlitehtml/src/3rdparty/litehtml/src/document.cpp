@@ -528,7 +528,7 @@ void litehtml::document::add_media_list(const media_query_list::ptr& list) {
   }
 }
 
-void litehtml::document::create_node(void* gnode, elements_vector& elements, bool parseTextNode) {
+void litehtml::document::create_node(void* gnode, elements_vector& elements, bool parseTextNode, bool inLink) {
   auto* node = (GumboNode*)gnode;
   switch (node->type) {
     case GUMBO_NODE_ELEMENT: {
@@ -554,11 +554,14 @@ void litehtml::document::create_node(void* gnode, elements_vector& elements, boo
       if (!strcmp(tag, "script")) {
         parseTextNode = false;
       }
+      if (node->v.element.tag == GUMBO_TAG_A) {
+        inLink = gumbo_get_attribute(&node->v.element.attributes, "href") != nullptr;
+      }
       if (ret) {
         elements_vector child;
         for (unsigned int i = 0; i < node->v.element.children.length; i++) {
           child.clear();
-          create_node(static_cast<GumboNode*>(node->v.element.children.data[i]), child, parseTextNode);
+          create_node(static_cast<GumboNode*>(node->v.element.children.data[i]), child, parseTextNode, inLink);
           std::for_each(child.begin(), child.end(), [&ret](element::ptr& el) { ret->appendChild(el); });
         }
         elements.push_back(ret);
@@ -570,7 +573,18 @@ void litehtml::document::create_node(void* gnode, elements_vector& elements, boo
       if (!parseTextNode) {
         elements.push_back(std::make_shared<el_text>(litehtml_from_wchar(str_in).c_str(), shared_from_this()));
       } else {
-        m_container->split_text(node->v.text.text, [this, &elements](const tchar_t* text) { elements.push_back(std::make_shared<el_text>(text, shared_from_this())); }, [this, &elements](const tchar_t* text) { elements.push_back(std::make_shared<el_space>(text, shared_from_this())); });
+        const auto on_space = [this, &elements](const tchar_t* text) { elements.push_back(std::make_shared<el_space>(text, shared_from_this())); };
+        if (inLink) {
+          const auto on_link_word = [this, &elements](const tchar_t* text, bool continuation) {
+            auto word = std::make_shared<el_text>(text, shared_from_this());
+            word->set_continues_word(continuation);
+            elements.push_back(std::move(word));
+          };
+          m_container->split_link_text(node->v.text.text, on_link_word, on_space);
+        } else {
+          const auto on_word = [this, &elements](const tchar_t* text) { elements.push_back(std::make_shared<el_text>(text, shared_from_this())); };
+          m_container->split_text(node->v.text.text, on_word, on_space);
+        }
       }
     } break;
     case GUMBO_NODE_CDATA: {

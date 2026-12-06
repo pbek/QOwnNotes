@@ -71,6 +71,7 @@ public:
     enum class Mode { Free, Word };
 
     bool isValid() const;
+    std::pair<Element, Element> orderedEndpoints() const;
 
     void update();
     QRect boundingRect() const;
@@ -113,6 +114,9 @@ public: // document_container API
                                    litehtml::font_metrics *fm) override;
     void delete_font(litehtml::uint_ptr hFont) override;
     int text_width(const litehtml::tchar_t *text, litehtml::uint_ptr hFont) override;
+    void split_link_text(const char *text,
+                         const std::function<void(const litehtml::tchar_t *, bool)> &onWord,
+                         const std::function<void(const litehtml::tchar_t *)> &onSpace) override;
     void draw_text(litehtml::uint_ptr hdc,
                    const litehtml::tchar_t *text,
                    litehtml::uint_ptr hFont,

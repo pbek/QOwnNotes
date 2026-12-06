@@ -91,7 +91,7 @@ class document : public std::enable_shared_from_this<document> {
  private:
   litehtml::uint_ptr add_font(const tchar_t* name, int size, const tchar_t* weight, const tchar_t* style, const tchar_t* decoration, font_metrics* fm);
 
-  void create_node(void* gnode, elements_vector& elements, bool parseTextNode);
+  void create_node(void* gnode, elements_vector& elements, bool parseTextNode, bool inLink = false);
   bool update_media_lists(const media_features& features);
   void fix_tables_layout();
   void fix_table_children(element::ptr& el_ptr, style_display disp, const tchar_t* disp_str);

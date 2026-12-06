@@ -12,6 +12,7 @@
 #include "utils/previewdetails.h"
 #include "widgets/notepreviewwidget.h"
 #ifdef USE_QLITEHTML
+#include "libraries/qlitehtml/src/container_qpainter.h"
 #include "widgets/htmlpreviewwidget.h"
 #endif
 
@@ -316,5 +317,61 @@ void TestPreviewDetails::qliteHtmlPreviewLinks() {
     QVERIFY(!internal->html().contains(QStringLiteral("footnote</a>")));
     widget.scrollToAnchor(QStringLiteral("qon-footnote-1"));
     QVERIFY(internal->html().contains(QStringLiteral("footnote</a>")));
+}
+
+void TestPreviewDetails::qliteHtmlWrapsLongUrls() {
+    DocumentContainerContext context;
+    context.setMasterStyleSheet(
+        QStringLiteral("html, body { display: block; } head { display: none; }"));
+    QWidget paintDevice;
+    DocumentContainer document;
+    document.setPaintDevice(&paintDevice);
+    document.setDefaultFont(QFont(QStringLiteral("sans-serif"), 12));
+    document.setCursorCallback([](const QCursor &) {});
+    QList<QUrl> clicked;
+    document.setLinkCallback([&clicked](const QUrl &url) { clicked.append(url); });
+    const QString destination = QStringLiteral("https://example.org/") +
+                                QString(120, QLatin1Char('a')) +
+                                QStringLiteral("?first=one&second=two");
+    const QString html = QStringLiteral("Link: <a href=\"%1\"><strong>%1</strong></a>")
+                             .arg(destination.toHtmlEscaped());
+    document.setDocument(html.toUtf8(), &context);
+
+    constexpr int narrowWidth = 160;
+    document.render(narrowWidth, 800);
+    QVERIFY(document.documentWidth() <= narrowWidth);
+    const int narrowHeight = document.documentHeight();
+
+    bool wrapped = false;
+    bool found = false;
+    QVector<QRect> oldSelection;
+    QVector<QRect> selection;
+    document.findText(destination, {}, false, &wrapped, &found, &oldSelection, &selection);
+    QVERIFY(found);
+    QCOMPARE(document.selectedText(), destination);
+    QVERIFY(selection.size() > 1);
+    QVERIFY(selection.first().center().y() < selection.last().center().y());
+    for (const QRect &rect : {selection.first(), selection.last()}) {
+        const QPoint point = rect.center();
+        QCOMPARE(document.linkAt(point, point), QUrl(destination));
+        document.mousePressEvent(point, point, Qt::LeftButton, Qt::NoModifier);
+        document.mouseReleaseEvent(point, point, Qt::LeftButton);
+    }
+    QCOMPARE(clicked, (QList<QUrl>{QUrl(destination), QUrl(destination)}));
+
+    const QPoint lastPoint = selection.last().center();
+    document.mouseDoubleClickEvent(lastPoint, lastPoint, Qt::LeftButton);
+    QCOMPARE(document.selectedText(), destination);
+    QVERIFY(document.selectedHtml().contains(destination.toHtmlEscaped() +
+                                             QStringLiteral("</strong>")));
+
+    document.render(2400, 800);
+    QVERIFY(document.documentHeight() < narrowHeight);
+    QCOMPARE(document.selectedText(), destination);
+
+    // The same text outside a link is not affected by the URL wrapping rule.
+    document.setDocument(destination.toHtmlEscaped().toUtf8(), &context);
+    document.render(narrowWidth, 800);
+    QVERIFY(document.documentWidth() > narrowWidth);
 }
 #endif

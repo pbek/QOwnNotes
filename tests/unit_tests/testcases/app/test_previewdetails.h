@@ -19,5 +19,6 @@ class TestPreviewDetails : public QObject {
     void largeDocumentPerformance();
 #ifdef USE_QLITEHTML
     void qliteHtmlPreviewLinks();
+    void qliteHtmlWrapsLongUrls();
 #endif
 };

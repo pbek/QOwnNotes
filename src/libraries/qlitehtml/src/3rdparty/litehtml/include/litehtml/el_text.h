@@ -12,9 +12,12 @@ class el_text : public element {
   text_transform m_text_transform;
   bool m_use_transformed;
   bool m_draw_spaces;
+  bool m_continues_word = false;
 
  public:
   el_text(const tchar_t* text, const std::shared_ptr<litehtml::document>& doc);
+  void set_continues_word(bool value) { m_continues_word = value; }
+  bool continues_word() const { return m_continues_word; }
 
   void get_text(tstring& text) override;
   const tchar_t* get_style_property(const tchar_t* name, bool inherited, const tchar_t* def = nullptr) override;
