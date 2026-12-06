@@ -9,6 +9,9 @@
   layouts keep their placement (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
 - Long URLs now wrap in the **Note preview** when using QLiteHtml
   (for [#3880](https://github.com/pbek/QOwnNotes/issues/3880)).
+- Fixed jumpy **Cmd+trackpad zoom** in the note editor and preview on macOS.
+  Zoom now follows trackpad movement and momentum
+  (for [#3879](https://github.com/pbek/QOwnNotes/issues/3879)).
 - There was a new release of the **QOwnNotes Web Companion browser extension**
   [2026.12.0](https://github.com/qownnotes/web-companion/releases/tag/v2026.12.0)
   - The **New bookmark** dialog warns about bookmarks with a matching name or URL,

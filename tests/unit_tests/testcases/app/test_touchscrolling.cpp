@@ -10,7 +10,10 @@
 #include <QWheelEvent>
 #include <QtTest>
 
+#include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "utils/gui.h"
+#include "widgets/htmlpreviewwidget.h"
+#include "widgets/notepreviewwidget.h"
 
 namespace {
 QString longText() {
@@ -148,12 +151,15 @@ void TestTouchScrolling::testMouseWheel() {
         QVERIFY(expected > 0);
         area.verticalScrollBar()->setValue(0);
         Utils::Gui::enableTouchScrolling(&area);
+        int zoomSteps = 0;
+        Utils::Gui::enableWheelZoom(&area, [&zoomSteps](int steps) { zoomSteps += steps; });
 #ifdef Q_OS_MAC
         // grabbedGesture() creates a scroller even when no gesture was registered.
         QVERIFY(!QScroller::hasScroller(area.viewport()));
 #endif
         sendWheel();
         QCOMPARE(area.verticalScrollBar()->value(), expected);
+        QCOMPARE(zoomSteps, 0);
         QCOMPARE(QScroller::scroller(area.viewport())->state(), QScroller::Inactive);
     };
 
@@ -161,6 +167,65 @@ void TestTouchScrolling::testMouseWheel() {
     verifyWheel(editor);
     QTextBrowser preview;
     verifyWheel(preview);
+}
+
+void TestTouchScrolling::testWheelZoom() {
+    auto verifyZoom = [](QWidget *viewport, auto verifySteps) {
+        auto sendWheel = [viewport](Qt::ScrollPhase phase, QPoint angleDelta) {
+            const QPoint position(20, 20);
+            QWheelEvent event(QPointF(position), QPointF(viewport->mapToGlobal(position)),
+                              angleDelta / 2, angleDelta, Qt::NoButton, Qt::ControlModifier, phase,
+                              false);
+            event.ignore();
+            QApplication::sendEvent(viewport, &event);
+            QVERIFY(event.isAccepted());
+        };
+
+        sendWheel(Qt::ScrollBegin, {});
+        sendWheel(Qt::ScrollUpdate, QPoint(240, 0));
+        sendWheel(Qt::ScrollUpdate, QPoint(0, 80));
+        verifySteps(0);
+        sendWheel(Qt::ScrollMomentum, QPoint(0, 40));
+        verifySteps(1);
+        sendWheel(Qt::ScrollMomentum, QPoint(0, 100));
+        sendWheel(Qt::ScrollEnd, {});
+        verifySteps(1);
+
+        sendWheel(Qt::ScrollBegin, {});
+        sendWheel(Qt::ScrollUpdate, QPoint(0, -60));
+        verifySteps(1);
+        sendWheel(Qt::ScrollUpdate, QPoint(0, -60));
+        sendWheel(Qt::ScrollEnd, {});
+        verifySteps(0);
+
+        sendWheel(Qt::NoScrollPhase, QPoint(0, 120));
+        verifySteps(1);
+        sendWheel(Qt::NoScrollPhase, QPoint(0, -120));
+        verifySteps(0);
+    };
+
+    QMarkdownTextEdit editor;
+    QSignalSpy defaultZoomIn(&editor, &QMarkdownTextEdit::zoomIn);
+    QSignalSpy defaultZoomOut(&editor, &QMarkdownTextEdit::zoomOut);
+    int editorSteps = 0;
+    Utils::Gui::enableWheelZoom(&editor, [&editorSteps](int steps) { editorSteps += steps; });
+    verifyZoom(editor.viewport(), [&editorSteps](int steps) { QCOMPARE(editorSteps, steps); });
+    QVERIFY(defaultZoomIn.isEmpty());
+    QVERIFY(defaultZoomOut.isEmpty());
+
+    NotePreviewWidget preview;
+    QFont font = preview.font();
+    font.setPointSize(12);
+    preview.setFont(font);
+    verifyZoom(preview.viewport(),
+               [&preview](int steps) { QCOMPARE(preview.font().pointSizeF(), 12.0 + steps); });
+
+#ifdef USE_QLITEHTML
+    HtmlPreviewWidgetInternal htmlPreview(nullptr);
+    htmlPreview.setZoomFactor(1.0);
+    verifyZoom(htmlPreview.viewport(),
+               [&htmlPreview](int steps) { QCOMPARE(htmlPreview.zoomFactor(), 1.0 + .1 * steps); });
+#endif
 }
 
 void TestTouchScrolling::testMouseSelection() {

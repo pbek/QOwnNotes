@@ -59,8 +59,10 @@
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 #include <QVBoxLayout>
+#include <QWheelEvent>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QStyleHints>
+#include <utility>
 
 #include "helpers/nomenuiconstyle.h"
 #ifndef INTEGRATION_TESTS
@@ -330,6 +332,47 @@ void restoreHeaderWidths(QHeaderView *header, const QString &settingsKey) {
         header->resizeSection(logicalIndex, storedWidths.at(logicalIndex).toInt());
     }
 }
+
+class WheelZoomFilter : public QObject {
+   public:
+    WheelZoomFilter(QObject *parent, std::function<void(int)> zoomBySteps)
+        : QObject(parent), _zoomBySteps(std::move(zoomBySteps)) {}
+
+   protected:
+    bool eventFilter(QObject *, QEvent *event) override {
+        if (event->type() != QEvent::Wheel) {
+            return false;
+        }
+
+        auto *wheel = static_cast<QWheelEvent *>(event);
+        // Qt maps Command on macOS to Control. Leave unmodified scrolling to the widget.
+        if (wheel->modifiers() != Qt::ControlModifier) {
+            _angleRemainder = 0;
+            return false;
+        }
+
+        if (wheel->phase() == Qt::ScrollBegin) {
+            _angleRemainder = 0;
+        }
+
+        // A wheel notch is 120 units. Trackpads send smaller deltas, including during
+        // momentum; zero-delta and horizontal events must not trigger zoom.
+        constexpr int anglePerStep = 120;
+        _angleRemainder += wheel->angleDelta().y();
+        const int steps = _angleRemainder / anglePerStep;
+        _angleRemainder = wheel->phase() == Qt::ScrollEnd ? 0 : _angleRemainder % anglePerStep;
+
+        wheel->accept();
+        if (steps != 0) {
+            _zoomBySteps(steps);
+        }
+        return true;
+    }
+
+   private:
+    std::function<void(int)> _zoomBySteps;
+    int _angleRemainder = 0;
+};
 }    // namespace
 
 void Utils::Gui::enableTouchScrolling(QAbstractScrollArea *scrollArea) {
@@ -352,6 +395,12 @@ void Utils::Gui::enableTouchScrolling(QAbstractScrollArea *scrollArea) {
         scroller->setScrollerProperties(properties);
     }
 #endif
+}
+
+void Utils::Gui::enableWheelZoom(QAbstractScrollArea *scrollArea,
+                                 std::function<void(int)> zoomBySteps) {
+    auto *viewport = scrollArea->viewport();
+    viewport->installEventFilter(new WheelZoomFilter(viewport, std::move(zoomBySteps)));
 }
 
 Qt::SortOrder Utils::Gui::toQtOrder(int order) {

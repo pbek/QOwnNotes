@@ -19,6 +19,7 @@
 #include <QFontDialog>
 #include <QMessageBox>
 #include <QtWidgets/QMenu>
+#include <functional>
 
 class QTreeWidgetItem;
 class QTreeWidget;
@@ -64,6 +65,7 @@ Q_DECLARE_FLAGS(TreeWidgetSearchFlags, TreeWidgetSearchFlag)
 Qt::SortOrder toQtOrder(int order);
 
 void enableTouchScrolling(QAbstractScrollArea *scrollArea);
+void enableWheelZoom(QAbstractScrollArea *scrollArea, std::function<void(int)> zoomBySteps);
 
 bool isOneTreeWidgetItemChildVisible(QTreeWidgetItem *item);
 

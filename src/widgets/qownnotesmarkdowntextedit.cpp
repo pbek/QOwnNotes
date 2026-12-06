@@ -614,6 +614,16 @@ QOwnNotesMarkdownTextEdit::QOwnNotesMarkdownTextEdit(QWidget *parent)
 
     connect(this, &QOwnNotesMarkdownTextEdit::zoomIn, this, [this]() { onZoom(/*in=*/true); });
     connect(this, &QOwnNotesMarkdownTextEdit::zoomOut, this, [this]() { onZoom(/*in=*/false); });
+    Utils::Gui::enableWheelZoom(this, [this](int steps) {
+        while (steps > 0) {
+            Q_EMIT zoomIn();
+            --steps;
+        }
+        while (steps < 0) {
+            Q_EMIT zoomOut();
+            ++steps;
+        }
+    });
 
     connect(this, &QOwnNotesMarkdownTextEdit::urlClicked, this, [this](const QString &url) {
         if (!MainWindow::instance()) {

@@ -27,9 +27,6 @@ class HtmlPreviewWidgetInternal final : public QLiteHtmlWidget {
     void onContextMenuRequested(QPoint pos, const QUrl &linkUrl, const QUrl &imageUrl);
     void copyImageToClipboard(const QUrl &imageUrl);
 
-    void wheelEvent(QWheelEvent *) override;
-    bool eventFilter(QObject *src, QEvent *e) override;
-
     QNetworkAccessManager m_nam;
     QString _sourceHtml;
 

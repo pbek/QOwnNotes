@@ -23,13 +23,19 @@
 #include <QScrollBar>
 #include <QTextStream>
 #include <QVBoxLayout>
-#include <QWheelEvent>
 
 #include "libraries/qlitehtml/src/qlitehtmlsearchwidget.h"
 
 // HtmlPreviewWidgetInternal implementation
 HtmlPreviewWidgetInternal::HtmlPreviewWidgetInternal(QWidget *parent) : QLiteHtmlWidget(parent) {
     Utils::Gui::enableTouchScrolling(this);
+    Utils::Gui::enableWheelZoom(this, [this](int steps) {
+        constexpr qreal zoomStep = 0.1;
+        const qreal factor = qMax(zoomStep, zoomFactor() + zoomStep * steps);
+        if (factor != zoomFactor()) {
+            setZoomFactor(factor);
+        }
+    });
 
     viewport()->setStyleSheet(
         QStringLiteral("background-color: %1;")
@@ -150,30 +156,6 @@ void HtmlPreviewWidgetInternal::copyImageToClipboard(const QUrl &imageUrl) {
 
     if (!image.isNull()) {
         qApp->clipboard()->setImage(image);
-    }
-}
-
-bool HtmlPreviewWidgetInternal::eventFilter(QObject *src, QEvent *e) {
-    if (e->type() == QEvent::Wheel) {
-        auto we = static_cast<QWheelEvent *>(e);
-        if (we->modifiers() == Qt::ControlModifier) {
-            e->ignore();
-            return true;
-        }
-    }
-
-    return QLiteHtmlWidget::eventFilter(src, e);
-}
-
-void HtmlPreviewWidgetInternal::wheelEvent(QWheelEvent *event) {
-    if (event->modifiers() != Qt::ControlModifier) return QLiteHtmlWidget::wheelEvent(event);
-
-    event->accept();
-    const int deltaY = event->angleDelta().y();
-    if (deltaY > 0) {
-        setZoomFactor(zoomFactor() + .1);
-    } else {
-        setZoomFactor(zoomFactor() - .1);
     }
 }
 

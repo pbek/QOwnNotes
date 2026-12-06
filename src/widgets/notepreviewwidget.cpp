@@ -71,6 +71,7 @@ NotePreviewWidget::NotePreviewWidget(QWidget *parent) : QTextBrowser(parent) {
 
     installEventFilter(this);
     viewport()->installEventFilter(this);
+    Utils::Gui::enableWheelZoom(this, [this](int steps) { zoomIn(steps); });
     viewport()->setMouseTracking(true);
 
     auto proxyStyle = new NoDottedOutlineForLinksStyle;

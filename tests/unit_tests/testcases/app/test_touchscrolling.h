@@ -12,6 +12,7 @@ class TestTouchScrolling : public QObject {
     void testPreviewScrollCoordinates();
     void testTouchDrag();
     void testMouseWheel();
+    void testWheelZoom();
     void testMouseSelection();
 };
 
