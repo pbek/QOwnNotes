@@ -525,10 +525,6 @@ void SearchFilterManager::jumpToNoteOrCreateNew(bool disableLoadNoteDirectoryLis
         return;
     }
 
-    // this doesn't seem to work with note sub folders
-    const QSignalBlocker blocker(_mainWindow->noteDirectoryWatcher);
-    Q_UNUSED(blocker)
-
     // add the current search text to the saved searches
     storeSavedSearch();
 
@@ -537,8 +533,15 @@ void SearchFilterManager::jumpToNoteOrCreateNew(bool disableLoadNoteDirectoryLis
     // with action_New_note
     _ui->searchLineEdit->clear();
 
+    openOrCreateNote(text, disableLoadNoteDirectoryList);
+}
+
+void SearchFilterManager::openOrCreateNote(const QString &title,
+                                           bool disableLoadNoteDirectoryList) {
+    const QSignalBlocker blocker(_mainWindow->noteDirectoryWatcher);
+
     // first let us search for the entered text
-    Note note = Note::fetchByName(text);
+    Note note = Note::fetchByName(title);
 
     // if we can't find a note we create a new one
     bool createdNewNote = false;
@@ -549,12 +552,12 @@ void SearchFilterManager::jumpToNoteOrCreateNew(bool disableLoadNoteDirectoryLis
         _mainWindow->allowNoteEditing();
 
         // check if a hook wants to set the text
-        QString noteText = ScriptingService::instance()->callHandleNewNoteHeadlineHook(text);
+        QString noteText = ScriptingService::instance()->callHandleNewNoteHeadlineHook(title);
 
         // check if a hook changed the text
         if (noteText.isEmpty()) {
             // fallback to the old text if no hook changed the text
-            noteText = Note::createNoteHeader(text);
+            noteText = Note::createNoteHeader(title);
         } else {
             noteText.append(QLatin1String("\n\n"));
         }
@@ -563,7 +566,7 @@ void SearchFilterManager::jumpToNoteOrCreateNew(bool disableLoadNoteDirectoryLis
         const QString noteSubFolderPath = noteSubFolder.fullPath();
 
         note = Note();
-        note.setName(text);
+        note.setName(title);
         note.setNoteText(noteText);
         note.setNoteSubFolderId(noteSubFolder.getId());
         note.store();

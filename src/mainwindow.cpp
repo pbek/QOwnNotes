@@ -7808,13 +7808,18 @@ void MainWindow::on_actionQuick_open_note_triggered() {
         return;
     }
 
+    // Keep the search and scope intact, even when selecting an existing editor tab.
+    const QScopedValueRollback<bool> preserveFilters(_preserveNoteFilters, true);
+    if (!dialog.newNoteTitle().isEmpty()) {
+        _searchFilterManager->openOrCreateNote(dialog.newNoteTitle());
+        return;
+    }
+
     const Note note = Note::fetch(dialog.noteId());
     if (!note.isFetched()) {
         return;
     }
 
-    // Keep the search and scope intact, even when selecting an existing editor tab.
-    const QScopedValueRollback<bool> preserveFilters(_preserveNoteFilters, true);
     if (note.getId() != currentNote.getId()) {
         setCurrentNote(note);
     }

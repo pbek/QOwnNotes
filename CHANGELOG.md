@@ -2,6 +2,9 @@
 
 ## 26.12.5
 
+- **Quick Open Note** now offers to create a note in the active folder when no
+  title or filename matches exactly. Press **Enter** to create it when there
+  are no matches (for [#3881](https://github.com/pbek/QOwnNotes/issues/3881)).
 - In **Note properties**, edit, add, remove, and reorder individual list items
   without writing YAML. The **Name** field also suggests property names already
   used in the current note folder (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).

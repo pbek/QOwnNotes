@@ -36,6 +36,7 @@ class SearchFilterManager : public QObject {
     void doSearchInNote(QString searchText);
     void searchForSearchLineTextInNoteTextEdit();
     void jumpToNoteOrCreateNew(bool disableLoadNoteDirectoryList = false);
+    void openOrCreateNote(const QString &title, bool disableLoadNoteDirectoryList = false);
     void storeSavedSearch();
     void initSavedSearchesCompleter();
 

@@ -25,6 +25,7 @@
 namespace {
 constexpr int NoteIdRole = Qt::UserRole;
 constexpr int PathRole = Qt::UserRole + 1;
+constexpr int NewNoteTitleRole = Qt::UserRole + 2;
 constexpr int RecentLimit = 12;
 constexpr int SearchLimit = 100;
 
@@ -48,7 +49,10 @@ class NoteResultDelegate : public QStyledItemDelegate {
         : QStyledItemDelegate(parent),
           _icon(QIcon::fromTheme(
               QStringLiteral("text-x-generic"),
-              QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/text-x-generic.svg")))) {}
+              QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/text-x-generic.svg")))),
+          _createIcon(QIcon::fromTheme(
+              QStringLiteral("document-new"),
+              QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/document-new.svg")))) {}
 
     QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &) const override {
         return {0, option.fontMetrics.height() * 2 + 17};
@@ -69,8 +73,9 @@ class NoteResultDelegate : public QStyledItemDelegate {
 
         const auto direction = option.direction;
         const QRect iconRect(row.x() + 10, row.center().y() - 8, 16, 16);
-        _icon.paint(painter, QStyle::visualRect(direction, row, iconRect), Qt::AlignCenter,
-                    selected ? QIcon::Selected : QIcon::Normal);
+        const QIcon &icon = index.data(NewNoteTitleRole).isValid() ? _createIcon : _icon;
+        icon.paint(painter, QStyle::visualRect(direction, row, iconRect), Qt::AlignCenter,
+                   selected ? QIcon::Selected : QIcon::Normal);
 
         const int lineHeight = option.fontMetrics.height();
         const int top = row.y() + (row.height() - 2 * lineHeight) / 2;
@@ -100,6 +105,7 @@ class NoteResultDelegate : public QStyledItemDelegate {
 
    private:
     const QIcon _icon;
+    const QIcon _createIcon;
 };
 }    // namespace
 
@@ -109,8 +115,7 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
       _search(new QLineEdit(this)),
       _section(new QLabel(this)),
       _results(new QListWidget(this)),
-      _emptyTitle(new QLabel(this)),
-      _emptyHint(new QLabel(this)),
+      _keys(new QLabel(this)),
       _resultStack(new QStackedWidget(this)) {
     setWindowTitle(tr("Quick Open Note"));
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
@@ -120,7 +125,7 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     layout->setContentsMargins(18, 16, 18, 12);
     layout->setSpacing(10);
 
-    _search->setPlaceholderText(tr("Search by note title or filename…"));
+    _search->setPlaceholderText(tr("Search by title or filename, or create a note…"));
     _search->setAccessibleName(tr("Search notes"));
     _search->setClearButtonEnabled(true);
     _search->setMinimumHeight(_search->fontMetrics().height() + 20);
@@ -137,7 +142,7 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     Utils::Gui::setMutedTextColor(_section);
     layout->addWidget(_section);
 
-    _results->setAccessibleName(tr("Matching notes"));
+    _results->setAccessibleName(tr("Quick Open results"));
     _results->setFrameShape(QFrame::NoFrame);
     _results->setFocusPolicy(Qt::NoFocus);
     _results->setUniformItemSizes(true);
@@ -149,14 +154,16 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
 
     auto *empty = new QWidget(_resultStack);
     auto *emptyLayout = new QVBoxLayout(empty);
-    _emptyTitle->setFont(headingFont);
-    _emptyTitle->setAlignment(Qt::AlignCenter);
-    _emptyHint->setAlignment(Qt::AlignCenter);
-    _emptyHint->setWordWrap(true);
-    Utils::Gui::setMutedTextColor(_emptyHint);
+    auto *emptyTitle = new QLabel(tr("No notes in this folder"), empty);
+    auto *emptyHint = new QLabel(tr("Type a title to create a note."), empty);
+    emptyTitle->setFont(headingFont);
+    emptyTitle->setAlignment(Qt::AlignCenter);
+    emptyHint->setAlignment(Qt::AlignCenter);
+    emptyHint->setWordWrap(true);
+    Utils::Gui::setMutedTextColor(emptyHint);
     emptyLayout->addStretch();
-    emptyLayout->addWidget(_emptyTitle);
-    emptyLayout->addWidget(_emptyHint);
+    emptyLayout->addWidget(emptyTitle);
+    emptyLayout->addWidget(emptyHint);
     emptyLayout->addStretch();
     _resultStack->addWidget(empty);
     layout->addWidget(_resultStack, 1);
@@ -165,10 +172,14 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     separator->setFrameShape(QFrame::HLine);
     separator->setFrameShadow(QFrame::Sunken);
     layout->addWidget(separator);
-    auto *keys = new QLabel(tr("↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close"), this);
-    keys->setWordWrap(true);
-    Utils::Gui::setMutedTextColor(keys);
-    layout->addWidget(keys);
+    _keys->setWordWrap(true);
+    Utils::Gui::setMutedTextColor(_keys);
+    layout->addWidget(_keys);
+
+    const auto destination = NoteSubFolder::activeNoteSubFolder();
+    _destinationSubfolderId = destination.getId();
+    _creationDestination = destination.isFetched() ? tr("In %1").arg(destination.relativePath())
+                                                   : tr("In the note folder");
 
     // Load only indexed metadata, not note bodies. Cache paths by subfolder.
     const auto notes = Note::fetchFileEntries();
@@ -192,8 +203,8 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
         if (!entriesByTitle.contains(key)) {
             entriesByTitle.insert(key, index);
         }
-        _entries.append(
-            {note.id, note.name.isEmpty() ? note.fileName : note.name, note.fileName, path});
+        _entries.append({note.id, note.name.isEmpty() ? note.fileName : note.name, note.fileName,
+                         path, note.subfolderId});
     }
 
     const auto historyItems = history.getNoteHistoryItems();
@@ -214,6 +225,7 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     connect(_search, &QLineEdit::returnPressed, this,
             [this] { openResult(_results->currentItem()); });
     connect(_results, &QListWidget::itemActivated, this, &QuickOpenNoteDialog::openResult);
+    connect(_results, &QListWidget::currentItemChanged, this, &QuickOpenNoteDialog::updateKeyHints);
     _search->installEventFilter(this);
     refreshResults();
     _search->setFocus();
@@ -249,11 +261,19 @@ void QuickOpenNoteDialog::refreshResults() {
             MatchRank rank;
         };
         QVector<Match> matches;
+        bool hasExactMatch = false;
+        const QString newFileName = Note::generateNoteFileNameFromName(query);
         for (int i = 0; i < _entries.size(); ++i) {
             const auto &entry = _entries.at(i);
-            const auto rank =
-                std::max(rankMatch(query, entry.title), rankMatch(query, entry.fileName));
+            // Treat a filename collision in the destination as an exact match, too.
+            const bool filenameCollision =
+                entry.subfolderId == _destinationSubfolderId &&
+                entry.fileName.compare(newFileName, Qt::CaseInsensitive) == 0;
+            const auto rank = filenameCollision ? MatchRank{4, 0}
+                                                : std::max(rankMatch(query, entry.title),
+                                                           rankMatch(query, entry.fileName));
             if (rank.first > 0) matches.append({i, rank});
+            if (rank.first == 4) hasExactMatch = true;
         }
 
         const int shown = qMin(SearchLimit, int(matches.size()));
@@ -266,22 +286,45 @@ void QuickOpenNoteDialog::refreshResults() {
         for (int i = 0; i < shown; ++i) {
             addEntry(_entries.at(matches.at(i).index));
         }
-        _section->setText(shown < matches.size()
-                              ? tr("Top %1 of %2 results").arg(shown).arg(matches.size())
-                              : tr("Search results"));
+        if (shown == 0) {
+            _section->setText(tr("No matching notes"));
+        } else {
+            _section->setText(shown < matches.size()
+                                  ? tr("Top %1 of %2 results").arg(shown).arg(matches.size())
+                                  : tr("Search results"));
+        }
+
+        if (!hasExactMatch) {
+            auto *item = new QListWidgetItem(tr("Create note “%1”").arg(query), _results);
+            item->setData(NewNoteTitleRole, query);
+            item->setData(PathRole, _creationDestination);
+            item->setData(Qt::AccessibleTextRole,
+                          tr("%1 — %2").arg(item->text(), _creationDestination));
+            item->setToolTip(item->text().toHtmlEscaped());
+        }
     }
 
     if (_results->count() == 0) {
         _section->hide();
-        _emptyTitle->setText(query.isEmpty() ? tr("No notes in this folder")
-                                             : tr("No matching notes"));
-        _emptyHint->setText(query.isEmpty() ? tr("Create a note and it will appear here.")
-                                            : tr("Try a shorter title or a different filename."));
         _resultStack->setCurrentIndex(1);
     } else {
         _section->show();
         _resultStack->setCurrentIndex(0);
         _results->setCurrentRow(0);
+    }
+    updateKeyHints();
+}
+
+void QuickOpenNoteDialog::updateKeyHints() {
+    const auto *item = _results->currentItem();
+    if (item == nullptr) {
+        _keys->setText(tr("Esc  Close"));
+    } else if (item->data(NewNoteTitleRole).isValid()) {
+        _keys->setText(_results->count() == 1
+                           ? tr("Enter  Create     ·     Esc  Close")
+                           : tr("↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close"));
+    } else {
+        _keys->setText(tr("↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close"));
     }
 }
 
@@ -309,5 +352,6 @@ bool QuickOpenNoteDialog::eventFilter(QObject *watched, QEvent *event) {
 void QuickOpenNoteDialog::openResult(const QListWidgetItem *item) {
     if (item == nullptr) return;
     _noteId = item->data(NoteIdRole).toInt();
+    _newNoteTitle = item->data(NewNoteTitleRole).toString();
     accept();
 }

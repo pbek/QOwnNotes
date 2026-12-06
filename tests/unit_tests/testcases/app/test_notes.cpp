@@ -1436,8 +1436,12 @@ void TestNotes::testQuickOpenNote() {
     QCOMPARE(results->item(1)->text(), title);
     QCOMPARE(results->item(2)->text(), prefix.getName());
 
-    search->setText(QStringLiteral("qot") + title.mid(QStringLiteral("Quick open test").size()));
-    QCOMPARE(results->count(), 3);
+    const auto fuzzyTitle =
+        QStringLiteral("qot") + title.mid(QStringLiteral("Quick open test").size());
+    search->setText(fuzzyTitle);
+    QCOMPARE(results->count(), 4);
+    QCOMPARE(results->currentRow(), 0);
+    QVERIFY(results->item(3)->text().contains(fuzzyTitle));
 
     search->setText(duplicate.getFileName());
     // The longer filename still matches as a subsequence, but ranks last.
@@ -1451,14 +1455,39 @@ void TestNotes::testQuickOpenNote() {
     QTest::keyClick(search, Qt::Key_Return);
     QCOMPARE(dialog.result(), int(QDialog::Accepted));
     QCOMPARE(dialog.noteId(), expected);
+    QVERIFY(dialog.newNoteTitle().isEmpty());
 
-    QuickOpenNoteDialog emptyMatch(history, exact.getId(), nullptr);
-    search = emptyMatch.findChild<QLineEdit *>();
-    search->setText(QStringLiteral("nothing matches this query"));
+    QuickOpenNoteDialog fuzzyMatch(history, exact.getId(), nullptr);
+    search = fuzzyMatch.findChild<QLineEdit *>();
+    search->setText(fuzzyTitle);
+    for (int i = 0; i < 3; ++i) {
+        QTest::keyClick(search, Qt::Key_Down);
+    }
     QTest::keyClick(search, Qt::Key_Return);
-    QCOMPARE(emptyMatch.noteId(), 0);
+    QCOMPARE(fuzzyMatch.result(), int(QDialog::Accepted));
+    QCOMPARE(fuzzyMatch.noteId(), 0);
+    QCOMPARE(fuzzyMatch.newNoteTitle(), fuzzyTitle);
+
+    const auto newTitle = uniqueTestName(QStringLiteral("Unmatched note title"));
+    QuickOpenNoteDialog noMatches(history, exact.getId(), nullptr);
+    search = noMatches.findChild<QLineEdit *>();
+    results = noMatches.findChild<QListWidget *>();
+    search->setText(QStringLiteral("   "));
+    QCOMPARE(results->count(), 2);
+    search->setText(QStringLiteral("  ") + newTitle + QStringLiteral("  "));
+    QCOMPARE(results->count(), 1);
+    QCOMPARE(results->currentRow(), 0);
+    QTest::keyClick(search, Qt::Key_Return);
+    QCOMPARE(noMatches.result(), int(QDialog::Accepted));
+    QCOMPARE(noMatches.noteId(), 0);
+    QCOMPARE(noMatches.newNoteTitle(), newTitle);
+
+    QuickOpenNoteDialog cancelled(history, exact.getId(), nullptr);
+    search = cancelled.findChild<QLineEdit *>();
+    search->setText(newTitle);
     QTest::keyClick(search, Qt::Key_Escape);
-    QCOMPARE(emptyMatch.result(), int(QDialog::Rejected));
+    QCOMPARE(cancelled.result(), int(QDialog::Rejected));
+    QVERIFY(cancelled.newNoteTitle().isEmpty());
 }
 
 void TestNotes::testDeferredCurrentNoteSave_data() {
