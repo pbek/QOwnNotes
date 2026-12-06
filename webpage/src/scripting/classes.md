@@ -22,6 +22,11 @@ class NoteApi {
     Q_INVOKABLE QStringList tagNames()
     Q_INVOKABLE bool addTag(QString tagName)
     Q_INVOKABLE bool removeTag(QString tagName)
+    Q_INVOKABLE QVariantList noteProperties()
+    Q_INVOKABLE QVariantMap noteProperty(QString key)
+    Q_INVOKABLE bool setNoteProperty(QString key, QString type, QString value)
+    Q_INVOKABLE bool removeNoteProperty(QString key)
+    Q_INVOKABLE bool applyNotePropertiesToCurrentNote()
     Q_INVOKABLE bool renameNoteFile(QString newName)
     Q_INVOKABLE QString toMarkdownHtml(bool forExport = true)
     Q_INVOKABLE QString getFileURLFromFileName(QString localFileName)
@@ -48,6 +53,38 @@ note.renameNoteFile("new name");
 
 // check if it is allowed to have a different note file name than the headline
 script.log(note.allowDifferentFileName());
+```
+
+### Note front matter
+
+`noteProperties()` lists the note's supported YAML properties. Each entry has
+`key`, `type`, and `value` string fields. `noteProperty(key)` returns a single
+entry, or an empty object when the key is missing or the YAML is unsupported.
+
+`setNoteProperty(key, type, value)` adds a property or updates one with the same
+key. `removeNoteProperty(key)` removes it. These methods return `false` for
+unsupported YAML or invalid edits and leave the source unchanged. The supported
+type strings and example values are:
+
+| Type      | Example value  |
+| --------- | -------------- |
+| `text`    | `in progress`  |
+| `number`  | `12.5`         |
+| `boolean` | `true`         |
+| `date`    | `2026-12-06`   |
+| `list`    | `[work, home]` |
+
+These methods edit the `Note` object's `noteText`, not the file directly.
+Changes made in [`onNewNote`](hooks.md#onnewnote) are used automatically. For an
+existing note, call `applyNotePropertiesToCurrentNote()` to apply the front
+matter through the current editor (with undo and normal autosave). It returns
+`false` if the note is no longer current, is read-only or encrypted, or its
+text no longer matches the original snapshot.
+
+```js
+var note = script.currentNote();
+if (note && note.setNoteProperty("reviewed", "boolean", "true"))
+  note.applyNotePropertiesToCurrentNote();
 ```
 
 ## NoteSubFolder

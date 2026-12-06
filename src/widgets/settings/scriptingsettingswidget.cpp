@@ -14,14 +14,18 @@
 
 #include "scriptingsettingswidget.h"
 
+#include <QDesktopServices>
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QMenu>
 #include <QPointer>
 #include <QSignalBlocker>
+#include <QUrl>
 
 #include "dialogs/filedialog.h"
+#include "dialogs/scripteditordialog.h"
 #include "dialogs/scriptrepositorydialog.h"
 #include "entities/script.h"
 #include "services/scriptingservice.h"
@@ -35,43 +39,32 @@ ScriptingSettingsWidget::ScriptingSettingsWidget(QWidget *parent)
     ui->setupUi(this);
     connect(ui->configureScriptShortcutsButton, &QPushButton::clicked, this,
             &ScriptingSettingsWidget::configureScriptShortcutsRequested);
-}
+    connect(ui->editSourceButton, &QPushButton::clicked, this,
+            &ScriptingSettingsWidget::editLocalScript);
+    connect(ui->emptyNewScriptButton, &QPushButton::clicked, this,
+            &ScriptingSettingsWidget::createLocalScript);
 
-ScriptingSettingsWidget::~ScriptingSettingsWidget() { delete ui; }
-
-void ScriptingSettingsWidget::setScriptShortcutsAvailable(bool available) {
-    auto *button = ui->configureScriptShortcutsButton;
-    const QString description = available ? tr("Configure script shortcuts…")
-                                          : tr("No loaded scripts have registered custom actions.");
-    button->setEnabled(available);
-    button->setToolTip(description);
-    button->setAccessibleDescription(description);
-}
-
-/**
- * Sets up the scripting page and prepares the add-script button menu
- */
-void ScriptingSettingsWidget::initialize() {
-    _newScriptName = tr("New script");
-
-    ui->scriptSearchLineEdit->clear();
-
-    // Reload the script list
-    reloadScriptList();
-
-    QString issueUrl = QStringLiteral("https://github.com/pbek/QOwnNotes/issues");
-    QString documentationUrl = QStringLiteral("https://www.qownnotes.org/scripting/");
-    ui->scriptInfoLabel->setText(tr("Take a look at the <a href=\"%1\">Scripting documentation</a> "
-                                    "to get started fast.")
-                                     .arg(documentationUrl) +
-                                 "<br>" +
-                                 tr("If you need access to a certain functionality in "
-                                    "QOwnNotes please open an issue on the "
-                                    "<a href=\"%1\"> QOwnNotes issue page</a>.")
-                                     .arg(issueUrl));
-
-    // Setup the "add script" button menu
     auto *addScriptMenu = new QMenu(this);
+    auto *createAction =
+        addScriptMenu->addAction(ui->emptyNewScriptButton->icon(), tr("New script…"));
+    connect(createAction, &QAction::triggered, this, &ScriptingSettingsWidget::createLocalScript);
+
+    auto *addAction = addScriptMenu->addAction(
+        QIcon::fromTheme(QStringLiteral("document-open"),
+                         QIcon(":/icons/breeze-qownnotes/16x16/document-open.svg")),
+        tr("Add existing local script…"));
+    connect(addAction, &QAction::triggered, this, &ScriptingSettingsWidget::addLocalScript);
+
+    auto *folderAction = addScriptMenu->addAction(tr("Open local scripts folder"));
+    connect(folderAction, &QAction::triggered, this, [this]() {
+        const QString path = ScriptEditorDialog::localScriptsPath();
+        if (path.isEmpty() || !QDir().mkpath(path) ||
+            !QDesktopServices::openUrl(QUrl::fromLocalFile(path))) {
+            QMessageBox::warning(this, tr("Local scripts"),
+                                 tr("Could not open the scripts folder."));
+        }
+    });
+    addScriptMenu->addSeparator();
 
     QAction *searchScriptAction = addScriptMenu->addAction(tr("Search script repository"));
     searchScriptAction->setIcon(QIcon::fromTheme(
@@ -85,13 +78,23 @@ void ScriptingSettingsWidget::initialize() {
         QStringLiteral("svn-update"), QIcon(":icons/breeze-qownnotes/16x16/svn-update.svg")));
     connect(updateScriptAction, SIGNAL(triggered()), this, SLOT(checkForScriptUpdates()));
 
-    QAction *addAction = addScriptMenu->addAction(tr("Add local script"));
-    addAction->setIcon(QIcon::fromTheme(QStringLiteral("document-new"),
-                                        QIcon(":icons/breeze-qownnotes/16x16/document-new.svg")));
-    addAction->setToolTip(tr("Add an existing, local script"));
-    connect(addAction, SIGNAL(triggered()), this, SLOT(addLocalScript()));
-
     ui->scriptAddButton->setMenu(addScriptMenu);
+}
+
+ScriptingSettingsWidget::~ScriptingSettingsWidget() { delete ui; }
+
+void ScriptingSettingsWidget::setScriptShortcutsAvailable(bool available) {
+    auto *button = ui->configureScriptShortcutsButton;
+    const QString description = available ? tr("Configure script shortcuts…")
+                                          : tr("No loaded scripts have registered custom actions.");
+    button->setEnabled(available);
+    button->setToolTip(description);
+    button->setAccessibleDescription(description);
+}
+
+void ScriptingSettingsWidget::initialize() {
+    ui->scriptSearchLineEdit->clear();
+    reloadScriptList();
 }
 
 /**
@@ -111,40 +114,40 @@ void ScriptingSettingsWidget::storeSettings() {
 /**
  * Reloads the script list
  */
-void ScriptingSettingsWidget::reloadScriptList() const {
+void ScriptingSettingsWidget::reloadScriptList(int selectedId) const {
     QList<Script> scripts = Script::fetchAll();
-    int scriptsCount = scripts.count();
     ui->scriptListWidget->clear();
 
     const QString searchText = ui->scriptSearchLineEdit->text();
-
-    // Populate the script list
-    if (scriptsCount > 0) {
-        Q_FOREACH (Script script, scripts) {
-            if (!searchText.isEmpty() && !scriptMatchesSearchFilter(script, searchText)) {
-                continue;
-            }
-            auto *item = new QListWidgetItem(script.getName());
-            item->setData(Qt::UserRole, script.getId());
-            item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
-            item->setCheckState(script.getEnabled() ? Qt::Checked : Qt::Unchecked);
-            ui->scriptListWidget->addItem(item);
+    QListWidgetItem *selectedItem = nullptr;
+    for (const Script &script : scripts) {
+        if (!scriptMatchesSearchFilter(script, searchText)) {
+            continue;
         }
-
-        // Set the current row
-        if (ui->scriptListWidget->count() > 0) {
-            ui->scriptListWidget->setCurrentRow(0);
+        auto *item = new QListWidgetItem(script.getName());
+        item->setData(Qt::UserRole, script.getId());
+        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+        item->setCheckState(script.getEnabled() ? Qt::Checked : Qt::Unchecked);
+        ui->scriptListWidget->addItem(item);
+        if (script.getId() == selectedId) {
+            selectedItem = item;
         }
     }
 
-    // Disable the edit frame if there is no item
     const bool hasVisibleScripts = ui->scriptListWidget->count() > 0;
-    ui->scriptEditFrame->setEnabled(hasVisibleScripts);
     if (hasVisibleScripts) {
-        ui->scriptEditFrame->setVisible(true);
+        ui->scriptListWidget->setCurrentItem(selectedItem == nullptr ? ui->scriptListWidget->item(0)
+                                                                     : selectedItem);
     }
-
-    // Disable the remove button if there is no item
+    ui->scriptEditOuterFrame->setVisible(hasVisibleScripts);
+    ui->scriptEmptyState->setVisible(!hasVisibleScripts);
+    ui->emptyScriptTitle->setText(scripts.isEmpty() ? tr("No scripts yet")
+                                                    : tr("No matching scripts"));
+    ui->emptyScriptDescription->setText(
+        scripts.isEmpty() ? tr("Create a script from an example, add a local file, or explore the "
+                               "script repository from the Add script menu.")
+                          : tr("Try a different search or clear the filter to see all scripts."));
+    ui->emptyNewScriptButton->setVisible(scripts.isEmpty());
     ui->scriptRemoveButton->setEnabled(hasVisibleScripts);
 }
 
@@ -267,30 +270,66 @@ void ScriptingSettingsWidget::on_scriptSearchLineEdit_textChanged(const QString 
  * Adds a new local script
  */
 void ScriptingSettingsWidget::addLocalScript() {
-    _selectedScript = Script();
-    _selectedScript.setName(_newScriptName);
-    _selectedScript.setPriority(ui->scriptListWidget->count());
-    _selectedScript.store();
+    const QString path = chooseLocalScriptPath();
+    if (!path.isEmpty()) {
+        registerLocalScript(path, true);
+    }
+}
 
-    if (_selectedScript.isFetched()) {
-        auto *item = new QListWidgetItem(_selectedScript.getName());
-        item->setData(Qt::UserRole, _selectedScript.getId());
-        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
-        item->setCheckState(Qt::Checked);
-        ui->scriptListWidget->addItem(item);
+void ScriptingSettingsWidget::createLocalScript() {
+    ScriptingService::instance();    // Register QML types before checking template source.
+    ScriptEditorDialog dialog(this);
+    if (dialog.exec() == QDialog::Accepted) {
+        registerLocalScript(dialog.savedPath(), false);
+    }
+}
 
-        // Set the current row
-        ui->scriptListWidget->setCurrentRow(ui->scriptListWidget->count() - 1);
+void ScriptingSettingsWidget::registerLocalScript(const QString &path, bool enabled) {
+    Script script;
+    script.setName(QFileInfo(path).completeBaseName());
+    script.setScriptPath(path);
+    script.setEnabled(enabled);
+    const auto scripts = Script::fetchAll();
+    if (!scripts.isEmpty()) {
+        script.setPriority(scripts.constLast().getPriority() + 1);
+    }
+    if (!script.store()) {
+        QMessageBox::warning(this, tr("Local scripts"),
+                             tr("Could not add %1 to your scripts. The file was not removed.")
+                                 .arg(QDir::toNativeSeparators(path)));
+        return;
+    }
 
-        // Enable the remove button
-        ui->scriptRemoveButton->setEnabled(true);
+    if (enabled) {
+        ScriptingService::instance()->reloadEngine();
+    }
+    const QSignalBlocker blocker(ui->scriptSearchLineEdit);
+    ui->scriptSearchLineEdit->clear();
+    reloadScriptList(script.getId());
+    if (!enabled) {
+        ui->scriptValidationLabel->setStyleSheet({});
+        ui->scriptValidationLabel->setText(
+            tr("Script created. Check its box in the list when you are ready to enable it."));
+    }
+}
 
-        // Focus the script name edit and select the text
-        ui->scriptNameLineEdit->setFocus();
-        ui->scriptNameLineEdit->selectAll();
-
-        // Open the dialog to select the script
-        on_scriptPathButton_clicked();
+void ScriptingSettingsWidget::editLocalScript() {
+    if (!_selectedScript.isFetched() || _selectedScript.isScriptFromRepository()) {
+        return;
+    }
+    const QString path = _selectedScript.getScriptPath();
+    if (path.isEmpty()) {
+        return;
+    }
+    const bool enabled = _selectedScript.getEnabled();
+    ScriptEditorDialog dialog(this, path, enabled);
+    if (dialog.load() && dialog.exec() == QDialog::Accepted) {
+        if (enabled) {
+            ScriptingService::instance()->reloadEngine();
+        }
+        reloadCurrentScriptPage();
+        ui->scriptValidationLabel->setText(enabled ? tr("Script saved and reloaded.")
+                                                   : tr("Script saved. It remains disabled."));
     }
 }
 
@@ -302,35 +341,24 @@ void ScriptingSettingsWidget::on_scriptRemoveButton_clicked() {
         return;
     }
 
-    if (Utils::Gui::question(
-            this, tr("Remove script"),
-            tr("Remove the current script <strong>%1</strong>?").arg(_selectedScript.getName()),
-            QStringLiteral("remove-script")) == QMessageBox::Yes) {
+    if (Utils::Gui::question(this, tr("Remove script"),
+                             tr("Remove the current script <strong>%1</strong>?")
+                                 .arg(_selectedScript.getName().toHtmlEscaped()),
+                             QStringLiteral("remove-script")) == QMessageBox::Yes) {
         // Remove the script from the database
         _selectedScript.remove();
 
-        // Remove the list item
-        ui->scriptListWidget->takeItem(ui->scriptListWidget->currentRow());
-
-        bool scriptsAvailable = ui->scriptListWidget->count() > 0;
-        // Disable the remove button if there is no item left
-        ui->scriptRemoveButton->setEnabled(scriptsAvailable);
-
-        // Disable the edit frame if there is no item
-        ui->scriptEditFrame->setEnabled(scriptsAvailable);
-        ui->scriptEditFrame->setVisible(scriptsAvailable);
-
         // Reload the scripting engine
         ScriptingService::instance()->reloadEngine();
+        reloadScriptList();
     }
 }
 
 /**
  * Allows the user to choose the script path
  */
-void ScriptingSettingsWidget::on_scriptPathButton_clicked() {
-    QString path = ui->scriptPathLineEdit->text();
-    QString dirPath = path;
+QString ScriptingSettingsWidget::chooseLocalScriptPath(const QString &path) {
+    QString dirPath = ScriptEditorDialog::localScriptsPath();
 
     // Get the path of the script if a script was set
     if (!path.isEmpty()) {
@@ -338,13 +366,13 @@ void ScriptingSettingsWidget::on_scriptPathButton_clicked() {
     }
 
     // In portable mode the data path will be opened if path was empty
-    if (path.isEmpty() && Utils::Misc::isInPortableMode()) {
+    if (path.isEmpty() && !QFileInfo(dirPath).isDir() && Utils::Misc::isInPortableMode()) {
         dirPath = Utils::Misc::portableDataPath();
     }
 
     FileDialog dialog(QStringLiteral("ScriptPath"));
 
-    if (!dirPath.isEmpty()) {
+    if (!dirPath.isEmpty() && QFileInfo(dirPath).isDir()) {
         dialog.setDirectory(dirPath);
     }
 
@@ -356,43 +384,29 @@ void ScriptingSettingsWidget::on_scriptPathButton_clicked() {
     dialog.setAcceptMode(QFileDialog::AcceptOpen);
     dialog.setNameFilter(tr("QML files") + " (*.qml)");
     dialog.setWindowTitle(tr("Please select your QML file"));
-    int ret = dialog.exec();
+    return dialog.exec() == QDialog::Accepted && QFileInfo(dialog.selectedFile()).isFile()
+               ? dialog.selectedFile()
+               : QString();
+}
 
-    if (ret == QDialog::Accepted) {
-        path = dialog.selectedFile();
-
-        QFile file(path);
-
-        if (file.exists() && (!path.isEmpty())) {
-            QString scriptName = _selectedScript.getName();
-
-            // Set the script name from the file name if none was set yet
-            if (scriptName.isEmpty() || (scriptName == _newScriptName)) {
-                scriptName = QFileInfo(file).baseName();
-                ui->scriptNameLineEdit->setText(scriptName);
-                ui->scriptNameLabel->setText(scriptName);
-                _selectedScript.setName(scriptName);
-
-                const QSignalBlocker blocker(ui->scriptListWidget);
-                Q_UNUSED(blocker)
-                ui->scriptListWidget->currentItem()->setText(scriptName);
-            }
-
-            ui->scriptPathLineEdit->setText(path);
-            _selectedScript.setScriptPath(path);
-            _selectedScript.store();
-
-            // Validate the script
-            validateCurrentScript();
-
-            // Reload the scripting engine
-            ScriptingService::instance()->reloadEngine();
-
-            // Trigger the item change so that the page is reloaded for
-            // script variables
-            reloadCurrentScriptPage();
-        }
+void ScriptingSettingsWidget::on_scriptPathButton_clicked() {
+    if (!_selectedScript.isFetched() || _selectedScript.isScriptFromRepository()) {
+        return;
     }
+    const QString path = chooseLocalScriptPath(_selectedScript.getScriptPath());
+    if (path.isEmpty()) {
+        return;
+    }
+    _selectedScript.setScriptPath(path);
+    if (_selectedScript.getName().isEmpty() || _selectedScript.getName() == tr("New script")) {
+        const QString name = QFileInfo(path).completeBaseName();
+        _selectedScript.setName(name);
+        const QSignalBlocker blocker(ui->scriptListWidget);
+        ui->scriptListWidget->currentItem()->setText(name);
+    }
+    _selectedScript.store();
+    ScriptingService::instance()->reloadEngine();
+    reloadCurrentScriptPage();
 }
 
 /**
@@ -420,11 +434,12 @@ void ScriptingSettingsWidget::reloadCurrentScriptPage() {
     }
 
     ui->scriptValidationLabel->clear();
+    ui->scriptValidationLabel->setStyleSheet({});
 
     int scriptId = item->data(Qt::UserRole).toInt();
     _selectedScript = Script::fetch(scriptId);
     if (_selectedScript.isFetched()) {
-        ui->scriptNameLabel->setText("<b>" + _selectedScript.getName() + "</b>");
+        ui->scriptNameLabel->setText("<b>" + _selectedScript.getName().toHtmlEscaped() + "</b>");
         ui->scriptPathLineEdit->setText(_selectedScript.getScriptPath());
         ui->scriptEditFrame->setEnabled(true);
 
@@ -436,6 +451,8 @@ void ScriptingSettingsWidget::reloadCurrentScriptPage() {
 
         ui->scriptNameLineEdit->setReadOnly(isScriptFromRepository);
         ui->scriptPathButton->setDisabled(isScriptFromRepository);
+        const bool hasSourceFile = QFileInfo(_selectedScript.getScriptPath()).isFile();
+        ui->editSourceButton->setEnabled(hasSourceFile);
         ui->scriptRepositoryItemFrame->setVisible(isScriptFromRepository || hasLocalInfoJson);
         ui->localScriptItemFrame->setHidden(isScriptFromRepository);
         ui->repositoryScriptItemFrame->setHidden(!isScriptFromRepository);
@@ -448,6 +465,10 @@ void ScriptingSettingsWidget::reloadCurrentScriptPage() {
             applyScriptInfoJsonToUi(infoJson, true);
         } else {
             ui->scriptNameLineEdit->setText(_selectedScript.getName());
+            if (!hasSourceFile) {
+                ui->scriptValidationLabel->setText(
+                    tr("Select an existing QML file to edit this script."));
+            }
 
             if (hasLocalInfoJson) {
                 applyScriptInfoJsonToUi(localInfoJson, false);
@@ -480,8 +501,6 @@ void ScriptingSettingsWidget::reloadCurrentScriptPage() {
             }
         }
 
-        // Validate the script
-        validateCurrentScript();
     } else {
         ui->scriptEditFrame->setEnabled(false);
         ui->scriptRepositoryItemFrame->setVisible(false);
@@ -503,8 +522,9 @@ void ScriptingSettingsWidget::validateCurrentScript() {
         if (!path.isEmpty()) {
             QString errorMessage;
             bool result = ScriptingService::validateScript(_selectedScript, errorMessage);
-            QString validationText = result ? tr("Your script seems to be valid")
-                                            : tr("There were script errors:\n%1").arg(errorMessage);
+            QString validationText = result
+                                         ? tr("No syntax errors found. The script was not run.")
+                                         : tr("QML check failed:\n%1").arg(errorMessage.trimmed());
             ui->scriptValidationLabel->setText(validationText);
             ui->scriptValidationLabel->setStyleSheet(
                 QStringLiteral("color: %1;").arg(result ? "green" : "red"));
@@ -516,11 +536,21 @@ void ScriptingSettingsWidget::validateCurrentScript() {
  * Stores a script name after it was edited
  */
 void ScriptingSettingsWidget::on_scriptNameLineEdit_editingFinished() {
+    auto *item = ui->scriptListWidget->currentItem();
+    if (item == nullptr || !_selectedScript.isFetched() ||
+        _selectedScript.isScriptFromRepository()) {
+        return;
+    }
     QString text = ui->scriptNameLineEdit->text();
+    if (text == _selectedScript.getName()) {
+        return;
+    }
     _selectedScript.setName(text);
     _selectedScript.store();
 
-    ui->scriptListWidget->currentItem()->setText(text);
+    const QSignalBlocker blocker(ui->scriptListWidget);
+    item->setText(text);
+    ui->scriptNameLabel->setText("<b>" + text.toHtmlEscaped() + "</b>");
 }
 
 /**

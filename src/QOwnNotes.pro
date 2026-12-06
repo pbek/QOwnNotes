@@ -246,6 +246,7 @@ SOURCES += main.cpp\
     dialogs/notedialog.cpp \
     dialogs/notebookmarkdialog.cpp \
     dialogs/filedialog.cpp \
+    dialogs/scripteditordialog.cpp \
     dialogs/scriptrepositorydialog.cpp \
     dialogs/dictionarymanagerdialog.cpp \
     widgets/scriptsettingwidget.cpp \
@@ -445,6 +446,7 @@ HEADERS  += mainwindow.h \
     dialogs/notedialog.h \
     dialogs/notebookmarkdialog.h \
     dialogs/filedialog.h \
+    dialogs/scripteditordialog.h \
     dialogs/scriptrepositorydialog.h \
     dialogs/dictionarymanagerdialog.h \
     widgets/scriptsettingwidget.h \

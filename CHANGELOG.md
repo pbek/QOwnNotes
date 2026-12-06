@@ -2,6 +2,14 @@
 
 ## 26.12.5
 
+- In **Scripting settings**, create local scripts from examples or edit existing
+  QML scripts with syntax highlighting, line numbers, and a syntax check. New
+  scripts start disabled, and the scripting documentation is linked from the
+  editor (for [#3882](https://github.com/pbek/QOwnNotes/issues/3882)).
+- Scripts can read, add, update, and remove YAML note properties, including
+  setting defaults before a new note is saved
+  (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
+
 - **Quick Open Note** now offers to create a note in the active folder when no
   title or filename matches exactly. Press **Enter** to create it when there
   are no matches (for [#3881](https://github.com/pbek/QOwnNotes/issues/3881)).

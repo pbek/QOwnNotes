@@ -62,6 +62,7 @@ class ScriptingService : public QObject {
     bool handleNoteNameHookExists() const;
     bool methodExists(const QString &methodName) const;
     static bool validateScript(const Script &script, QString &errorMessage);
+    static bool checkScriptSource(const QByteArray &source, const QUrl &url, QString &errorMessage);
     Q_INVOKABLE QString cacheDir(const QString &subFolder = QString()) const;
     Q_INVOKABLE bool clearCacheDir(const QString &subFolder = QString()) const;
     Q_INVOKABLE bool startDetachedProcess(const QString &executablePath,
@@ -149,6 +150,7 @@ class ScriptingService : public QObject {
 
     QString callHandleNewNoteHeadlineHookForObject(QObject *object, const QString &headline);
     QString callHandleNewNoteHeadlineHook(const QString &headline);
+    void callNewNoteHook(Note &note);
     QString callEncryptionHookForObject(QObject *object, const QString &text,
                                         const QString &password, bool decrypt = false);
     QString callEncryptionHook(const QString &text, const QString &password, bool decrypt = false);

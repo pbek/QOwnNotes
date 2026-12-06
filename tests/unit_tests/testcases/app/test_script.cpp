@@ -1,17 +1,25 @@
 #include "test_script.h"
 
+#include <QComboBox>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QJsonObject>
+#include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
+#include <QMenu>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QQmlEngine>
 #include <QQmlExpression>
 #include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 
+#include "api/noteapi.h"
+#include "dialogs/scripteditordialog.h"
 #include "entities/notefolder.h"
 #include "entities/script.h"
 #include "entities/tag.h"
@@ -19,6 +27,259 @@
 #include "services/scriptingservice.h"
 #include "services/settingsservice.h"
 #include "widgets/settings/scriptingsettingswidget.h"
+
+void TestScript::testNotePropertyApi() {
+    NoteApi note;
+    const QString body = QStringLiteral("# Title\n\nLeave the body alone.\n");
+    const QString original = QStringLiteral("---\nstatus: unread # keep\n---\n") + body;
+    note.setNoteText(original);
+    auto property = note.noteProperty(QStringLiteral("status"));
+    QCOMPARE(property.value(QStringLiteral("value")).toString(), QStringLiteral("unread"));
+    QCOMPARE(property.value(QStringLiteral("type")).toString(), QStringLiteral("text"));
+    QVERIFY(note.setNoteProperty(QStringLiteral("status"), QStringLiteral("text"),
+                                 QStringLiteral("done")));
+    QCOMPARE(note.getNoteText(), QStringLiteral("---\nstatus: \"done\" # keep\n---\n") + body);
+    QVERIFY(note.setNoteProperty(QStringLiteral("labels"), QStringLiteral("list"),
+                                 QStringLiteral("[one, true]")));
+    QCOMPARE(note.noteProperties().size(), 2);
+    QVERIFY(note.removeNoteProperty(QStringLiteral("labels")));
+    QVERIFY(note.noteProperty(QStringLiteral("labels")).isEmpty());
+    const QString updated = note.getNoteText();
+    QVERIFY(!note.setNoteProperty(QStringLiteral("status"), QStringLiteral("date"),
+                                  QStringLiteral("not a date")));
+    QVERIFY(!note.removeNoteProperty(QStringLiteral("missing")));
+    QCOMPARE(note.getNoteText(), updated);
+
+    const QString unsupported = QStringLiteral("---\nstatus: {nested: value}\n---\n") + body;
+    note.setNoteText(unsupported);
+    QVERIFY(note.noteProperties().isEmpty());
+    QVERIFY(!note.setNoteProperty(QStringLiteral("status"), QStringLiteral("text"),
+                                  QStringLiteral("done")));
+    QVERIFY(!note.removeNoteProperty(QStringLiteral("status")));
+    QCOMPARE(note.getNoteText(), unsupported);
+}
+
+void TestScript::testStarterScripts() {
+    auto *service = ScriptingService::instance();
+    const QStringList names{QStringLiteral("new-script"), QStringLiteral("new-note-name"),
+                            QStringLiteral("new-note-properties")};
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    QList<Script> scripts;
+    const auto cleanup = qScopeGuard([&]() {
+        for (auto &script : scripts) {
+            script.remove();
+        }
+        service->reloadEngine();
+    });
+    for (const auto &name : names) {
+        const QString fileName = name + QStringLiteral(".qml");
+        const QString path = directory.filePath(fileName);
+        QVERIFY(QFile::copy(QStringLiteral(":/scripting/templates/") + fileName, path));
+        Script script;
+        script.setName(name);
+        script.setScriptPath(path);
+        QString error;
+        QVERIFY2(ScriptingService::validateScript(script, error), qPrintable(error));
+        QVERIFY(script.store());
+        scripts.append(script);
+    }
+    service->reloadEngine();
+
+    const QString headline = service->callHandleNewNoteHeadlineHook(QStringLiteral("Example"));
+    QVERIFY(headline.startsWith(QStringLiteral("# ")));
+    QVERIFY(headline.endsWith(QStringLiteral(" Example")));
+
+    Note note;
+    note.setName(QStringLiteral("Example"));
+    note.setNoteText(headline + QStringLiteral("\n"));
+    service->callNewNoteHook(note);
+    QVERIFY(note.getNoteText().contains(QStringLiteral("status: \"draft\"")));
+    QVERIFY(note.getNoteText().contains(QStringLiteral("created: ")));
+    QVERIFY(note.getNoteText().endsWith(headline + QStringLiteral("\n")));
+    const QString initial = note.getNoteText();
+    service->callNewNoteHook(note);
+    QCOMPARE(note.getNoteText(), initial);
+}
+
+void TestScript::testLocalScriptEditor() {
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("local.qml"));
+    const QByteArray original(
+        "\xef\xbb\xbfimport QtQml 2.0\r\nQtObject { property string text: \"x\xc2\xa0y\" }\r\n");
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    QCOMPARE(file.write(original), original.size());
+    file.close();
+
+    const auto saveButton = [](const ScriptEditorDialog &dialog) {
+        const auto buttons = dialog.findChildren<QPushButton *>();
+        for (auto *button : buttons) {
+            if (button->text() == QStringLiteral("Save changes")) {
+                return button;
+            }
+        }
+        return static_cast<QPushButton *>(nullptr);
+    };
+
+    ScriptEditorDialog dialog(nullptr, path);
+    QVERIFY(dialog.load());
+    auto *editor = dialog.findChild<QPlainTextEdit *>();
+    auto *save = saveButton(dialog);
+    QVERIFY(editor);
+    QVERIFY(save);
+    QVERIFY(!save->isEnabled());
+    editor->moveCursor(QTextCursor::End);
+    editor->insertPlainText(QStringLiteral("// edited\n"));
+    QVERIFY(save->isEnabled());
+    save->click();
+    QCOMPARE(dialog.savedPath(), path);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QCOMPARE(file.readAll(), original + QByteArray("// edited\r\n"));
+    file.close();
+
+    ScriptEditorDialog conflictingDialog(nullptr, path);
+    QVERIFY(conflictingDialog.load());
+    auto *conflictingEditor = conflictingDialog.findChild<QPlainTextEdit *>();
+    QVERIFY(conflictingEditor);
+    conflictingEditor->insertPlainText(QStringLiteral("// local change\n"));
+    QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    QCOMPARE(file.write(original), original.size());
+    file.close();
+    auto *conflictingSave = saveButton(conflictingDialog);
+    QVERIFY(conflictingSave);
+    conflictingSave->click();
+    QVERIFY(conflictingDialog.savedPath().isEmpty());
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QCOMPARE(file.readAll(), original);
+
+    ScriptEditorDialog newDialog(nullptr);
+    auto *templates = newDialog.findChild<QComboBox *>();
+    auto *newEditor = newDialog.findChild<QPlainTextEdit *>();
+    QVERIFY(templates);
+    QVERIFY(newEditor);
+    QCOMPARE(templates->count(), 3);
+    templates->setCurrentIndex(1);
+    QVERIFY(newEditor->toPlainText().contains(QStringLiteral("function onNewNote")));
+    templates->setCurrentIndex(2);
+    QVERIFY(
+        newEditor->toPlainText().contains(QStringLiteral("function handleNewNoteHeadlineHook")));
+}
+
+void TestScript::testLocalScriptEditorGutterPalette() {
+    ScriptEditorDialog dialog(nullptr);
+    auto *editor = dialog.findChild<QPlainTextEdit *>();
+    QVERIFY(editor);
+    auto *gutter = editor->findChild<QWidget *>(QStringLiteral("scriptLineNumbers"));
+    QVERIFY(gutter);
+
+    QPalette palette = editor->palette();
+    palette.setColor(QPalette::Base, QColor("#201f1f"));
+    palette.setColor(QPalette::Text, Qt::white);
+    // The app's dark stylesheet sets Base and Text but can leave AlternateBase light.
+    palette.setColor(QPalette::AlternateBase, Qt::white);
+    editor->setPalette(palette);
+    dialog.show();
+    const QImage darkGutter = gutter->grab().toImage();
+    QVERIFY(!darkGutter.isNull());
+    QVERIFY(darkGutter.pixelColor(0, 0).lightness() < 80);
+
+    palette.setColor(QPalette::Base, Qt::white);
+    palette.setColor(QPalette::Text, Qt::black);
+    editor->setPalette(palette);
+    const QImage lightGutter = gutter->grab().toImage();
+    QVERIFY(!lightGutter.isNull());
+    QVERIFY(lightGutter.pixelColor(0, 0).lightness() > 200);
+}
+
+void TestScript::testCreateLocalScriptFromSettings() {
+#ifndef Q_OS_LINUX
+    QSKIP("This test isolates the application data directory with XDG_DATA_HOME.");
+#endif
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QByteArray oldDataHome = qgetenv("XDG_DATA_HOME");
+    qputenv("XDG_DATA_HOME", directory.path().toUtf8());
+    const auto restoreDataHome = qScopeGuard([&]() {
+        if (oldDataHome.isNull()) {
+            qunsetenv("XDG_DATA_HOME");
+        } else {
+            qputenv("XDG_DATA_HOME", oldDataHome);
+        }
+    });
+
+    const QString folder = ScriptEditorDialog::localScriptsPath();
+    QVERIFY(QDir().mkpath(folder));
+    QFile existing(QDir(folder).filePath(QStringLiteral("new-note-properties.qml")));
+    QVERIFY(existing.open(QIODevice::WriteOnly));
+    QCOMPARE(existing.write("existing"), 8);
+    existing.close();
+
+    ScriptingSettingsWidget settings;
+    settings.initialize();
+    settings.show();
+    auto *add = settings.findChild<QPushButton *>(QStringLiteral("scriptAddButton"));
+    QVERIFY(add && add->menu());
+    const auto actions = add->menu()->actions();
+    QVERIFY(!actions.isEmpty());
+
+    QTimer::singleShot(0, &settings, [&]() {
+        auto *modal = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        const auto closeOnFailure = qScopeGuard([&]() {
+            if (modal != nullptr && modal->isVisible()) {
+                modal->done(QDialog::Rejected);
+            }
+        });
+        auto *dialog = qobject_cast<ScriptEditorDialog *>(modal);
+        QVERIFY(dialog);
+        auto *templates = dialog->findChild<QComboBox *>();
+        auto *fileName = dialog->findChild<QLineEdit *>();
+        QVERIFY(templates);
+        QVERIFY(fileName);
+        QPushButton *create = nullptr;
+        const auto buttons = dialog->findChildren<QPushButton *>();
+        for (auto *button : buttons) {
+            if (button->text() == QStringLiteral("Create script")) {
+                create = button;
+            }
+        }
+        QVERIFY(create);
+        templates->setCurrentIndex(1);
+        create->click();
+        QVERIFY(dialog->savedPath().isEmpty());
+        fileName->setText(QStringLiteral("../outside"));
+        QVERIFY(!create->isEnabled());
+        fileName->setText(QStringLiteral("my note properties"));
+        create->click();
+        QVERIFY(!dialog->savedPath().isEmpty());
+    });
+    actions.constFirst()->trigger();
+
+    auto *list = settings.findChild<QListWidget *>(QStringLiteral("scriptListWidget"));
+    QVERIFY(list && list->currentItem());
+    Script script = Script::fetch(list->currentItem()->data(Qt::UserRole).toInt());
+    QVERIFY(script.isFetched());
+    const auto cleanup = qScopeGuard([&]() { script.remove(); });
+    QCOMPARE(script.getName(), QStringLiteral("my note properties"));
+    QVERIFY(!script.getEnabled());
+    QCOMPARE(list->currentItem()->checkState(), Qt::Unchecked);
+    QCOMPARE(script.getScriptPath(),
+             QDir(folder).filePath(QStringLiteral("my note properties.qml")));
+    auto *validate = settings.findChild<QPushButton *>(QStringLiteral("scriptValidationButton"));
+    auto *validation = settings.findChild<QLabel *>(QStringLiteral("scriptValidationLabel"));
+    QVERIFY(validate);
+    QVERIFY(validation);
+    validate->click();
+    QCOMPARE(validation->textFormat(), Qt::PlainText);
+    QCOMPARE(validation->text(), QStringLiteral("No syntax errors found. The script was not run."));
+
+    QFile created(script.getScriptPath());
+    QVERIFY(created.open(QIODevice::ReadOnly));
+    QVERIFY(created.readAll().contains("function onNewNote"));
+    QVERIFY(existing.open(QIODevice::ReadOnly));
+    QCOMPARE(existing.readAll(), QByteArray("existing"));
+}
 
 void TestScript::testChangelogForVersionRange() {
     const QString changelog = QStringLiteral(

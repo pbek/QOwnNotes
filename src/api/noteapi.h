@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QQmlListProperty>
 #include <QStringList>
+#include <QVariantMap>
 
 #include "entities/note.h"
 
@@ -28,6 +29,7 @@ class NoteApi : public QObject, public Note {
    private:
     QList<TagApi *> _tags;
     Note _note;
+    int _sourceNoteFolderId = -1;
 
    public:
     NoteApi *fetch(int id);
@@ -38,6 +40,11 @@ class NoteApi : public QObject, public Note {
     Q_INVOKABLE QStringList tagNames() const;
     Q_INVOKABLE bool addTag(const QString &tagName);
     Q_INVOKABLE bool removeTag(QString tagName);
+    Q_INVOKABLE QVariantList noteProperties() const;
+    Q_INVOKABLE QVariantMap noteProperty(const QString &key) const;
+    Q_INVOKABLE bool setNoteProperty(const QString &key, const QString &type, const QString &value);
+    Q_INVOKABLE bool removeNoteProperty(const QString &key);
+    Q_INVOKABLE bool applyNotePropertiesToCurrentNote();
     Q_INVOKABLE bool renameNoteFile(const QString &newName);
     Q_INVOKABLE QQmlListProperty<NoteApi> fetchAll(int limit = -1, int offset = -1);
     Q_INVOKABLE QString toMarkdownHtml(bool forExport = true);

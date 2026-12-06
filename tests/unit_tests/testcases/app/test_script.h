@@ -16,6 +16,11 @@ class TestScript : public QObject {
     void testRepositoryPathsRejectUnsafeNames();
     void testApplySettingsAndReloadEngine();
     void testTagActionsApi();
+    void testNotePropertyApi();
+    void testStarterScripts();
+    void testLocalScriptEditor();
+    void testLocalScriptEditorGutterPalette();
+    void testCreateLocalScriptFromSettings();
 };
 
 #endif    // TESTSCRIPT_H

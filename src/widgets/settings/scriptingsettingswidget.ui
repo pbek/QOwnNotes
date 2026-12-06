@@ -413,8 +413,8 @@
                   </property>
                  </widget>
                 </item>
-                <item row="4" column="0">
-                 <widget class="QFrame" name="localScriptItemFrame">
+                 <item row="4" column="0">
+                  <widget class="QFrame" name="localScriptItemFrame">
                   <property name="frameShadow">
                    <enum>QFrame::Shadow::Raised</enum>
                   </property>
@@ -426,18 +426,21 @@
                     <number>0</number>
                    </property>
                    <item row="6" column="0" colspan="4">
-                    <widget class="Label" name="scriptValidationLabel">
-                     <property name="text">
-                      <string/>
-                     </property>
-                     <property name="wordWrap">
-                      <bool>true</bool>
-                     </property>
-                     <property name="textInteractionFlags">
-                      <set>Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextSelectableByMouse</set>
-                     </property>
-                    </widget>
-                   </item>
+                      <widget class="QLabel" name="scriptValidationLabel">
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::TextFormat::PlainText</enum>
+                      </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                       <property name="textInteractionFlags">
+                        <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+                       </property>
+                      </widget>
+                     </item>
                    <item row="0" column="0" colspan="4">
                     <widget class="QLabel" name="label_18">
                      <property name="text">
@@ -445,7 +448,21 @@
                      </property>
                     </widget>
                    </item>
-                   <item row="4" column="0">
+                    <item row="3" column="0" colspan="4">
+                     <widget class="QPushButton" name="editSourceButton">
+                      <property name="text">
+                       <string>Edit source…</string>
+                      </property>
+                      <property name="autoDefault">
+                       <bool>false</bool>
+                      </property>
+                      <property name="icon">
+                       <iconset theme="document-edit" resource="../../breeze-qownnotes.qrc">
+                        <normaloff>:/icons/breeze-qownnotes/16x16/document-edit.svg</normaloff>:/icons/breeze-qownnotes/16x16/document-edit.svg</iconset>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="4" column="0">
                     <widget class="QPushButton" name="scriptValidationButton">
                      <property name="text">
                       <string>Validate script</string>
@@ -476,16 +493,6 @@
                      </property>
                     </widget>
                    </item>
-                   <item row="7" column="0" colspan="4">
-                    <widget class="Label" name="scriptInfoLabel">
-                     <property name="wordWrap">
-                      <bool>true</bool>
-                     </property>
-                     <property name="openExternalLinks">
-                      <bool>true</bool>
-                     </property>
-                    </widget>
-                   </item>
                    <item row="2" column="0" colspan="3">
                     <widget class="QLineEdit" name="scriptPathLineEdit">
                      <property name="readOnly">
@@ -495,7 +502,7 @@
                       <string>Path to your QML file</string>
                      </property>
                     </widget>
-                   </item>
+                    </item>
                    <item row="4" column="2">
                     <spacer name="horizontalSpacer_5">
                      <property name="orientation">
@@ -509,7 +516,7 @@
                      </property>
                     </spacer>
                    </item>
-                  </layout>
+                   </layout>
                  </widget>
                 </item>
                 <item row="3" column="0">
@@ -581,23 +588,71 @@
              </layout>
             </widget>
            </item>
-           <item row="1" column="0" colspan="2">
-            <widget class="QLabel" name="scriptNameLabel">
-             <property name="text">
-              <string>The name</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-  </item>
- </layout>
+            <item row="1" column="0" colspan="2">
+             <widget class="QLabel" name="scriptNameLabel">
+              <property name="text">
+               <string>The name</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+        </widget>
+       </item>
+      <item row="0" column="3" alignment="Qt::AlignVCenter">
+       <widget class="QWidget" name="scriptEmptyState">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>2</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QVBoxLayout" name="emptyScriptLayout">
+         <item>
+          <widget class="QLabel" name="emptyScriptTitle">
+           <property name="font">
+            <font>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="emptyScriptDescription">
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignHCenter">
+          <widget class="QPushButton" name="emptyNewScriptButton">
+           <property name="text">
+            <string>New script…</string>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+           <property name="icon">
+            <iconset theme="document-new" resource="../../breeze-qownnotes.qrc">
+              <normaloff>:/icons/breeze-qownnotes/16x16/document-new.svg</normaloff>:/icons/breeze-qownnotes/16x16/document-new.svg</iconset>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
  </widget>
  <customwidgets>
   <customwidget>

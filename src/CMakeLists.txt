@@ -401,6 +401,8 @@ set(SOURCE_FILES
     dialogs/storedattachmentsdialog.cpp
     dialogs/storedattachmentsdialog.h
     dialogs/storedattachmentsdialog.ui
+    dialogs/scripteditordialog.cpp
+    dialogs/scripteditordialog.h
     dialogs/scriptrepositorydialog.cpp
     dialogs/scriptrepositorydialog.h
     dialogs/scriptrepositorydialog.ui

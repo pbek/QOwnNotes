@@ -200,6 +200,8 @@ set(APP_SOURCE_FILES
     dialogs/nextclouddeckdialog.ui
     dialogs/quickopennotedialog.cpp
     dialogs/quickopennotedialog.h
+    dialogs/scripteditordialog.cpp
+    dialogs/scripteditordialog.h
     dialogs/scriptrepositorydialog.cpp
     dialogs/scriptrepositorydialog.h
     dialogs/scriptrepositorydialog.ui
@@ -360,6 +362,7 @@ set(APP_SOURCE_FILES
     widgets/settings/scriptingsettingswidget.cpp
     widgets/settings/scriptingsettingswidget.h
     widgets/settings/scriptingsettingswidget.ui
+    qownnotes.qrc
     widgets/settings/todosettingswidget.cpp
     widgets/settings/todosettingswidget.h
     widgets/settings/todosettingswidget.ui)

@@ -208,6 +208,25 @@ function handleNewNoteHeadlineHook(headline);
 You may want to take a look at the example
 [custom-new-note-headline.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/custom-new-note-headline.qml).
 
+## onNewNote
+
+This hook is called when QOwnNotes drafts a new note through the normal
+note-creation workflow, after `handleNewNoteHeadlineHook` and before the first
+save. It does not run when the user opens a matching existing note. Scripts
+can change the draft's `noteText` or use the [note property methods](classes.md#note-front-matter).
+The draft is only valid during the call and does not have a saved note ID yet.
+
+```js
+function onNewNote(note) {
+  if (!note.noteProperty("status").key)
+    note.setNoteProperty("status", "text", "draft");
+}
+```
+
+This is a draft hook, not a notification for files added by a sync client or
+importer. Workflows that replace the initial Markdown may replace the draft's
+properties as well.
+
 ## preNoteToMarkdownHtmlHook
 
 ### Method call and parameters

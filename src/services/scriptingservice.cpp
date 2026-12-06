@@ -352,34 +352,29 @@ void ScriptingService::addBundledImportPaths(QQmlEngine *engine) {
  * Checks if the script can be used in a component
  */
 bool ScriptingService::validateScript(const Script &script, QString &errorMessage) {
-    const QString path = script.getScriptPath();
-    QFile file(path);
-
-    if (!file.exists()) {
-        errorMessage = tr("file doesn't exist");
+    QFile file(script.getScriptPath());
+    if (!file.open(QIODevice::ReadOnly)) {
+        errorMessage = file.errorString();
         return false;
     }
-
-    const QUrl fileUrl = QUrl::fromLocalFile(path);
-
-    auto *engine = new QQmlEngine();
-    addBundledImportPaths(engine);
-    auto *component = new QQmlComponent(engine);
-    component->loadUrl(fileUrl);
-
-    // we need the object to get all errors
-    QObject *object = component->create();
-
-    bool result = component->isReady() && !component->isError();
-
-    if (!result) {
-        errorMessage = component->errorString();
+    const QByteArray source = file.readAll();
+    if (file.error() != QFileDevice::NoError) {
+        errorMessage = file.errorString();
+        return false;
     }
+    return checkScriptSource(source, QUrl::fromLocalFile(file.fileName()), errorMessage);
+}
 
-    delete (object);
-    delete (component);
-    delete (engine);
-    return result;
+bool ScriptingService::checkScriptSource(const QByteArray &source, const QUrl &url,
+                                         QString &errorMessage) {
+    QQmlEngine engine;
+    addBundledImportPaths(&engine);
+    QQmlComponent component(&engine);
+    // Compile without creating an object: checking a draft must not run user code.
+    component.setData(source, url);
+    errorMessage =
+        component.isLoading() ? tr("Script imports are still loading.") : component.errorString();
+    return component.isReady();
 }
 
 /**
@@ -1018,6 +1013,32 @@ QString ScriptingService::callHandleNewNoteHeadlineHook(const QString &headline)
     }
 
     return {};
+}
+
+void ScriptingService::callNewNoteHook(Note &note) {
+    const auto signature = QStringLiteral("onNewNote(QVariant)");
+    QMapIterator<int, ScriptComponent> i(_scriptComponents);
+    while (i.hasNext()) {
+        const auto component = i.next().value();
+        if (!methodExistsForObject(component.object, signature)) {
+            continue;
+        }
+
+        NoteApi draft;
+        QQmlEngine::setObjectOwnership(&draft, QQmlEngine::CppOwnership);
+        draft.setName(note.getName());
+        draft.setNoteText(note.getNoteText());
+        draft.setNoteSubFolderId(note.getNoteSubFolderId());
+
+        QElapsedTimer timer;
+        timer.start();
+        QMetaObject::invokeMethod(
+            component.object, "onNewNote",
+            Q_ARG(QVariant, QVariant::fromValue(static_cast<QObject *>(&draft))));
+        note.setNoteText(draft.getNoteText());
+        logScriptHookTiming(component.script.getName(), QStringLiteral("onNewNote"),
+                            timer.elapsed());
+    }
 }
 
 /**

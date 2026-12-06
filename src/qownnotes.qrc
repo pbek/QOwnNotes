@@ -2,4 +2,9 @@
     <qresource prefix="icons/qownnotes">
         <file alias="index.theme">icons/qownnotes/index.theme</file>
     </qresource>
+    <qresource prefix="/scripting/templates">
+        <file alias="new-script.qml">scripting/templates/new-script.qml</file>
+        <file alias="new-note-properties.qml">scripting/templates/new-note-properties.qml</file>
+        <file alias="new-note-name.qml">scripting/templates/new-note-name.qml</file>
+    </qresource>
 </RCC>

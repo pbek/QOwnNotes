@@ -569,6 +569,7 @@ void SearchFilterManager::openOrCreateNote(const QString &title,
         note.setName(title);
         note.setNoteText(noteText);
         note.setNoteSubFolderId(noteSubFolder.getId());
+        ScriptingService::instance()->callNewNoteHook(note);
         note.store();
 
         // workaround when signal block doesn't work correctly

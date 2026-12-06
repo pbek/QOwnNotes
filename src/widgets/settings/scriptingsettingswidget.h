@@ -52,14 +52,17 @@ class ScriptingSettingsWidget : public QWidget {
 
     void checkForScriptUpdates();
     void addLocalScript();
+    void createLocalScript();
+    void editLocalScript();
 
    private:
     Ui::ScriptingSettingsWidget *ui;
     Script _selectedScript;
-    QString _newScriptName;
 
-    void reloadScriptList() const;
+    void reloadScriptList(int selectedId = 0) const;
     void reloadCurrentScriptPage();
+    QString chooseLocalScriptPath(const QString &path = {});
+    void registerLocalScript(const QString &path, bool enabled);
     void validateCurrentScript();
     bool storeScriptListEnabledState();
     void clearScriptInfoJsonUi() const;

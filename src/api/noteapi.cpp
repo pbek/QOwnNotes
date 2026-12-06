@@ -7,15 +7,36 @@
 #include <utility>
 
 #include "tagapi.h"
+#include "utils/notefrontmatter.h"
 
 #ifndef INTEGRATION_TESTS
 #include "mainwindow.h"
+#include "widgets/qownnotesmarkdowntextedit.h"
 #endif
+
+namespace {
+using Utils::NoteFrontMatter;
+
+const QMap<QString, NoteFrontMatter::Type> propertyTypes = {
+    {QStringLiteral("text"), NoteFrontMatter::Type::Text},
+    {QStringLiteral("number"), NoteFrontMatter::Type::Number},
+    {QStringLiteral("boolean"), NoteFrontMatter::Type::Boolean},
+    {QStringLiteral("date"), NoteFrontMatter::Type::Date},
+    {QStringLiteral("list"), NoteFrontMatter::Type::List},
+};
+
+QVariantMap propertyMap(const NoteFrontMatter::Property& property) {
+    return {{QStringLiteral("key"), property.key},
+            {QStringLiteral("type"), propertyTypes.key(property.type)},
+            {QStringLiteral("value"), property.value}};
+}
+}    // namespace
 
 NoteApi* NoteApi::fetch(int id) {
     _note = Note::fetch(id);
 
     if (_note.isFetched()) {
+        _sourceNoteFolderId = NoteFolder::currentNoteFolderId();
         _id = _note.getId();
         _name = _note.getName();
         _fileName = _note.getFileName();
@@ -130,6 +151,97 @@ bool NoteApi::removeTag(QString tagName) {
     return tag.removeLinkToNote(note);
 }
 
+QVariantList NoteApi::noteProperties() const {
+    const NoteFrontMatter frontMatter(getNoteText());
+    QVariantList result;
+    for (const auto& property : frontMatter.properties()) {
+        result.append(propertyMap(property));
+    }
+    return result;
+}
+
+QVariantMap NoteApi::noteProperty(const QString& key) const {
+    const NoteFrontMatter frontMatter(getNoteText());
+    for (const auto& property : frontMatter.properties()) {
+        if (property.key == key) {
+            return propertyMap(property);
+        }
+    }
+    return {};
+}
+
+bool NoteApi::setNoteProperty(const QString& key, const QString& type, const QString& value) {
+    const auto propertyType = propertyTypes.constFind(type);
+    if (propertyType == propertyTypes.cend()) {
+        return false;
+    }
+
+    QString text = getNoteText();
+    const NoteFrontMatter frontMatter(text);
+    QString oldKey;
+    for (const auto& property : frontMatter.properties()) {
+        if (property.key == key) {
+            oldKey = key;
+            break;
+        }
+    }
+    const auto edit = frontMatter.setProperty(oldKey, {key, propertyType.value(), value});
+    if (!edit.isValid()) {
+        return false;
+    }
+    setNoteText(text.replace(edit.start, edit.length, edit.replacement));
+    return true;
+}
+
+bool NoteApi::removeNoteProperty(const QString& key) {
+    QString text = getNoteText();
+    const auto edit = NoteFrontMatter(text).removeProperty(key);
+    if (!edit.isValid()) {
+        return false;
+    }
+    setNoteText(text.replace(edit.start, edit.length, edit.replacement));
+    return true;
+}
+
+bool NoteApi::applyNotePropertiesToCurrentNote() {
+#ifndef INTEGRATION_TESTS
+    auto* window = MainWindow::instance();
+    if (window == nullptr || !_note.isFetched() ||
+        _sourceNoteFolderId != NoteFolder::currentNoteFolderId()) {
+        return false;
+    }
+    const auto& currentNote = window->getCurrentNote();
+    if (currentNote.getId() != _note.getId() || currentNote.getFileName() != _note.getFileName() ||
+        currentNote.getNoteSubFolderId() != _note.getNoteSubFolderId() ||
+        currentNote.hasEncryptedNoteText()) {
+        return false;
+    }
+
+    auto* editor = window->activeNoteTextEdit();
+    const QString original = editor->toPlainText();
+    const QString edited = getNoteText();
+    const int originalBody = NoteFrontMatter::bodyStart(original);
+    const int editedBody = NoteFrontMatter::bodyStart(edited);
+
+    // Match the exact source we read and apply front matter only, through normal editor autosave.
+    if (editor->isReadOnly() || original != _note.getNoteText() ||
+        original.mid(originalBody) != edited.mid(editedBody) ||
+        NoteFrontMatter(original).status() == NoteFrontMatter::Status::Unsupported ||
+        NoteFrontMatter(edited).status() == NoteFrontMatter::Status::Unsupported) {
+        return false;
+    }
+    if (original != edited) {
+        QTextCursor cursor(editor->document());
+        cursor.setPosition(originalBody, QTextCursor::KeepAnchor);
+        cursor.insertText(edited.left(editedBody));
+        _note.setNoteText(edited);
+    }
+    return true;
+#else
+    return false;
+#endif
+}
+
 /**
  * Renames a note file
  *
@@ -226,6 +338,7 @@ void NoteApi::copy(const Note& note) {
     _note = note;
 
     if (_note.isFetched()) {
+        _sourceNoteFolderId = NoteFolder::currentNoteFolderId();
         _id = note.getId();
         _name = note.getName();
         _fileName = note.getFileName();
