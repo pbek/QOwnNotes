@@ -3,8 +3,8 @@
 ## Supported Qt versions
 
 Current sources require **Qt 5.13+ or Qt 6.0+**. Both `src/QOwnNotes.pro` and
-`src/CMakeLists.txt` reject older Qt 5 versions during configuration. Qt 5.13.2
-is the oldest retained GitHub CI build; the legacy macOS release uses Qt 5.15.2.
+`src/CMakeLists.txt` reject older Qt 5 versions during configuration. The only Qt 5
+build in GitHub CI is macOS with Qt 5.15.2, matching the legacy DMG release.
 
 - The Qt 5 Nix recipes use Qt 5.15 from Nixpkgs (including the pinned 5.15.3
   variant) and inherit the qmake/CMake version checks.

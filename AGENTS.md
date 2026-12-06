@@ -5,7 +5,7 @@
 QOwnNotes is an open source notepad with Markdown support and todo list manager for GNU/Linux, macOS, and Windows. It works together with Nextcloud Notes and ownCloud Notes.
 
 - **Language**: C++
-- **Framework**: Qt (supports both Qt5 and Qt6)
+- **Framework**: Qt 6 for development; Qt 5.15.2 is retained for the legacy macOS release
 - **Build Systems**:
   - **qmake** (`.pro` files) - Primary build system
   - **CMake** (`CMakeLists.txt`) - Alternative build system
@@ -39,7 +39,6 @@ This command will:
 
 For Nix users, multiple build options are available:
 
-- **Qt5 build**: `just nix-build-qt5`
 - **Qt6 with KDE integration (Linux)**: `just build` or `just nix-build`
 - **Plain Qt6 build**: `just nix-build-qt6`
 - **Force rebuild**: `just nix-build-force`
@@ -53,9 +52,6 @@ mkdir build && cd build
 
 # Configure with Qt6
 cmake ../src -DQON_QT6_BUILD=ON -DDEV_MODE=ON -DCMAKE_BUILD_TYPE=Debug
-
-# Or with Qt5 (default)
-cmake ../src -DDEV_MODE=ON -DCMAKE_BUILD_TYPE=Debug
 
 # Build
 make -j4
@@ -211,7 +207,7 @@ Translations are managed via Crowdin: https://crowdin.com/project/qownnotes
 - **Always use `just nix-build` to build the project** - Don't try to run qmake/make directly unless specifically requested
 - **The project uses Qt/C++** - Be mindful of Qt's signal/slot mechanism, QObject lifecycle, and Qt-specific patterns
 - **Submodules are used** - Libraries in `src/libraries/` are git submodules
-- **Multiple Qt versions supported** - Code must work with both Qt 5.13+ and Qt6 (use preprocessor directives like `#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)` to handle differences)
+- **Legacy macOS release** - Preserve Qt 5.15.2 build compatibility for the legacy macOS DMG ([#3752](https://github.com/pbek/QOwnNotes/issues/3752)); no other Qt 5 build or testing is required
 - **Cross-platform** - Code must work on Linux, macOS, and Windows
 - **Two build systems available** - Primary is qmake (`.pro` files), but CMake (`CMakeLists.txt`) is also supported
 - **Build projects** - The primary build project files are `src/QOwnNotes.pro` and `src/CMakeLists.txt`
@@ -226,7 +222,7 @@ Translations are managed via Crowdin: https://crowdin.com/project/qownnotes
 
 ## Minimum Requirements
 
-- Qt 5.13+ or Qt 6.0+
+- Qt 6.0+ for development
 - GCC 4.8+
 - Desktop operating system supporting Qt
 

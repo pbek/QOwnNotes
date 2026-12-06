@@ -8,12 +8,12 @@
 
 Stop publishing Qt 5 through the Bitwarden-driven release process. Retain the Qt
 5 macOS artifacts built directly by the GitHub release workflow for now,
-together with Qt 5 source compatibility and CI coverage. The legacy Qt 5-named
-Snap jobs are retired starting with 26.10.15.
+together with the Qt 5 source compatibility and CI coverage needed for that
+release. The legacy Qt 5-named Snap jobs are retired starting with 26.10.15.
 
-As of 2026-11-05, the minimum supported Qt 5 version is 5.13, matching the
-oldest retained CI build (5.13.2). The Qt 5.9 CI job is retired, and qmake and
-CMake reject older Qt 5 versions. The retained macOS release uses Qt 5.15.2.
+The qmake and CMake minimum remains Qt 5.13, but GitHub CI now builds only Qt
+5.15.2 on macOS, matching the retained release and continuous-release jobs.
+Linux and Nix no longer build against Qt 5 in CI.
 
 Do not create a long-lived Qt 5 maintenance branch unless a maintainer commits
 to supporting it. Keep the final external Qt 5 packages available for users of
@@ -150,8 +150,8 @@ presence of a Qt 6 definition proves equivalent platform coverage.
      retirement and direct users to the Qt 6 Store snap or the archived build.
    - Remove the legacy macOS release jobs after the Qt 6 macOS artifacts meet
      the release requirements.
-   - Remove Qt 5-only Nix and test configurations when they no longer protect a
-     supported release path.
+   - Remove the Qt 5 Nix CI builds and compatibility matrix entries that do not
+     cover the legacy macOS release (done).
    - Update installation documentation to direct users to Qt 6 packages or the
      archived final Qt 5 release.
 

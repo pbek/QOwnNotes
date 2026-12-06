@@ -50,9 +50,6 @@ jobs:
         # aqt Qt versions: https://ddalcino.github.io/aqt-list-server/
         qt-version:
           [
-            "5.13.2",
-            "5.14.2",
-            "5.15.2",
             "6.2.4",
             "6.4.3",
             "6.5.3",
@@ -63,16 +60,12 @@ jobs:
             "6.10.0",
           ]
         experimental: [false]
-        exclude:
-          # Build tools not found
-          - os: windows-2025
-            qt-version: "5.13.2"
-          # Build tools not found
-          - os: windows-2025
-            qt-version: "5.14.2"
-          # Build tools not found
-          - os: windows-2025
+        include:
+          # Keep coverage for the legacy macOS DMG release (#3752).
+          - os: macos-15
             qt-version: "5.15.2"
+            experimental: false
+        exclude:
           # We only want 6.9.1+ for Windows
           - os: windows-2025
             qt-version: "6.2.4"
@@ -91,7 +84,6 @@ jobs:
           # We only want 6.9.1+ for Windows
           - os: windows-2025
             qt-version: "6.8.3"
-        #        include:
         #          - os: ubuntu-latest
         #            qt-version: '6.3.0'
         #            experimental: true
@@ -108,41 +100,20 @@ jobs:
         #
 
       # https://github.com/jurplel/install-qt-action
-      - if: contains( matrix.os, 'windows') && ( ( matrix.qt-version == '5.13.2' ) || ( matrix.qt-version == '5.14.2' ) )
-        name: Install Qt on Windows
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ matrix.qt-version }}
-          arch: win64_mingw73
-          cache: true
-      - if: contains( matrix.os, 'windows') && matrix.qt-version == '5.15.2'
-        name: Install Qt 5.15.2 on Windows
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ matrix.qt-version }}
-          arch: win64_mingw81
-          cache: true
-      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
-        name: Install Qt 6 on Windows
+      - if: startsWith(matrix.qt-version, '6.')
+        name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ matrix.qt-version }}
           modules: ${{env.QT_MODULES}}
           cache: true
-      - if: false == contains( matrix.os, 'windows') && false == startsWith( matrix.qt-version, '6.' )
-        name: Install Qt < 6 on Linux/macOS
+      - if: matrix.qt-version == '5.15.2'
+        name: Install Qt 5.15.2 on macOS
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ matrix.qt-version }}
           cache: true
-      - if: false == contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
-        name: Install Qt 6 on Linux/macOS
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ matrix.qt-version }}
-          modules: ${{env.QT_MODULES}}
-          cache: true
-      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
+      - if: contains(matrix.os, 'windows')
         name: Make sure MSVC is found on Windows for Qt 6
         uses: ilammy/msvc-dev-cmd@v1
 
@@ -152,11 +123,11 @@ jobs:
 
       # Qt's CMake packages need the OpenGL and xkbcommon development headers,
       # and Qt6PrintSupport needs the CUPS development headers in some Qt versions (e.g. 6.7)
-      - if: contains( matrix.os, 'ubuntu-latest') && startsWith( matrix.qt-version, '6.' )
+      - if: matrix.os == 'ubuntu-latest'
         name: Install CMake test dependencies on Linux
         run: sudo apt-get update && sudo apt-get install -y libgl-dev libxkbcommon-dev libcups2-dev
       # The unit tests are only built with Qt 6
-      - if: contains( matrix.os, 'ubuntu-latest') && startsWith( matrix.qt-version, '6.' )
+      - if: matrix.os == 'ubuntu-latest'
         name: Do Linux tests
         uses: nick-fields/retry@v4
         with:
@@ -178,29 +149,6 @@ jobs:
             cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" &&
             cmake --build build-tests --parallel 8 &&
             build-tests/bin/tests -platform minimal -txt
-      # Disable Qt5 Windows tests, because build tools are missing and we build Qt6 only now
-      #      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '5.' )
-      #        name: Do Qt5 Windows tests
-      #        run: |
-      #          $ErrorActionPreference = 'Stop'
-      #          cd ..\tests
-      #          qmake DEFINES+=INTEGRATION_TESTS
-      #          make
-      #          copy ..\build-systems\github\windows\libcrypto-1_1-x64.dll .
-      #          copy ..\build-systems\github\windows\libssl-1_1-x64.dll .
-      #          Get-ChildItem -Recurse -Force ..
-      #          copy ..\bin\tests\tests.exe .
-      #          # echo set
-      #          # gci env:* | sort-object name
-      #          # echo path
-      #          # echo echo $env:PATH
-      #          # cd ..\bin\tests
-      #          # echo test1
-      #          # .\tests.exe -txt
-      #          # echo windeployqt
-      #          windeployqt --debug tests.exe
-      #          # echo test2
-      #          .\tests.exe -txt
       #      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
       #        name: Do Qt 6.3+ Windows tests
       #        uses: nick-fields/retry@v4
@@ -224,7 +172,7 @@ jobs:
       # Build QOwnNotes
       #
 
-      - if: true && !(contains( matrix.os, 'windows') && (matrix.qt-version == '5.15.2' || startsWith( matrix.qt-version, '6.' ))) && !contains( matrix.os, 'macos')
+      - if: matrix.os == 'ubuntu-latest'
         name: Build QOwnNotes
         run: |
           lrelease QOwnNotes.pro && qmake CONFIG+=debug CONFIG+=DEV_MODE && make -j 8
@@ -233,9 +181,9 @@ jobs:
       - if: contains( matrix.os, 'macos')
         name: Build QOwnNotes for macOS with qmake fix
         run: |
-          lrelease QOwnNotes.pro && qmake CONFIG+=debug CONFIG+=DEV_MODE -early QMAKE_DEFAULT_LIBDIRS=$(xcrun -show-sdk-path)/usr/lib && make -j 8
+          lrelease QOwnNotes.pro && qmake CONFIG+=debug CONFIG+=DEV_MODE -early "QMAKE_DEFAULT_LIBDIRS=$(xcrun -show-sdk-path)/usr/lib" && make -j 8
           ../build-systems/github/macos/create-dmg.sh
-      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
+      - if: contains(matrix.os, 'windows')
         name: Build QOwnNotes for Windows with Qt 6
         run: |
           qmake6 CONFIG+=debug QOwnNotes.pro CONFIG+=DEV_MODE

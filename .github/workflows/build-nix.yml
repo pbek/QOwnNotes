@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        just-recipe: ["nix-build-qt6", "nix-build-cmake-qt5", "nix-build-qt5"]
+        just-recipe: ["nix-build-qt6"]
         os: ["ubuntu-latest", "macos-15", "macos-26"]
         include:
           - just-recipe: nix-build
@@ -69,12 +69,6 @@ jobs:
             nix-build)
               nix build '.?submodules=1#checks.x86_64-linux.qownnotes-kde'
               nix build '.?submodules=1#checks.x86_64-linux.qownnotes-kde-tests'
-              ;;
-            nix-build-cmake-qt5)
-              nix build '.?submodules=1#qownnotes-cmake-qt5'
-              ;;
-            nix-build-qt5)
-              nix build '.?submodules=1#qownnotes-qt5'
               ;;
             *)
               echo "Unknown build recipe: ${{ matrix.just-recipe }}"
