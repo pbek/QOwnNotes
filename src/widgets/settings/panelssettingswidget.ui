@@ -13,9 +13,9 @@
      </property>
      <layout class="QGridLayout" name="gridLayout_69">
       <item row="0" column="1">
-       <widget class="QCheckBox" name="disableSavedSearchesAutoCompletionCheckBox">
+       <widget class="QCheckBox" name="enableSavedSearchesAutoCompletionCheckBox">
         <property name="text">
-         <string>Disable auto-completion of previous searches</string>
+         <string>Enable auto-completion of previous searches</string>
         </property>
        </widget>
       </item>

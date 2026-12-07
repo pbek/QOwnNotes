@@ -95,8 +95,8 @@ void PanelsSettingsWidget::readSettings() {
     ui->noteSubfoldersPanelShowNotesRecursivelyCheckBox->setChecked(
         settings.value(QStringLiteral("noteSubfoldersPanelShowNotesRecursively")).toBool());
 
-    ui->disableSavedSearchesAutoCompletionCheckBox->setChecked(
-        settings.value(QStringLiteral("disableSavedSearchesAutoCompletion")).toBool());
+    ui->enableSavedSearchesAutoCompletionCheckBox->setChecked(
+        settings.value(QStringLiteral("enableSavedSearchesAutoCompletion"), false).toBool());
 
     ui->showMatchesCheckBox->setChecked(
         settings.value(QStringLiteral("showMatches"), true).toBool());
@@ -218,8 +218,8 @@ void PanelsSettingsWidget::storeSettings() {
     settings.setValue(QStringLiteral("noteSubfoldersPanelShowNotesRecursively"),
                       ui->noteSubfoldersPanelShowNotesRecursivelyCheckBox->isChecked());
 
-    settings.setValue(QStringLiteral("disableSavedSearchesAutoCompletion"),
-                      ui->disableSavedSearchesAutoCompletionCheckBox->isChecked());
+    settings.setValue(QStringLiteral("enableSavedSearchesAutoCompletion"),
+                      ui->enableSavedSearchesAutoCompletionCheckBox->isChecked());
 
     settings.setValue(QStringLiteral("showMatches"), ui->showMatchesCheckBox->isChecked());
 

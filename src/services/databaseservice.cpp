@@ -1165,6 +1165,19 @@ bool DatabaseService::setupTables() {
         version = 44;
     }
 
+    if (version < 45) {
+        // Preserve explicit preferences while leaving auto-completion off when unset.
+        const QString oldKey = QStringLiteral("disableSavedSearchesAutoCompletion");
+        const QString newKey = QStringLiteral("enableSavedSearchesAutoCompletion");
+        if (settings.contains(oldKey)) {
+            if (!settings.contains(newKey)) {
+                settings.setValue(newKey, !settings.value(oldKey).toBool());
+            }
+            settings.remove(oldKey);
+        }
+        version = 45;
+    }
+
     if (version != oldVersion) {
         setAppData(QStringLiteral("database_version"), QString::number(version));
     }

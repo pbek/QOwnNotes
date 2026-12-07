@@ -798,7 +798,7 @@ void SearchFilterManager::openOrCreateNote(const QString &title,
 void SearchFilterManager::storeSavedSearch() {
     SettingsService settings;
 
-    if (settings.value(QStringLiteral("disableSavedSearchesAutoCompletion")).toBool()) {
+    if (!settings.value(QStringLiteral("enableSavedSearchesAutoCompletion"), false).toBool()) {
         return;
     }
 
@@ -836,7 +836,7 @@ void SearchFilterManager::initSavedSearchesCompleter() {
     QStringList savedSearches;
     SettingsService settings;
 
-    if (!settings.value(QStringLiteral("disableSavedSearchesAutoCompletion")).toBool()) {
+    if (settings.value(QStringLiteral("enableSavedSearchesAutoCompletion"), false).toBool()) {
         QString settingsKey =
             QStringLiteral("savedSearches/noteFolder-") + QString::number(noteFolderId);
         savedSearches = settings.value(settingsKey).toStringList();
