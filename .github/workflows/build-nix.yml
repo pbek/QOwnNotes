@@ -51,7 +51,7 @@ jobs:
         with:
           nix_path: nixpkgs=channel:nixos-unstable
       - name: 🔒 Cache dependencies
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           # https://app.cachix.org/cache/qownnotes-devenv
           name: qownnotes-devenv
@@ -92,7 +92,7 @@ jobs:
           nix_path: nixpkgs=channel:nixos-unstable
 
       - name: 🔒 Cache dependencies
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           # https://app.cachix.org/cache/qownnotes-devenv
           name: qownnotes-devenv
