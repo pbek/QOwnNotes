@@ -29,6 +29,11 @@
     lists the matches, and still lets you save anyway
     (for [#138](https://github.com/qownnotes/web-companion/issues/138))
   - Updated dependencies
+- There was a new release of [QOwnNotes TUI](https://github.com/qownnotes/qownnotes-tui),
+  [v1.4.0](https://github.com/qownnotes/qownnotes-tui/releases/tag/v1.4.0)
+  - Create folders and nested subfolders with `N`, or create and register a
+    separate TUI note root with `Alt-n`
+    (for [#4](https://github.com/qownnotes/qownnotes-tui/issues/4))
 
 ## 26.12.4
 
