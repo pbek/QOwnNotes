@@ -726,6 +726,22 @@ class ScreenshotTests(unittest.TestCase):
                 self.assertIn(f'"panels/{slug}"', sidebar)
                 self.assertTrue(screenshots.is_webp(screenshots.ROOT / "screenshots" / filename))
 
+    def test_local_script_guide_uses_a_disposable_profile_and_publishes_separately(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            capture = root / "capture"
+            env, _ = prepare_scenario(capture, "local-script")
+            self.assertEqual(env["QOWNNOTES_SCREENSHOT_SCENE"], "local-script")
+            self.assertEqual(env["QOWNNOTES_SCREENSHOT_ROOT"], str(capture))
+            self.assertTrue((capture / "screenshot-profile").is_file())
+            self.assertNotIn("local-script", screenshots.OVERVIEW)
+            image = capture / screenshots.GUIDE_CAPTURES["local-script"]
+            image.write_bytes(TINY_WEBP)
+            website, repository = root / "website", root / "repository"
+            self.assertEqual(screenshots.publish(capture, (website, repository)), [image])
+            for target in (website, repository):
+                self.assertEqual((target / image.name).read_bytes(), TINY_WEBP)
+
     def test_panel_publishing_preserves_known_paths_in_both_asset_trees(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

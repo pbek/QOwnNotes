@@ -57,6 +57,7 @@ SCENARIOS = {
     "russian": "full",
     "diff": "full",
     "scripting": "full",
+    "local-script": "minimal",
     "note-folders": "full",
     "portable": "full",
     "encrypted": "full",
@@ -106,10 +107,12 @@ STARTUP_ACTIONS = {
     "trash": "actionShow_trash",
     "nextcloud-deck": "actionManage_Nextcloud_Deck_cards",
 }
+GUIDE_CAPTURES = {"local-script": "screenshot-local-script.webp"}
 # Scenes that capture a dialog instead of the main window: the dialog's title and its
 # size in logical pixels at a 10 pt font, or None to keep the dialog's own size.
 DIALOGS = {
     "scripting": ("Settings", None),
+    "local-script": ("Create a local script", (960, 630)),
     "note-folders": ("Settings", None),
     "diff": ("modified externally", (960, 640)),
     "export-print": ("PDF export preview", (1100, 800)),
@@ -120,7 +123,7 @@ DIALOGS = {
 }
 CLOUD_SCENES = {"todo", "trash", "versioning", "nextcloud-deck"}
 NATIVE_SCENES = CLOUD_SCENES | {"portable", "encrypted", "encrypted-unlocked", "export-print",
-                                "document-overview", "backlinks"}
+                                "document-overview", "backlinks", "local-script"}
 # A helper script selects the word in the current note, then triggers the search action,
 # which searches for the selected text.
 SEARCHES = {
@@ -221,12 +224,13 @@ def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / 
     if not source.is_dir():
         raise RuntimeError(f"Capture directory not found: {source}")
     images = [source / name for name in OVERVIEW.values() if (source / name).is_file()]
+    guides = [source / name for name in GUIDE_CAPTURES.values() if (source / name).is_file()]
     panels = [source / name for name in PANEL_CAPTURES.values() if (source / name).is_file()]
     previews = [source / name for name in LAYOUT_PREVIEWS.values() if (source / name).is_file()]
-    if not images and not panels and not previews:
-        raise RuntimeError(f"No overview images, panel images, or layout previews found in {source}.")
+    if not images and not guides and not panels and not previews:
+        raise RuntimeError(f"No publishable screenshots or layout previews found in {source}.")
     # Validate everything first so a bad file never leaves a partial update behind.
-    for image in images + panels:
+    for image in images + guides + panels:
         if not is_webp(image):
             raise RuntimeError(f"Not a WebP image: {image}")
     for image in previews:
@@ -236,7 +240,7 @@ def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / 
     print(f"Publishing from {source}", flush=True)
     # The website build copies the repository's screenshots tree into public assets.
     files = [(image, destination / image.relative_to(source))
-             for image in images + panels for destination in destinations]
+             for image in images + guides + panels for destination in destinations]
     files += [(image, layout_destination / image.name) for image in previews]
     for image, target in files:
         if target.is_file() and target.read_bytes() == image.read_bytes():
@@ -247,7 +251,7 @@ def publish(source, destinations=PUBLISH_DIRECTORIES, layout_destination=ROOT / 
     skipped = sorted(set(OVERVIEW.values()) - {image.name for image in images})
     if images and skipped:
         print("Kept existing: " + ", ".join(skipped))
-    return images + panels + previews
+    return images + guides + panels + previews
 
 
 def fixture_scenario(scenario):
@@ -1140,7 +1144,8 @@ def main():
     elif args.panels:
         captures = PANEL_CAPTURES
     else:
-        captures = {preset: PANEL_CAPTURES.get(preset, f"qownnotes-{preset}.webp")
+        named_captures = {**PANEL_CAPTURES, **GUIDE_CAPTURES}
+        captures = {preset: named_captures.get(preset, f"qownnotes-{preset}.webp")
                     for preset in args.presets or ("minimal", "full", "preview-only", "subfolders", "darkmode")}
     args.scale = font_scale(Path(os.environ.get("XDG_CONFIG_HOME",
                                                 Path.home() / ".config")))

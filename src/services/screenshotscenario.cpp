@@ -2,6 +2,7 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QComboBox>
 #include <QDir>
 #include <QDockWidget>
 #include <QFile>
@@ -23,6 +24,7 @@
 #include <QTreeWidget>
 
 #include "dialogs/passworddialog.h"
+#include "dialogs/scripteditordialog.h"
 #include "entities/notefolder.h"
 #include "mainwindow.h"
 
@@ -207,6 +209,20 @@ void ScreenshotScenario::initialize(MainWindow *window) {
                 ready();
             });
             timer->start();
+            return;
+        }
+        if (scene == QStringLiteral("local-script")) {
+            auto *dialog = new ScriptEditorDialog(window);
+            dialog->setAttribute(Qt::WA_DeleteOnClose);
+            auto *templates = dialog->findChild<QComboBox *>();
+            if (!templates || templates->count() < 2) {
+                dialog->deleteLater();
+                return;
+            }
+            // Show the bundled note-properties example without creating or enabling a script.
+            templates->setCurrentIndex(1);
+            dialog->open();
+            ready();
             return;
         }
         if (scene == QStringLiteral("export-print")) {

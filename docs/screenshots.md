@@ -39,7 +39,7 @@ just screenshots --layout-previews
 
 Available presets: `minimal`, `full`, `preview-only`, `full-vertical`, `1col`,
 `subfolders`, `darkmode`, `note-relations`, `distraction-free`, `search-all-notes`,
-`search-current-note`, `other-workspace`, `russian`, `diff`, `scripting`, `note-folders`,
+`search-current-note`, `other-workspace`, `russian`, `diff`, `scripting`, `local-script`, `note-folders`,
 `portable`, `encrypted`, `encrypted-unlocked`, `export-print`, `todo`, `trash`,
 `versioning`, `nextcloud-deck`, `document-overview`, `backlinks`.
 By default, `minimal`, `full`, `preview-only`, `subfolders`, and `darkmode` are
@@ -170,7 +170,19 @@ no background color is added. To publish a previews-only capture, pass its direc
 explicitly to `just screenshots-publish`. Older overview captures without this
 subdirectory leave the built-in previews unchanged.
 
-### Portable, encryption, PDF and cloud fixtures
+## Refreshing the local script dialog screenshot
+
+```bash
+just screenshots --presets local-script
+just screenshots-publish build-screenshots/<timestamp>
+```
+
+The preset opens the real **Create a local script** dialog in a temporary
+profile and selects **Add properties to new notes** without saving or enabling
+a script. Review `screenshot-local-script.webp` before publishing. The scripting
+guide and blog post share this image; it isn't part of the overview carousel.
+
+## Portable, encryption, PDF and cloud fixtures
 
 ```bash
 just screenshots --presets portable encrypted encrypted-unlocked export-print
