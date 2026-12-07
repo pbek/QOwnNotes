@@ -14,9 +14,13 @@
 
 #pragma once
 
+#include <QList>
 #include <QObject>
+#include <QStringList>
 
 class MainWindow;
+class NoteFolder;
+class QWidget;
 
 namespace Ui {
 class MainWindow;
@@ -39,6 +43,7 @@ class SearchFilterManager : public QObject {
     void openOrCreateNote(const QString &title, bool disableLoadNoteDirectoryList = false);
     void storeSavedSearch();
     void initSavedSearchesCompleter();
+    QWidget *createSearchPanel();
 
    public slots:
     void on_actionFind_notes_in_all_subfolders_triggered();
@@ -49,7 +54,26 @@ class SearchFilterManager : public QObject {
     void on_action_Find_text_in_note_triggered();
 
    private:
+    struct SearchBookmark {
+        QString name;
+        QString query;
+        // Store tag paths rather than reusable database IDs; an empty path means Untagged.
+        QList<QStringList> tags;
+        // Empty list means no subfolder filter; an empty path means the note folder root.
+        QStringList subfolders;
+    };
+
     void filterNotesBySearchLineEditText(bool searchInNote);
+    SearchBookmark currentSearchBookmark() const;
+    QStringList searchBookmarkFields(const SearchBookmark &bookmark) const;
+    QString searchBookmarkSummary(const SearchBookmark &bookmark) const;
+    static bool canBookmarkSearch(const SearchBookmark &bookmark);
+    static QList<SearchBookmark> searchBookmarks(const NoteFolder &folder);
+    static void storeSearchBookmarks(NoteFolder folder, const QList<SearchBookmark> &bookmarks);
+    QString promptForBookmarkName(QWidget *parent, const SearchBookmark &bookmark,
+                                  const QList<SearchBookmark> &bookmarks, int row = -1);
+    void manageSearchBookmarks(const NoteFolder &folder);
+    void openSearchBookmark(const SearchBookmark &bookmark);
 
     MainWindow *_mainWindow;
     Ui::MainWindow *_ui;

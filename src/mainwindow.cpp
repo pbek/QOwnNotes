@@ -1354,7 +1354,7 @@ void MainWindow::initDockWidgets() {
 
     _noteSearchDockWidget = new QDockWidget(tr("Note search"), this);
     _noteSearchDockWidget->setObjectName(QStringLiteral("noteSearchDockWidget"));
-    _noteSearchDockWidget->setWidget(ui->searchLineEdit);
+    _noteSearchDockWidget->setWidget(_searchFilterManager->createSearchPanel());
     _noteSearchDockTitleBarWidget = _noteSearchDockWidget->titleBarWidget();
     sizePolicy = _noteSearchDockWidget->sizePolicy();
     sizePolicy.setHorizontalStretch(2);

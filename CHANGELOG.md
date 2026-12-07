@@ -2,6 +2,9 @@
 
 ## 26.12.5
 
+- The **Note search** panel now lets you save named searches with their tag and
+  subfolder filters. Use **Saved searches** to rerun, rename, update, or remove
+  them in the current note folder (for [#3872](https://github.com/pbek/QOwnNotes/issues/3872)).
 - In **Scripting settings**, create local scripts from examples or edit existing
   QML scripts with syntax highlighting, line numbers, and a syntax check. New
   scripts start disabled, and the scripting documentation is linked from the
