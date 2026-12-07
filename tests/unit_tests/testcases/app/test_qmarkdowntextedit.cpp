@@ -28,6 +28,49 @@ QTextCharFormat formatAt(const QTextBlock &block, int position) {
 }
 }    // namespace
 
+void TestQMarkdownTextEdit::testBareLinkHighlighting_data() {
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<QString>("linkText");
+    QTest::addColumn<bool>("isLink");
+
+    QTest::newRow("word-suffix") << QStringLiteral("De volgende personen hebben een huissleutel:")
+                                 << QStringLiteral("tel:") << false;
+    QTest::newRow("within-word") << QStringLiteral("xhttps://example.org")
+                                 << QStringLiteral("https://example.org") << false;
+    QTest::newRow("after-digit") << QStringLiteral("1www.example.org")
+                                 << QStringLiteral("www.example.org") << false;
+    QTest::newRow("after-underscore")
+        << QStringLiteral("key_tel:+1234") << QStringLiteral("tel:+1234") << false;
+    QTest::newRow("after-unicode-letter")
+        << QStringLiteral("\U00010400tel:+1234") << QStringLiteral("tel:+1234") << false;
+    QTest::newRow("after-combining-mark")
+        << QStringLiteral("e\u0301tel:+1234") << QStringLiteral("tel:+1234") << false;
+    QTest::newRow("start-of-line")
+        << QStringLiteral("tel:+1234") << QStringLiteral("tel:+1234") << true;
+    QTest::newRow("after-space") << QStringLiteral("Visit www.example.org")
+                                 << QStringLiteral("www.example.org") << true;
+    QTest::newRow("after-punctuation") << QStringLiteral("Visit (https://example.org)")
+                                       << QStringLiteral("https://example.org") << true;
+    QTest::newRow("inside-emphasis") << QStringLiteral("Visit __https://example.org__")
+                                     << QStringLiteral("https://example.org") << true;
+}
+
+void TestQMarkdownTextEdit::testBareLinkHighlighting() {
+    QFETCH(QString, text);
+    QFETCH(QString, linkText);
+    QFETCH(bool, isLink);
+
+    QTextDocument document(text);
+    MarkdownSyntaxHighlighter highlighter(&document);
+    highlighter.rehighlight();
+
+    const int start = text.indexOf(linkText);
+    QVERIFY(start >= 0);
+    QCOMPARE(highlighter.isPosInALink(0, start + 1), isLink);
+    QCOMPARE(formatAt(document.firstBlock(), start).hasProperty(QTextFormat::ForegroundBrush),
+             isLink);
+}
+
 void TestQMarkdownTextEdit::testReactCodeBlockHighlighting_data() {
     QTest::addColumn<QString>("fence");
     QTest::addColumn<QString>("language");

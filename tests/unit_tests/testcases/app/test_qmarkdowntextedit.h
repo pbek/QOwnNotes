@@ -13,6 +13,8 @@ class TestQMarkdownTextEdit : public QObject {
     void testEditingWrappedListDoesNotRestoreInvalidLayout();
     void testHangingIndentLinkHitTesting_data();
     void testHangingIndentLinkHitTesting();
+    void testBareLinkHighlighting_data();
+    void testBareLinkHighlighting();
     void testToPlainTextPreservesNoBreakSpaces();
     void testRCodeBlockHighlighting();
     void testRustCodeBlockHighlighting();

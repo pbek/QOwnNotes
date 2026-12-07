@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.6
+
+- The note editor no longer highlights URL prefixes found inside words, such as
+  `tel:` at the end of `huissleutel:`
+  (for [#3884](https://github.com/pbek/QOwnNotes/issues/3884)).
+
 ## 26.12.5
 
 - The **Note search** panel now lets you save named searches with their tag and
