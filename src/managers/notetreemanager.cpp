@@ -710,6 +710,14 @@ void NoteTreeManager::openNotesContextMenu(const QPoint globalPos, bool hasNotes
             _ui->action_Open_note_in_external_editor->icon(), tr("Open note in external editor"));
         openNoteWindowAction = noteMenu.addAction(_ui->actionView_note_in_new_window->icon(),
                                                   tr("Open note in different window"));
+        if (noteCount == 1) {
+            const int noteId = selectedItems.first()->data(0, Qt::UserRole).toInt();
+            auto *referenceAction =
+                noteMenu.addAction(_ui->actionOpen_reference_note->icon(), tr("Open as Reference"));
+            QObject::connect(referenceAction, &QAction::triggered, _mainWindow, [this, noteId] {
+                _mainWindow->openReferenceNote(Note::fetch(noteId));
+            });
+        }
         if (CloudService::isCloudSupportEnabled()) {
             const QIcon cloudIcon = QIcon::fromTheme(
                 QStringLiteral("folder-cloud"),

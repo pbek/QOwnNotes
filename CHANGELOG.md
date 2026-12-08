@@ -2,6 +2,11 @@
 
 ## 26.12.6
 
+- Use **Note → View note → Open Reference Note…** to read a second note beside
+  the editor, or choose **Open as Reference** from the note list context menu.
+  The read-only reference highlights Markdown, scrolls independently, and stays
+  open when switching editor tabs. Use **Change…** or the close button without
+  switching the note you're editing (for [#2795](https://github.com/pbek/QOwnNotes/issues/2795)).
 - The note editor no longer highlights URL prefixes found inside words, such as
   `tel:` at the end of `huissleutel:`
   (for [#3884](https://github.com/pbek/QOwnNotes/issues/3884)).
@@ -20,7 +25,6 @@
 - Scripts can read, add, update, and remove YAML note properties, including
   setting defaults before a new note is saved
   (for [#3869](https://github.com/pbek/QOwnNotes/issues/3869)).
-
 - **Quick Open Note** now offers to create a note in the active folder when no
   title or filename matches exactly. Press **Enter** to create it when there
   are no matches (for [#3881](https://github.com/pbek/QOwnNotes/issues/3881)).

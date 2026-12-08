@@ -9,3 +9,14 @@ notes open in editor tabs.
 Show [Note preview](note-preview.md) alongside it to check the rendered result
 as you write. See the [Markdown reference](../getting-started/markdown.md) for
 syntax examples.
+
+## Read a second note beside the editor
+
+Choose **Note → View note → Open Reference Note…** and search by title or
+filename, or right-click a note in the note list and choose **Open as Reference**.
+The read-only pane shows Markdown source with syntax highlighting and has its
+own scrollbar. Drag the divider to resize the pane.
+
+Switch editor tabs as usual: the reference stays open. Use **Change…** to pick
+another reference, or the close button to return to one pane, without changing
+the note you're editing. Encrypted notes are not displayed in the reference pane.

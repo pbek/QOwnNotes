@@ -15,7 +15,10 @@ class QuickOpenNoteDialog : public QDialog {
     Q_OBJECT
 
    public:
-    explicit QuickOpenNoteDialog(const NoteHistory &history, int currentNoteId, QWidget *parent);
+    enum class Mode { OpenOrCreate, SelectReference };
+
+    explicit QuickOpenNoteDialog(const NoteHistory &history, int currentNoteId, QWidget *parent,
+                                 Mode mode = Mode::OpenOrCreate);
     int noteId() const { return _noteId; }
     QString newNoteTitle() const { return _newNoteTitle; }
 
@@ -31,6 +34,7 @@ class QuickOpenNoteDialog : public QDialog {
         int subfolderId;
     };
 
+    const Mode _mode;
     QVector<Entry> _entries;
     QVector<int> _recentEntries;
     QLineEdit *_search;
@@ -38,6 +42,7 @@ class QuickOpenNoteDialog : public QDialog {
     QListWidget *_results;
     QLabel *_keys;
     QStackedWidget *_resultStack;
+    QLabel *_emptyTitle;
     QString _newNoteTitle;
     QString _creationDestination;
     int _destinationSubfolderId = 0;

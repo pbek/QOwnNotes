@@ -59,6 +59,7 @@ class QFileDialog;
 class QEvent;
 class QSystemTrayIcon;
 class QPlainTextEdit;
+class QSplitter;
 class QTextEdit;
 class QTextDocument;
 class QLabel;
@@ -676,6 +677,8 @@ class MainWindow : public QMainWindow {
     void on_actionFind_action_triggered();
     void on_actionQuick_open_note_triggered();
 
+    void on_actionOpen_reference_note_triggered();
+
     void on_actionRedo_action_triggered();
 
     void releaseDockWidgetSizes();
@@ -1016,6 +1019,12 @@ class MainWindow : public QMainWindow {
     QDockWidget *_noteListDockWidget;
     QDockWidget *_noteNavigationDockWidget;
     QDockWidget *_noteEditDockWidget = nullptr;
+    QSplitter *_noteEditSplitter = nullptr;
+    QWidget *_referenceNotePane = nullptr;
+    QLabel *_referenceNoteTitle = nullptr;
+    QLabel *_referenceNoteStatus = nullptr;
+    QPlainTextEdit *_referenceNoteText = nullptr;
+    QString _referenceNotePath;
     QDockWidget *_noteTagDockWidget;
     QDockWidget *_notePreviewDockWidget = nullptr;
     QDockWidget *_logDockWidget;
@@ -1116,6 +1125,10 @@ class MainWindow : public QMainWindow {
     void initTreeWidgets();
 
     void initNotePreviewAndTextEdits();
+    void initReferenceNotePane();
+    void openReferenceNote(const Note &note);
+    void refreshReferenceNote();
+    void closeReferenceNote();
 
     void connectFileWatcher(bool delayed = false);
 

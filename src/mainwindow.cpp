@@ -82,8 +82,10 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFontInfo>
+#include <QFontMetricsF>
 #include <QGraphicsView>
 #include <QGuiApplication>
+#include <QHBoxLayout>
 #include <QInputDialog>
 #include <QJSEngine>
 #include <QJSValueIterator>
@@ -94,6 +96,7 @@
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPageSetupDialog>
+#include <QPainter>
 #include <QPlainTextEdit>
 #include <QPointer>
 #include <QPrintDialog>
@@ -111,6 +114,7 @@
 #include <QScrollBar>
 #include <QSet>
 #include <QShortcut>
+#include <QSplitter>
 #include <QSystemTrayIcon>
 #include <QTemporaryFile>
 #include <QTextBlock>
@@ -118,8 +122,10 @@
 #include <QTextDocumentFragment>
 #include <QTextLength>
 #include <QTimer>
+#include <QToolButton>
 #include <QTreeWidgetItem>
 #include <QUuid>
+#include <QVBoxLayout>
 #include <QWidgetAction>
 #include <QtConcurrent>
 #include <QtSql/QSqlDatabase>
@@ -1334,6 +1340,8 @@ void MainWindow::initDockWidgets() {
 #endif
     QSizePolicy sizePolicy;
 
+    initReferenceNotePane();
+
     _noteSubFolderDockWidget = new QDockWidget(tr("Subfolders"), this);
     _noteSubFolderDockWidget->setObjectName(QStringLiteral("noteSubFolderDockWidget"));
     _noteSubFolderDockWidget->setWidget(ui->noteSubFolderFrame);
@@ -1511,7 +1519,7 @@ void MainWindow::initDockWidgets() {
 
     setDockNestingEnabled(true);
     setCentralWidget(_noteEditIsCentralWidget
-                         ? static_cast<QWidget *>(ui->noteEditTabWidget)
+                         ? static_cast<QWidget *>(_noteEditSplitter)
                          : (_notePreviewIsCentralWidget ? ui->noteViewFrame : nullptr));
     updateNoteEditFrameShape();
 
@@ -1536,7 +1544,7 @@ void MainWindow::createNoteEditDockWidget() {
 
     auto *noteEditDockWidget = new QDockWidget(tr("Note edit"), this);
     noteEditDockWidget->setObjectName(QStringLiteral("noteEditDockWidget"));
-    noteEditDockWidget->setWidget(ui->noteEditTabWidget);
+    noteEditDockWidget->setWidget(_noteEditSplitter);
 
     QSizePolicy sizePolicy = noteEditDockWidget->sizePolicy();
     sizePolicy.setHorizontalStretch(5);
@@ -1587,7 +1595,7 @@ void MainWindow::setCentralWidgetIdentifier(const QString &identifier) {
     const bool panelsUnlocked = ui->actionUnlock_panels->isChecked();
 
     if (_noteEditIsCentralWidget) {
-        if (centralWidget() == ui->noteEditTabWidget) {
+        if (centralWidget() == _noteEditSplitter) {
             takeCentralWidget();
         }
         createNoteEditDockWidget();
@@ -1604,16 +1612,16 @@ void MainWindow::setCentralWidgetIdentifier(const QString &identifier) {
     if (_noteEditIsCentralWidget) {
         if (_noteEditDockWidget != nullptr) {
             _noteEditDockWidget->hide();
-            ui->noteEditTabWidget->hide();
-            ui->noteEditTabWidget->setParent(this);
+            _noteEditSplitter->hide();
+            _noteEditSplitter->setParent(this);
             removeDockWidget(_noteEditDockWidget);
             delete _noteEditDockWidget;
             _noteEditDockWidget = nullptr;
             _noteEditDockTitleBarWidget = nullptr;
         }
 
-        setCentralWidget(ui->noteEditTabWidget);
-        ui->noteEditTabWidget->show();
+        setCentralWidget(_noteEditSplitter);
+        _noteEditSplitter->show();
     } else if (_notePreviewIsCentralWidget) {
         if (_notePreviewDockWidget != nullptr) {
             _notePreviewDockWidget->hide();
@@ -2227,6 +2235,10 @@ void MainWindow::initStyling() {
     // set the foreground and background color for the note text edits
     appStyleSheet += QStringLiteral("QMarkdownTextEdit{color:%1;background-color:%2;}")
                          .arg(fgColorName, bgColorName);
+    appStyleSheet += QStringLiteral(
+                         "QPlainTextEdit#referenceNoteTextEdit "
+                         "{color:%1;background-color:%2;border:none;}")
+                         .arg(fgColorName, bgColorName);
 
     // set the background color for the note tag frame and its children QFrames
     appStyleSheet += QStringLiteral(
@@ -2646,6 +2658,8 @@ bool MainWindow::changeNoteFolder(const int noteFolderId, const bool forceChange
                    "try switching note folders again."));
             return false;
         }
+
+        closeReferenceNote();
 
         const QSignalBlocker blocker2(this->ui->searchLineEdit);
         {
@@ -3704,6 +3718,10 @@ QString MainWindow::selectCloudNotesFolder() {
     if (d.exists() && (!dir.isEmpty())) {
         // let's remove trailing slashes
         dir = d.path();
+
+        if (dir != notesPath) {
+            closeReferenceNote();
+        }
 
         // update the recent note folder list
         storeRecentNoteFolder(this->notesPath, dir);
@@ -7824,6 +7842,218 @@ void MainWindow::on_actionQuick_open_note_triggered() {
         setCurrentNote(note);
     }
     focusNoteTextEdit();
+}
+
+namespace {
+class ReferenceNoteTitle : public QLabel {
+   public:
+    using QLabel::QLabel;
+
+   protected:
+    void paintEvent(QPaintEvent *) override {
+        QPainter painter(this);
+        const QRect area = contentsRect();
+        const auto alignment =
+            QStyle::visualAlignment(layoutDirection(), Qt::AlignLeading | Qt::AlignVCenter);
+        style()->drawItemText(&painter, area, int(alignment), palette(), isEnabled(),
+                              fontMetrics().elidedText(text(), Qt::ElideRight, area.width()),
+                              foregroundRole());
+    }
+};
+}    // namespace
+
+void MainWindow::initReferenceNotePane() {
+    // Keep the reference outside the shared tab-page layout so switching tabs never moves it.
+    _noteEditSplitter = new QSplitter(Qt::Horizontal, this);
+    _noteEditSplitter->setObjectName(QStringLiteral("noteEditSplitter"));
+    _noteEditSplitter->setSizePolicy(ui->noteEditTabWidget->sizePolicy());
+    _noteEditSplitter->setChildrenCollapsible(false);
+    _noteEditSplitter->addWidget(ui->noteEditTabWidget);
+    ui->noteEditTabWidget->show();
+
+    _referenceNotePane = new QWidget(_noteEditSplitter);
+    _referenceNotePane->setObjectName(QStringLiteral("referenceNotePane"));
+    auto *layout = new QVBoxLayout(_referenceNotePane);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+    auto *header = new QHBoxLayout;
+    header->setContentsMargins(10, 5, 6, 5);
+    header->setSpacing(4);
+    layout->addLayout(header);
+
+    auto *heading = new QVBoxLayout;
+    heading->setSpacing(1);
+    _referenceNoteTitle = new ReferenceNoteTitle(_referenceNotePane);
+    _referenceNoteTitle->setTextFormat(Qt::PlainText);
+    _referenceNoteTitle->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    QFont titleFont = _referenceNoteTitle->font();
+    titleFont.setWeight(QFont::DemiBold);
+    _referenceNoteTitle->setFont(titleFont);
+    heading->addWidget(_referenceNoteTitle);
+    auto *caption = new QLabel(tr("Reference · Read-only"), _referenceNotePane);
+    Utils::Gui::setMutedTextColor(caption);
+    heading->addWidget(caption);
+    header->addLayout(heading, 1);
+
+    auto *changeButton = new QToolButton(_referenceNotePane);
+    changeButton->setAutoRaise(true);
+    changeButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    changeButton->setText(tr("Change…"));
+    changeButton->setIcon(QIcon::fromTheme(
+        QStringLiteral("document-open"),
+        QIcon(QStringLiteral(":/icons/breeze-qownnotes/16x16/document-open.svg"))));
+    changeButton->setToolTip(tr("Choose a different reference note"));
+    changeButton->setAccessibleName(changeButton->toolTip());
+    header->addWidget(changeButton);
+    connect(changeButton, &QToolButton::clicked, this,
+            &MainWindow::on_actionOpen_reference_note_triggered);
+
+    auto *closeButton = new QToolButton(_referenceNotePane);
+    closeButton->setAutoRaise(true);
+    closeButton->setIcon(QIcon::fromTheme(QStringLiteral("window-close"),
+                                          style()->standardIcon(QStyle::SP_TitleBarCloseButton)));
+    closeButton->setToolTip(tr("Close reference note"));
+    closeButton->setAccessibleName(closeButton->toolTip());
+    header->addWidget(closeButton);
+    connect(closeButton, &QToolButton::clicked, this, &MainWindow::closeReferenceNote);
+
+    auto *separator = new QFrame(_referenceNotePane);
+    separator->setFrameShape(QFrame::HLine);
+    separator->setFrameShadow(QFrame::Sunken);
+    layout->addWidget(separator);
+
+    _referenceNoteStatus = new QLabel(_referenceNotePane);
+    _referenceNoteStatus->setTextFormat(Qt::PlainText);
+    _referenceNoteStatus->setAlignment(Qt::AlignCenter);
+    _referenceNoteStatus->setWordWrap(true);
+    _referenceNoteStatus->setMargin(16);
+    layout->addWidget(_referenceNoteStatus, 1);
+    _referenceNoteStatus->hide();
+
+    _referenceNoteText = new QPlainTextEdit(_referenceNotePane);
+    _referenceNoteText->setObjectName(QStringLiteral("referenceNoteTextEdit"));
+    _referenceNoteText->setAccessibleName(tr("Reference note (read-only)"));
+    _referenceNoteText->setFrameShape(QFrame::NoFrame);
+    _referenceNoteText->setReadOnly(true);
+    _referenceNoteText->document()->setDocumentMargin(10);
+    Utils::Gui::enableTouchScrolling(_referenceNoteText);
+    layout->addWidget(_referenceNoteText, 1);
+
+    // Use syntax highlighting without enabling editor-only diagnostics, scripts or autocomplete.
+    const SettingsService initialSettings;
+    MarkdownHighlighter::HighlightingOptions options;
+    options.setFlag(MarkdownHighlighter::HighlightingOption::FullyHighlightedBlockQuote,
+                    initialSettings.value(QStringLiteral("fullyHighlightedBlockquotes")).toBool());
+    options.setFlag(
+        MarkdownHighlighter::HighlightingOption::Underline,
+        initialSettings.value(QStringLiteral("MainWindow/noteTextView.underline")).toBool());
+    auto *highlighter = new MarkdownSyntaxHighlighter(_referenceNoteText->document(), options);
+    // Constructing a highlighter initializes the shared formats to defaults.
+    ui->noteTextEdit->setStyles();
+    const auto syncStyles = [this, highlighter] {
+        const SettingsService settings;
+        const QFont font = ui->noteTextEdit->font();
+        _referenceNoteText->setFont(font);
+        _referenceNoteText->setTabStopDistance(4 * QFontMetricsF(font).horizontalAdvance(' '));
+        highlighter->setMultilineInlineHighlightingEnabled(
+            settings.value(QStringLiteral("Editor/multilineInlineHighlighting"), true).toBool());
+        highlighter->setMarkdownHighlightingEnabled(
+            settings.value(QStringLiteral("markdownHighlightingEnabled"), true).toBool());
+        highlighter->rehighlight();
+    };
+    syncStyles();
+    connect(this, &MainWindow::settingsChanged, _referenceNoteText, syncStyles);
+    connect(ui->noteTextEdit, &QOwnNotesMarkdownTextEdit::zoomIn, _referenceNoteText, syncStyles);
+    connect(ui->noteTextEdit, &QOwnNotesMarkdownTextEdit::zoomOut, _referenceNoteText, syncStyles);
+
+    _noteEditSplitter->addWidget(_referenceNotePane);
+    _referenceNotePane->hide();
+    connect(_noteIndexManager, &NoteIndexManager::noteIndexChanged, this,
+            &MainWindow::refreshReferenceNote);
+}
+
+void MainWindow::on_actionOpen_reference_note_triggered() {
+    QuickOpenNoteDialog dialog(noteHistory, currentNote.getId(), this,
+                               QuickOpenNoteDialog::Mode::SelectReference);
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    openReferenceNote(Note::fetch(dialog.noteId()));
+}
+
+void MainWindow::openReferenceNote(const Note &note) {
+    if (!note.isFetched()) {
+        return;
+    }
+
+    const QString path = note.fullNoteFilePath();
+    if (_referenceNotePath != path) {
+        _referenceNotePath = path;
+        _referenceNoteText->clear();
+    }
+    refreshReferenceNote();
+    if (_noteEditDockWidget != nullptr) {
+        _noteEditDockWidget->show();
+    }
+    if (_referenceNotePane->isHidden()) {
+        _referenceNotePane->show();
+        const int width = _noteEditSplitter->width();
+        _noteEditSplitter->setSizes({width * 2 / 3, width / 3});
+    }
+}
+
+void MainWindow::refreshReferenceNote() {
+    if (_referenceNotePath.isEmpty()) {
+        return;
+    }
+
+    const Note note = Note::fetchByFileUrl(QUrl::fromLocalFile(_referenceNotePath));
+    const bool available = note.isFetched() &&
+                           NoteFolder::isCurrentNotePathAllowed(_referenceNotePath) &&
+                           note.fileExists();
+    const QString title = available && !note.getName().isEmpty()
+                              ? note.getName()
+                              : QFileInfo(_referenceNotePath).fileName();
+    _referenceNoteTitle->setText(title);
+    _referenceNoteTitle->setToolTip(
+        QStringLiteral("<qt>%1<br>%2</qt>")
+            .arg(title.toHtmlEscaped(), _referenceNotePath.toHtmlEscaped()));
+
+    // Never use decrypted editor text or cached passwords in the reference pane.
+    QString status;
+    if (!available) {
+        status = tr("This reference note is no longer available.");
+    } else if (note.hasEncryptedNoteText()) {
+        status = tr("Encrypted notes cannot be displayed in the reference pane.");
+    }
+    _referenceNoteStatus->setText(status);
+    _referenceNoteStatus->setVisible(!status.isEmpty());
+    _referenceNoteText->setVisible(status.isEmpty());
+
+    const QString text = status.isEmpty() ? note.getNoteText() : QString();
+    if (_referenceNoteText->toPlainText() != text) {
+        auto *scrollBar = _referenceNoteText->verticalScrollBar();
+        const int scrollPosition = scrollBar->value();
+        _referenceNoteText->setPlainText(text);
+        scrollBar->setValue(scrollPosition);
+    }
+}
+
+void MainWindow::closeReferenceNote() {
+    if (_referenceNotePath.isEmpty()) {
+        return;
+    }
+
+    const bool hadFocus = _referenceNotePane->isAncestorOf(QApplication::focusWidget());
+    _referenceNotePane->hide();
+    _referenceNotePath.clear();
+    _referenceNoteTitle->clear();
+    _referenceNoteTitle->setToolTip(QString());
+    _referenceNoteText->clear();
+    if (hadFocus) {
+        activeNoteTextEdit()->setFocus();
+    }
 }
 
 static void loadAllActions(QMenu *menu, QVector<QPair<QString, QAction *>> &outActions) {

@@ -1063,6 +1063,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <addaction name="action_Open_note_in_external_editor"/>
      <addaction name="actionShow_note_in_file_manager"/>
      <addaction name="actionView_note_in_new_window"/>
+     <addaction name="actionOpen_reference_note"/>
     </widget>
     <widget class="QMenu" name="menuTrash">
      <property name="title">
@@ -1545,6 +1546,18 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionOpen_reference_note">
+   <property name="icon">
+    <iconset theme="view-split-left-right" resource="breeze-qownnotes.qrc">
+     <normaloff>:/icons/breeze-qownnotes/16x16/view-split-left-right.svg</normaloff>:/icons/breeze-qownnotes/16x16/view-split-left-right.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Open Reference Note…</string>
+   </property>
+   <property name="toolTip">
+    <string>View a read-only note beside the editor</string>
    </property>
   </action>
   <action name="action_New_note">

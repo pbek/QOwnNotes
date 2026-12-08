@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>.ColorScheme-Text { color: #4d4d4d; }</style>
+  <path class="ColorScheme-Text" fill="currentColor"
+        d="M1 2h14v12H1zm1 1v10h7V3zm8 0v10h4V3zM4 5h3v1H4zm0 2h3v1H4zm0 2h2v1H4z"/>
+</svg>

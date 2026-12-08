@@ -110,14 +110,16 @@ class NoteResultDelegate : public QStyledItemDelegate {
 }    // namespace
 
 QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int currentNoteId,
-                                         QWidget *parent)
+                                         QWidget *parent, Mode mode)
     : QDialog(parent),
+      _mode(mode),
       _search(new QLineEdit(this)),
       _section(new QLabel(this)),
       _results(new QListWidget(this)),
       _keys(new QLabel(this)),
       _resultStack(new QStackedWidget(this)) {
-    setWindowTitle(tr("Quick Open Note"));
+    const bool selectReference = _mode == Mode::SelectReference;
+    setWindowTitle(selectReference ? tr("Choose Reference Note") : tr("Quick Open Note"));
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
     resize(620, 480);
 
@@ -125,7 +127,9 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     layout->setContentsMargins(18, 16, 18, 12);
     layout->setSpacing(10);
 
-    _search->setPlaceholderText(tr("Search by title or filename, or create a note…"));
+    _search->setPlaceholderText(selectReference
+                                    ? tr("Search by title or filename…")
+                                    : tr("Search by title or filename, or create a note…"));
     _search->setAccessibleName(tr("Search notes"));
     _search->setClearButtonEnabled(true);
     _search->setMinimumHeight(_search->fontMetrics().height() + 20);
@@ -154,16 +158,17 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
 
     auto *empty = new QWidget(_resultStack);
     auto *emptyLayout = new QVBoxLayout(empty);
-    auto *emptyTitle = new QLabel(tr("No notes in this folder"), empty);
+    _emptyTitle = new QLabel(empty);
     auto *emptyHint = new QLabel(tr("Type a title to create a note."), empty);
-    emptyTitle->setFont(headingFont);
-    emptyTitle->setAlignment(Qt::AlignCenter);
+    _emptyTitle->setFont(headingFont);
+    _emptyTitle->setAlignment(Qt::AlignCenter);
     emptyHint->setAlignment(Qt::AlignCenter);
     emptyHint->setWordWrap(true);
     Utils::Gui::setMutedTextColor(emptyHint);
     emptyLayout->addStretch();
-    emptyLayout->addWidget(emptyTitle);
+    emptyLayout->addWidget(_emptyTitle);
     emptyLayout->addWidget(emptyHint);
+    emptyHint->setVisible(!selectReference);
     emptyLayout->addStretch();
     _resultStack->addWidget(empty);
     layout->addWidget(_resultStack, 1);
@@ -176,10 +181,12 @@ QuickOpenNoteDialog::QuickOpenNoteDialog(const NoteHistory &history, int current
     Utils::Gui::setMutedTextColor(_keys);
     layout->addWidget(_keys);
 
-    const auto destination = NoteSubFolder::activeNoteSubFolder();
-    _destinationSubfolderId = destination.getId();
-    _creationDestination = destination.isFetched() ? tr("In %1").arg(destination.relativePath())
-                                                   : tr("In the note folder");
+    if (!selectReference) {
+        const auto destination = NoteSubFolder::activeNoteSubFolder();
+        _destinationSubfolderId = destination.getId();
+        _creationDestination = destination.isFetched() ? tr("In %1").arg(destination.relativePath())
+                                                       : tr("In the note folder");
+    }
 
     // Load only indexed metadata, not note bodies. Cache paths by subfolder.
     const auto notes = Note::fetchFileEntries();
@@ -262,12 +269,14 @@ void QuickOpenNoteDialog::refreshResults() {
         };
         QVector<Match> matches;
         bool hasExactMatch = false;
-        const QString newFileName = Note::generateNoteFileNameFromName(query);
+        const bool allowCreation = _mode == Mode::OpenOrCreate;
+        const QString newFileName =
+            allowCreation ? Note::generateNoteFileNameFromName(query) : QString();
         for (int i = 0; i < _entries.size(); ++i) {
             const auto &entry = _entries.at(i);
             // Treat a filename collision in the destination as an exact match, too.
             const bool filenameCollision =
-                entry.subfolderId == _destinationSubfolderId &&
+                allowCreation && entry.subfolderId == _destinationSubfolderId &&
                 entry.fileName.compare(newFileName, Qt::CaseInsensitive) == 0;
             const auto rank = filenameCollision ? MatchRank{4, 0}
                                                 : std::max(rankMatch(query, entry.title),
@@ -294,7 +303,7 @@ void QuickOpenNoteDialog::refreshResults() {
                                   : tr("Search results"));
         }
 
-        if (!hasExactMatch) {
+        if (allowCreation && !hasExactMatch) {
             auto *item = new QListWidgetItem(tr("Create note “%1”").arg(query), _results);
             item->setData(NewNoteTitleRole, query);
             item->setData(PathRole, _creationDestination);
@@ -305,6 +314,8 @@ void QuickOpenNoteDialog::refreshResults() {
     }
 
     if (_results->count() == 0) {
+        _emptyTitle->setText(query.isEmpty() ? tr("No notes in this folder")
+                                             : tr("No matching notes"));
         _section->hide();
         _resultStack->setCurrentIndex(1);
     } else {
@@ -324,7 +335,9 @@ void QuickOpenNoteDialog::updateKeyHints() {
                            ? tr("Enter  Create     ·     Esc  Close")
                            : tr("↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close"));
     } else {
-        _keys->setText(tr("↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close"));
+        _keys->setText(_mode == Mode::SelectReference
+                           ? tr("↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close")
+                           : tr("↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close"));
     }
 }
 
