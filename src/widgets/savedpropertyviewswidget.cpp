@@ -1,10 +1,13 @@
 #include "savedpropertyviewswidget.h"
 
+#include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QContextMenuEvent>
 #include <QCoreApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QFileInfo>
 #include <QFormLayout>
 #include <QHeaderView>
 #include <QIcon>
@@ -12,6 +15,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScrollArea>
@@ -27,10 +31,14 @@
 #include "entities/note.h"
 #include "entities/notefolder.h"
 #include "services/databaseservice.h"
+#include "utils/misc.h"
+#include "widgets/notepropertieswidget.h"
 
 namespace {
 using View = Utils::SavedPropertyView;
 using Record = SavedPropertyViewStore::Record;
+using FrontMatter = Utils::NoteFrontMatter;
+constexpr int PropertyTypeRole = Qt::UserRole + 1;
 
 bool readDefinition(const Record &record, View &view) {
     return View::fromJson(QJsonDocument::fromJson(record.definition).object(), view);
@@ -226,7 +234,8 @@ class SavedPropertyViewDialog : public QDialog {
 };
 }    // namespace
 
-SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(parent) {
+SavedPropertyViewsWidget::SavedPropertyViewsWidget(EditorBlocker editorBlocker, QWidget *parent)
+    : QWidget(parent), _editorBlocker(std::move(editorBlocker)) {
     auto *layout = new QVBoxLayout(this);
     _picker = new QComboBox(this);
     _picker->setAccessibleName(tr("Saved view"));
@@ -256,7 +265,7 @@ SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(pa
     _table = new QTableWidget(this);
     _table->setAccessibleName(tr("Matching notes"));
     _table->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    _table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    _table->setSelectionBehavior(QAbstractItemView::SelectItems);
     _table->setSelectionMode(QAbstractItemView::SingleSelection);
     _table->setAlternatingRowColors(true);
     _table->verticalHeader()->hide();
@@ -267,7 +276,34 @@ SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(pa
     layout->addWidget(_table, 1);
     _status = new QLabel(this);
     _status->setWordWrap(true);
-    layout->addWidget(_status);
+    auto *footer = new QHBoxLayout;
+    footer->addWidget(_status, 1);
+    _editPropertyButton = new QPushButton(tr("Edit property"), this);
+    footer->addWidget(_editPropertyButton);
+    layout->addLayout(footer);
+    _propertyFeedback = new QLabel(this);
+    _propertyFeedback->setTextFormat(Qt::PlainText);
+    _propertyFeedback->setWordWrap(true);
+    _propertyFeedback->hide();
+    layout->addWidget(_propertyFeedback);
+    _feedbackTimer.setSingleShot(true);
+    _feedbackTimer.setInterval(7000);
+    connect(&_feedbackTimer, &QTimer::timeout, _propertyFeedback, &QWidget::hide);
+
+    _editProperty = new QAction(tr("Edit property"), _table);
+    _editProperty->setShortcut(QKeySequence(Qt::Key_F2));
+    _editProperty->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+    _table->addAction(_editProperty);
+    _editProperty->setEnabled(false);
+    _editPropertyButton->setEnabled(false);
+    _editPropertyButton->setToolTip(tr("Edit the selected property value (F2)"));
+    connect(_editProperty, &QAction::triggered, this, &SavedPropertyViewsWidget::editProperty);
+    connect(_editPropertyButton, &QPushButton::clicked, _editProperty, &QAction::trigger);
+    connect(_table, &QTableWidget::currentItemChanged, this, [this](const QTableWidgetItem *item) {
+        const bool hasProperty = item && item->data(PropertyTypeRole).isValid();
+        _editProperty->setEnabled(hasProperty);
+        _editPropertyButton->setEnabled(hasProperty);
+    });
 
     _refreshTimer.setSingleShot(true);
     _refreshTimer.setInterval(100);
@@ -277,18 +313,42 @@ SavedPropertyViewsWidget::SavedPropertyViewsWidget(QWidget *parent) : QWidget(pa
     connect(_add, &QPushButton::clicked, this, [this] { edit(true); });
     connect(_edit, &QPushButton::clicked, this, [this] { edit(false); });
     connect(_remove, &QPushButton::clicked, this, &SavedPropertyViewsWidget::remove);
-    const auto activate = [this](int row) {
-        const auto *item = _table->item(row, 0);
-        if (item && _folder == NoteFolder::currentLocalPath()) {
-            emit noteActivated(item->data(Qt::UserRole).toString());
-        }
-    };
-    connect(_table, &QTableWidget::cellDoubleClicked, this, activate);
+    connect(_table, &QTableWidget::cellDoubleClicked, this,
+            &SavedPropertyViewsWidget::activateNote);
+    _table->installEventFilter(this);
+    _table->viewport()->installEventFilter(this);
     for (const auto key : {Qt::Key_Return, Qt::Key_Enter}) {
         auto *shortcut = new QShortcut(QKeySequence(key), _table);
         shortcut->setContext(Qt::WidgetWithChildrenShortcut);
         connect(shortcut, &QShortcut::activated, this,
-                [this, activate] { activate(_table->currentRow()); });
+                [this] { activateNote(_table->currentRow()); });
+    }
+}
+
+bool SavedPropertyViewsWidget::eventFilter(QObject *watched, QEvent *event) {
+    if ((watched == _table || watched == _table->viewport()) &&
+        event->type() == QEvent::ContextMenu) {
+        const auto *context = static_cast<QContextMenuEvent *>(event);
+        const bool keyboard = context->reason() == QContextMenuEvent::Keyboard;
+        auto *item = keyboard
+                         ? _table->currentItem()
+                         : _table->itemAt(_table->viewport()->mapFromGlobal(context->globalPos()));
+        if (!item) return true;
+        _table->setCurrentItem(item);
+        QMenu menu(this);
+        menu.addAction(_editProperty);
+        menu.addAction(tr("Open note"), this, [this] { activateNote(_table->currentRow()); });
+        menu.exec(keyboard ? _table->viewport()->mapToGlobal(_table->visualItemRect(item).center())
+                           : context->globalPos());
+        return true;
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
+void SavedPropertyViewsWidget::activateNote(int row) {
+    const auto *item = _table->item(row, 0);
+    if (item && _folder == NoteFolder::currentLocalPath()) {
+        emit noteActivated(item->data(Qt::UserRole).toString());
     }
 }
 
@@ -303,9 +363,14 @@ void SavedPropertyViewsWidget::scheduleRefresh() {
 
 void SavedPropertyViewsWidget::refresh() {
     if (!isVisible()) return;
+    _refreshTimer.stop();
 
     const QString folder = NoteFolder::currentLocalPath();
     const QString previous = _folder == folder ? _picker->currentData().toString() : QString();
+    if (_folder != folder) {
+        _table->setCurrentItem(nullptr);
+        _propertyFeedback->hide();
+    }
     _folder = folder;
     _rows.clear();
     _views.clear();
@@ -351,9 +416,12 @@ void SavedPropertyViewsWidget::render() {
     _remove->setEnabled(valid);
     const auto *selected = _table->item(_table->currentRow(), 0);
     const QString selectedPath = selected ? selected->data(Qt::UserRole).toString() : QString();
+    const auto *column = _table->horizontalHeaderItem(_table->currentColumn());
+    const QString selectedKey = _table->currentColumn() > 0 && column ? column->text() : QString();
     _table->setRowCount(0);
     _table->setColumnCount(valid ? view.columns.size() + 1 : 0);
     _table->setVisible(valid);
+    _editPropertyButton->setVisible(valid && !view.columns.isEmpty());
     _status->setAlignment(valid ? Qt::AlignLeading | Qt::AlignVCenter : Qt::AlignCenter);
     _status->setSizePolicy(QSizePolicy::Preferred,
                            valid ? QSizePolicy::Preferred : QSizePolicy::Expanding);
@@ -400,15 +468,137 @@ void SavedPropertyViewsWidget::render() {
                                      ? property->value
                                      : (row->available ? QString() : tr("Unavailable"));
             auto *item = new QTableWidgetItem(text);
+            if (property != row->properties.cend()) {
+                item->setData(PropertyTypeRole, int(property->type));
+            }
             if (!text.isEmpty()) {
                 item->setToolTip(QStringLiteral("<p>%1</p>").arg(text.toHtmlEscaped()));
             }
             _table->setItem(rowIndex, i + 1, item);
         }
-        if (selectedPath == row->path) _table->setCurrentCell(rowIndex, 0);
+        if (selectedPath == row->path) {
+            _table->setCurrentCell(rowIndex, view.columns.indexOf(selectedKey) + 1);
+        }
         ++rowIndex;
     }
     _status->setText(tr("%n matching note(s)", "", rowIndex));
+}
+
+void SavedPropertyViewsWidget::showPropertyFeedback(const QString &message) {
+    _propertyFeedback->setText(message);
+    _propertyFeedback->show();
+    _feedbackTimer.start();
+}
+
+void SavedPropertyViewsWidget::editProperty() {
+    const auto *cell = _table->currentItem();
+    const auto *row = _table->item(_table->currentRow(), 0);
+    if (!cell || !row || !cell->data(PropertyTypeRole).isValid()) return;
+
+    const QString folder = _folder;
+    if (folder != NoteFolder::currentLocalPath()) return;
+    const QString viewId = _picker->currentData().toString();
+    const QString path = row->data(Qt::UserRole).toString();
+    const QString key = _table->horizontalHeaderItem(cell->column())->text();
+    const QString shownValue = cell->text();
+    const auto shownType = FrontMatter::Type(cell->data(PropertyTypeRole).toInt());
+    const int previousRow = cell->row();
+
+    _table->setFocus(Qt::OtherFocusReason);
+    _propertyFeedback->hide();
+    const auto checkNote = [this](const Note &note) -> QString {
+        if (!note.isFetched() || !Utils::Misc::isSafeRelativePath(note.relativeNoteFilePath()) ||
+            !NoteFolder::isCurrentNotePathAllowed(note.fullNoteFilePath()) || !note.fileExists() ||
+            note.hasEncryptedNoteText()) {
+            return tr("This note is no longer available for property editing.");
+        }
+        if (!Utils::Misc::isNoteEditingAllowed() || !note.fileWriteable()) {
+            return tr("This note is read-only.");
+        }
+        if (note.getHasDirtyData()) {
+            return tr("This note has unsaved changes. Save it before editing its property here.");
+        }
+        return _editorBlocker ? _editorBlocker(note) : QString();
+    };
+
+    Note note = Note::fetchByRelativeFilePath(path);
+    if (const QString error = checkNote(note); !error.isEmpty()) {
+        showPropertyFeedback(error);
+        return;
+    }
+    const QString source = note.readPropertyEditSource();
+    const FrontMatter frontMatter(source);
+    const auto &properties = frontMatter.properties();
+    const auto property = std::find_if(properties.cbegin(), properties.cend(),
+                                       [&key](const auto &item) { return item.key == key; });
+    if (property == properties.cend() || property->type != shownType ||
+        property->value != shownValue) {
+        showPropertyFeedback(tr("The property changed on disk or can no longer be edited here."));
+        return;
+    }
+    const QString target = QFileInfo(note.fullNoteFilePath()).canonicalFilePath();
+    const int noteId = note.getId();
+    const auto updated =
+        NotePropertiesWidget::promptForProperty(this, frontMatter, *property, false, path);
+    _table->setFocus(Qt::OtherFocusReason);
+    if (!updated) return;
+
+    if (folder != NoteFolder::currentLocalPath()) {
+        showPropertyFeedback(tr("The note folder changed. No property was saved."));
+        return;
+    }
+    note = Note::fetchByRelativeFilePath(path);
+    if (const QString error = checkNote(note); !error.isEmpty()) {
+        showPropertyFeedback(error);
+        return;
+    }
+    using Result = Note::PropertySaveResult;
+    const auto result =
+        note.getId() == noteId && QFileInfo(note.fullNoteFilePath()).canonicalFilePath() == target
+            ? note.savePropertyValue(source, *updated)
+            : Result::Conflict;
+    switch (result) {
+        case Result::Conflict:
+            refresh();
+            showPropertyFeedback(
+                tr("The note changed while you were editing. No property was saved."));
+            return;
+        case Result::Unavailable:
+        case Result::WriteFailed:
+            showPropertyFeedback(tr("Could not save this property. The note was not changed."));
+            return;
+        case Result::IndexFailed:
+            emit notePropertySaved(note);
+            showPropertyFeedback(
+                tr("The property was saved to the note, but the view could not be updated."));
+            return;
+        case Result::Unchanged:
+            return;
+        case Result::Saved:
+            break;
+    }
+    emit notePropertySaved(note);
+    refresh();
+    if (_picker->currentData().toString() != viewId || _folder != folder) return;
+    bool stillMatches = false;
+    for (int i = 0; i < _table->rowCount(); ++i) {
+        if (_table->item(i, 0)->data(Qt::UserRole).toString() == path) {
+            stillMatches = true;
+            break;
+        }
+    }
+    if (!stillMatches && _table->rowCount() > 0) {
+        int column = 1;
+        while (column < _table->columnCount() &&
+               _table->horizontalHeaderItem(column)->text() != key) {
+            ++column;
+        }
+        _table->setCurrentCell(qMin(previousRow, _table->rowCount() - 1),
+                               column < _table->columnCount() ? column : 0);
+    }
+    showPropertyFeedback(stillMatches
+                             ? tr("Property saved.")
+                             : tr("Property saved. The note no longer matches this view."));
 }
 
 void SavedPropertyViewsWidget::edit(bool create) {

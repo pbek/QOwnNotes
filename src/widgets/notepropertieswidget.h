@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QWidget>
+#include <optional>
 
 #include "utils/notefrontmatter.h"
 
@@ -19,6 +20,11 @@ class NotePropertiesWidget : public QWidget {
 
     void setNoteState(const QString &noteReference, bool encrypted);
     void setNoteEncrypted(bool encrypted) { setNoteState(_noteReference, encrypted); }
+
+    // A nonempty note name limits the dialog to editing an existing property's value.
+    static std::optional<Utils::NoteFrontMatter::Property> promptForProperty(
+        QWidget *parent, const Utils::NoteFrontMatter &snapshot,
+        const Utils::NoteFrontMatter::Property &property, bool add, const QString &noteName = {});
 
    protected:
     void showEvent(QShowEvent *event) override;

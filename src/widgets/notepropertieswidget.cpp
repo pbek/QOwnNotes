@@ -482,15 +482,36 @@ void NotePropertiesWidget::editProperty(bool add) {
             : _frontMatter.properties().at(_table->currentRow());
     const QString noteReference = _noteReference;
     const QString source = _source;
+    const FrontMatter snapshot = _frontMatter;
+    const auto updated = promptForProperty(this, snapshot, property, add);
+    if (!updated) return;
 
-    QDialog dialog(this);
+    // While the dialog was open, a sync or script could have changed the note.
+    if (noteReference != _noteReference || !canEdit() || source != frontMatterSource()) {
+        QMessageBox::information(
+            this, tr("Note properties"),
+            tr("The note or its editing state changed. No property was saved."));
+        refresh();
+        return;
+    }
+    applyEdit(snapshot.setProperty(property.key, *updated));
+}
+
+std::optional<FrontMatter::Property> NotePropertiesWidget::promptForProperty(
+    QWidget *parent, const FrontMatter &snapshot, const FrontMatter::Property &property, bool add,
+    const QString &noteName) {
+    const bool valueOnly = !noteName.isEmpty();
+    QDialog dialog(parent);
     dialog.setWindowTitle(add ? tr("Add note property") : tr("Edit note property"));
     dialog.setWindowFlag(Qt::WindowContextHelpButtonHint, false);
 
     auto *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(18, 18, 18, 16);
     layout->setSpacing(12);
-    auto *description = new QLabel(tr("Properties are stored in the note’s Markdown."), &dialog);
+    auto *description = new QLabel(&dialog);
+    description->setTextFormat(Qt::PlainText);
+    description->setText(valueOnly ? tr("Editing “%1” in %2").arg(property.key, noteName)
+                                   : tr("Properties are stored in the note’s Markdown."));
     description->setWordWrap(true);
     layout->addWidget(description);
 
@@ -500,7 +521,7 @@ void NotePropertiesWidget::editProperty(bool add) {
     form->setVerticalSpacing(9);
     layout->addLayout(form);
 
-    const QStringList names = availablePropertyNames(_frontMatter);
+    const QStringList names = valueOnly ? QStringList() : availablePropertyNames(snapshot);
     auto *name = names.isEmpty() ? nullptr : new QComboBox;
     if (name) {
         name->setObjectName(QStringLiteral("notePropertyName"));
@@ -516,11 +537,11 @@ void NotePropertiesWidget::editProperty(bool add) {
         name->completer()->setMaxVisibleItems(8);
         name->setToolTip(tr("Choose a name used in this folder, or enter a new one."));
     }
-    auto *key = name ? name->lineEdit() : new QLineEdit(property.key);
+    auto *key = name ? name->lineEdit() : new QLineEdit(property.key, &dialog);
     key->setPlaceholderText(tr("e.g. status"));
     key->setClearButtonEnabled(true);
     key->setObjectName(QStringLiteral("notePropertyKey"));
-    auto *type = new QComboBox;
+    auto *type = new QComboBox(&dialog);
     type->setObjectName(QStringLiteral("notePropertyType"));
 
     for (const Type item : {Type::Text, Type::Number, Type::Boolean, Type::Date, Type::List}) {
@@ -563,8 +584,13 @@ void NotePropertiesWidget::editProperty(bool add) {
     auto *valueLabel = new QLabel(tr("&Value:"));
     auto *hint = new QLabel;
     hint->setWordWrap(true);
-    form->addRow(tr("&Name:"), name ? static_cast<QWidget *>(name) : key);
-    form->addRow(tr("&Type:"), type);
+    if (valueOnly) {
+        key->hide();
+        type->hide();
+    } else {
+        form->addRow(tr("&Name:"), name ? static_cast<QWidget *>(name) : key);
+        form->addRow(tr("&Type:"), type);
+    }
     form->addRow(valueLabel, values);
     form->addRow(QString(), hint);
     layout->addWidget(list, 1);
@@ -574,8 +600,8 @@ void NotePropertiesWidget::editProperty(bool add) {
     auto *error = new QLabel(&dialog);
     error->setWordWrap(true);
     auto *warning = new QLabel(&dialog);
-    const int iconSize = style()->pixelMetric(QStyle::PM_SmallIconSize);
-    warning->setPixmap(style()->standardIcon(QStyle::SP_MessageBoxWarning).pixmap(iconSize));
+    const int iconSize = dialog.style()->pixelMetric(QStyle::PM_SmallIconSize);
+    warning->setPixmap(dialog.style()->standardIcon(QStyle::SP_MessageBoxWarning).pixmap(iconSize));
     warning->setAlignment(Qt::AlignTop);
     auto *feedback = new QWidget(&dialog);
     auto *feedbackLayout = new QHBoxLayout(feedback);
@@ -653,8 +679,7 @@ void NotePropertiesWidget::editProperty(bool add) {
     dialog.setMinimumWidth(440);
     dialog.adjustSize();
 
-    FrontMatter::Edit edit;
-    const FrontMatter snapshot = _frontMatter;
+    FrontMatter::Property updated = property;
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
     connect(buttons, &QDialogButtonBox::accepted, &dialog, [&]() {
         if (key->text().trimmed().isEmpty()) {
@@ -670,8 +695,8 @@ void NotePropertiesWidget::editProperty(bool add) {
             } else if (currentType == Type::List) {
                 currentValue = list->value();
             }
-            edit = snapshot.setProperty(property.key, {key->text(), currentType, currentValue});
-            if (edit.isValid()) {
+            updated = {key->text(), currentType, currentValue};
+            if (snapshot.setProperty(property.key, updated).isValid()) {
                 dialog.accept();
                 return;
             }
@@ -690,7 +715,9 @@ void NotePropertiesWidget::editProperty(bool add) {
                 error->setText(tr("Check the value of list item %1 for its selected type.")
                                    .arg(list->focusInvalidItem()));
             } else {
-                error->setText(tr("Check the property name and value for the selected type."));
+                error->setText(
+                    valueOnly ? tr("Enter a valid %1 value.").arg(typeLabel(currentType))
+                              : tr("Check the property name and value for the selected type."));
                 currentEditor()->setFocus();
             }
         }
@@ -704,19 +731,8 @@ void NotePropertiesWidget::editProperty(bool add) {
             value->selectAll();
         }
     }
-    if (dialog.exec() != QDialog::Accepted) {
-        return;
-    }
-
-    // While the dialog was open, a sync or script could have changed the note.
-    if (noteReference != _noteReference || !canEdit() || source != frontMatterSource()) {
-        QMessageBox::information(
-            this, tr("Note properties"),
-            tr("The note or its editing state changed. No property was saved."));
-        refresh();
-        return;
-    }
-    applyEdit(edit);
+    if (dialog.exec() != QDialog::Accepted) return std::nullopt;
+    return updated;
 }
 
 void NotePropertiesWidget::removeProperty() {

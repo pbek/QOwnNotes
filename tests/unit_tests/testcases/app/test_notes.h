@@ -165,6 +165,8 @@ class TestNotes : public QObject {
 
     void testDeferredCurrentNoteSave_data();
     void testDeferredCurrentNoteSave();
+    void testSavedViewPropertyWrite();
+    void testSavedViewPropertyEditing();
     void testForcedReadWithUnchangedFileMetadata();
 };
 

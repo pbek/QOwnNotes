@@ -2,6 +2,7 @@
 #define NOTE_H
 
 #include <utils/misc.h>
+#include <utils/notefrontmatter.h>
 
 #include <QDateTime>
 #include <QSet>
@@ -176,6 +177,17 @@ class Note {
     static bool hasDirtyNotes();
 
     bool updateNoteTextFromDisk();
+    enum class PropertySaveResult {
+        Saved,
+        Unchanged,
+        Conflict,
+        Unavailable,
+        WriteFailed,
+        IndexFailed
+    };
+    QString readPropertyEditSource() const;
+    PropertySaveResult savePropertyValue(const QString &source,
+                                         const Utils::NoteFrontMatter::Property &property);
 
     friend QDebug operator<<(QDebug dbg, const Note &note);
 

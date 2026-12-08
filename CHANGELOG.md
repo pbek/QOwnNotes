@@ -2,6 +2,11 @@
 
 ## 26.12.6
 
+- In **Saved property views**, select a property cell and press **F2** or choose
+  **Edit property** to update text, numbers, booleans, dates, and lists without
+  opening the note. The view updates after saving; **Enter** and double-click
+  still open the note
+  (for [#3885](https://github.com/pbek/QOwnNotes/issues/3885)).
 - Use **Note → View note → Open Reference Note…** to read a second note beside
   the editor, or choose **Open as Reference** from the note list context menu.
   The read-only reference highlights Markdown, scrolls independently, and stays

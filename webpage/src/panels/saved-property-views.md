@@ -24,6 +24,18 @@ Use the dropdown to switch views. Double-click a row or select it and press
 **Enter** to open the note. **Edit** changes the selected view; **Delete** removes
 the view without deleting any notes.
 
+To change a value without opening the note, select its property cell and press
+**F2**, click **Edit property**, or choose **Edit property** from the cell's context
+menu. You can edit existing text, number, boolean, date, and list values. For
+lists, you can add, edit, remove, and reorder individual items. Use the
+[Note properties panel](note-properties.md) to add a missing property, rename
+one, or change its type.
+
+Saving changes the note's YAML front matter, not the view definition. The row
+may move or disappear if the new value changes its sort position or no longer
+matches the filters. Cancel leaves the note unchanged. Read-only notes and notes
+with unsaved changes cannot be edited from a view.
+
 All filters must match. Text equality is case-sensitive; **Contains** ignores
 case. Numbers and dates are compared by value, and missing values sort last.
 Encrypted notes are excluded, and unsupported front matter does not match

@@ -1454,12 +1454,46 @@ void MainWindow::initDockWidgets() {
 
     _savedPropertyViewsDockWidget = new QDockWidget(tr("Saved property views"), this);
     _savedPropertyViewsDockWidget->setObjectName(QStringLiteral("savedPropertyViewsDockWidget"));
-    _savedPropertyViewsWidget = new SavedPropertyViewsWidget(_savedPropertyViewsDockWidget);
+    _savedPropertyViewsWidget = new SavedPropertyViewsWidget(
+        [this](const Note &note) -> QString {
+            if (note.getId() != currentNote.getId() &&
+                (!currentNote.isFetched() ||
+                 QFileInfo(note.fullNoteFilePath()).canonicalFilePath() !=
+                     QFileInfo(currentNote.fullNoteFilePath()).canonicalFilePath())) {
+                return {};
+            }
+            if (currentNote.getHasDirtyData() || ui->noteTextEdit->document()->isModified() ||
+                isNoteDiffDialogOpen()) {
+                return tr(
+                    "This note has unsaved changes. Save it before editing its property here.");
+            }
+            return ui->noteTextEdit->isReadOnly() ? tr("This note is read-only.") : QString();
+        },
+        _savedPropertyViewsDockWidget);
     _savedPropertyViewsDockWidget->setWidget(_savedPropertyViewsWidget);
     addDockWidget(Qt::LeftDockWidgetArea, _savedPropertyViewsDockWidget, Qt::Vertical);
     _savedPropertyViewsDockWidget->hide();
     connect(_noteIndexManager, &NoteIndexManager::noteIndexChanged, _savedPropertyViewsWidget,
             &SavedPropertyViewsWidget::scheduleRefresh);
+    connect(
+        _savedPropertyViewsWidget, &SavedPropertyViewsWidget::notePropertySaved, this,
+        [this](const Note &note) {
+            const QString path = note.fullNoteFilePath();
+            // Atomic replacement can remove the file watch.
+            if (!noteDirectoryWatcher.files().contains(path))
+                _noteIndexManager->noteDirectoryWatcherAddPath(path);
+            if (currentNote.isFetched() &&
+                (note.getId() == currentNote.getId() ||
+                 QFileInfo(path).canonicalFilePath() ==
+                     QFileInfo(currentNote.fullNoteFilePath()).canonicalFilePath())) {
+                // Keep the editor at the same place without focusing or reopening the note.
+                const NoteHistoryItem position(&currentNote, ui->noteTextEdit);
+                updateNoteTextFromDisk(currentNote);
+                if (position.getCursorPosition() < ui->noteTextEdit->document()->characterCount())
+                    position.restoreTextEditPosition(ui->noteTextEdit);
+            }
+            emit _noteIndexManager->noteIndexChanged();
+        });
     connect(_savedPropertyViewsWidget, &SavedPropertyViewsWidget::noteActivated, this,
             [this](const QString &path) {
                 const Note note = Note::fetchByRelativeFilePath(path);

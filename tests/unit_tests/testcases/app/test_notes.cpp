@@ -4,6 +4,7 @@
 #include <QCheckBox>
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QDrag>
 #include <QDragEnterEvent>
@@ -23,6 +24,7 @@
 #include <QMimeData>
 #include <QPlainTextEdit>
 #include <QPointer>
+#include <QPushButton>
 #include <QSaveFile>
 #include <QScopeGuard>
 #include <QSet>
@@ -30,6 +32,7 @@
 #include <QString>
 #include <QTabBar>
 #include <QTabWidget>
+#include <QTableWidget>
 #include <QTemporaryDir>
 #include <QTextBrowser>
 #include <QTextDocument>
@@ -54,6 +57,7 @@
 #include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "libraries/qmarkdowntextedit/qplaintexteditsearchwidget.h"
 #include "mainwindow.h"
+#include "services/savedpropertyviewstore.h"
 #include "services/settingsservice.h"
 #include "utils/directorycopy.h"
 #include "utils/gui.h"
@@ -63,6 +67,7 @@
 #include "utils/urlhandler.h"
 #include "widgets/backlinkwidget.h"
 #include "widgets/notedragtreewidget.h"
+#include "widgets/savedpropertyviewswidget.h"
 
 #ifdef USE_QLITEHTML
 #include "widgets/htmlpreviewwidget.h"
@@ -1558,6 +1563,202 @@ void TestNotes::testDeferredCurrentNoteSave() {
     QCOMPARE(currentFile.readAll(), afterReload.toUtf8());
     QVERIFY(currentChanged);
     QVERIFY(!current.getHasDirtyData());
+}
+
+void TestNotes::testSavedViewPropertyWrite() {
+    using Type = Utils::NoteFrontMatter::Type;
+    using Result = Note::PropertySaveResult;
+    const QString key = QStringLiteral("status");
+    const QString labels = QStringLiteral("labels");
+    const Utils::NoteFrontMatter::Property reviewed{key, Type::Text, QStringLiteral("reviewed")};
+    Note note = createTestNote(uniqueTestName(QStringLiteral("Property write")));
+    const auto cleanup = qScopeGuard([&] { note.remove(); });
+    const auto writeBytes = [&](const QByteArray &bytes) {
+        QFile file(note.fullNoteFilePath());
+        return file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size();
+    };
+    const auto diskBytes = [&] {
+        QFile file(note.fullNoteFilePath());
+        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    };
+    const QByteArray original(
+        "\xef\xbb\xbf---\r\n# Keep this\r\nstatus: draft  # Status\r\n"
+        "other: 'unchanged'\nlabels: [a, b]\r\n---\r\n# Body\n\ncaf\xc3\xa9");
+    QVERIFY(writeBytes(original));
+    const QString source = note.readPropertyEditSource();
+    QCOMPARE(source.toUtf8(), original);
+    QCOMPARE(note.savePropertyValue(source, {key, Type::Text, QStringLiteral("draft")}),
+             Result::Unchanged);
+    QCOMPARE(note.savePropertyValue(source, {labels, Type::List, QStringLiteral("[a, b]")}),
+             Result::Unchanged);
+    QCOMPARE(note.savePropertyValue(source, {labels, Type::List, QStringLiteral("[[c]]")}),
+             Result::Unavailable);
+    QCOMPARE(diskBytes(), original);
+
+    QCOMPARE(note.savePropertyValue(source, reviewed), Result::Saved);
+    QByteArray expected = original;
+    expected.replace("status: draft", "status: \"reviewed\"");
+    QCOMPARE(diskBytes(), expected);
+    QCOMPARE(Note::fetch(note.getId()).getNoteText(), note.getNoteText());
+    QCOMPARE(note.savePropertyValue(source, reviewed), Result::Conflict);
+    QCOMPARE(note.savePropertyValue(note.readPropertyEditSource(),
+                                    {labels, Type::List, QStringLiteral("[c, false]")}),
+             Result::Saved);
+    expected.replace("labels: [a, b]", "labels: [\"c\", false]");
+    QCOMPARE(diskBytes(), expected);
+
+    {
+        SettingsService settings;
+        const QString setting = QStringLiteral("allowNoteEditing");
+        const QVariant previous = settings.value(setting);
+        const auto restore = qScopeGuard([&] {
+            if (previous.isValid())
+                settings.setValue(setting, previous);
+            else
+                settings.remove(setting);
+        });
+        settings.setValue(setting, false);
+        QCOMPARE(note.savePropertyValue(note.readPropertyEditSource(),
+                                        {key, Type::Text, QStringLiteral("draft")}),
+                 Result::Unavailable);
+        QCOMPARE(diskBytes(), expected);
+    }
+
+    const QByteArray malformed("---\nstatus: draft\nnested:\n  x: y\n---\nBody");
+    QVERIFY(writeBytes(malformed));
+    QCOMPARE(note.savePropertyValue(note.readPropertyEditSource(), reviewed), Result::Unavailable);
+    QCOMPARE(diskBytes(), malformed);
+
+    QVERIFY(writeBytes(original));
+    Note dirty = Note::fetch(note.getId());
+    const QString pending = dirty.getNoteText() + QStringLiteral("\nUnsaved body");
+    QVERIFY(dirty.storeNewText(pending));
+    QCOMPARE(note.savePropertyValue(source, reviewed), Result::Conflict);
+    QCOMPARE(Note::fetch(note.getId()).getNoteText(), pending);
+    QCOMPARE(diskBytes(), original);
+}
+
+void TestNotes::testSavedViewPropertyEditing() {
+    using View = Utils::SavedPropertyView;
+    const QString status = QStringLiteral("status");
+    const QString priority = QStringLiteral("priority");
+    const QString labels = QStringLiteral("labels");
+    const QString draft = QStringLiteral("view-edit-test-draft");
+    const QString body =
+        QStringLiteral("---\nstatus: %1\npriority: %2\nlabels: [a, true]\n---\nBody");
+    Note first = createTestNote(uniqueTestName(QStringLiteral("View edit first")), 0,
+                                body.arg(draft, QStringLiteral("1")));
+    Note second = createTestNote(uniqueTestName(QStringLiteral("View edit second")), 0,
+                                 body.arg(draft, QStringLiteral("2")));
+    const auto cleanup = qScopeGuard([&] {
+        first.remove();
+        second.remove();
+    });
+    View view;
+    view.columns = QStringList{status, priority, labels};
+    view.sortKey = priority;
+    view.filters = {{status, View::Operator::Equals, View::Type::Text, draft}};
+    const SavedPropertyViewStore::Record record{
+        QUuid::createUuid().toString(QUuid::WithoutBraces), QStringLiteral("Draft notes"),
+        QJsonDocument(view.toJson()).toJson(QJsonDocument::Compact)};
+    {
+        auto db = DatabaseService::getNoteFolderDatabase();
+        const bool inserted = SavedPropertyViewStore::insert(db, record);
+        QSqlQuery query(db);
+        DatabaseService::closeDatabaseConnection(db, query);
+        QVERIFY(inserted);
+    }
+
+    SavedPropertyViewsWidget panel({});
+    panel.show();
+    auto *table = panel.findChild<QTableWidget *>();
+    QVERIFY(table);
+    QTRY_COMPARE(table->rowCount(), 2);
+    QCOMPARE(table->item(0, 2)->text(), QStringLiteral("1"));
+    table->setCurrentCell(0, 2);
+    table->setFocus();
+    QSignalSpy opened(&panel, &SavedPropertyViewsWidget::noteActivated);
+    QTest::keyClick(table, Qt::Key_Return);
+    QCOMPARE(opened.size(), 1);
+    QCOMPARE(opened.first().first().toString(), first.relativeNoteFilePath(QStringLiteral("/")));
+
+    int saved = 0;
+    connect(&panel, &SavedPropertyViewsWidget::notePropertySaved, this,
+            [&saved](const Note &) { ++saved; });
+    QPushButton *editButton = nullptr;
+    for (auto *button : panel.findChildren<QPushButton *>()) {
+        if (button->text() == QStringLiteral("Edit property")) editButton = button;
+    }
+    QVERIFY(editButton);
+    const auto editCell = [&](const QString &value, QDialogButtonBox::StandardButton button,
+                              bool useShortcut = false) {
+        bool visited = false;
+        // A scoped timer also covers a failed shortcut without leaving a callback behind.
+        QTimer timer;
+        timer.setSingleShot(true);
+        connect(&timer, &QTimer::timeout, &panel, [&] {
+            auto *dialog = QApplication::activeModalWidget();
+            if (!dialog) return;
+            const QString editorName =
+                table->horizontalHeaderItem(table->currentColumn())->text() == labels
+                    ? QStringLiteral("notePropertyListItemValue")
+                    : QStringLiteral("notePropertyValue");
+            auto *editor = dialog->findChild<QLineEdit *>(editorName);
+            auto *buttons = dialog->findChild<QDialogButtonBox *>();
+            visited = editor && editor->isVisible() && buttons;
+            if (!visited) {
+                dialog->close();
+                return;
+            }
+            editor->setText(value);
+            buttons->button(button)->click();
+            if (dialog->isVisible()) dialog->close();
+        });
+        timer.start(30);
+        if (useShortcut)
+            QTest::keyClick(table, Qt::Key_F2);
+        else
+            editButton->click();
+        return visited;
+    };
+    QVERIFY(editCell(QStringLiteral("3"), QDialogButtonBox::Cancel, true));
+    QCOMPARE(saved, 0);
+    QCOMPARE(first.readPropertyEditSource(), body.arg(draft, QStringLiteral("1")));
+
+    QVERIFY(editCell(QStringLiteral("3"), QDialogButtonBox::Save));
+    QCOMPARE(saved, 1);
+    QCOMPARE(table->currentRow(), 1);
+    QCOMPARE(table->currentColumn(), 2);
+    QCOMPARE(table->currentItem()->text(), QStringLiteral("3"));
+
+    table->setCurrentCell(1, 3);
+    const QString beforeListEdit = first.readPropertyEditSource();
+    QVERIFY(editCell(QStringLiteral("edited"), QDialogButtonBox::Cancel));
+    QCOMPARE(first.readPropertyEditSource(), beforeListEdit);
+    QVERIFY(editCell(QStringLiteral("edited"), QDialogButtonBox::Save));
+    QCOMPARE(saved, 2);
+    const QString editedList = QStringLiteral("[\"edited\", true]");
+    QCOMPARE(table->currentItem()->text(), editedList);
+    QString expected = beforeListEdit;
+    expected.replace(QStringLiteral("[a, true]"), editedList);
+    QCOMPARE(first.readPropertyEditSource(), expected);
+
+    table->setCurrentCell(1, 1);
+    QVERIFY(editCell(QStringLiteral("reviewed"), QDialogButtonBox::Save));
+    QCOMPARE(saved, 3);
+    QCOMPARE(table->rowCount(), 1);
+    QCOMPARE(table->currentRow(), 0);
+    QCOMPARE(table->currentColumn(), 1);
+    QCOMPARE(opened.size(), 1);
+
+    auto db = DatabaseService::getNoteFolderDatabase();
+    QVector<SavedPropertyViewStore::Record> records;
+    const bool loaded = SavedPropertyViewStore::load(db, records);
+    QSqlQuery query(db);
+    DatabaseService::closeDatabaseConnection(db, query);
+    QVERIFY(loaded);
+    QCOMPARE(records.size(), 1);
+    QCOMPARE(records.first().definition, record.definition);
 }
 
 void TestNotes::testForcedReadWithUnchangedFileMetadata() {

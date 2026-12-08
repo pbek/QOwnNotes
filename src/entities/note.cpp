@@ -25,6 +25,7 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 #include <QRegularExpressionMatchIterator>
+#include <QSaveFile>
 #include <QSqlError>
 #include <QSqlRecord>
 #include <QTemporaryFile>
@@ -3251,6 +3252,65 @@ bool Note::canWriteToNoteFile() {
     }
 
     return canWrite;
+}
+
+QString Note::readPropertyEditSource() const {
+    const QString path = fullNoteFilePath();
+    if (!isFetched() || !Utils::Misc::isSafeRelativePath(relativeNoteFilePath()) ||
+        !NoteFolder::isCurrentNotePathAllowed(path) || !QFileInfo(path).isFile()) {
+        return {};
+    }
+
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return {};
+    const QByteArray bytes = file.readAll();
+    if (file.error() != QFileDevice::NoError) return {};
+
+    // Keep the BOM and original line endings, and refuse a lossy UTF-8 conversion.
+    QString source = QString::fromUtf8(bytes);
+    if (bytes.startsWith("\xef\xbb\xbf")) source.prepend(QChar(0xfeff));
+    return source.toUtf8() == bytes ? source : QString();
+}
+
+Note::PropertySaveResult Note::savePropertyValue(const QString &source,
+                                                 const Utils::NoteFrontMatter::Property &property) {
+    using FrontMatter = Utils::NoteFrontMatter;
+    using Result = PropertySaveResult;
+    if (source.isNull() || !isFetched() || !Utils::Misc::isNoteEditingAllowed() ||
+        !Utils::Misc::isSafeRelativePath(relativeNoteFilePath()) ||
+        !NoteFolder::isCurrentNotePathAllowed(fullNoteFilePath()) || !fileWriteable() ||
+        hasEncryptedNoteText() || property.key.isEmpty()) {
+        return Result::Unavailable;
+    }
+    if (getHasDirtyData() || Note::fetch(getId()).getHasDirtyData()) return Result::Conflict;
+    const QString path = fullNoteFilePath();
+    // Write to the actual note rather than replacing a user-created symlink.
+    const QString target = QFileInfo(path).canonicalFilePath();
+    if (target.isEmpty() || readPropertyEditSource() != source) return Result::Conflict;
+
+    const FrontMatter frontMatter(source);
+    const auto &properties = frontMatter.properties();
+    const auto original =
+        std::find_if(properties.cbegin(), properties.cend(),
+                     [&property](const auto &item) { return item.key == property.key; });
+    if (original == properties.cend() || original->type != property.type)
+        return Result::Unavailable;
+    const auto edit = frontMatter.setProperty(property.key, property);
+    if (!edit.isValid()) return Result::Unavailable;
+    if (edit.length == 0 && edit.replacement.isEmpty()) return Result::Unchanged;
+
+    QString updated = source;
+    updated.replace(edit.start, edit.length, edit.replacement);
+    const QByteArray bytes = updated.toUtf8();
+    QSaveFile file(target);
+    if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size())
+        return Result::WriteFailed;
+    // Recheck the file immediately before replacing it in case sync ran during the write.
+    if (readPropertyEditSource() != source || QFileInfo(path).canonicalFilePath() != target)
+        return Result::Conflict;
+    if (!file.commit()) return Result::WriteFailed;
+
+    return updateNoteTextFromDisk() && store() ? Result::Saved : Result::IndexFailed;
 }
 
 bool Note::updateNoteTextFromDisk() {

@@ -312,6 +312,8 @@ set(APP_SOURCE_FILES
     utils/savedpropertyview.h
     services/savedpropertyviewstore.cpp
     services/savedpropertyviewstore.h
+    widgets/savedpropertyviewswidget.cpp
+    widgets/savedpropertyviewswidget.h
     utils/mathpreview.cpp
     utils/mathpreview.h
     utils/misc.cpp
