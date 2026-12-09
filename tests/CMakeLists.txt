@@ -53,6 +53,7 @@ find_package(
              Sql
              Xml
              Network
+             WebSockets
              Qml
              PrintSupport
              Concurrent)
@@ -253,6 +254,7 @@ set(APP_SOURCE_FILES
     libraries/md4c/src/md4c.h
     libraries/piwiktracker/piwiktracker.cpp
     libraries/piwiktracker/piwiktracker.h
+    libraries/qr-code-generator/QrCode.cpp
     libraries/qmarkdowntextedit/linenumberarea.h
     libraries/qmarkdowntextedit/markdownhighlighter.cpp
     libraries/qmarkdowntextedit/markdownhighlighter.h
@@ -288,6 +290,8 @@ set(APP_SOURCE_FILES
     services/scriptingservice.h
     services/settingsservice.cpp
     services/settingsservice.h
+    services/webappclientservice.cpp
+    services/webappclientservice.h
     threads/scriptthread.cpp
     threads/scriptthread.h
     utils/gui.cpp
@@ -350,6 +354,8 @@ set(APP_SOURCE_FILES
     widgets/notepreviewwidget.h
     widgets/passwordlineedit.cpp
     widgets/passwordlineedit.h
+    widgets/qrcodewidget.cpp
+    widgets/qrcodewidget.h
     widgets/qtexteditsearchwidget.cpp
     widgets/qtexteditsearchwidget.h
     widgets/qtexteditsearchwidget.ui
@@ -367,7 +373,10 @@ set(APP_SOURCE_FILES
     qownnotes.qrc
     widgets/settings/todosettingswidget.cpp
     widgets/settings/todosettingswidget.h
-    widgets/settings/todosettingswidget.ui)
+    widgets/settings/todosettingswidget.ui
+    widgets/settings/webapplicationsettingswidget.cpp
+    widgets/settings/webapplicationsettingswidget.h
+    widgets/settings/webapplicationsettingswidget.ui)
 list(TRANSFORM APP_SOURCE_FILES PREPEND ${QON_SRC_DIR}/)
 
 # Trash filtering only needs the base Markdown editor, not the main-window,
@@ -439,6 +448,7 @@ target_link_libraries(
           Qt${QT_VERSION_MAJOR}::Sql
           Qt${QT_VERSION_MAJOR}::Xml
           Qt${QT_VERSION_MAJOR}::Network
+          Qt${QT_VERSION_MAJOR}::WebSockets
           Qt${QT_VERSION_MAJOR}::Qml
           Qt${QT_VERSION_MAJOR}::PrintSupport
           Qt${QT_VERSION_MAJOR}::Concurrent

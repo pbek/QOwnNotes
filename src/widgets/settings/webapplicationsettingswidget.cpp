@@ -20,7 +20,6 @@
 #include <QMessageBox>
 #include <QSysInfo>
 
-#include "services/cryptoservice.h"
 #include "services/settingsservice.h"
 #include "services/webappclientservice.h"
 #include "ui_webapplicationsettingswidget.h"
@@ -61,13 +60,10 @@ void WebApplicationSettingsWidget::storeSettings() {
     settings.setValue(QStringLiteral("webAppClientService/serverUrl"),
                       ui->webAppServerUrlLineEdit->text());
 
-    // Don't overwrite the stored token with an empty one, e.g. if it couldn't be read
-    // from the keychain, otherwise a new token would be generated later
-    const QString token = ui->webAppTokenLineEdit->text();
-    if (!token.isEmpty()) {
-        settings.setValue(QStringLiteral("webAppClientService/token"),
-                          CryptoService::instance()->encryptToString(
-                              token, QStringLiteral("settings/webAppClientService/token")));
+    // Only save edits, not a stale or unreadable token loaded when the dialog opened.
+    if (ui->webAppTokenLineEdit->isModified()) {
+        WebAppClientService::setToken(ui->webAppTokenLineEdit->text());
+        ui->webAppTokenLineEdit->setModified(false);
     }
 
     settings.setValue(QStringLiteral("webAppClientService/connectionName"),
@@ -91,6 +87,7 @@ void WebApplicationSettingsWidget::on_webAppCopyTokenButton_clicked() {
 
 void WebApplicationSettingsWidget::on_webAppGenerateTokenButton_clicked() {
     ui->webAppTokenLineEdit->setText(Utils::Misc::generateRandomString(32));
+    ui->webAppTokenLineEdit->setModified(true);
     ui->webAppTokenLineEdit->setEchoMode(QLineEdit::EchoMode::Normal);
 }
 

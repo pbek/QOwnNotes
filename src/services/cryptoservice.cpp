@@ -4,6 +4,7 @@
 
 #include <QByteArray>
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDebug>
 #include <QDir>
 #include <QEventLoop>
@@ -304,6 +305,15 @@ QString CryptoService::decryptToStringWithPlaintextFallback(const QString &text)
 
 bool CryptoService::isKeychainReference(const QString &text) {
     return text.startsWith(KeychainMarkerPrefix);
+}
+
+QString CryptoService::webAppTokenKeychainKey() {
+    // Portable and installed profiles can have the same session name but separate settings.
+    // Keep their writes separate. Existing references still resolve to their original keys.
+    const auto profileId =
+        QCryptographicHash::hash(QSettings().fileName().toUtf8(), QCryptographicHash::Sha256);
+    return QStringLiteral("settings/webAppClientService/token/") +
+           QString::fromLatin1(profileId.toHex());
 }
 
 bool CryptoService::deleteSecret(const QString &storedValueOrKey) const {
@@ -644,7 +654,10 @@ void CryptoService::migrateSettingsSecrets() {
     for (const QString &settingsKey : plaintextFallbackSettingsKeys()) {
         QString value = settings.value(settingsKey).toString();
 
-        if (migrateSecret(&value, QStringLiteral("settings/") + settingsKey, true)) {
+        const QString key = settingsKey == QStringLiteral("webAppClientService/token")
+                                ? webAppTokenKeychainKey()
+                                : QStringLiteral("settings/") + settingsKey;
+        if (migrateSecret(&value, key, true)) {
             settings.setValue(settingsKey, value);
         }
     }

@@ -92,16 +92,14 @@ void WebCompanionSettingsWidget::storeSettings() {
                       ui->bookmarkSuggestionApiEnabledCheckBox->isChecked());
     settings.setValue(QStringLiteral("webSocketServerService/bookmarkSuggestionApiPort"),
                       ui->bookmarkSuggestionApiPortSpinBox->value());
-    QString bookmarkSuggestionApiToken = ui->bookmarkSuggestionApiTokenLineEdit->text().trimmed();
-    if (bookmarkSuggestionApiToken.isEmpty()) {
-        bookmarkSuggestionApiToken = Utils::Misc::generateRandomString(32);
-        ui->bookmarkSuggestionApiTokenLineEdit->setText(bookmarkSuggestionApiToken);
+    const QString token = ui->bookmarkSuggestionApiTokenLineEdit->text().trimmed();
+    // Keep the stored token if the field is empty or wasn't edited.
+    if (ui->bookmarkSuggestionApiTokenLineEdit->isModified() && !token.isEmpty()) {
+        const QString key = QStringLiteral("webSocketServerService/bookmarkSuggestionApiToken");
+        settings.setValue(key, CryptoService::instance()->encryptToString(
+                                   token, QStringLiteral("settings/") + key));
+        ui->bookmarkSuggestionApiTokenLineEdit->setModified(false);
     }
-    settings.setValue(
-        QStringLiteral("webSocketServerService/bookmarkSuggestionApiToken"),
-        CryptoService::instance()->encryptToString(
-            bookmarkSuggestionApiToken,
-            QStringLiteral("settings/webSocketServerService/bookmarkSuggestionApiToken")));
     settings.setValue(QStringLiteral("webSocketServerService/bookmarksTag"),
                       ui->bookmarksTagLineEdit->text());
     settings.setValue(QStringLiteral("webSocketServerService/bookmarksNoteName"),
@@ -176,6 +174,7 @@ void WebCompanionSettingsWidget::on_bookmarkSuggestionApiCopyTokenButton_clicked
 
 void WebCompanionSettingsWidget::on_bookmarkSuggestionApiGenerateTokenButton_clicked() {
     ui->bookmarkSuggestionApiTokenLineEdit->setText(Utils::Misc::generateRandomString(32));
+    ui->bookmarkSuggestionApiTokenLineEdit->setModified(true);
     ui->bookmarkSuggestionApiTokenLineEdit->setEchoMode(QLineEdit::EchoMode::Normal);
 }
 

@@ -21,6 +21,7 @@ class CryptoService : public QObject {
     QString decryptToString(const QString &text);
     QString decryptToStringWithPlaintextFallback(const QString &text);
     static bool isKeychainReference(const QString &text);
+    static QString webAppTokenKeychainKey();
     bool deleteSecret(const QString &storedValueOrKey) const;
     void deleteSecrets(const QStringList &storedValuesOrKeys) const;
     static int keychainTimeout();

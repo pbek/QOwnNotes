@@ -2,12 +2,19 @@
 
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLineEdit>
 #include <QSqlDatabase>
 #include <QSqlQuery>
+#include <QUuid>
+#include <QWebSocket>
+#include <QWebSocketServer>
 #include <QtTest>
+#include <memory>
 
 #include "services/cryptoservice.h"
 #include "services/settingsservice.h"
+#include "services/webappclientservice.h"
+#include "widgets/settings/webapplicationsettingswidget.h"
 
 void TestCryptoService::testKeychainMigrationNoticeAcknowledgment() {
     SettingsService settings;
@@ -162,4 +169,78 @@ void TestCryptoService::testPreserveUndecryptableSecrets() {
     QCOMPARE(settings.value(QStringLiteral("ai/openai/apiKey")).toString(), unchecked);
     QVERIFY(CryptoService::hasLegacySecretsToMigrate());
     settings.clear();
+}
+
+void TestCryptoService::testWebAppTokenChange() {
+    SettingsService settings;
+    const QString key = QStringLiteral("webAppClientService/token");
+    const QString enabledKey = QStringLiteral("enableWebAppSupport");
+    const QString urlKey = QStringLiteral("webAppClientService/serverUrl");
+    struct Cleanup {
+        QStringList keys;
+        ~Cleanup() {
+            SettingsService settings;
+            for (const auto &key : keys) {
+                settings.remove(key);
+            }
+        }
+    } cleanup{{key, enabledKey, urlKey, QStringLiteral("webAppClientService/connectionName")}};
+
+    QWebSocketServer server(QStringLiteral("Token change test"), QWebSocketServer::NonSecureMode);
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    settings.setValue(enabledKey, true);
+    settings.setValue(urlKey, server.serverUrl().toString(QUrl::StripTrailingSlash));
+
+    const QString firstToken = QString(32, QLatin1Char('a'));
+    const QString newToken = QString(32, QLatin1Char('b'));
+    WebAppClientService::setToken(firstToken);
+    const QString stored = settings.value(key).toString();
+    {
+        WebAppClientService service;
+        QTRY_VERIFY(server.hasPendingConnections());
+        std::unique_ptr<QWebSocket> connection(server.nextPendingConnection());
+        QCOMPARE(connection->requestUrl().path(), QStringLiteral("/ws/") + firstToken);
+    }
+
+    WebApplicationSettingsWidget settingsPage;
+    WebApplicationSettingsWidget unchangedPage;
+    settingsPage.readSettings();
+    unchangedPage.readSettings();
+    auto *tokenInput = settingsPage.findChild<QLineEdit *>(QStringLiteral("webAppTokenLineEdit"));
+    QVERIFY(tokenInput != nullptr);
+    QCOMPARE(tokenInput->text(), firstToken);
+    tokenInput->selectAll();
+    QTest::keyClicks(tokenInput, newToken);
+    QCOMPARE(tokenInput->text(), newToken);
+    settingsPage.storeSettings();
+    unchangedPage.storeSettings();
+    if (CryptoService::isKeychainReference(stored)) {
+        // Updating a keychain secret doesn't change its reference.
+        QCOMPARE(settings.value(key).toString(), stored);
+    }
+    QCOMPARE(WebAppClientService::getOrGenerateToken(), newToken);
+    QCOMPARE(CryptoService::instance()->decryptToString(settings.value(key).toString()), newToken);
+    settingsPage.readSettings();
+    QCOMPARE(tokenInput->text(), newToken);
+    {
+        WebAppClientService service;
+        QTRY_VERIFY(server.hasPendingConnections());
+        std::unique_ptr<QWebSocket> connection(server.nextPendingConnection());
+        QCOMPARE(connection->requestUrl().path(), QStringLiteral("/ws/") + newToken);
+    }
+}
+
+void TestCryptoService::testPreserveUnreadableWebAppToken() {
+    SettingsService settings;
+    const QString key = QStringLiteral("webAppClientService/token");
+    const QString missingKey = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    const QString reference = QStringLiteral("qtkeychain:") +
+                              QString::fromLatin1(missingKey.toUtf8().toBase64(
+                                  QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
+    settings.setValue(key, reference);
+    const QString token = WebAppClientService::getOrGenerateToken();
+    const QString stored = settings.value(key).toString();
+    settings.remove(key);
+    QVERIFY(token.isEmpty());
+    QCOMPARE(stored, reference);
 }

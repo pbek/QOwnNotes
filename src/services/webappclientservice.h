@@ -36,6 +36,7 @@ class WebAppClientService : public QObject {
     static QString getServerUrl();
     static QString getDefaultServerUrl();
     static QString getOrGenerateToken();
+    static void setToken(const QString &token);
     static QString getOrGenerateConnectionName();
     static QString generateDefaultConnectionName();
     bool checkIsConnected() const;

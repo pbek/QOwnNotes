@@ -2,6 +2,10 @@
 
 ## 26.12.6
 
+- Changing the **Web application** security token now reconnects with the new
+  token when you click **OK**, without restarting QOwnNotes. Saving unrelated
+  settings no longer replaces unreadable connection tokens
+  (for [#3889](https://github.com/pbek/QOwnNotes/issues/3889)).
 - In **Saved property views**, select a property cell and press **F2** or choose
   **Edit property** to update text, numbers, booleans, dates, and lists without
   opening the note. The view updates after saving; **Enter** and double-click

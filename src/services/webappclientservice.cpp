@@ -41,6 +41,20 @@ using namespace std;
 
 QT_USE_NAMESPACE
 
+namespace {
+const auto tokenSettingKey = QStringLiteral("webAppClientService/token");
+
+struct TokenCache {
+    QString storedValue;
+    QString token;
+};
+
+TokenCache &tokenCache() {
+    static TokenCache cache;
+    return cache;
+}
+}    // namespace
+
 WebAppClientService *WebAppClientService::_instance = nullptr;
 
 WebAppClientService *WebAppClientService::instance() { return _instance; }
@@ -221,46 +235,45 @@ QString WebAppClientService::getServerUrl() {
 QString WebAppClientService::getOrGenerateToken() {
     // Remember the last successfully read token, so we don't need to query the keychain
     // again (which could time out) as long as the stored value didn't change
-    static QString cachedStoredValue;
-    static QString cachedToken;
+    auto &cache = tokenCache();
+    auto *cryptoService = CryptoService::instance();
+    const QString stored = SettingsService().value(tokenSettingKey).toString();
 
-    SettingsService settings;
-    const QString key = QStringLiteral("webAppClientService/token");
-    QString stored = settings.value(key).toString();
-
-    if (!stored.isEmpty() && stored == cachedStoredValue && !cachedToken.isEmpty()) {
-        return cachedToken;
+    if (!stored.isEmpty() && stored == cache.storedValue && !cache.token.isEmpty()) {
+        return cache.token;
     }
 
-    QString token = CryptoService::instance()->decryptToStringWithPlaintextFallback(stored);
-
-    if (!token.isEmpty() && token == stored && !CryptoService::isKeychainReference(stored)) {
-        stored =
-            CryptoService::instance()->encryptToString(token, QStringLiteral("settings/") + key);
-        settings.setValue(key, stored);
+    if (stored.isEmpty()) {
+        const QString token = Utils::Misc::generateRandomString(32);
+        setToken(token);
+        return token;
     }
 
+    const QString token = cryptoService->decryptToStringWithPlaintextFallback(stored);
     if (token.isEmpty()) {
-        // If there is a stored token that couldn't be read (e.g. the keychain was still locked,
-        // not yet available or timed out at application start) we must not generate a new
-        // token, because that would overwrite the existing one and other devices connected
-        // to the web app would go out of sync
-        if (!stored.isEmpty()) {
-            qWarning() << "The web app token could not be read from the keychain, "
-                          "not generating a new one";
-            return QString();
-        }
-
-        token = Utils::Misc::generateRandomString(32);
-        stored =
-            CryptoService::instance()->encryptToString(token, QStringLiteral("settings/") + key);
-        settings.setValue(key, stored);
+        // An unreadable keychain entry is not a missing token. Retry without rotating it.
+        qWarning() << "The web app token could not be read from the keychain, "
+                      "not generating a new one";
+    } else if (token == stored) {
+        setToken(token);
+    } else {
+        cache = {stored, token};
     }
-
-    cachedStoredValue = stored;
-    cachedToken = token;
 
     return token;
+}
+
+void WebAppClientService::setToken(const QString &token) {
+    if (token.isEmpty()) {
+        return;
+    }
+
+    const QString stored =
+        CryptoService::instance()->encryptToString(token, CryptoService::webAppTokenKeychainKey());
+    SettingsService().setValue(tokenSettingKey, stored);
+
+    // The keychain reference can stay the same even when the secret changes.
+    tokenCache() = {stored, token};
 }
 
 /**

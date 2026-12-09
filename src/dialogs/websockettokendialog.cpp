@@ -38,15 +38,16 @@ QString WebSocketTokenDialog::generateToken() const { return Utils::Misc::genera
 WebSocketTokenDialog::~WebSocketTokenDialog() { delete ui; }
 
 void WebSocketTokenDialog::loadTokenFromSettings() {
-    SettingsService settings;
-    _initialToken = CryptoService::instance()->decryptToStringWithPlaintextFallback(
-        settings.value(QStringLiteral("webSocketServerService/token")).toString());
+    const QString stored =
+        SettingsService().value(QStringLiteral("webSocketServerService/token")).toString();
+    _initialToken = CryptoService::instance()->decryptToStringWithPlaintextFallback(stored);
 
-    if (_initialToken.isEmpty()) {
-        ui->tokenLineEdit->setText(generateToken());
-        on_copyButton_clicked();
-    } else {
-        ui->tokenLineEdit->setText(_initialToken);
+    // Only offer a default when no token is stored, not when the keychain is unreadable.
+    const QString token = stored.isEmpty() ? generateToken() : _initialToken;
+    ui->tokenLineEdit->setText(token);
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!token.isEmpty());
+    ui->copyButton->setEnabled(!token.isEmpty());
+    if (!token.isEmpty()) {
         on_copyButton_clicked();
     }
 }
@@ -65,21 +66,13 @@ void WebSocketTokenDialog::on_generateButton_clicked() {
 }
 
 void WebSocketTokenDialog::on_buttonBox_accepted() {
-    SettingsService settings;
-    settings.setValue(
-        QStringLiteral("webSocketServerService/token"),
-        CryptoService::instance()->encryptToString(
-            ui->tokenLineEdit->text(), QStringLiteral("settings/webSocketServerService/token")));
-}
-
-void WebSocketTokenDialog::reject() {
-    SettingsService settings;
-    settings.setValue(QStringLiteral("webSocketServerService/token"),
-                      CryptoService::instance()->encryptToString(
-                          _initialToken, QStringLiteral("settings/webSocketServerService/token")));
-    ui->tokenLineEdit->setText(_initialToken.isEmpty() ? generateToken() : _initialToken);
-
-    MasterDialog::reject();
+    const QString token = ui->tokenLineEdit->text();
+    if (token.trimmed().isEmpty() || token == _initialToken) {
+        return;
+    }
+    SettingsService().setValue(QStringLiteral("webSocketServerService/token"),
+                               CryptoService::instance()->encryptToString(
+                                   token, QStringLiteral("settings/webSocketServerService/token")));
 }
 
 void WebSocketTokenDialog::showEvent(QShowEvent *event) {

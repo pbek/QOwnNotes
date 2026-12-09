@@ -56,14 +56,14 @@ void McpServerSettingsWidget::storeSettings() {
     settings.setValue(QStringLiteral("ai/mcpServerEnabled"),
                       ui->mcpServerEnabledCheckBox->isChecked());
     settings.setValue(QStringLiteral("ai/mcpServerPort"), ui->mcpServerPortSpinBox->value());
-    QString mcpServerToken = ui->mcpServerTokenLineEdit->text().trimmed();
-    if (mcpServerToken.isEmpty()) {
-        mcpServerToken = Utils::Misc::generateRandomString(32);
-        ui->mcpServerTokenLineEdit->setText(mcpServerToken);
+    const QString token = ui->mcpServerTokenLineEdit->text().trimmed();
+    // A blank field can mean the existing keychain token was temporarily unreadable.
+    if (ui->mcpServerTokenLineEdit->isModified() && !token.isEmpty()) {
+        settings.setValue(QStringLiteral("ai/mcpServerToken"),
+                          CryptoService::instance()->encryptToString(
+                              token, QStringLiteral("settings/ai/mcpServerToken")));
+        ui->mcpServerTokenLineEdit->setModified(false);
     }
-    settings.setValue(QStringLiteral("ai/mcpServerToken"),
-                      CryptoService::instance()->encryptToString(
-                          mcpServerToken, QStringLiteral("settings/ai/mcpServerToken")));
 }
 
 void McpServerSettingsWidget::on_mcpServerEnabledCheckBox_toggled(bool checked) {
@@ -94,5 +94,6 @@ void McpServerSettingsWidget::on_mcpServerCopyTokenButton_clicked() {
 
 void McpServerSettingsWidget::on_mcpServerGenerateTokenButton_clicked() {
     ui->mcpServerTokenLineEdit->setText(Utils::Misc::generateRandomString(32));
+    ui->mcpServerTokenLineEdit->setModified(true);
     ui->mcpServerTokenLineEdit->setEchoMode(QLineEdit::EchoMode::Normal);
 }

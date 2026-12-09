@@ -18,8 +18,6 @@ class WebSocketTokenDialog : public MasterDialog {
     explicit WebSocketTokenDialog(QWidget *parent = 0);
     ~WebSocketTokenDialog();
 
-    void reject() override;
-
    protected:
     void showEvent(QShowEvent *event) override;
 

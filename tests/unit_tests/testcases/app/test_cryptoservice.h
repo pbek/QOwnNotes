@@ -10,4 +10,6 @@ class TestCryptoService : public QObject {
     void testAcknowledgmentDoesNotPreventMigration();
     void testMigrateEncryptedEmptySecrets();
     void testPreserveUndecryptableSecrets();
+    void testWebAppTokenChange();
+    void testPreserveUnreadableWebAppToken();
 };
