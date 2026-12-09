@@ -27,6 +27,7 @@
 
 #include <QFutureWatcher>
 #include <QLabel>
+#include <QLocale>
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QScopedValueRollback>
@@ -762,14 +763,16 @@ void NavigationManager::updateNoteTextStatistics(QOwnNotesMarkdownTextEdit *text
     _lastWordCount = wordCount;
     _lastLineCount = textEdit->document()->blockCount();
 
+    QLocale locale;
+    locale.setNumberOptions(locale.numberOptions() & ~QLocale::OmitGroupSeparator);
+    const QString characters = locale.toString(_lastCharacterCount);
+    const QString words = locale.toString(_lastWordCount);
+    const QString lines = locale.toString(_lastLineCount);
+
     _mainWindow->_noteEditStatisticsLabel->setText(
-        tr("Ch %1, W %2, L %3", "Characters / Words / Lines")
-            .arg(QString::number(_lastCharacterCount), QString::number(_lastWordCount),
-                 QString::number(_lastLineCount)));
-    _mainWindow->_noteEditStatisticsLabel->setToolTip(tr("Characters %1, Words %2, Lines %3")
-                                                          .arg(QString::number(_lastCharacterCount),
-                                                               QString::number(_lastWordCount),
-                                                               QString::number(_lastLineCount)));
+        tr("Ch %1, W %2, L %3", "Characters / Words / Lines").arg(characters, words, lines));
+    _mainWindow->_noteEditStatisticsLabel->setToolTip(
+        tr("Characters %1, Words %2, Lines %3").arg(characters, words, lines));
 }
 
 void NavigationManager::noteEditTextChanged() {

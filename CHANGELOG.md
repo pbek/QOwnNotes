@@ -2,6 +2,9 @@
 
 ## 26.12.6
 
+- The note statistics in the status bar and its tooltip now use locale-aware
+  thousands separators for character, word, and line counts
+  (for [#536](https://github.com/pbek/QOwnNotes/issues/536)).
 - Changing the **Web application** security token now reconnects with the new
   token when you click **OK**, without restarting QOwnNotes. Saving unrelated
   settings no longer replaces unreadable connection tokens
