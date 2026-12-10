@@ -94,7 +94,8 @@ class QOwnNotesMarkdownHighlighter : public MarkdownSyntaxHighlighter {
    private:
     Note *_currentNote = nullptr;
     bool _hasEncrypted = false;
-    bool _highlightEncrypted = false;
+    // Keep this distinct from Markdown and display-math block states.
+    static constexpr int EncryptedBlock = 73;
 
     QString _defaultNoteFileExt;
     QRegularExpression _regexTagStyleLink;

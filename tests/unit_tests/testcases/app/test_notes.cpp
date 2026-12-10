@@ -1928,6 +1928,79 @@ void TestNotes::testNoteDecryptionFail() {
             QStringLiteral("MyTestNote\n============\n\nSome text"));
 }
 
+void TestNotes::testNoteEncryptionWithFrontMatter_data() {
+    QTest::addColumn<QString>("publicText");
+    QTest::addColumn<QString>("privateText");
+    QTest::addColumn<QString>("warningSpacer");
+
+    const QString frontMatter =
+        QStringLiteral("---\nstatus: \"draft\"\n\ncreated: 2026-12-10\n---\n");
+    QTest::newRow("atx") << frontMatter + QStringLiteral("# Encryption test\n")
+                         << QStringLiteral("\nPrivate body\n\n## Private heading")
+                         << QStringLiteral("\n");
+    QTest::newRow("atx-without-blank-line")
+        << frontMatter + QStringLiteral("# Encryption test\n")
+        << QStringLiteral("Private body with literal \\1") << QStringLiteral("\n");
+    QTest::newRow("setext") << frontMatter + QStringLiteral("\nEncryption test\n========\n")
+                            << QStringLiteral("\nPrivate body") << QStringLiteral("\n");
+    QTest::newRow("no-title") << frontMatter << QStringLiteral("Private body\n\n# Private heading")
+                              << QString();
+    QTest::newRow("list-is-not-a-title")
+        << frontMatter << QStringLiteral("- Private list\n---\n") << QString();
+    QTest::newRow("reference-is-not-a-title")
+        << frontMatter << QStringLiteral("[Private]:\n ---\n") << QString();
+    QTest::newRow("crlf-and-bom")
+        << QStringLiteral("\ufeff---\r\nstatus: draft\r\n---\r\n\r\n# Encryption test\r\n")
+        << QStringLiteral("\r\nPrivate body\r\n") << QStringLiteral("\r\n");
+}
+
+void TestNotes::testNoteEncryptionWithFrontMatter() {
+    QFETCH(QString, publicText);
+    QFETCH(QString, privateText);
+    QFETCH(QString, warningSpacer);
+    const QString original = publicText + privateText;
+    Note note;
+    note.setNoteText(original);
+    note.setCryptoPassword(QStringLiteral("test"));
+
+    const QString encrypted = note.encryptNoteText(false);
+    QVERIFY(encrypted.startsWith(publicText + warningSpacer +
+                                 QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT)));
+    QVERIFY(!encrypted.contains(QStringLiteral("Private")));
+    QVERIFY(note.hasEncryptedNoteText());
+    QCOMPARE(note.fetchDecryptedNoteText(), original);
+
+    if (!warningSpacer.isEmpty()) {
+        // Notes written without the display spacer still decrypt to the same text.
+        QString withoutSpacer = encrypted;
+        withoutSpacer.remove(publicText.size(), warningSpacer.size());
+        note.setNoteText(withoutSpacer);
+        QCOMPARE(note.fetchDecryptedNoteText(), original);
+    }
+}
+
+void TestNotes::testDecryptLegacySplitFrontMatter() {
+    const QString legacyPrefix = QStringLiteral("---\nstatus: \"draft\"\n\n");
+    const QString original =
+        legacyPrefix +
+        QStringLiteral("created: 2026-12-10\n---\n# Encryption test\n\nPrivate body");
+    Note note;
+    note.setCryptoPassword(QStringLiteral("test"));
+
+    // Use the legacy two-line split to reproduce an existing encrypted note.
+    const QString dummyTitle = QStringLiteral("Dummy\n=====\n\n");
+    note.setNoteText(dummyTitle + original.mid(legacyPrefix.size()));
+    QString encrypted = note.encryptNoteText(false);
+    QVERIFY(encrypted.startsWith(dummyTitle));
+    encrypted.replace(0, dummyTitle.size(), legacyPrefix);
+    note.setNoteText(encrypted);
+    QCOMPARE(note.fetchDecryptedNoteText(), original);
+
+    note.setNoteText(note.fetchDecryptedNoteText());
+    QVERIFY(note.encryptNoteText(false).startsWith(
+        QStringLiteral("---\nstatus: \"draft\"\n\ncreated: 2026-12-10\n---\n# Encryption test\n")));
+}
+
 void TestNotes::testNoteEncryptionRejectsEmptyPassword() {
     const QString text = QStringLiteral("# Empty password\n\nSecret text");
     Note note = createTestNote(uniqueTestName(QStringLiteral("Empty password")), 0, text);

@@ -54,7 +54,6 @@ void QOwnNotesMarkdownHighlighter::updateCurrentNote(Note *note) {
 
     _currentNote = note;
     _hasEncrypted = _currentNote->hasEncryptedNoteText();
-    _highlightEncrypted = false;    // Reset state when note changes
 }
 
 /**
@@ -65,7 +64,6 @@ void QOwnNotesMarkdownHighlighter::updateCurrentNote(Note *note) {
  */
 void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
     if (!_markdownHighlightingEnabled) {
-        _highlightEncrypted = false;
         setCurrentBlockState(HighlighterState::NoState);
         currentBlock().setUserState(HighlighterState::NoState);
         highlightWhitespaceMarkers(text);
@@ -80,26 +78,21 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
     setCurrentBlockState(HighlighterState::NoState);
     currentBlock().setUserState(HighlighterState::NoState);
 
-    // Only check for encryption markers if the note has encrypted content
-    if (_hasEncrypted) {
-        if (Note::isEncryptedTextBegin(text)) {
-            _highlightEncrypted = true;
-        }
-    }
-
-    if (_highlightEncrypted) {
+    // Track the range by block so rehighlighting an individual line still works.
+    if (_hasEncrypted &&
+        (previousBlockState() == EncryptedBlock || Note::isEncryptedTextBegin(text))) {
         auto format = _formats[MaskedSyntax];
         // Reduce the font size for encrypted text
         format.setFontPointSize(format.fontPointSize() / ENCRYPTED_TEXT_FONT_SCALE);
         setFormat(0, text.length(), format);
+        if (!Note::isEncryptedTextEnd(text)) {
+            setCurrentBlockState(EncryptedBlock);
+        }
     } else {
         // do the Markdown highlighting before the spellcheck highlighting
         // if we do it afterward, it overwrites the spellcheck highlighting
         highlightMarkdown(text);
         highlightReactCode(text);
-    }
-
-    if (!_highlightEncrypted) {
         if (text.contains(QLatin1String("note://")) ||
             text.contains(QChar('.') + _defaultNoteFileExt)) {
             highlightBrokenNotesLink(text);
@@ -139,11 +132,6 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
         if (!text.isEmpty()) {
             highlightMarkdownLsp(text);
         }
-    }
-
-    // Only check for encryption end marker if we're highlighting encrypted text
-    if (_hasEncrypted && _highlightEncrypted && Note::isEncryptedTextEnd(text)) {
-        _highlightEncrypted = false;
     }
 
     highlightWhitespaceMarkers(text);

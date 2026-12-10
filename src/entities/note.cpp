@@ -5582,6 +5582,35 @@ void Note::resetChecksumStats() {
     qDebug() << "Note::resetChecksumStats - Checksum statistics have been reset";
 }
 
+static int publicFrontMatterPrefixEnd(const QString &text, int bodyStart) {
+    // Look only for an opening ATX or single-line Setext title, not for later headings.
+    static const QRegularExpression openingHeading(QStringLiteral(
+        R"(\G(?:[ \t]*(?:\r\n|\n\r|[\r\n]))*)"
+        R"((?: {0,3}#{1,6}(?=[ \t\r\n]|\z)[^\r\n]*|[^\r\n]+(?:\r\n|\n\r|[\r\n]) {0,3}(?:=+|-+)[ \t]*))"
+        R"((?:\r\n|\n\r|[\r\n]|\z))"));
+    const auto match = openingHeading.match(text, bodyStart);
+    if (!match.hasMatch()) {
+        return bodyStart;
+    }
+
+    // Check the first block so a list, fenced code block, or other non-title text
+    // followed by dashes isn't mistaken for a Setext heading and exposed.
+    bool isHeading = false;
+    MD_PARSER parser{};
+    parser.enter_block = [](MD_BLOCKTYPE type, void *, void *data) {
+        if (type == MD_BLOCK_DOC) {
+            return 0;
+        }
+        *static_cast<bool *>(data) = type == MD_BLOCK_H;
+        // A negative return stops the parser before it processes inline content.
+        return -1;
+    };
+    parser.leave_block = [](MD_BLOCKTYPE, void *, void *) { return 0; };
+    const QByteArray candidate = Utils::Misc::transformLineFeeds(match.captured()).toUtf8();
+    md_parse(candidate.constData(), MD_SIZE(candidate.size()), &parser, &isHeading);
+    return isHeading ? match.capturedEnd() : bodyStart;
+}
+
 /**
  * Encrypts the note text with the note's crypto key
  */
@@ -5590,36 +5619,40 @@ QString Note::encryptNoteText(bool persist) {
         return _noteText;
     }
 
-    // split the text into a string list
-    QStringList noteTextLines = getNoteTextLines();
-    const int noteTextLinesCount = noteTextLines.count();
-
-    // keep the first two lines unencrypted
-    QString noteText = noteTextLines.at(0) + QStringLiteral("\n");
-
-    if (noteTextLinesCount > 1) {
-        noteText += noteTextLines.at(1) + QStringLiteral("\n");
+    QString noteText;
+    QString text;
+    const int bodyStart = Utils::NoteFrontMatter::bodyStart(_noteText);
+    if (bodyStart > 0) {
+        const int prefixEnd = publicFrontMatterPrefixEnd(_noteText, bodyStart);
+        noteText = _noteText.left(prefixEnd);
+        text = _noteText.mid(prefixEnd);
+        if (!noteText.endsWith(u'\n') && !noteText.endsWith(u'\r')) {
+            noteText += u'\n';
+        }
+        if (prefixEnd > bodyStart) {
+            // Match the title's line ending when inserting the blank line.
+            static const QRegularExpression trailingLineBreak(
+                QStringLiteral(R"((?:\r\n|\n\r|[\r\n])\z)"));
+            noteText +=
+                trailingLineBreak.match(noteText, qMax(0, int(noteText.size()) - 2)).captured();
+        }
+    } else {
+        // Keep the existing first-two-line layout for notes without front matter.
+        QStringList lines = getNoteTextLines();
+        noteText = lines.takeFirst() + QStringLiteral("\n");
+        if (!lines.isEmpty()) {
+            noteText += lines.takeFirst() + QStringLiteral("\n");
+        }
+        if (!lines.isEmpty() && lines.first().isEmpty()) {
+            lines.removeFirst();
+        }
+        noteText += u'\n';
+        text = lines.join(u'\n');
     }
 
-    // Add a warning comment before the encrypted block so users know not to edit it manually
-    noteText += QStringLiteral("\n") + QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT) +
-                QStringLiteral("\n\n") + QStringLiteral(NOTE_TEXT_ENCRYPTION_PRE_STRING) +
-                QStringLiteral("\n");
-
-    // remove the first two lines for encryption
-    noteTextLines.removeFirst();
-
-    if (noteTextLinesCount > 1) {
-        noteTextLines.removeFirst();
-    }
-
-    // remove the 3rd line too if it is empty
-    if (noteTextLinesCount > 2 && noteTextLines.at(0).isEmpty()) {
-        noteTextLines.removeFirst();
-    }
-
-    // join the remaining lines
-    QString text = noteTextLines.join(QStringLiteral("\n"));
+    // Warn users not to edit the encrypted block manually.
+    noteText += QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT
+                               "\n\n" NOTE_TEXT_ENCRYPTION_PRE_STRING "\n");
 
     // empty notes will be detected as "can't be decrypted",
     // so we will add a space
@@ -5782,15 +5815,33 @@ QString Note::getDecryptedNoteText(
     // Get regular expression for the encrypted string
     static const QRegularExpression re = getEncryptedNoteTextRegularExpression();
 
-    // Replace the encrypted text with the decrypted text
-    noteText.replace(re, decryptedNoteText);
-
-    // Strip the warning comment so it is not shown to the user and does not
-    // end up in the decrypted note text that would be re-encrypted on save;
-    // replace with a single newline to preserve the blank line after the heading
-    noteText.replace(QStringLiteral("\n") + QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT) +
-                         QStringLiteral("\n\n"),
-                     QStringLiteral("\n"));
+    const auto match = re.match(noteText);
+    if (match.hasMatch()) {
+        // Strip only the generated warning, leaving the original whitespace and
+        // inserting the decrypted body literally (even if it contains backreferences).
+        auto start = match.capturedStart();
+        const auto prefix = QStringView(noteText).left(start);
+        for (const auto &warning :
+             {QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT "\n\n"),
+              QStringLiteral(NOTE_TEXT_ENCRYPTION_WARNING_COMMENT "\r\n\r\n")}) {
+            if (prefix.endsWith(warning)) {
+                start -= warning.size();
+                const int bodyStart = Utils::NoteFrontMatter::bodyStart(noteText);
+                if (bodyStart > 0) {
+                    const int titleEnd = publicFrontMatterPrefixEnd(noteText, bodyStart);
+                    static const QRegularExpression lineBreak(
+                        QStringLiteral(R"(\G(?:\r\n|\n\r|[\r\n]))"));
+                    if (titleEnd > bodyStart && titleEnd < start &&
+                        lineBreak.match(noteText, titleEnd).capturedEnd() == start) {
+                        // Remove the display-only blank line after the public title.
+                        start = titleEnd;
+                    }
+                }
+                break;
+            }
+        }
+        noteText.replace(start, match.capturedEnd() - start, decryptedNoteText);
+    }
 
     return noteText;
 }

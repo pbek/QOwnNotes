@@ -2,6 +2,11 @@
 
 ## 26.12.6
 
+- Encrypting a note with YAML front matter now leaves the complete metadata block
+  and the opening Markdown heading readable while encrypting the rest of the note.
+  A blank line separates the heading from the encryption warning, and the editor
+  formats both encryption markers like the encrypted text
+  (for [#3891](https://github.com/pbek/QOwnNotes/issues/3891)).
 - Fixed corrupted Markdown preview output when YAML code blocks contain quoted
   colons, such as Docker Compose port mappings
   (for [#3890](https://github.com/pbek/QOwnNotes/issues/3890)).

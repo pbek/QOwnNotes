@@ -63,6 +63,9 @@ class TestNotes : public QObject {
     void testNoteEncryption();
     void testNoteDecryption();
     void testNoteDecryptionFail();
+    void testNoteEncryptionWithFrontMatter_data();
+    void testNoteEncryptionWithFrontMatter();
+    void testDecryptLegacySplitFrontMatter();
     void testNoteEncryptionRejectsEmptyPassword();
     void testEncryptedSaveRejectsMissingPassword_data();
     void testEncryptedSaveRejectsMissingPassword();
