@@ -154,10 +154,13 @@ An embed shows another note’s content directly in the **Note preview**. Unlike
 a regular wiki link (`[[Weekly priorities]]`), it displays the content without
 making a copy.
 
-1. In **Settings → Editor**, turn on **Enable wiki-style link support [[note name]]**.
-2. Choose **Insert → Insert note embed…** and select a note. Choose **Entire
+Note embeds are enabled by default, even when regular wiki-style links are off.
+To disable them, uncheck **Enable note embeds ![[note name]] in the preview**
+in **Settings → Editor**.
+
+1. Choose **Insert → Insert note embed…** and select a note. Choose **Entire
    note** or pick a heading to embed only that section.
-3. Open the **Note preview** to see the result. Click the source link at the top
+2. Open the **Note preview** to see the result. Click the source link at the top
    of the embed to open the original note.
 
 You can also type either form directly in the editor. Put each embed on its own line:

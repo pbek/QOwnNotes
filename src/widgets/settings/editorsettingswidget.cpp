@@ -16,6 +16,7 @@
 
 #include <QSignalBlocker>
 
+#include "entities/note.h"
 #include "services/settingsservice.h"
 #include "ui_editorsettingswidget.h"
 #include "utils/misc.h"
@@ -81,6 +82,7 @@ void EditorSettingsWidget::readSettings() {
     on_enableWikiLinkSupportCheckBox_toggled(ui->enableWikiLinkSupportCheckBox->isChecked());
     ui->wikiLinkFileNameAutoSelectCheckBox->setChecked(
         settings.value(QStringLiteral("Editor/wikiLinkFileNameAutoSelect"), false).toBool());
+    ui->noteEmbedSupportCheckBox->setChecked(Note::isNoteEmbedSupportEnabled());
     ui->autocompleteSingleResultCheckBox->setChecked(
         settings.value(QStringLiteral("Editor/autocompleteApplySingleResult"), false).toBool());
     ui->autocompleteNoSpaceCheckBox->setChecked(
@@ -139,6 +141,8 @@ void EditorSettingsWidget::storeSettings() {
                       ui->enableWikiLinkSupportCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/wikiLinkFileNameAutoSelect"),
                       ui->wikiLinkFileNameAutoSelectCheckBox->isChecked());
+    settings.setValue(QStringLiteral("Editor/noteEmbedSupport"),
+                      ui->noteEmbedSupportCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/autocompleteApplySingleResult"),
                       ui->autocompleteSingleResultCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/autocompleteNoSpace"),

@@ -237,8 +237,15 @@
          </property>
         </widget>
        </item>
-       <item row="19" column="0" colspan="4">
-        <widget class="QCheckBox" name="autocompleteSingleResultCheckBox">
+        <item row="19" column="0" colspan="4">
+         <widget class="QCheckBox" name="noteEmbedSupportCheckBox">
+          <property name="text">
+           <string>Enable note embeds ![[note name]] in the preview</string>
+          </property>
+         </widget>
+        </item>
+        <item row="20" column="0" colspan="4">
+         <widget class="QCheckBox" name="autocompleteSingleResultCheckBox">
          <property name="toolTip">
           <string>Applies to word, wiki-link, equation, script and Markdown LSP completions</string>
          </property>
@@ -247,7 +254,7 @@
          </property>
         </widget>
        </item>
-       <item row="20" column="0" colspan="4">
+        <item row="21" column="0" colspan="4">
         <widget class="QCheckBox" name="autocompleteNoSpaceCheckBox">
          <property name="toolTip">
           <string>Do not append a space after autocompletion</string>

@@ -112,6 +112,7 @@ class Note {
                                         const QString &connectionName = QStringLiteral("memory"));
 
     static bool isWikiLinkSupportEnabled();
+    static bool isNoteEmbedSupportEnabled();
 
     static Note resolveWikiLink(const QString &target, int currentNoteSubFolderId = -1,
                                 const QString &connectionName = QStringLiteral("memory"));
@@ -576,12 +577,16 @@ class Note {
     struct MarkdownBody {
         QString html;
         QString embedMarker;
+        QStringList embedTargets;
     };
     class NoteEmbedRenderer;
+    static Note resolveNoteLinkTarget(const QString &target, int currentNoteSubFolderId,
+                                      const QString &connectionName = QStringLiteral("memory"));
     MarkdownBody renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
-                                    bool embedded, bool wikiLinks);
+                                    bool embedded, bool wikiLinks, bool noteEmbeds);
     QString renderMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,
-                               bool forExport, bool base64Images, bool wikiLinks, bool &hasEmbeds);
+                               bool forExport, bool base64Images, bool wikiLinks, bool noteEmbeds,
+                               bool &hasEmbeds);
 };
 
 inline uint qHash(const Note &note, uint seed) { return qHash(note.getId(), seed); }

@@ -19,6 +19,7 @@ class TestNotes : public QObject {
     QString noteName;
     QString noteFileName;
     QVariant wikiLinkSupportSetting;
+    QVariant noteEmbedSupportSetting;
     QVariant ensureEmptyLastLineSetting;
     QVariant useUNIXNewlineSetting;
 
@@ -130,6 +131,7 @@ class TestNotes : public QObject {
     void testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes();
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
     void testNoteEmbedRendering();
+    void testNoteEmbedAndWikiLinkSettingsAreIndependent();
     void testNoteEmbedRefreshAndErrors();
     void testNoteEmbedSourceContext();
     void testQualifiedWikiLinksAreUpdatedOnSubfolderRename();

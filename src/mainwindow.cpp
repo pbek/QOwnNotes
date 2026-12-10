@@ -241,7 +241,7 @@ MainWindow::MainWindow(QWidget *parent, StartupTiming *startupTiming) : QMainWin
 
     StartupTiming::measure(startupTiming, &StartupTiming::uiSetup, [this] { ui->setupUi(this); });
     const auto updateEmbedAction = [this] {
-        ui->actionInsert_note_embed->setVisible(Note::isWikiLinkSupportEnabled());
+        ui->actionInsert_note_embed->setVisible(Note::isNoteEmbedSupportEnabled());
     };
     updateEmbedAction();
     connect(this, &MainWindow::settingsChanged, this, updateEmbedAction);
@@ -5487,7 +5487,7 @@ void MainWindow::on_actionInsert_note_link_triggered() {
 }
 
 void MainWindow::on_actionInsert_note_embed_triggered() {
-    if (!Note::isWikiLinkSupportEnabled() || !currentNote.isFetched() || !doNoteEditingCheck()) {
+    if (!Note::isNoteEmbedSupportEnabled() || !currentNote.isFetched() || !doNoteEditingCheck()) {
         return;
     }
     const Note source = currentNote;

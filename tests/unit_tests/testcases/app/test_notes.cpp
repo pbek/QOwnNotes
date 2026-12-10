@@ -1811,6 +1811,8 @@ void TestNotes::initTestCase() {
     settings.setValue(QStringLiteral("notesPath"), notesPath);
     wikiLinkSupportSetting = settings.value(QStringLiteral("Editor/wikiLinkSupport"));
     settings.setValue(QStringLiteral("Editor/wikiLinkSupport"), false);
+    noteEmbedSupportSetting = settings.value(QStringLiteral("Editor/noteEmbedSupport"));
+    settings.remove(QStringLiteral("Editor/noteEmbedSupport"));
     ensureEmptyLastLineSetting = settings.value(QStringLiteral("Editor/ensureEmptyLastLine"));
     settings.setValue(QStringLiteral("Editor/ensureEmptyLastLine"), false);
     useUNIXNewlineSetting = settings.value(QStringLiteral("useUNIXNewline"));
@@ -1859,6 +1861,11 @@ void TestNotes::cleanupTestCase() {
         settings.setValue(QStringLiteral("Editor/wikiLinkSupport"), wikiLinkSupportSetting);
     } else {
         settings.remove(QStringLiteral("Editor/wikiLinkSupport"));
+    }
+    if (noteEmbedSupportSetting.isValid()) {
+        settings.setValue(QStringLiteral("Editor/noteEmbedSupport"), noteEmbedSupportSetting);
+    } else {
+        settings.remove(QStringLiteral("Editor/noteEmbedSupport"));
     }
     if (ensureEmptyLastLineSetting.isValid()) {
         settings.setValue(QStringLiteral("Editor/ensureEmptyLastLine"), ensureEmptyLastLineSetting);
@@ -3615,15 +3622,78 @@ void TestNotes::testNoteEmbedRendering() {
     QVERIFY(!literal.contains(QStringLiteral("class=\"note-embed\"")));
     QVERIFY(!literal.contains(QStringLiteral("QONEMBEDMARKER")));
     QVERIFY(literal.contains(QStringLiteral("wikilink:")));
+}
 
-    host.setNoteText(embed);
-    QVERIFY(host.toMarkdownHtml(notesPath).contains(QStringLiteral("Embedded task")));
-    settings.setValue(QStringLiteral("Editor/wikiLinkSupport"), false);
-    QVERIFY(!host.toMarkdownHtml(notesPath).contains(QStringLiteral("Embedded task")));
+void TestNotes::testNoteEmbedAndWikiLinkSettingsAreIndependent() {
+    SettingsService settings;
+    const auto wikiKey = QStringLiteral("Editor/wikiLinkSupport");
+    const auto embedKey = QStringLiteral("Editor/noteEmbedSupport");
+    const auto previousWikiSetting = settings.value(wikiKey);
+    const auto restoreSettings = qScopeGuard([&] {
+        if (previousWikiSetting.isValid()) {
+            settings.setValue(wikiKey, previousWikiSetting);
+        } else {
+            settings.remove(wikiKey);
+        }
+        settings.remove(embedKey);
+    });
+    settings.remove(wikiKey);
+    QVERIFY(!Note::isWikiLinkSupportEnabled());
+    QVERIFY(Note::isNoteEmbedSupportEnabled());
+
+    const auto name = uniqueTestName(QStringLiteral("Embed & wikilink"));
+    Note source = createTestNote(
+        name, 0,
+        QStringLiteral("# %1\n\n## Details\n\nEmbedded body.\n\n[[%1|Source link]]").arg(name));
+    Note host = createTestNote(uniqueTestName(QStringLiteral("Embed settings host")));
+    const auto cleanup = qScopeGuard([&] {
+        host.remove();
+        source.remove();
+    });
+    const auto embed = QStringLiteral("![[%1#Details]]").arg(name);
+    host.setNoteText(QStringLiteral("[[%1|Host link]]\n\n%2").arg(name, embed));
+
+    QString html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Embedded body.")));
+    QVERIFY(host.previewHasNoteEmbeds());
+    QVERIFY(html.contains(QStringLiteral("|Host link]]")));
+    QVERIFY(html.contains(QStringLiteral("|Source link]]")));
+    QVERIFY(!html.contains(QStringLiteral("class=\"wikilink")));
+    QVERIFY(!Note::resolveWikiLink(name, 0).isFetched());
+    QCOMPARE(source.wikiEmbedTarget(host), name);
+
+    settings.setValue(wikiKey, true);
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Embedded body.")));
+    QVERIFY(html.contains(QStringLiteral("href=\"wikilink:")));
+
+    settings.setValue(embedKey, false);
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(!html.contains(QStringLiteral("Embedded body.")));
+    QVERIFY(!host.previewHasNoteEmbeds());
+    QVERIFY(html.contains(QStringLiteral("href=\"wikilink:")));
+
+    settings.setValue(wikiKey, false);
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(!html.contains(QStringLiteral("Embedded body.")));
+    QVERIFY(!html.contains(QStringLiteral("href=\"wikilink:")));
+    QVERIFY(html.contains(embed.toHtmlEscaped()));
+
+    settings.setValue(embedKey, true);
+    host.setNoteText(QStringLiteral("%1\n\n[%2#Details]: https://example.com/").arg(embed, name));
+    QVERIFY(host.toMarkdownHtml(notesPath).contains(QStringLiteral("Embedded body.")));
+
+    host.setNoteText(QStringLiteral("<p>\n%1\n</p>\n\n```\n%1\n```\n\n    %1\n\n"
+                                    "`%1`\n\n\\%1\n\n<!--\n%1\n-->")
+                         .arg(embed));
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(!html.contains(QStringLiteral("class=\"note-embed")));
+    QVERIFY(!html.contains(QStringLiteral("ONEMBEDMARKER")));
+    QVERIFY(html.contains(embed.toHtmlEscaped()));
 }
 
 void TestNotes::testNoteEmbedRefreshAndErrors() {
-    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), false);
     const auto targetName = uniqueTestName(QStringLiteral("Embed target"));
     const auto childName = uniqueTestName(QStringLiteral("Embed child"));
     Note host = createTestNote(uniqueTestName(QStringLiteral("Embed host")));

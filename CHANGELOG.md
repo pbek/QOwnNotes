@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.7
+
+- Note embeds (`![[Note]]` and `![[Note#Heading]]`) now work by default without
+  enabling wiki-style links. You can turn embeds off separately in
+  **Settings → Editor** (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
+
 ## 26.12.6
 
 - Fenced code blocks tagged `markdown` or `md` now highlight Markdown syntax in
