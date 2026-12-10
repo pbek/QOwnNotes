@@ -2,8 +2,9 @@
 
 ## 26.12.7
 
-- Ctrl-click a note embed in the editor to open its source and jump to the
-  selected heading, even when wiki-style links are disabled
+- Note embeds are syntax highlighted in the editor. Ctrl-click an embed to
+  open its source and jump to the selected heading. Both work even when
+  wiki-style links are disabled
   (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
 - Note embeds (`![[Note]]` and `![[Note#Heading]]`) now work by default without
   enabling wiki-style links. You can turn embeds off separately in

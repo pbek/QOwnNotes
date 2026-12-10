@@ -173,9 +173,10 @@ You can also type either form directly in the editor. Put each embed on its own 
 
 The second example shows **Next steps**, including any subheadings, and stops
 before the next heading of the same or higher level. Relative links and images
-are resolved from the source note’s location. With note embeds enabled,
-<kbd>Ctrl</kbd>-click an embed in the editor to open the source note and jump
-to the embedded heading, if specified. The host note stores only the embed markup.
+are resolved from the source note’s location. When note embeds are enabled,
+the editor highlights them as links. <kbd>Ctrl</kbd>-click an embed to open
+the source note and jump to the embedded heading, if specified. The host
+note stores only the embed markup.
 
 ![Weekly review in QOwnNotes, with Markdown for a whole-note embed and a section embed on the left and both rendered on the right](/screenshots/screenshot-note-embeds.webp)
 

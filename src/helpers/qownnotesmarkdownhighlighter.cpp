@@ -99,7 +99,7 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
             highlightBrokenNotesLink(text);
         }
 
-        if (Note::isWikiLinkSupportEnabled() && text.contains(QStringLiteral("[["))) {
+        if (text.contains(QLatin1String("[["))) {
             highlightWikiLinks(text);
         }
 
@@ -403,36 +403,61 @@ void QOwnNotesMarkdownHighlighter::highlightWikiLinks(const QString &text) {
         return;
     }
 
-    static const QRegularExpression regex(QStringLiteral(R"(\[\[([^\[\]]+?)\]\])"));
-    const QTextCharFormat maskedFormat = currentMaskedFormat();
-    auto iterator = regex.globalMatch(text);
-
-    while (iterator.hasNext()) {
-        const QRegularExpressionMatch match = iterator.next();
-        const QString innerText = match.captured(1).trimmed();
+    const auto highlightLink = [&](int start, int targetStart, int targetLength, bool isEmbed) {
+        const QString innerText = text.mid(targetStart, targetLength).trimmed();
         if (innerText.isEmpty()) {
-            continue;
+            return;
         }
 
-        bool exists = _wikiLinkCache.value(innerText, false);
-        if (!_wikiLinkCache.contains(innerText)) {
-            exists =
-                Note::resolveWikiLink(innerText, _currentNote->getNoteSubFolderId()).isFetched();
-            _wikiLinkCache.insert(innerText, exists);
+        const int subFolderId = _currentNote->getNoteSubFolderId();
+        const QString key = QString::number(subFolderId) + QLatin1Char(':') + innerText;
+        auto cached = _wikiLinkCache.constFind(key);
+        if (cached == _wikiLinkCache.cend()) {
+            const Note target = isEmbed ? Note::resolveNoteEmbed(innerText, subFolderId)
+                                        : Note::resolveWikiLink(innerText, subFolderId);
+            cached = _wikiLinkCache.insert(key, target.isFetched());
         }
 
-        QTextCharFormat openFormat = maskedFormat;
-        QTextCharFormat closeFormat = maskedFormat;
-        QTextCharFormat bodyFormat =
-            _formats[exists ? HighlighterState::WikiLink : HighlighterState::WikiLinkBroken];
+        QTextCharFormat markerFormat = currentMaskedFormat();
+        const QTextCharFormat bodyFormat =
+            _formats[cached.value() ? HighlighterState::WikiLink
+                                    : HighlighterState::WikiLinkBroken];
         if (bodyFormat.fontPointSize() > 0) {
-            openFormat.setFontPointSize(bodyFormat.fontPointSize());
-            closeFormat.setFontPointSize(bodyFormat.fontPointSize());
+            markerFormat.setFontPointSize(bodyFormat.fontPointSize());
         }
 
-        setFormat(match.capturedStart(0), 2, openFormat);
-        setFormat(match.capturedStart(1), match.capturedLength(1), bodyFormat);
-        setFormat(match.capturedStart(0) + match.capturedLength(0) - 2, 2, closeFormat);
+        setFormat(start, targetStart - start, markerFormat);
+        setFormat(targetStart, targetLength, bodyFormat);
+        setFormat(targetStart + targetLength, 2, markerFormat);
+    };
+
+    if (text.contains(QLatin1String("![["))) {
+        const auto embed = Note::matchNoteEmbedLine(text);
+        if (embed.hasMatch()) {
+            const int start = embed.capturedStart(1);
+            const int state = currentBlockState();
+            if (Note::isNoteEmbedSupportEnabled() && !isCodeBlock(state) &&
+                state != HighlighterState::CodeBlockIndented &&
+                !isPosInACodeSpan(currentBlock().blockNumber(), start)) {
+                highlightLink(start, embed.capturedStart(2), embed.capturedLength(2), true);
+            }
+            return;
+        }
+    }
+
+    if (!Note::isWikiLinkSupportEnabled()) {
+        return;
+    }
+
+    static const QRegularExpression regex(QStringLiteral(R"(\[\[([^\[\]]+?)\]\])"));
+    auto iterator = regex.globalMatch(text);
+    while (iterator.hasNext()) {
+        const auto match = iterator.next();
+        const int start = match.capturedStart(0);
+        // The brackets in an embed should never fall back to ordinary wiki-link styling.
+        if (start == 0 || text.at(start - 1) != QLatin1Char('!')) {
+            highlightLink(start, match.capturedStart(1), match.capturedLength(1), false);
+        }
     }
 }
 
