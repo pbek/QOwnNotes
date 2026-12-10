@@ -12,6 +12,7 @@ class CommandSnippet;
 class NoteSubFolder;
 struct StartupTiming;
 class QRegularExpression;
+class QRegularExpressionMatch;
 class QFile;
 class QUrl;
 class QSqlQuery;
@@ -116,6 +117,8 @@ class Note {
 
     static Note resolveWikiLink(const QString &target, int currentNoteSubFolderId = -1,
                                 const QString &connectionName = QStringLiteral("memory"));
+    static Note resolveNoteEmbed(const QString &target, int currentNoteSubFolderId);
+    static QRegularExpressionMatch matchNoteEmbedLine(const QString &line);
     QString wikiEmbedTarget(const Note &source) const;
     QStringList wikiEmbedHeadings();
     static QString wikiHeadingLabel(const QString &markdown);

@@ -3652,6 +3652,14 @@ void TestNotes::testNoteEmbedAndWikiLinkSettingsAreIndependent() {
     });
     const auto embed = QStringLiteral("![[%1#Details]]").arg(name);
     host.setNoteText(QStringLiteral("[[%1|Host link]]\n\n%2").arg(name, embed));
+    const auto embedMatch = Note::matchNoteEmbedLine(QStringLiteral("  ") + embed);
+    QVERIFY(embedMatch.hasMatch());
+    QCOMPARE(embedMatch.captured(1), QStringLiteral("!"));
+    QCOMPARE(embedMatch.captured(2), name + QStringLiteral("#Details"));
+    QVERIFY(!Note::matchNoteEmbedLine(QStringLiteral("\\") + embed).hasMatch());
+    QVERIFY(
+        !Note::matchNoteEmbedLine(QStringLiteral("`") + embed + QStringLiteral("`")).hasMatch());
+    QVERIFY(!Note::matchNoteEmbedLine(QStringLiteral("Inline ") + embed).hasMatch());
 
     QString html = host.toMarkdownHtml(notesPath);
     QVERIFY(html.contains(QStringLiteral("Embedded body.")));
@@ -3660,6 +3668,7 @@ void TestNotes::testNoteEmbedAndWikiLinkSettingsAreIndependent() {
     QVERIFY(html.contains(QStringLiteral("|Source link]]")));
     QVERIFY(!html.contains(QStringLiteral("class=\"wikilink")));
     QVERIFY(!Note::resolveWikiLink(name, 0).isFetched());
+    QCOMPARE(Note::resolveNoteEmbed(embedMatch.captured(2), 0).getId(), source.getId());
     QCOMPARE(source.wikiEmbedTarget(host), name);
 
     settings.setValue(wikiKey, true);
@@ -3668,6 +3677,7 @@ void TestNotes::testNoteEmbedAndWikiLinkSettingsAreIndependent() {
     QVERIFY(html.contains(QStringLiteral("href=\"wikilink:")));
 
     settings.setValue(embedKey, false);
+    QVERIFY(!Note::resolveNoteEmbed(embedMatch.captured(2), 0).isFetched());
     html = host.toMarkdownHtml(notesPath);
     QVERIFY(!html.contains(QStringLiteral("Embedded body.")));
     QVERIFY(!host.previewHasNoteEmbeds());

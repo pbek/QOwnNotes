@@ -690,14 +690,42 @@ QOwnNotesMarkdownTextEdit::QOwnNotesMarkdownTextEdit(QWidget *parent)
 }
 
 bool QOwnNotesMarkdownTextEdit::hoveredMarkdownLink(const QPoint &position, QTextCursor *linkCursor,
-                                                    bool includeLinkLabel) {
+                                                    bool includeLinkLabel, QString *embedTarget) {
     QTextCursor cursor = cursorForPosition(position);
     const QTextBlock block = cursor.block();
     const QString text = block.text();
     const int positionInBlock = cursor.position() - block.position();
+
+    if (text.contains(QLatin1String("![["))) {
+        const auto match = Note::matchNoteEmbedLine(text);
+        const auto start = match.capturedStart(1);
+        const auto end = match.capturedEnd(2) + 2;
+        if (match.hasMatch() && positionInBlock >= start && positionInBlock < end) {
+            const auto target = match.captured(2).trimmed();
+            if (!Note::isNoteEmbedSupportEnabled() || target.isEmpty() ||
+                MarkdownHighlighter::isCodeBlock(block.userState()) ||
+                block.userState() == MarkdownHighlighter::CodeBlockIndented ||
+                highlighter()->isPosInACodeSpan(block.blockNumber(), start)) {
+                return false;
+            }
+            if (linkCursor != nullptr) {
+                linkCursor->setPosition(block.position() + start);
+                linkCursor->setPosition(block.position() + end, QTextCursor::KeepAnchor);
+            }
+            if (embedTarget != nullptr) {
+                *embedTarget = target;
+            }
+            return true;
+        }
+    }
+
     const QMap<QString, QString> urls = parseMarkdownUrlsFromText(text);
 
     for (auto it = urls.constBegin(); it != urls.constEnd(); ++it) {
+        const bool isWikiLink = it.value().startsWith(QLatin1String("wikilink:"));
+        if (isWikiLink && !Note::isWikiLinkSupportEnabled()) {
+            continue;
+        }
         const QString &parsedText = it.key();
         QString hoverText = parsedText;
         int hoverOffset = 0;
@@ -748,6 +776,12 @@ bool QOwnNotesMarkdownTextEdit::hoveredMarkdownLink(const QPoint &position, QTex
 
         int parsedStart = text.indexOf(parsedText);
         while (parsedStart >= 0) {
+            // The shared parser also sees the [[...]] inside ![[...]]. Don't let it
+            // bypass the embed setting or the standalone-line check above.
+            if (isWikiLink && parsedStart > 0 && text.at(parsedStart - 1) == QLatin1Char('!')) {
+                parsedStart = text.indexOf(parsedText, parsedStart + parsedText.size());
+                continue;
+            }
             const int hoverStart = parsedStart + hoverOffset;
             const int hoverEnd = hoverStart + hoverText.size();
             const int hitStart = parsedStart + hitOffset;
@@ -3472,11 +3506,19 @@ bool QOwnNotesMarkdownTextEdit::eventFilter(QObject *obj, QEvent *event) {
     if (event->type() == QEvent::MouseButtonRelease && obj == viewport()) {
         auto *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->button() == Qt::LeftButton &&
-            mouseEvent->modifiers().testFlag(Qt::ControlModifier) &&
-            !hoveredMarkdownLink(mouseEvent->pos(), nullptr, true)) {
-            // Do not let the base parser activate a link from an overly broad
-            // Markdown match, such as the checkbox preceding an inline link.
-            return QPlainTextEdit::eventFilter(obj, event);
+            mouseEvent->modifiers().testFlag(Qt::ControlModifier)) {
+            QString embedTarget;
+            if (!hoveredMarkdownLink(mouseEvent->pos(), nullptr, true, &embedTarget)) {
+                // Do not let the base parser activate a link from an overly broad
+                // Markdown match, such as the checkbox preceding an inline link.
+                return QPlainTextEdit::eventFilter(obj, event);
+            }
+            if (!embedTarget.isEmpty()) {
+                _mouseButtonDown = false;
+                UrlHandler::openNoteEmbed(embedTarget,
+                                          mouseEvent->modifiers().testFlag(Qt::ShiftModifier));
+                return true;
+            }
         }
     }
 

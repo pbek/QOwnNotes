@@ -130,6 +130,13 @@ static const QRegularExpression &wikiLinkRegex() {
     return regex;
 }
 
+static const QRegularExpression &noteEmbedLineRegex() {
+    static const QRegularExpression regex(
+        QStringLiteral(R"(^[ \t]*(!)\[\[([^\[\]\r\n]+)\]\][ \t]*\r?$)"),
+        QRegularExpression::MultilineOption);
+    return regex;
+}
+
 static QString escapeLikePattern(QString text) {
     text.replace(QChar('\\'), QStringLiteral("\\\\"));
     text.replace(QChar('%'), QStringLiteral("\\%"));
@@ -1593,6 +1600,15 @@ Note Note::resolveWikiLink(const QString &target, int currentNoteSubFolderId,
     }
 
     return resolveNoteLinkTarget(target, currentNoteSubFolderId, connectionName);
+}
+
+Note Note::resolveNoteEmbed(const QString &target, int currentNoteSubFolderId) {
+    return isNoteEmbedSupportEnabled() ? resolveNoteLinkTarget(target, currentNoteSubFolderId)
+                                       : Note();
+}
+
+QRegularExpressionMatch Note::matchNoteEmbedLine(const QString &line) {
+    return noteEmbedLineRegex().match(line);
 }
 
 Note Note::resolveNoteLinkTarget(const QString &target, int currentNoteSubFolderId,
@@ -4840,10 +4856,7 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     if (noteEmbeds && str.contains(QLatin1String("![["))) {
         // Start the marker with an entity so only Markdown text decodes it to the
         // expandable form. Raw HTML and code keep the entity and are restored later.
-        static const QRegularExpression embedLine(
-            QStringLiteral(R"(^[ \t]*(!)(?=\[\[([^\[\]\r\n]+)\]\][ \t]*\r?$))"),
-            QRegularExpression::MultilineOption);
-        auto matches = embedLine.globalMatch(str);
+        auto matches = noteEmbedLineRegex().globalMatch(str);
         if (matches.hasNext()) {
             embedMarker = QStringLiteral("QONEMBEDMARKER");
             while (str.contains(embedMarker)) {

@@ -29,6 +29,7 @@ class UrlHandler {
     }
 
     void openUrl(QString urlString, bool openInNewTab = false);
+    static void openNoteEmbed(const QString& target, bool openInNewTab);
 
    private:
     static void handleWikiLinkUrl(const QString& urlString, bool openInNewTab = false);

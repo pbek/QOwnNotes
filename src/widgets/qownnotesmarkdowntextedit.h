@@ -246,7 +246,7 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     void paintMarkdownImagePreviews();
     void refreshFoldingSidebar();
     bool hoveredMarkdownLink(const QPoint &position, QTextCursor *linkCursor,
-                             bool includeLinkLabel = false);
+                             bool includeLinkLabel = false, QString *embedTarget = nullptr);
     void updateHoveredLink(const QPoint &position, bool enabled);
     void clearHoveredLink();
     static bool isHeadingBlock(const QTextBlock &block, int *level = nullptr);

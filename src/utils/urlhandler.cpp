@@ -143,6 +143,27 @@ void jumpToNoteHeading(MainWindow *window, const QString &heading) {
 }
 }    // namespace
 
+void UrlHandler::openNoteEmbed(const QString &target, bool openInNewTab) {
+    auto *window = MainWindow::instance();
+    if (window == nullptr) {
+        return;
+    }
+
+    const QString linkTarget = target.section(QLatin1Char('|'), 0, 0).trimmed();
+    const Note source =
+        Note::resolveNoteEmbed(linkTarget, window->getCurrentNote().getNoteSubFolderId());
+    if (!source.isFetched()) {
+        return;
+    }
+
+    if (openInNewTab) {
+        window->openNoteInTab(source, true);
+    } else {
+        window->setCurrentNote(source);
+    }
+    jumpToNoteHeading(window, parseUrlWikiLinkParts(linkTarget).heading);
+}
+
 void UrlHandler::handleWikiLinkUrl(const QString &urlString, bool openInNewTab) {
     if (!Note::isWikiLinkSupportEnabled()) {
         return;
