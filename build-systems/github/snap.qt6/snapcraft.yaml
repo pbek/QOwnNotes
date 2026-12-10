@@ -45,15 +45,15 @@ plugs: # plugs for theming, font settings, cursor and to use gtk3 file chooser
   gtk-3-themes:
     interface: content
     target: $SNAP/data-dir/themes
-    default-provider: gtk-common-themes:gtk-3-themes
+    default-provider: gtk-common-themes
   icon-themes:
     interface: content
     target: $SNAP/data-dir/icons
-    default-provider: gtk-common-themes:icon-themes
+    default-provider: gtk-common-themes
   sound-themes:
     interface: content
     target: $SNAP/data-dir/sounds
-    default-provider: gtk-common-themes:sounds-themes
+    default-provider: gtk-common-themes
 
 parts:
   qownnotes:
