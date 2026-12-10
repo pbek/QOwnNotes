@@ -41,7 +41,8 @@ Available presets: `minimal`, `full`, `preview-only`, `full-vertical`, `1col`,
 `subfolders`, `darkmode`, `note-relations`, `distraction-free`, `search-all-notes`,
 `search-current-note`, `other-workspace`, `russian`, `diff`, `scripting`, `local-script`, `note-folders`,
 `portable`, `encrypted`, `encrypted-unlocked`, `export-print`, `todo`, `trash`,
-`versioning`, `nextcloud-deck`, `document-overview`, `backlinks`.
+`versioning`, `nextcloud-deck`, `document-overview`, `backlinks`, `latex-math`,
+`note-embeds`.
 By default, `minimal`, `full`, `preview-only`, `subfolders`, and `darkmode` are
 captured. The layouts come from the application's built-in layout presets, with
 a larger preview so the rendered Markdown is readable: 560 logical pixels wide
@@ -71,7 +72,7 @@ current Plasma desktop.
 
 ## Refreshing the website overview
 
-`just screenshots --overview` captures **all twenty-six scenes**
+`just screenshots --overview` captures **all twenty-seven scenes**
 from the [overview carousel](https://www.qownnotes.org/getting-started/overview.html),
 using website filenames in a new output directory. Capture and publishing do
 not change the carousel component.
@@ -110,6 +111,7 @@ only these images; this mode does not require `cwebp`.
 | Nextcloud note versions                      | `versioning`          | `screenshot-versioning.webp`               |
 | Nextcloud Deck cards with tags and Markdown  | `nextcloud-deck`      | `screenshot-nextcloud-deck.webp`           |
 | LaTeX highlighting and offline math preview  | `latex-math`          | `screenshot-latex-math.webp`               |
+| Whole-note and heading-section embeds        | `note-embeds`         | `screenshot-note-embeds.webp`              |
 
 How the newer scenes are set up, all inside the temporary profile:
 
@@ -117,6 +119,9 @@ How the newer scenes are set up, all inside the temporary profile:
   display, and multiline equations, as well as literal dollars and a formula
   that falls back to source. Use `just screenshots --presets latex-math` to
   capture it on its own.
+- `note-embeds` shows the **Weekly review** Markdown and preview side by side,
+  with a whole-note embed and a heading-section embed. Capture it on its own
+  with `just screenshots --presets note-embeds`.
 - `document-overview` creates a long, structured note and scrolls into its middle
   so the minimap highlights the visible portion. `backlinks` creates three notes
   linking to a heading in the selected note, then selects the populated Backlinks

@@ -148,6 +148,33 @@ Internal links with a title are not supported:
 
 :::
 
+### Note embeds
+
+An embed shows another note’s content directly in the **Note preview**. Unlike
+a regular wiki link (`[[Weekly priorities]]`), it displays the content without
+making a copy.
+
+1. In **Settings → Editor**, turn on **Enable wiki-style link support [[note name]]**.
+2. Choose **Insert → Insert note embed…** and select a note. Choose **Entire
+   note** or pick a heading to embed only that section.
+3. Open the **Note preview** to see the result. Click the source link at the top
+   of the embed to open the original note.
+
+You can also type either form directly in the editor. Put each embed on its own line:
+
+```markdown
+![[Weekly priorities]]
+
+![[Website redesign#Next steps]]
+```
+
+The second example shows **Next steps**, including any subheadings, and stops
+before the next heading of the same or higher level. Relative links and images
+are resolved from the source note’s location. Edit content in the source note;
+the host note stores only the embed markup.
+
+![Weekly review in QOwnNotes, with Markdown for a whole-note embed and a section embed on the left and both rendered on the right](/screenshots/screenshot-note-embeds.webp)
+
 ### Footnotes
 
 You can add numeric or named footnotes to link to another position in the same note:

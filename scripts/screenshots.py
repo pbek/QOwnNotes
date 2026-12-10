@@ -68,6 +68,7 @@ SCENARIOS = {
     "versioning": "full",
     "nextcloud-deck": "full",
     "latex-math": "full",
+    "note-embeds": "full",
     **{f"panel-{slug}": "full-vertical" if slug == "note-edit" else "full" for slug in PANEL_SCENES},
 }
 # Website filenames are explicit so captures can be reviewed before publishing.
@@ -98,6 +99,7 @@ OVERVIEW = {
     "versioning": "screenshot-versioning.webp",
     "nextcloud-deck": "screenshot-nextcloud-deck.webp",
     "latex-math": "screenshot-latex-math.webp",
+    "note-embeds": "screenshot-note-embeds.webp",
 }
 STARTUP_ACTIONS = {
     "distraction-free": "actionToggle_distraction_free_mode",
@@ -138,6 +140,7 @@ SELECTED_NOTES = {
     "russian": "Немного места для идей",
     "portable": "Portable notes",
     "latex-math": "A little math",
+    "note-embeds": "Weekly review",
 }
 DEFAULT_SELECTED_NOTE = "A little room for ideas"
 RUSSIAN_TAG_NAMES = {1: "Идеи", 2: "Проекты", 3: "Личное", 4: "Чтение", 5: "Рабочее место"}
@@ -589,8 +592,8 @@ def font_scale(desktop_config):
 
 def screenshot_window_state(scenario, preset, value, scale=1.0):
     data = decode_state(value)
-    if scenario == "latex-math":
-        # Give the highlighted source and the typeset preview the whole window.
+    if scenario in ("latex-math", "note-embeds"):
+        # Give the Markdown editor and the preview the whole window.
         for name in ("noteSubFolderDockWidget", "taggingDockWidget", "noteSearchDockWidget",
                      "noteFolderDockWidget", "noteListDockWidget", "noteNavigationDockWidget",
                      "noteTagDockWidget", "documentOverviewDockWidget"):
@@ -657,7 +660,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     config = base / "config"
     (config / "PBE").mkdir(parents=True)
     notes = base / "Demo notes"
-    fixture = {"russian": "screenshot-notes-ru", "latex-math": "screenshot-notes-latex"}
+    fixture = {"russian": "screenshot-notes-ru", "latex-math": "screenshot-notes-latex",
+               "note-embeds": "screenshot-notes-embeds"}
     copy_demo_notes(ROOT / "scripts" / fixture.get(scenario, "screenshot-notes"), notes)
     if scenario == "portable":
         (notes / "Portable notes.md").write_text(
@@ -722,7 +726,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
         note.write_text("---\nstatus: draft\npriority: 2\nreviewed: false\n"
                         "review-date: 2026-03-15\ntopics: [ideas, writing]\n---\n\n"
                         + note.read_text())
-    if scenario != "latex-math":
+    if scenario not in ("latex-math", "note-embeds"):
         seed_demo_tags(notes, RUSSIAN_TAG_NAMES if scenario == "russian" else None)
     if fixture_scene == "saved-property-views":
         seed_saved_property_views(notes)
@@ -799,7 +803,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
                 workspace_scenario, workspace_preset, values["windowState"],
                 font_scale(desktop_config))
         layouts[workspace] = values
-        if workspace_scenario == "latex-math":
+        if workspace_scenario in ("latex-math", "note-embeds"):
             values["noteSubFolderDockWidgetVisible"] = "false"
     layout = layouts[workspaces[0][0]]
     settings = (
@@ -830,7 +834,7 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
     if scenario == "russian":
         # An English spell checking dictionary would underline every Russian word.
         settings += "interfaceLanguage=ru\ncheckSpelling=false\n"
-    if scenario == "latex-math":
+    if scenario in ("latex-math", "note-embeds"):
         settings += "checkSpelling=false\n"
     if scenario == "diff":
         # Ask about every external change, even when the note was not edited in the app.
@@ -857,6 +861,8 @@ def prepare_profile(base, preset, cloud_url=None, layout_preview=False):
             "\n[Editor]\n"
             "CurrentSchemaKey=EditorColorSchema-cdbf28fc-1ddc-4d13-bb21-6a4043316a2f\n"
         )
+    if scenario == "note-embeds":
+        settings += "\n[Editor]\nwikiLinkSupport=true\n"
     math_preview_setting = "noteTextView.renderLatexMath=true\n" if scenario == "latex-math" else ""
     expanded_subfolders = ("Personal, Projects, Projects/Small adventures, Resources, Resources/Reading"
                            if panel == "note-tree" else "Projects, Resources")

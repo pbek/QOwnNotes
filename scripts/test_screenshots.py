@@ -197,7 +197,7 @@ class ScreenshotTests(unittest.TestCase):
     def test_tagged_scenarios_have_colored_tags_and_valid_assignments(self):
         with tempfile.TemporaryDirectory() as directory:
             for scenario in screenshots.SCENARIOS:
-                if scenario == "latex-math":
+                if scenario in ("latex-math", "note-embeds"):
                     continue
                 with self.subTest(scenario=scenario):
                     base = Path(directory) / scenario
@@ -271,8 +271,9 @@ class ScreenshotTests(unittest.TestCase):
         self.assertEqual(coverage["screenshot-darkmode.webp"], "automated")
         self.assertEqual(coverage["screenshot-versioning.webp"], "automated")
         self.assertEqual(coverage["screenshot-latex-math.webp"], "automated")
+        self.assertEqual(coverage["screenshot-note-embeds.webp"], "automated")
         self.assertTrue(all(status == "automated" for status in coverage.values()))
-        self.assertEqual(len(coverage), 26)
+        self.assertEqual(len(coverage), 27)
         self.assertTrue(set(screenshots.OVERVIEW).issubset(screenshots.SCENARIOS))
 
     def test_every_carousel_image_is_published_in_the_repository(self):
@@ -312,6 +313,22 @@ class ScreenshotTests(unittest.TestCase):
             for example in (r"$\phi", r"$$\sum", "$$\n\\int", r"\$5",
                             "`$x^2$`", r"$\notASupportedCommand"):
                 self.assertIn(example, note)
+
+    def test_note_embed_scene_contains_both_embed_forms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            _, session = prepare_scenario(base, "note-embeds")
+            settings, state = window_state(base, session)
+            self.assertTrue(settings["Editor"].getboolean("wikiLinkSupport"))
+            self.assertEqual(settings["layout-screenshot"]["centralWidget"], "note-edit")
+            marker = screenshots.dock_name("notePreviewDockWidget")
+            self.assertEqual(state[state.index(marker) + len(marker)], 1)
+            notes = base / "Demo notes"
+            review = (notes / "Weekly review.md").read_text()
+            self.assertIn("![[Weekly priorities]]", review.splitlines())
+            self.assertIn("![[Website redesign#Next steps]]", review.splitlines())
+            self.assertTrue((notes / "Weekly priorities.md").is_file())
+            self.assertIn("## Next steps", (notes / "Website redesign.md").read_text())
 
     def test_every_scenario_selects_an_existing_note(self):
         with tempfile.TemporaryDirectory() as directory:

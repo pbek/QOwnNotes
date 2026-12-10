@@ -18,6 +18,8 @@ features:
 footer: Made by Patrizio Bekerle with ❤️
 ---
 
+<ScreenshotCarousel featured />
+
 <RssBlock />
 
 <Poll />
