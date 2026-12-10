@@ -2,6 +2,9 @@
 
 ## 26.12.6
 
+- Fixed corrupted Markdown preview output when YAML code blocks contain quoted
+  colons, such as Docker Compose port mappings
+  (for [#3890](https://github.com/pbek/QOwnNotes/issues/3890)).
 - With wiki-style links enabled, use `![[Project]]` or `![[Project#Next steps]]`
   on its own line to show a note or heading section in the Markdown preview.
   **Insert → Insert note embed…** lets you pick the source note and heading.

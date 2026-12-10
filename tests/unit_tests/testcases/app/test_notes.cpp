@@ -2610,6 +2610,52 @@ void TestNotes::testMarkdownRustCodeFenceToHtml() {
              qPrintable(html));
 }
 
+void TestNotes::testMarkdownYamlCodeFenceToHtml_data() {
+    QTest::addColumn<QString>("fence");
+    QTest::addColumn<QString>("language");
+    QTest::newRow("backtick-yaml") << QStringLiteral("```") << QStringLiteral("yaml");
+    QTest::newRow("tilde-yml") << QStringLiteral("~~~") << QStringLiteral("yml");
+}
+
+void TestNotes::testMarkdownYamlCodeFenceToHtml() {
+    QFETCH(QString, fence);
+    QFETCH(QString, language);
+
+    Note note;
+    note.setNoteText(QStringLiteral("%1%2\n"
+                                    "ports:\n"
+                                    "  - \"3306:3306\"\n"
+                                    "  - '80:80'\n"
+                                    "  - 127.0.0.1:8080\n"
+                                    "label: 'it''s: <ready> # text' # comment: here\n"
+                                    "services:\n"
+                                    "  - name: \"line\\nbreak\"\n"
+                                    "  - {name: worker}\n"
+                                    "%1\n")
+                         .arg(fence, language));
+
+    const QString html = note.toMarkdownHtml(QString(), 980, true);
+    const QString expected = QStringLiteral(
+                                 "<pre><code class=\"language-%1\">"
+                                 "<span class=\"code-keyword\">ports</span>:\n"
+                                 "  - <span class=\"code-string\">&quot;3306:3306&quot;</span>\n"
+                                 "  - <span class=\"code-string\">&#39;80:80&#39;</span>\n"
+                                 "  - 127.0.0.1:8080\n"
+                                 "<span class=\"code-keyword\">label</span>: "
+                                 "<span class=\"code-string\">&#39;it&#39;&#39;s: "
+                                 "&lt;ready&gt; # text&#39;</span> "
+                                 "<span class=\"code-comment\"># comment: here</span>\n"
+                                 "<span class=\"code-keyword\">services</span>:\n"
+                                 "  - <span class=\"code-keyword\">name</span>: "
+                                 "<span class=\"code-string\">&quot;line</span>"
+                                 "<span class=\"code-literal\">\\n</span>"
+                                 "<span class=\"code-string\">break&quot;</span>\n"
+                                 "  - {<span class=\"code-keyword\">name</span>: worker}"
+                                 "</code></pre>")
+                                 .arg(language);
+    QVERIFY2(html.count(expected) == 1, qPrintable(html));
+}
+
 void TestNotes::testMarkdownReactCodeFenceToHtml_data() {
     QTest::addColumn<QString>("fence");
     QTest::addColumn<QString>("language");

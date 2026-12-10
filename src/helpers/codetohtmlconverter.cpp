@@ -217,7 +217,6 @@ QString CodeToHtmlConverter::process(StringView input) const {
             loadTypescriptData(types, keywords, builtin, literals, others);
             break;
         case CodeYAML:
-            loadYAMLData(types, keywords, builtin, literals, others);
             return ymlHighlighter(input);
         case CodeINI:
             return iniHighlighter(input);
@@ -953,49 +952,67 @@ QString CodeToHtmlConverter::ymlHighlighter(StringView input) const {
     output.reserve(textLen + 100);
     Output sink(&output);
 
+    int plainStart = 0;
+    int lineStart = 0;
+    bool lookingForKey = true;
     for (int i = 0; i < textLen; ++i) {
-        // we found a string literal
-        if (input.at(i) == QLatin1Char('"') || input.at(i) == QLatin1Char('\'')) {
-            i = highlightStringLiterals(input, input.at(i), sink, i);
-        } else if (input.at(i) == QLatin1Char('#')) {
+        const QChar c = input.at(i);
+        const QChar previous = i == 0 ? QChar() : input.at(i - 1);
+        const bool separated = i == 0 || previous.isSpace();
+        if (c == QLatin1Char('\n')) {
+            lineStart = i + 1;
+            lookingForKey = true;
+        } else if (c == QLatin1Char('#') && separated) {
+            sink.plain(input, plainStart, i - plainStart);
             i = highlightComment(input, sink, i);
-            if (i + 1 < textLen && input.at(i + 1) == QLatin1Char('\n')) {
-                output += input.at(++i);
-            }
-        } else {
-            const int colon = input.indexOf(QLatin1Char(':'), i);
-            if (colon > 0) {
-                // move i to the beginning of the word
-                int cursor = i;
-                while (cursor < textLen && !input.at(cursor).isLetter()) ++cursor;
-                // add this to output
-                output += escapeString(input.mid(i, cursor - i));
-                i = cursor;
-
-                output += setFormat(input.mid(i, colon - i), Format::Keyword);
-                i = colon;
-                const int endLine = input.indexOf(QLatin1Char('\n'), i);
-                if (endLine > 0) {
-                    StringView line = input.mid(i, endLine - i);
-                    if (line.contains(QLatin1Char('#'))) {
-                        int hashPos = input.indexOf(QLatin1Char('#'), i);
-                        // first add everything till the # into output
-                        output += input.mid(i, hashPos - i);
-                        // advance i
-                        i = hashPos;
-                        // then add the comment
-                        output += setFormat(input.mid(i, endLine - i), Format::Comment);
-                        i = endLine;
-                    }
-
-                    if (i != endLine) output += escapeString(input.mid(i, endLine - i));
-                    i = endLine;
+            plainStart = i + 1;
+        } else if ((c == QLatin1Char('"') || c == QLatin1Char('\'')) &&
+                   (separated || previous == QLatin1Char('[') || previous == QLatin1Char('{') ||
+                    previous == QLatin1Char(',') || previous == QLatin1Char(':'))) {
+            // Consume quoted scalars before looking for mapping separators or comments.
+            sink.plain(input, plainStart, i - plainStart);
+            if (c == QLatin1Char('"')) {
+                i = highlightStringLiterals(input, c, sink, i);
+            } else {
+                // Single-quoted YAML uses doubled quotes, not backslash escapes.
+                int end = i + 1;
+                while (end < textLen) {
+                    if (input.at(end++) != c) continue;
+                    if (end == textLen || input.at(end) != c) break;
+                    ++end;
                 }
+                if (input.at(end - 1) == QLatin1Char('\n')) --end;
+                sink.token(input, i, end - i, Format::String);
+                i = end - 1;
             }
-            output += escape(input.at(i));
+            plainStart = i + 1;
+            lookingForKey = false;
+        } else if (lookingForKey && c == QLatin1Char(':') &&
+                   (i + 1 == textLen || input.at(i + 1).isSpace())) {
+            // Keep indentation and leading collection markers outside the key highlight.
+            int start = lineStart;
+            while (start < i && input.at(start).isSpace()) ++start;
+            if (start + 1 < i && input.at(start) == QLatin1Char('-') &&
+                input.at(start + 1).isSpace()) {
+                ++start;
+            }
+            while (start < i && (input.at(start).isSpace() || input.at(start) == QLatin1Char('[') ||
+                                 input.at(start) == QLatin1Char('{'))) {
+                ++start;
+            }
+
+            int end = i;
+            while (end > start && input.at(end - 1).isSpace()) --end;
+            if (start < end) {
+                sink.plain(input, plainStart, start - plainStart);
+                sink.token(input, start, end - start, Format::Keyword);
+                plainStart = end;
+            }
+            lookingForKey = false;
         }
     }
 
+    sink.plain(input, plainStart, textLen - plainStart);
     output.squeeze();
     return output;
 }

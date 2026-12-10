@@ -89,6 +89,8 @@ class TestNotes : public QObject {
     void testMarkdownTildeCodeFenceToHtml();
     void testMarkdownBacktickCodeFenceToHtml();
     void testMarkdownRustCodeFenceToHtml();
+    void testMarkdownYamlCodeFenceToHtml_data();
+    void testMarkdownYamlCodeFenceToHtml();
     void testMarkdownReactCodeFenceToHtml_data();
     void testMarkdownReactCodeFenceToHtml();
     void testMarkdownCodeBlockPreviewPadding();
