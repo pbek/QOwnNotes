@@ -124,16 +124,19 @@ jobs:
           retry_on: error
           command: build-tests/bin/tests -platform minimal -txt
       - if: contains( matrix.os, 'macos') && startsWith( matrix.qt-version, '6.' )
-        name: Do macOS tests
+        name: Build macOS tests
+        timeout-minutes: 15
+        run: |
+          cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" &&
+          cmake --build build-tests --parallel 8
+      - if: contains( matrix.os, 'macos') && startsWith( matrix.qt-version, '6.' )
+        name: Run macOS tests
         uses: nick-fields/retry@v4
         with:
-          timeout_minutes: 10
+          timeout_minutes: 15
           max_attempts: 3
           retry_on: error
-          command: |
-            cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" &&
-            cmake --build build-tests --parallel 8 &&
-            build-tests/bin/tests -platform minimal -txt
+          command: build-tests/bin/tests -platform minimal -txt
       #      - if: contains( matrix.os, 'windows') && startsWith( matrix.qt-version, '6.' )
       #        name: Do Qt 6.3+ Windows tests
       #        uses: nick-fields/retry@v4
