@@ -240,6 +240,11 @@ MainWindow::MainWindow(QWidget *parent, StartupTiming *startupTiming) : QMainWin
     ui = new Ui::MainWindow;
 
     StartupTiming::measure(startupTiming, &StartupTiming::uiSetup, [this] { ui->setupUi(this); });
+    const auto updateEmbedAction = [this] {
+        ui->actionInsert_note_embed->setVisible(Note::isWikiLinkSupportEnabled());
+    };
+    updateEmbedAction();
+    connect(this, &MainWindow::settingsChanged, this, updateEmbedAction);
     ui->noteTextEdit->initializeMarkdownLsp();
     ui->encryptedNoteTextEdit->initializeMarkdownLsp();
 
@@ -1475,6 +1480,14 @@ void MainWindow::initDockWidgets() {
     _savedPropertyViewsDockWidget->hide();
     connect(_noteIndexManager, &NoteIndexManager::noteIndexChanged, _savedPropertyViewsWidget,
             &SavedPropertyViewsWidget::scheduleRefresh);
+    connect(
+        _noteIndexManager, &NoteIndexManager::noteIndexChanged, this,
+        [this] {
+            if (_notePreviewHasEmbeds) {
+                setNoteTextFromNote(&currentNote, true, false, false);
+            }
+        },
+        Qt::QueuedConnection);
     connect(
         _savedPropertyViewsWidget, &SavedPropertyViewsWidget::notePropertySaved, this,
         [this](const Note &note) {
@@ -4430,6 +4443,7 @@ void MainWindow::setNoteTextFromNote(Note *note, bool updateNoteTextViewOnly,
 
         QString html = note->toMarkdownHtml(NoteFolder::currentLocalPath(), getMaxImageWidth(),
                                             false, decrypt);
+        _notePreviewHasEmbeds = note->previewHasNoteEmbeds();
         const QString noteReference = noteFoldingReference(*note);
         QColor mathColor;
         int mathFontSize = 0;
@@ -5470,6 +5484,44 @@ void MainWindow::on_actionInsert_note_link_triggered() {
     // handle the linking of a note; the dialog shows a wiki-style checkbox when
     // wiki-link support is enabled, so no need to bypass the dialog
     handleTextNoteLinking(LinkDialog::NoteLinkPage);
+}
+
+void MainWindow::on_actionInsert_note_embed_triggered() {
+    if (!Note::isWikiLinkSupportEnabled() || !currentNote.isFetched() || !doNoteEditingCheck()) {
+        return;
+    }
+    const Note source = currentNote;
+    LinkDialog dialog(LinkDialog::NoteLinkPage, tr("Insert note embed"), this, &source);
+    if (dialog.exec() != QDialog::Accepted || !currentNote.isSameFile(source)) {
+        return;
+    }
+    QString markup = dialog.getEmbedMarkup();
+    if (markup.isEmpty()) {
+        return;
+    }
+    // Make the embed a separate Markdown block without adding unnecessary blank
+    // lines at the beginning/end or replacing surrounding text.
+    auto *editor = activeNoteTextEdit();
+    QTextCursor cursor = editor->textCursor();
+    const QString text = editor->toPlainText();
+    const qsizetype start = cursor.selectionStart();
+    const qsizetype end = cursor.selectionEnd();
+    if (start > 0) {
+        if (text.at(start - 1) != QLatin1Char('\n')) {
+            markup.prepend(QStringLiteral("\n\n"));
+        } else if (start > 1 && text.at(start - 2) != QLatin1Char('\n')) {
+            markup.prepend(QLatin1Char('\n'));
+        }
+    }
+    if (end < text.size()) {
+        if (text.at(end) != QLatin1Char('\n')) {
+            markup += QStringLiteral("\n\n");
+        } else if (end + 1 < text.size() && text.at(end + 1) != QLatin1Char('\n')) {
+            markup += QLatin1Char('\n');
+        }
+    }
+    cursor.insertText(markup);
+    editor->setTextCursor(cursor);
 }
 
 void MainWindow::on_action_DuplicateText_triggered() { activeNoteTextEdit()->duplicateText(); }

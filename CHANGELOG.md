@@ -2,6 +2,11 @@
 
 ## 26.12.6
 
+- With wiki-style links enabled, use `![[Project]]` or `![[Project#Next steps]]`
+  on its own line to show a note or heading section in the Markdown preview.
+  **Insert → Insert note embed…** lets you pick the source note and heading.
+  The preview links back to the source, where the content stays editable
+  (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
 - The note statistics in the status bar and its tooltip now use locale-aware
   thousands separators for character, word, and line counts
   (for [#536](https://github.com/pbek/QOwnNotes/issues/536)).

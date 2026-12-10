@@ -118,6 +118,29 @@ static UrlWikiLinkParts parseUrlWikiLinkParts(QString target) {
 
     return parts;
 }
+
+void jumpToNoteHeading(MainWindow *window, const QString &heading) {
+    if (heading.isEmpty()) {
+        return;
+    }
+    const auto nodes = NavigationWidget::parseDocument(window->activeNoteTextEdit()->document());
+    const QString label = heading.simplified();
+    int fallback = -1;
+    for (const auto &node : nodes) {
+        if (node.text.compare(label, Qt::CaseInsensitive) == 0 ||
+            Note::wikiHeadingLabel(node.text).compare(label, Qt::CaseInsensitive) == 0) {
+            window->onNavigationWidgetPositionClicked(node.pos);
+            return;
+        }
+        // Preserve existing links that use only part of the heading.
+        if (fallback < 0 && node.text.contains(heading)) {
+            fallback = node.pos;
+        }
+    }
+    if (fallback >= 0) {
+        window->onNavigationWidgetPositionClicked(fallback);
+    }
+}
 }    // namespace
 
 void UrlHandler::handleWikiLinkUrl(const QString &urlString, bool openInNewTab) {
@@ -148,16 +171,7 @@ void UrlHandler::handleWikiLinkUrl(const QString &urlString, bool openInNewTab) 
             mw->setCurrentNote(resolvedNote);
         }
 
-        const UrlWikiLinkParts parts = parseUrlWikiLinkParts(target);
-        if (!parts.heading.isEmpty()) {
-            auto nodes = NavigationWidget::parseDocument(mw->activeNoteTextEdit()->document());
-            for (const auto &node : nodes) {
-                if (node.text.contains(parts.heading)) {
-                    mw->onNavigationWidgetPositionClicked(node.pos);
-                    break;
-                }
-            }
-        }
+        jumpToNoteHeading(mw, parseUrlWikiLinkParts(target).heading);
         return;
     }
 
@@ -301,17 +315,7 @@ void UrlHandler::handleNoteUrl(const QString &urlString, const QString &fragment
         }
 
         // Jump to the Markdown heading in the note that is represented by the url fragment
-        if (!fragment.isEmpty()) {
-            auto nodes = NavigationWidget::parseDocument(mw->activeNoteTextEdit()->document());
-
-            // Search in the nodes for the fragment
-            for (const auto &node : nodes) {
-                if (node.text.contains(fragment)) {
-                    mw->onNavigationWidgetPositionClicked(node.pos);
-                    break;
-                }
-            }
-        }
+        jumpToNoteHeading(mw, fragment);
     } else {
         QString fileName;
         QUrl filePath;

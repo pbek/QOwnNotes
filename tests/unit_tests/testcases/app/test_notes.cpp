@@ -3382,6 +3382,127 @@ void TestNotes::testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks() {
     QVERIFY(html.contains(QStringLiteral("class=\"wikilink broken\"")));
 }
 
+void TestNotes::testNoteEmbedRendering() {
+    SettingsService settings;
+    settings.setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+    const auto name = uniqueTestName(QStringLiteral("Project & review"));
+    Note source = createTestNote(
+        name, 0,
+        QStringLiteral("---\nprivate: hidden-front-matter\n---\n# %1\n\nBefore section.\n\n"
+                       "## Next *steps* ##\n\n- Embedded task\n\n### Details\n\nChild content.\n\n"
+                       "```markdown\n## Not a heading\n```\n\nOther section\n-------------\n\n"
+                       "After section.")
+            .arg(name));
+    const auto cleanup = qScopeGuard([&] { source.remove(); });
+    QVERIFY(source.wikiEmbedHeadings().contains(QStringLiteral("Next steps")));
+    QVERIFY(!source.wikiEmbedHeadings().contains(QStringLiteral("Not a heading")));
+
+    Note host;
+    const QString embed = QStringLiteral("![[%1#Next steps]]").arg(name);
+    host.setNoteText(QStringLiteral("Host intro\n%1\nHost outro").arg(embed));
+    const QString html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("<blockquote class=\"note-embed\">")));
+    QVERIFY(html.contains(QStringLiteral("<h2>Next <em>steps</em></h2>")));
+    QVERIFY(html.contains(QStringLiteral("<h3>Details</h3>")));
+    QVERIFY(html.contains(QStringLiteral("Embedded task")));
+    QVERIFY(html.contains(QStringLiteral("#Next%20steps")));
+    QVERIFY(html.contains(QStringLiteral("<p>Host intro</p>")));
+    QVERIFY(html.contains(QStringLiteral("<p>Host outro</p>")));
+    QVERIFY(!html.contains(QStringLiteral("Before section.")));
+    QVERIFY(!html.contains(QStringLiteral("After section.")));
+    QCOMPARE(host.getNoteText(), QStringLiteral("Host intro\n%1\nHost outro").arg(embed));
+
+    host.setNoteText(QStringLiteral("![[%1]]").arg(name));
+    const QString wholeNote = host.toMarkdownHtml(notesPath);
+    QVERIFY(wholeNote.contains(QStringLiteral("Before section.")));
+    QVERIFY(wholeNote.contains(QStringLiteral("After section.")));
+    QVERIFY(!wholeNote.contains(QStringLiteral("hidden-front-matter")));
+
+    host.setNoteText(QStringLiteral("`%1`\n\n```\n%1\n```\n\n    %1\n\n\\%1\n\n"
+                                    "<!--\n%1\n-->\n\n[[%2#Next steps]]")
+                         .arg(embed, name));
+    const QString literal = host.toMarkdownHtml(notesPath);
+    QVERIFY(!literal.contains(QStringLiteral("class=\"note-embed\"")));
+    QVERIFY(!literal.contains(QStringLiteral("QONEMBEDMARKER")));
+    QVERIFY(literal.contains(QStringLiteral("wikilink:")));
+
+    host.setNoteText(embed);
+    QVERIFY(host.toMarkdownHtml(notesPath).contains(QStringLiteral("Embedded task")));
+    settings.setValue(QStringLiteral("Editor/wikiLinkSupport"), false);
+    QVERIFY(!host.toMarkdownHtml(notesPath).contains(QStringLiteral("Embedded task")));
+}
+
+void TestNotes::testNoteEmbedRefreshAndErrors() {
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+    const auto targetName = uniqueTestName(QStringLiteral("Embed target"));
+    const auto childName = uniqueTestName(QStringLiteral("Embed child"));
+    Note host = createTestNote(uniqueTestName(QStringLiteral("Embed host")));
+    const auto cleanupHost = qScopeGuard([&] { host.remove(); });
+    host.setNoteText(
+        QStringLiteral("![[%1]]\n\n![[%1#Missing heading]]\n\nStill visible.").arg(targetName));
+    QString html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Embedded note not found")));
+
+    Note target =
+        createTestNote(targetName, 0, QStringLiteral("# %1\n\n![[%2]]").arg(targetName, childName));
+    Note child = createTestNote(
+        childName, 0, QStringLiteral("# %1\n\nVersion one.\n\n![[%2]]").arg(childName, targetName));
+    const auto cleanupSources = qScopeGuard([&] {
+        target.remove();
+        child.remove();
+    });
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Version one.")));
+    QVERIFY(html.contains(QStringLiteral("Circular note embed")));
+    QVERIFY(html.contains(QStringLiteral("Embedded heading not found")));
+    QVERIFY(html.contains(QStringLiteral("Still visible.")));
+
+    child.setNoteText(QStringLiteral("# %1\n\nVersion two.").arg(childName));
+    QVERIFY(child.store());
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Version two.")));
+    QVERIFY(!html.contains(QStringLiteral("Version one.")));
+    QVERIFY(!html.contains(QStringLiteral("Circular note embed")));
+    child.setCryptoPassword(QStringLiteral("password"));
+    child.encryptNoteText();
+    QVERIFY(child.store());
+    html = host.toMarkdownHtml(notesPath);
+    QVERIFY(html.contains(QStringLiteral("Encrypted notes cannot be embedded")));
+    QVERIFY(!html.contains(QStringLiteral("Version two.")));
+}
+
+void TestNotes::testNoteEmbedSourceContext() {
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+    const auto folder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Embed folder")));
+    const auto projectName = uniqueTestName(QStringLiteral("Project"));
+    Note projectInRoot = createTestNote(projectName);
+    Note projectInFolder = createTestNote(
+        projectName, folder.getId(),
+        QStringLiteral("# %1\n\n[Spec][reference]\n\n![Diagram](media/diagram.png \"caption\")\n\n"
+                       "[reference]: spec.pdf\n\n[[%1#Details]]\n\n## Details\n\n- [ ] Read only.")
+            .arg(projectName));
+    const auto cleanup = qScopeGuard([&] {
+        projectInRoot.remove();
+        projectInFolder.remove();
+    });
+    const auto local = QStringLiteral("/") + folder.getName() + QStringLiteral("/") + projectName;
+    QCOMPARE(projectInFolder.wikiEmbedTarget(projectInRoot), local);
+    QCOMPARE(projectInRoot.wikiEmbedTarget(projectInFolder), QStringLiteral("/") + projectName);
+
+    projectInRoot.setNoteText(QStringLiteral("![[%1]]").arg(local));
+    const QString html = projectInRoot.toMarkdownHtml(notesPath);
+    const QString base = QUrl::fromLocalFile(projectInFolder.fullNoteFilePath())
+                             .adjusted(QUrl::RemoveFilename)
+                             .toString(QUrl::FullyEncoded);
+    QVERIFY(html.contains(base + QStringLiteral("spec.pdf")));
+    QVERIFY(html.contains(base + QStringLiteral("media/diagram.png")));
+    QVERIFY(html.contains(
+        base + QString::fromUtf8(QUrl::toPercentEncoding(projectInFolder.getFileName())) +
+        QStringLiteral("#Details")));
+    QVERIFY(html.contains(QStringLiteral("&#9744;")));
+    QVERIFY(!html.contains(QStringLiteral("checkbox://")));
+}
+
 void TestNotes::testQualifiedWikiLinksAreUpdatedOnSubfolderRename() {
     SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
 

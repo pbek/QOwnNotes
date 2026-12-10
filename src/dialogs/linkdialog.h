@@ -22,8 +22,8 @@ class LinkDialog : public MasterDialog {
    public:
     enum LinkDialogPages { TextLinkPage, NoteLinkPage };
 
-    explicit LinkDialog(int page, const QString &dialogTitle = QString(),
-                        QWidget *parent = nullptr);
+    explicit LinkDialog(int page, const QString &dialogTitle = QString(), QWidget *parent = nullptr,
+                        const Note *embedSource = nullptr);
     ~LinkDialog();
 
     QString getSelectedNoteName() const;
@@ -36,6 +36,7 @@ class LinkDialog : public MasterDialog {
     static QString getTitleFromHtml(const QString &html);
     QString getSelectedHeading() const;
     bool isWikiLink() const;
+    QString getEmbedMarkup() const;
 
    private slots:
     void on_buttonBox_accepted();
@@ -63,6 +64,8 @@ class LinkDialog : public MasterDialog {
 
    private:
     Ui::LinkDialog *ui;
+    const Note *_embedSource;
+    QString _embedTarget;
     int firstVisibleNoteListRow;
     bool eventFilter(QObject *obj, QEvent *event) override;
     QString selectedNoteText;
@@ -75,7 +78,7 @@ class LinkDialog : public MasterDialog {
     QUrl _pendingTitleUrl;
     QString _namePlaceholderText;
     void setupFileUrlMenu();
-    void loadNoteHeadings() const;
+    void loadNoteHeadings();
     void doAccept();
     void scheduleTitleFetch(const QUrl &url, int delayMs);
     void startTitleFetchRequest(const QUrl &url);

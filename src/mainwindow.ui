@@ -1255,6 +1255,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </property>
     <addaction name="actionInsert_text_link"/>
     <addaction name="actionInsert_note_link"/>
+    <addaction name="actionInsert_note_embed"/>
     <addaction name="actionInsert_image"/>
     <addaction name="actionInsert_attachment"/>
     <addaction name="actionInsert_table"/>
@@ -3224,6 +3225,11 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="shortcut">
     <string>Ctrl+Shift+L</string>
+   </property>
+  </action>
+  <action name="actionInsert_note_embed">
+   <property name="text">
+    <string>Insert note &amp;embed…</string>
    </property>
   </action>
   <action name="actionImport_notes_from_Joplin">

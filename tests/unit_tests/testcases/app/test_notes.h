@@ -122,6 +122,9 @@ class TestNotes : public QObject {
     void testWikiLinkSupportDisabledLeavesPlainText();
     void testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes();
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
+    void testNoteEmbedRendering();
+    void testNoteEmbedRefreshAndErrors();
+    void testNoteEmbedSourceContext();
     void testQualifiedWikiLinksAreUpdatedOnSubfolderRename();
     void testWikiLinksShowInNoteRelations();
 

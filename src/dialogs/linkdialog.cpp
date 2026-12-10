@@ -17,6 +17,8 @@
 #include <QNetworkRequest>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSet>
+#include <QTabBar>
 #include <QTimer>
 #include <QToolButton>
 #include <QTreeWidget>
@@ -61,8 +63,9 @@ class NoteListTreeWidgetItem : public QTreeWidgetItem {
 };
 }    // namespace
 
-LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent)
-    : MasterDialog(parent), ui(new Ui::LinkDialog) {
+LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent,
+                       const Note *embedSource)
+    : MasterDialog(parent), ui(new Ui::LinkDialog), _embedSource(embedSource) {
     ui->setupUi(this);
     afterSetupUI();
     ui->tabWidget->setCurrentIndex(page);
@@ -91,7 +94,23 @@ LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent)
     connect(this, &QDialog::finished, this, &LinkDialog::cancelTitleFetch);
 
     // Show the wiki-link checkbox only when wiki-link support is enabled
-    ui->wikiLinkCheckBox->setVisible(Note::isWikiLinkSupportEnabled());
+    ui->wikiLinkCheckBox->setVisible(_embedSource == nullptr && Note::isWikiLinkSupportEnabled());
+    if (_embedSource != nullptr) {
+        ui->tabWidget->tabBar()->hide();
+        ui->nameLineEdit->hide();
+        ui->descriptionLineEdit->hide();
+        ui->searchLineEdit->setPlaceholderText(tr("Search for a note to embed"));
+        ui->headingSearchLineEdit->setPlaceholderText(tr("Search for a heading to embed"));
+        ui->buttonBox->button(QDialogButtonBox::Ok)->setText(tr("&Insert embed"));
+        auto *hint = new QLabel(tr("Choose the entire note or a heading. The content appears in "
+                                   "the preview and is edited in the source note."),
+                                ui->noteTab);
+        hint->setWordWrap(true);
+        Utils::Gui::setMutedTextColor(hint);
+        ui->verticalLayout_2->addWidget(hint);
+        connect(ui->headingListWidget, &QListWidget::currentItemChanged, this,
+                &LinkDialog::updateOkButton);
+    }
 
     // disallow ] characters, because they will break Markdown links
     ui->nameLineEdit->setValidator(
@@ -129,7 +148,7 @@ LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent)
 
     const bool showSubfolders = NoteFolder::isCurrentShowSubfolders();
     ui->notesListWidget->setColumnHidden(1, !showSubfolders);
-    ui->notesListWidget->setSortingEnabled(true);
+    ui->notesListWidget->setSortingEnabled(false);
     ui->notesListWidget->sortByColumn(3, Qt::DescendingOrder);
     ui->notesListWidget->header()->setSortIndicatorShown(true);
     ui->notesListWidget->header()->setSectionResizeMode(0, QHeaderView::Stretch);
@@ -144,6 +163,9 @@ LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent)
     const auto tagNamesByNoteFilePath = Tag::fetchAllNamesByNoteFilePath();
 
     Q_FOREACH (Note note, Note::fetchAll()) {
+        if (_embedSource != nullptr && note.getId() == _embedSource->getId()) {
+            continue;
+        }
         const QString noteName = note.getName();
         const QString subFolderPath = note.relativeNoteSubFolderPath();
         const QString tagText =
@@ -162,6 +184,7 @@ LinkDialog::LinkDialog(int page, const QString &dialogTitle, QWidget *parent)
         item->setData(3, NoteModifiedRole, modified);
     }
 
+    ui->notesListWidget->setSortingEnabled(true);
     if (ui->notesListWidget->topLevelItemCount() > 0) {
         ui->notesListWidget->setCurrentItem(ui->notesListWidget->topLevelItem(0));
     }
@@ -192,12 +215,13 @@ LinkDialog::~LinkDialog() {
 void LinkDialog::on_searchLineEdit_textChanged(const QString &arg1) {
     // search notes when at least 2 characters were entered
     if (arg1.size() >= 2) {
-        QVector<QString> noteNameList = Note::searchAsNameList(arg1, true);
+        const auto noteNameList = Note::searchAsNameList(arg1, true);
+        const QSet<QString> noteNames(noteNameList.cbegin(), noteNameList.cend());
         this->firstVisibleNoteListRow = -1;
 
         for (int i = 0; i < this->ui->notesListWidget->topLevelItemCount(); ++i) {
             QTreeWidgetItem *item = this->ui->notesListWidget->topLevelItem(i);
-            if (noteNameList.indexOf(item->data(0, NoteNameRole).toString()) < 0) {
+            if (!noteNames.contains(item->data(0, NoteNameRole).toString())) {
                 item->setHidden(true);
             } else {
                 if (this->firstVisibleNoteListRow < 0) {
@@ -272,6 +296,11 @@ void LinkDialog::updateOkButton() {
     if (ui->tabWidget->currentWidget() == ui->noteTab) {
         const QTreeWidgetItem *item = ui->notesListWidget->currentItem();
         canInsert = item != nullptr && !item->isHidden();
+        if (_embedSource != nullptr) {
+            const auto *heading = ui->headingListWidget->currentItem();
+            canInsert =
+                canInsert && !_embedTarget.isEmpty() && heading != nullptr && !heading->isHidden();
+        }
     } else {
         canInsert = !ui->urlEdit->text().trimmed().isEmpty();
     }
@@ -302,6 +331,16 @@ QString LinkDialog::getSelectedHeading() const {
     return ui->headingListWidget->selectedItems().isEmpty()
                ? ""
                : ui->headingListWidget->currentItem()->text().trimmed();
+}
+
+QString LinkDialog::getEmbedMarkup() const {
+    const auto *heading = ui->headingListWidget->currentItem();
+    if (_embedTarget.isEmpty() || heading == nullptr || heading->isHidden()) {
+        return {};
+    }
+    const QString title = heading->data(Qt::UserRole).toString();
+    return QStringLiteral("![[") + _embedTarget +
+           (title.isEmpty() ? QString() : QLatin1Char('#') + title) + QStringLiteral("]]");
 }
 
 QString LinkDialog::getURL() const {
@@ -391,9 +430,11 @@ bool LinkDialog::eventFilter(QObject *obj, QEvent *event) {
 }
 
 void LinkDialog::doAccept() {
+    if (!ui->buttonBox->button(QDialogButtonBox::Ok)->isEnabled()) {
+        return;
+    }
     ui->urlEdit->clear();
-    this->close();
-    this->setResult(QDialog::Accepted);
+    accept();
 }
 
 void LinkDialog::on_notesListWidget_doubleClicked(const QModelIndex &index) {
@@ -664,10 +705,49 @@ void LinkDialog::on_buttonBox_accepted() {
 
 void LinkDialog::on_headingSearchLineEdit_textChanged(const QString &arg1) {
     Utils::Gui::searchForTextInListWidget(ui->headingListWidget, arg1);
+    if (_embedSource != nullptr) {
+        auto *current = ui->headingListWidget->currentItem();
+        if (current == nullptr || current->isHidden()) {
+            for (int i = 0; i < ui->headingListWidget->count(); ++i) {
+                auto *item = ui->headingListWidget->item(i);
+                if (!item->isHidden()) {
+                    ui->headingListWidget->setCurrentItem(item);
+                    break;
+                }
+            }
+        }
+        updateOkButton();
+    }
 }
 
-void LinkDialog::loadNoteHeadings() const {
+void LinkDialog::loadNoteHeadings() {
     auto note = getSelectedNote();
+    if (_embedSource != nullptr) {
+        _embedTarget = note.wikiEmbedTarget(*_embedSource);
+        ui->headingListWidget->clear();
+        ui->headingSearchLineEdit->clear();
+        const bool available = !_embedTarget.isEmpty();
+        if (available) {
+            auto *entireNote = new QListWidgetItem(tr("Entire note"), ui->headingListWidget);
+            QFont font = ui->headingListWidget->font();
+            font.setWeight(QFont::DemiBold);
+            entireNote->setFont(font);
+            for (const QString &heading : note.wikiEmbedHeadings()) {
+                auto *item = new QListWidgetItem(heading, ui->headingListWidget);
+                item->setData(Qt::UserRole, heading);
+            }
+            ui->headingListWidget->setCurrentRow(0);
+        }
+        ui->headingListWidget->setVisible(available);
+        ui->headingSearchLineEdit->setEnabled(ui->headingListWidget->count() > 1);
+        ui->noHeadingsLabel->setText(
+            note.hasEncryptedNoteText()
+                ? tr("Encrypted notes cannot be embedded.")
+                : tr("This note cannot be addressed by a wiki-style link."));
+        ui->noHeadingsLabel->setVisible(!available && note.isFetched());
+        updateOkButton();
+        return;
+    }
     _markdownTextEdit->setPlainText(note.getNoteText());
     auto nodes = NavigationWidget::parseDocument(_markdownTextEdit->document());
     QStringList headingTexts;

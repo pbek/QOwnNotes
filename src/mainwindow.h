@@ -836,6 +836,7 @@ class MainWindow : public QMainWindow {
     void on_actionJump_to_navigation_panel_triggered();
 
     void on_actionInsert_note_link_triggered();
+    void on_actionInsert_note_embed_triggered();
 
     void on_actionImport_notes_from_Joplin_triggered();
 
@@ -1066,6 +1067,7 @@ class MainWindow : public QMainWindow {
     QList<QAction *> _noteListContextMenuActions;
     QList<QAction *> _tagListContextMenuActions;
     QString _notePreviewHash;
+    bool _notePreviewHasEmbeds = false;
     int _gitCommitInterval;
     bool _noteEditIsCentralWidget;
     // Palette base color that was used by initStyling()

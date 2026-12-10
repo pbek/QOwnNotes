@@ -115,6 +115,10 @@ class Note {
 
     static Note resolveWikiLink(const QString &target, int currentNoteSubFolderId = -1,
                                 const QString &connectionName = QStringLiteral("memory"));
+    QString wikiEmbedTarget(const Note &source) const;
+    QStringList wikiEmbedHeadings();
+    static QString wikiHeadingLabel(const QString &markdown);
+    bool previewHasNoteEmbeds() const { return _noteHtmlHasEmbeds; }
 
     static Note fetchByName(const QString &name, const QString &noteSubFolderPathData,
                             const QString &pathDataSeparator = QStringLiteral("\n"));
@@ -527,6 +531,8 @@ class Note {
     QString _fileName;
     QString _noteTextHtml;
     QString _noteTextHtmlConversionHash;
+    quint64 _noteHtmlIndexRevision = 0;
+    bool _noteHtmlHasEmbeds = false;
     QString _noteText;
     QString _decryptedNoteText;
     QString _cryptoPassword;
@@ -565,6 +571,17 @@ class Note {
                                         const QRegularExpression &pattern);
     bool handleLinkedNotesAfterMoving(const QHash<Note, QSet<LinkHit>> &linkedNoteHits);
     bool handleBacklinkedNotesAfterMoving(const Note &oldNote, const QVector<int> &noteIdList);
+
+   private:
+    struct MarkdownBody {
+        QString html;
+        QString embedMarker;
+    };
+    class NoteEmbedRenderer;
+    MarkdownBody renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
+                                    bool embedded, bool wikiLinks);
+    QString renderMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,
+                               bool forExport, bool base64Images, bool wikiLinks, bool &hasEmbeds);
 };
 
 inline uint qHash(const Note &note, uint seed) { return qHash(note.getId(), seed); }

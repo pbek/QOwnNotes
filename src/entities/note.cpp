@@ -30,11 +30,13 @@
 #include <QSqlRecord>
 #include <QTemporaryFile>
 #include <QTextBoundaryFinder>
+#include <QTextDocumentFragment>
 #include <QThread>
 #include <QUrl>
 #include <QXmlStreamReader>
 #include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
+#include <atomic>
 #include <utility>
 
 #include "api/noteapi.h"
@@ -91,7 +93,12 @@ struct WikiLinkParts {
     QString heading;
     QString subfolderPath;
     QString noteName;
+    bool rootRelative = false;
 };
+
+// Changes to the index can change both the contents and resolution of an embed.
+// Only previews that actually contain embeds need to consult this revision.
+static std::atomic<quint64> noteIndexRevision{0};
 
 struct ParsedWikiLink {
     QString fullMatch;
@@ -152,6 +159,7 @@ static WikiLinkParts parseWikiLinkTarget(QString target, int currentNoteSubFolde
         parts.resolvedTarget = parts.resolvedTarget.left(hashPos).trimmed();
     }
 
+    parts.rootRelative = parts.resolvedTarget.startsWith(QLatin1Char('/'));
     QString resolvedPath =
         Utils::Misc::removeIfStartsWith(parts.resolvedTarget, QStringLiteral("/"));
     const int slashPos = resolvedPath.lastIndexOf(QChar('/'));
@@ -159,7 +167,7 @@ static WikiLinkParts parseWikiLinkTarget(QString target, int currentNoteSubFolde
         parts.subfolderPath = resolvedPath.left(slashPos).trimmed();
         parts.noteName = resolvedPath.mid(slashPos + 1).trimmed();
 
-        if (!parts.subfolderPath.isEmpty() && currentNoteSubFolderId > 0) {
+        if (!parts.rootRelative && !parts.subfolderPath.isEmpty() && currentNoteSubFolderId > 0) {
             const NoteSubFolder currentSubFolder =
                 NoteSubFolder::fetch(currentNoteSubFolderId, connectionName);
             if (currentSubFolder.isFetched()) {
@@ -201,25 +209,34 @@ static QVector<int> fetchNoteSubFolderIdsBreadthFirst(
     return ids;
 }
 
-static bool noteMatchesWikiName(const Note &note, const QString &name) {
-    return note.getName().compare(name, Qt::CaseInsensitive) == 0 ||
-           stripNoteExtension(note.getFileName()).compare(name, Qt::CaseInsensitive) == 0;
-}
-
-static Note selectBestWikiLinkMatch(const QVector<Note> &notes, const QString &name) {
-    Note bestNote;
-
-    for (const Note &note : notes) {
-        if (!noteMatchesWikiName(note, name)) {
-            continue;
-        }
-
-        if (!bestNote.isFetched() || note.getFileLastModified() > bestNote.getFileLastModified()) {
-            bestNote = note;
+static Note selectBestWikiLinkMatch(const QString &name, int subFolderId,
+                                    const QString &connectionName) {
+    // Only fetch the body of the matching note. Loading all note bodies here
+    // makes repeated wiki and embed resolution expensive in large folders.
+    QSqlQuery query(QSqlDatabase::database(connectionName));
+    query.setForwardOnly(true);
+    QString sql = QStringLiteral("SELECT id, name, file_name FROM note");
+    if (subFolderId >= 0) {
+        sql += QStringLiteral(" WHERE note_sub_folder_id = :folder");
+    }
+    sql += QStringLiteral(" ORDER BY file_last_modified DESC");
+    query.prepare(sql);
+    if (subFolderId >= 0) {
+        query.bindValue(QStringLiteral(":folder"), subFolderId);
+    }
+    if (!query.exec()) {
+        qWarning() << __func__ << query.lastError();
+        return {};
+    }
+    while (query.next()) {
+        if (query.value(1).toString().compare(name, Qt::CaseInsensitive) == 0 ||
+            stripNoteExtension(query.value(2).toString()).compare(name, Qt::CaseInsensitive) == 0) {
+            const int id = query.value(0).toInt();
+            query.finish();
+            return Note::fetch(id, connectionName);
         }
     }
-
-    return bestNote;
+    return {};
 }
 
 static QVector<ParsedWikiLink> parseWikiLinksFromText(
@@ -247,7 +264,14 @@ static QVector<ParsedWikiLink> parseWikiLinksFromText(
 static QString buildWikiLinkTarget(const Note &note, const ParsedWikiLink &parsed,
                                    int sourceNoteSubFolderId, bool preferQualifiedPath) {
     QString target;
-    if (preferQualifiedPath || !parsed.parts.subfolderPath.isEmpty()) {
+    if (parsed.parts.rootRelative) {
+        const QString folder = note.relativeNoteSubFolderPath();
+        target = QStringLiteral("/");
+        if (!folder.isEmpty()) {
+            target += folder + QLatin1Char('/');
+        }
+        target += note.getName();
+    } else if (preferQualifiedPath || !parsed.parts.subfolderPath.isEmpty()) {
         QString noteSubFolderPath = note.relativeNoteSubFolderPath();
         if (sourceNoteSubFolderId > 0) {
             const NoteSubFolder sourceSubFolder = NoteSubFolder::fetch(sourceNoteSubFolderId);
@@ -334,7 +358,16 @@ static QString postProcessInternalNoteLinksHtml(QString html) {
     return html;
 }
 
-static QString postProcessWikiLinksHtml(QString html, int currentNoteSubFolderId) {
+static QString noteSourceUrl(const Note &note, const QString &heading = {}) {
+    QUrl url = QUrl::fromLocalFile(note.fullNoteFilePath());
+    if (!heading.isEmpty()) {
+        url.setFragment(heading, QUrl::DecodedMode);
+    }
+    return QString::fromUtf8(url.toEncoded()).toHtmlEscaped();
+}
+
+static QString postProcessWikiLinksHtml(QString html, int currentNoteSubFolderId,
+                                        bool embedded = false) {
     static const QRegularExpression regex(
         QStringLiteral(R"wiki(<x-wikilink data-target="([^"]*?)">(.*?)</x-wikilink>)wiki"),
         QRegularExpression::DotMatchesEverythingOption);
@@ -346,19 +379,27 @@ static QString postProcessWikiLinksHtml(QString html, int currentNoteSubFolderId
 
     for (int i = matches.count() - 1; i >= 0; --i) {
         const QRegularExpressionMatch &match = matches.at(i);
-        const QString target = QUrl::fromPercentEncoding(match.captured(1).toUtf8());
-        const QString linkText = Utils::Misc::unescapeHtml(match.captured(2), true);
+        const QString target =
+            QUrl::fromPercentEncoding(Utils::Misc::unescapeHtml(match.captured(1), true).toUtf8());
+        const QString linkText = match.captured(2);
         const Note note = Note::resolveWikiLink(target, currentNoteSubFolderId);
         // Percent-encode the target so that it forms a valid href URL (spaces and
         // special characters would break QUrl parsing in the click handler otherwise)
         const QString encodedTarget =
             QString::fromUtf8(QUrl::toPercentEncoding(target, QByteArrayLiteral("/-#")));
-        const QString replacement =
-            note.isFetched()
-                ? QStringLiteral("<a class=\"wikilink\" href=\"wikilink:%1\">%2</a>")
-                      .arg(encodedTarget, linkText)
-                : QStringLiteral("<a class=\"wikilink broken\" href=\"wikilink:%1\">%2</a>")
-                      .arg(encodedTarget, linkText);
+        QString replacement;
+        if (embedded && note.isFetched()) {
+            replacement =
+                QStringLiteral("<a class=\"wikilink\" href=\"%1\">%2</a>")
+                    .arg(noteSourceUrl(note, parseWikiLinkTarget(target, 0).heading), linkText);
+        } else if (embedded) {
+            replacement = QStringLiteral("<span class=\"wikilink broken\">%1</span>").arg(linkText);
+        } else {
+            const auto cssClass =
+                note.isFetched() ? QStringLiteral("wikilink") : QStringLiteral("wikilink broken");
+            replacement = QStringLiteral("<a class=\"%1\" href=\"wikilink:%2\">%3</a>")
+                              .arg(cssClass, encodedTarget, linkText);
+        }
         html.replace(match.capturedStart(0), match.capturedLength(0), replacement);
     }
 
@@ -1155,6 +1196,7 @@ bool Note::remove(bool withFile) {
             Tag::removeAllLinksToNote(*this);
         }
 
+        noteIndexRevision.fetch_add(1, std::memory_order_relaxed);
         return true;
     }
 }
@@ -1555,6 +1597,9 @@ Note Note::resolveWikiLink(const QString &target, int currentNoteSubFolderId,
         return Note();
     }
 
+    if (parts.rootRelative && parts.subfolderPath.isEmpty()) {
+        return selectBestWikiLinkMatch(parts.noteName, 0, connectionName);
+    }
     if (!parts.subfolderPath.isEmpty()) {
         const NoteSubFolder subFolder = NoteSubFolder::fetchByPathData(
             parts.subfolderPath, QStringLiteral("/"), connectionName);
@@ -1562,14 +1607,12 @@ Note Note::resolveWikiLink(const QString &target, int currentNoteSubFolderId,
             return Note();
         }
 
-        return selectBestWikiLinkMatch(
-            Note::fetchAllByNoteSubFolderId(subFolder.getId(), connectionName), parts.noteName);
+        return selectBestWikiLinkMatch(parts.noteName, subFolder.getId(), connectionName);
     }
 
     if (currentNoteSubFolderId >= 0) {
-        const Note note = selectBestWikiLinkMatch(
-            Note::fetchAllByNoteSubFolderId(currentNoteSubFolderId, connectionName),
-            parts.noteName);
+        const Note note =
+            selectBestWikiLinkMatch(parts.noteName, currentNoteSubFolderId, connectionName);
         if (note.isFetched()) {
             return note;
         }
@@ -1579,15 +1622,36 @@ Note Note::resolveWikiLink(const QString &target, int currentNoteSubFolderId,
         const QVector<int> subFolderIds =
             fetchNoteSubFolderIdsBreadthFirst(currentNoteSubFolderId, connectionName);
         for (const int subFolderId : subFolderIds) {
-            const Note note = selectBestWikiLinkMatch(
-                Note::fetchAllByNoteSubFolderId(subFolderId, connectionName), parts.noteName);
+            if (subFolderId == currentNoteSubFolderId) {
+                continue;
+            }
+            const Note note = selectBestWikiLinkMatch(parts.noteName, subFolderId, connectionName);
             if (note.isFetched()) {
                 return note;
             }
         }
     }
 
-    return selectBestWikiLinkMatch(Note::fetchAll(-1, connectionName), parts.noteName);
+    return selectBestWikiLinkMatch(parts.noteName, -1, connectionName);
+}
+
+QString Note::wikiEmbedTarget(const Note &source) const {
+    if (!isFetched() || !source.isFetched() || isSameFile(source) || hasEncryptedNoteText()) {
+        return {};
+    }
+    static const QRegularExpression invalidTarget(QStringLiteral(R"([\[\]#|\r\n])"));
+    const QString folder = relativeNoteSubFolderPath();
+    const QString qualifiedPrefix =
+        folder.isEmpty() ? QStringLiteral("/") : QStringLiteral("/") + folder + QLatin1Char('/');
+    for (const QString &name : {getName(), stripNoteExtension(getFileName())}) {
+        for (const QString &target : {name, qualifiedPrefix + name}) {
+            if (!target.contains(invalidTarget) &&
+                resolveWikiLink(target, source.getNoteSubFolderId()).getId() == getId()) {
+                return target;
+            }
+        }
+    }
+    return {};
 }
 
 int Note::fetchNoteIdByName(const QString &name, int noteSubFolderId) {
@@ -2601,6 +2665,7 @@ bool Note::store() {
     }
 
     this->_modified = modified;
+    noteIndexRevision.fetch_add(1, std::memory_order_relaxed);
     return true;
 }
 
@@ -3880,6 +3945,7 @@ bool Note::deleteAll() {
         qWarning() << __func__ << ": " << query.lastError();
         return false;
     } else {
+        noteIndexRevision.fetch_add(1, std::memory_order_relaxed);
         return true;
     }
 }
@@ -4024,26 +4090,28 @@ bool Note::removeNoteFile() {
 QString Note::toMarkdownHtml(const QString &notesPath, int maxImageWidth, bool forExport,
                              bool decrypt, bool base64Images) {
     // get the decrypted note text (or the normal note text if there isn't any)
-    const QString str = decrypt ? fetchDecryptedNoteText() : getNoteText();
+    QString str = decrypt ? fetchDecryptedNoteText() : getNoteText();
+    const bool wikiLinks = isWikiLinkSupportEnabled();
+    const quint64 indexRevision = noteIndexRevision.load(std::memory_order_relaxed);
 
     // create a hash of the note text and the parameters
     const QString toHash =
         str + QString::number(maxImageWidth) + (forExport ? QChar('1') : QChar('0')) +
-        (decrypt ? QChar('1') : QChar('0')) + (base64Images ? QChar('1') : QChar('0'));
+        (decrypt ? QChar('1') : QChar('0')) + (base64Images ? QChar('1') : QChar('0')) +
+        (wikiLinks ? QChar('1') : QChar('0')) + QChar(0) + notesPath;
     const QString hash =
         QString(QCryptographicHash::hash(toHash.toLocal8Bit(), QCryptographicHash::Sha1).toHex());
 
     // check if the hash changed, if not return the old note text html
-    if (hash == _noteTextHtmlConversionHash) {
+    if (hash == _noteTextHtmlConversionHash &&
+        (!_noteHtmlHasEmbeds || indexRevision == _noteHtmlIndexRevision)) {
         return _noteTextHtml;
     }
 
-    const QString result =
-        textToMarkdownHtml(std::move(str), notesPath, maxImageWidth, forExport, base64Images);
-
-    // cache the html output and conversion hash
-    _noteTextHtmlConversionHash = std::move(hash);
-    _noteTextHtml = std::move(result);
+    _noteTextHtml = renderMarkdownHtml(std::move(str), notesPath, maxImageWidth, forExport,
+                                       base64Images, wikiLinks, _noteHtmlHasEmbeds);
+    _noteTextHtmlConversionHash = hash;
+    _noteHtmlIndexRevision = indexRevision;
 
     return _noteTextHtml;
 }
@@ -4420,8 +4488,8 @@ static std::vector<ImageSize> *getImageSizeCache() {
  * @param base64Images
  * @return
  */
-QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,
-                                 bool forExport, bool base64Images) {
+Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
+                                            bool embedded, bool wikiLinks) {
     // MD4C flags
     unsigned flags = MD_DIALECT_GITHUB | MD_FLAG_WIKILINKS | MD_FLAG_LATEXMATHSPANS;
     // we parse the task lists ourselves
@@ -4439,11 +4507,11 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     if (settings.value(QStringLiteral("MainWindow/noteTextView.underline"), true).toBool()) {
         flags |= MD_FLAG_UNDERLINE;
     }
-    if (!isWikiLinkSupportEnabled()) {
+    if (!wikiLinks) {
         flags &= ~MD_FLAG_WIKILINKS;
     }
 
-    QString windowsSlash = QLatin1String("");
+    QString windowsSlash;
 
 #ifdef Q_OS_WIN32
     // we need another slash for Windows
@@ -4461,8 +4529,10 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     // parse for relative file urls and make them absolute
     // (for example to show images under the note path)
     static const QRegularExpression re(QStringLiteral(R"(([\(<])file:\/\/([^\/].+?)([\)>]))"));
-    str.replace(re, QStringLiteral("\\1file://") + windowsSlash +
-                        QRegularExpression::escape(notesPath) + QStringLiteral("/\\2\\3"));
+    if (!embedded) {
+        str.replace(re, QStringLiteral("\\1file://") + windowsSlash +
+                            QRegularExpression::escape(notesPath) + QStringLiteral("/\\2\\3"));
+    }
 
     // transform images without "file://" urls to file-urls (but we better do
     // that in the html, not the Markdown!)
@@ -4489,7 +4559,7 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     while (i.hasNext()) {
         QRegularExpressionMatch match = i.next();
         const QString fileLink = match.captured(1);
-        const QString url = Note::getFileURLFromFileName(fileLink, true, true);
+        const QString url = embedded ? fileLink : getFileURLFromFileName(fileLink, true, true);
 
         str.replace(match.captured(0), QStringLiteral("[") + fileLink + QStringLiteral("](") + url +
                                            QStringLiteral(")"));
@@ -4501,23 +4571,25 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     // were crashes with regular expressions running wild
     // TODO: In theory we could convert relative note links in the html (and not
     // in the Markdown) to prevent troubles with code blocks
-    i = QRegularExpression(QStringLiteral(R"(\[(.*?)\]\((((?!\w+:\/\/)[^<>]){1,500}?)\))"))
-            .globalMatch(str);
+    if (!embedded) {
+        i = QRegularExpression(QStringLiteral(R"(\[(.*?)\]\((((?!\w+:\/\/)[^<>]){1,500}?)\))"))
+                .globalMatch(str);
 
-    while (i.hasNext()) {
-        const QRegularExpressionMatch match = i.next();
-        const QString fileText = match.captured(1);
-        const QString fileLink = match.captured(2);
+        while (i.hasNext()) {
+            const QRegularExpressionMatch match = i.next();
+            const QString fileText = match.captured(1);
+            const QString fileLink = match.captured(2);
 
-        // ignore links to remote Nextcloud images
-        if (fileLink.startsWith(QLatin1String("/core/preview"))) {
-            continue;
+            // ignore links to remote Nextcloud images
+            if (fileLink.startsWith(QLatin1String("/core/preview"))) {
+                continue;
+            }
+
+            const QString url = getFileURLFromFileName(fileLink, true, true);
+
+            str.replace(match.captured(0), QStringLiteral("[") + fileText + QStringLiteral("](") +
+                                               url + QStringLiteral(")"));
         }
-
-        const QString url = Note::getFileURLFromFileName(fileLink, true, true);
-
-        str.replace(match.captured(0), QStringLiteral("[") + fileText + QStringLiteral("](") + url +
-                                           QStringLiteral(")"));
     }
 
     // Wrap bare note:// URLs (legacy links not already inside angle brackets,
@@ -4546,11 +4618,12 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     unmaskCodeBlocks(str, maskedBlocks);
 
     // check if there is a script that wants to modify the Markdown
-    const QString preScriptResult =
-        ScriptingService::instance()->callPreNoteToMarkdownHtmlHook(this, str, forExport);
-
-    if (!preScriptResult.isEmpty()) {
-        str = std::move(preScriptResult);
+    if (!embedded) {
+        const QString preScriptResult =
+            ScriptingService::instance()->callPreNoteToMarkdownHtmlHook(this, str, forExport);
+        if (!preScriptResult.isEmpty()) {
+            str = preScriptResult;
+        }
     }
 
     // MD4C has no footnote extension. Convert footnote labels to HTML anchors
@@ -4678,9 +4751,24 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
         }
     }
 
+    QString embedMarker;
+    if (wikiLinks && str.contains(QLatin1String("![["))) {
+        // Let MD4C recognize the wikilink itself. A marker in code or raw HTML won't be
+        // followed by a parsed wikilink and is restored to '!' after rendering.
+        static const QRegularExpression embedLine(
+            QStringLiteral(R"(^([ \t]*)!(?=\[\[[^\[\]\r\n]+\]\][ \t]*\r?$))"),
+            QRegularExpression::MultilineOption);
+        if (embedLine.match(str).hasMatch()) {
+            embedMarker = QStringLiteral("QONEMBEDMARKER");
+            while (str.contains(embedMarker)) {
+                embedMarker += QLatin1Char('X');
+            }
+            str.replace(embedLine, QStringLiteral("\\1") + embedMarker);
+        }
+    }
     const auto data = str.toUtf8();
     if (data.size() == 0) {
-        return QLatin1String("");
+        return {};
     }
 
     QByteArray array;
@@ -4692,7 +4780,7 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
         result = QString::fromUtf8(array);
     } else {
         qWarning() << "MD4C Failure!";
-        return QString();
+        return {};
     }
 
     // Inject width/height attributes from the #qon-dim URL fragment into
@@ -4718,8 +4806,349 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
         }
     }
 
-    if (isWikiLinkSupportEnabled()) {
-        result = postProcessWikiLinksHtml(result, _noteSubFolderId);
+    return {std::move(result), std::move(embedMarker)};
+}
+
+namespace {
+struct EmbedHeading {
+    QString title;
+    qsizetype start;
+    int level;
+};
+
+QString renderedHeadingLabel(const QString &html) {
+    return QTextDocumentFragment::fromHtml(html).toPlainText().simplified();
+}
+
+QVector<EmbedHeading> embedHeadings(const QString &html) {
+    // MD4C emits complete heading tags. Ignore headings inside containers so a
+    // section is always a balanced HTML fragment, even if it contains quotes or lists.
+    static const QRegularExpression blocks(
+        QStringLiteral(
+            R"re(<!--.*?-->|<h([1-6])>(.*?)</h\1>|<(/?)(blockquote|ul|ol|table|pre|div|details|section)\b(?:[^>"']|"[^"]*"|'[^']*')*>)re"),
+        QRegularExpression::DotMatchesEverythingOption | QRegularExpression::CaseInsensitiveOption);
+    QVector<EmbedHeading> headings;
+    int depth = 0;
+    auto it = blocks.globalMatch(html);
+    while (it.hasNext()) {
+        const auto match = it.next();
+        if (!match.captured(4).isEmpty()) {
+            depth = match.captured(3).isEmpty() ? depth + 1 : qMax(0, depth - 1);
+        } else if (depth == 0 && !match.captured(1).isEmpty()) {
+            headings.append({renderedHeadingLabel(match.captured(2)), match.capturedStart(),
+                             match.captured(1).toInt()});
+        }
+    }
+    return headings;
+}
+
+QString rebaseEmbedUrls(const QString &html, const Note &source) {
+    // Work on rendered attributes so inline, reference-style and HTML links
+    // all use the same source directory without touching examples in code.
+    static const QRegularExpression urls(
+        QStringLiteral(
+            R"re(<(?:a|img|source|video|audio)\s+(?:[^>"']|"[^"]*"|'[^']*')*?\s*(?<![\w-])(href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'))re"),
+        QRegularExpression::CaseInsensitiveOption);
+    const QUrl base = QUrl::fromLocalFile(source.fullNoteFilePath());
+    QString rebased;
+    qsizetype offset = 0;
+    auto it = urls.globalMatch(html);
+    while (it.hasNext()) {
+        const auto match = it.next();
+        const int group = match.capturedStart(2) >= 0 ? 2 : 3;
+        QString value = Utils::Misc::unescapeHtml(match.captured(group), true);
+        if (value.startsWith(QLatin1String("checkbox:"), Qt::CaseInsensitive)) {
+            rebased += html.mid(offset, match.capturedStart(group) - offset);
+            offset = match.capturedEnd(group);
+            continue;
+        }
+        if (value.isEmpty() || value.startsWith(QLatin1String("/core/preview")) ||
+            value.startsWith(QLatin1String("//"))) {
+            continue;
+        }
+        if (value.startsWith(QLatin1String("file://")) &&
+            !value.startsWith(QLatin1String("file:///"))) {
+            // QOwnNotes also recognizes file://media/... as a relative file URL.
+            value.remove(0, 7);
+        }
+        const QUrl url = QUrl::fromEncoded(value.toUtf8());
+        if (!url.isRelative()) {
+            continue;
+        }
+        rebased += html.mid(offset, match.capturedStart(group) - offset);
+        rebased += QString::fromUtf8(base.resolved(url).toEncoded())
+                       .toHtmlEscaped()
+                       .replace(QLatin1Char('\''), QStringLiteral("&#39;"));
+        offset = match.capturedEnd(group);
+    }
+    return offset == 0 ? html : rebased + html.mid(offset);
+}
+
+QVector<QRegularExpressionMatch> embedLinesOutsideInlineTags(const QString &content,
+                                                             const QRegularExpression &embedLine) {
+    auto embeds = embedLine.globalMatch(content);
+    if (!embeds.hasNext()) {
+        return {};
+    }
+    // A line can still be inside e.g. a multiline emphasis span. Do not split
+    // the paragraph at that point and leave the span's HTML unbalanced.
+    static const QRegularExpression tag(
+        QStringLiteral(R"re(<(/?)([\w-]+)\b(?:[^>"']|"[^"]*"|'[^']*')*>)re"));
+    static const QSet<QString> voidTags{QStringLiteral("br"),    QStringLiteral("img"),
+                                        QStringLiteral("input"), QStringLiteral("wbr"),
+                                        QStringLiteral("hr"),    QStringLiteral("source")};
+    auto tags = tag.globalMatch(content);
+    auto nextTag = tags.hasNext() ? tags.next() : QRegularExpressionMatch();
+    QStringList openTags;
+    QVector<QRegularExpressionMatch> matches;
+    while (embeds.hasNext()) {
+        const auto match = embeds.next();
+        while (nextTag.hasMatch() && nextTag.capturedStart() < match.capturedStart()) {
+            const auto name = nextTag.captured(2).toLower();
+            if (!voidTags.contains(name) && !nextTag.captured().endsWith(QLatin1String("/>"))) {
+                if (nextTag.captured(1).isEmpty()) {
+                    openTags.append(name);
+                } else if (!openTags.isEmpty() && openTags.constLast() == name) {
+                    openTags.removeLast();
+                }
+            }
+            nextTag = tags.hasNext() ? tags.next() : QRegularExpressionMatch();
+        }
+        if (openTags.isEmpty()) {
+            matches.append(match);
+        }
+    }
+    return matches;
+}
+}    // namespace
+
+class Note::NoteEmbedRenderer {
+   public:
+    explicit NoteEmbedRenderer(const QString &notesPath, bool forExport)
+        : _notesPath(notesPath), _forExport(forExport) {}
+
+    QString expand(MarkdownBody body, const Note &host) {
+        if (body.embedMarker.isEmpty()) {
+            return body.html;
+        }
+
+        // Block embeds occupy their own line. Split soft-wrapped paragraphs
+        // around them so both preview engines receive valid block markup.
+        static const QRegularExpression blocks(
+            QStringLiteral(R"re(<!--.*?-->|<p>(.*?)</p>|<li>((?:(?!</?li\b|<p>).)*)</li>)re"),
+            QRegularExpression::DotMatchesEverythingOption);
+        const QRegularExpression embedLine(
+            QStringLiteral(
+                R"re(^[ \t]*%1<x-wikilink data-target="([^"]*)">[^\n]*?</x-wikilink>[ \t]*(?:<br\s*/?>)?[ \t]*$)re")
+                .arg(body.embedMarker),
+            QRegularExpression::MultilineOption);
+
+        QString result;
+        qsizetype offset = 0;
+        const auto appendOriginal = [&](qsizetype end) {
+            result +=
+                body.html.mid(offset, end - offset).replace(body.embedMarker, QLatin1String("!"));
+        };
+        auto blocksIt = blocks.globalMatch(body.html);
+        while (blocksIt.hasNext()) {
+            const auto block = blocksIt.next();
+            const bool inList = block.capturedStart(2) >= 0;
+            const QString content = block.captured(inList ? 2 : 1);
+            if (!content.contains(body.embedMarker)) {
+                continue;
+            }
+            const auto embeds = embedLinesOutsideInlineTags(content, embedLine);
+            if (embeds.isEmpty()) {
+                continue;
+            }
+            appendOriginal(block.capturedStart());
+            if (inList) {
+                result += QStringLiteral("<li>");
+            }
+            qsizetype textStart = 0;
+            const auto appendParagraph = [&](qsizetype end) {
+                const QString text = content.mid(textStart, end - textStart)
+                                         .trimmed()
+                                         .replace(body.embedMarker, QLatin1String("!"));
+                if (!text.isEmpty()) {
+                    result += QStringLiteral("<p>") + text + QStringLiteral("</p>\n");
+                }
+            };
+            for (const auto &match : embeds) {
+                appendParagraph(match.capturedStart());
+                const QString target = Utils::Misc::unescapeHtml(match.captured(1), true);
+                hasEmbeds = true;
+                result += render(target, host);
+                textStart = match.capturedEnd();
+            }
+            appendParagraph(content.size());
+            if (inList) {
+                result += QStringLiteral("</li>");
+            }
+            offset = block.capturedEnd();
+        }
+        appendOriginal(body.html.size());
+        return result;
+    }
+
+    bool hasEmbeds = false;
+
+   private:
+    struct Source {
+        MarkdownBody body;
+        QVector<EmbedHeading> headings;
+        bool headingsLoaded = false;
+    };
+
+    QString render(const QString &target, const Note &host) {
+        const auto parts = parseWikiLinkTarget(target, 0);
+        QString label = parts.resolvedTarget;
+        if (!parts.heading.isEmpty()) {
+            label += QStringLiteral(" › ") + parts.heading;
+        }
+        const auto unavailable = [&label](const QString &reason) {
+            return QStringLiteral(
+                       "<blockquote class=\"note-embed note-embed-error\">"
+                       "<p><b>%1</b><br>%2</p></blockquote>\n")
+                .arg(label.toHtmlEscaped(), reason.toHtmlEscaped());
+        };
+
+        // Bound both nesting and fan-out so repetitive or very large embeds
+        // cannot dominate the preview. The rest of the host stays visible.
+        if (_active.size() >= 8 || _embedCount++ >= 128 || _remainingHtml <= 0) {
+            return unavailable(QObject::tr("Note embed preview limit reached."));
+        }
+        const auto key = qMakePair(host.getNoteSubFolderId(), parts.resolvedTarget);
+        auto resolved = _resolved.constFind(key);
+        if (resolved == _resolved.cend()) {
+            resolved =
+                _resolved.insert(key, Note::resolveWikiLink(parts.resolvedTarget, key.first));
+        }
+        Note source = resolved.value();
+        if (!source.isFetched()) {
+            return unavailable(QObject::tr("Embedded note not found."));
+        }
+        if (source.isSameFile(host) || _active.contains(source.getId())) {
+            return unavailable(QObject::tr("Circular note embed."));
+        }
+        if (source.hasEncryptedNoteText()) {
+            return unavailable(QObject::tr("Encrypted notes cannot be embedded."));
+        }
+        if (!_sources.contains(source.getId())) {
+            if (source.getFileSize() > 4 * 1024 * 1024) {
+                return unavailable(QObject::tr("Note embed preview limit reached."));
+            }
+            auto body =
+                source.renderMarkdownBody(source.getNoteText(), _notesPath, _forExport, true, true);
+            _sources.insert(source.getId(), {std::move(body), {}, false});
+        }
+        auto &cached = _sources[source.getId()];
+        MarkdownBody section = cached.body;
+        if (!parts.heading.isEmpty()) {
+            if (!cached.headingsLoaded) {
+                cached.headings = embedHeadings(cached.body.html);
+                cached.headingsLoaded = true;
+            }
+            const auto &headings = cached.headings;
+            auto heading =
+                std::find_if(headings.cbegin(), headings.cend(), [&parts](const auto &h) {
+                    return h.title.compare(parts.heading.simplified(), Qt::CaseInsensitive) == 0;
+                });
+            if (heading == headings.cend()) {
+                return unavailable(QObject::tr("Embedded heading not found."));
+            }
+            const auto next = std::find_if(heading + 1, headings.cend(), [heading](const auto &h) {
+                return h.level <= heading->level;
+            });
+            const qsizetype end = next == headings.cend() ? section.html.size() : next->start;
+            section.html = section.html.mid(heading->start, end - heading->start);
+        }
+        _remainingHtml -= section.html.size();
+        if (_remainingHtml < 0) {
+            return unavailable(QObject::tr("Note embed preview limit reached."));
+        }
+
+        section.html = rebaseEmbedUrls(section.html, source);
+        section.html = Utils::Misc::parseTaskList(section.html, false);
+        // Each child must resolve its own links before joining its parent's HTML.
+        _active.insert(host.getId());
+        QString html = expand(std::move(section), source);
+        _active.remove(host.getId());
+        html = postProcessWikiLinksHtml(std::move(html), source.getNoteSubFolderId(), true);
+        label = source.getName();
+        if (!parts.heading.isEmpty()) {
+            label += QStringLiteral(" › ") + parts.heading;
+        }
+        return QStringLiteral(
+                   "<blockquote class=\"note-embed\"><p class=\"note-embed-source\">"
+                   "<a class=\"notelink\" href=\"%1\" title=\"%2\">&#8599; %3</a></p>"
+                   "%4</blockquote>\n")
+            .arg(noteSourceUrl(source, parts.heading),
+                 QObject::tr("Open source note").toHtmlEscaped(), label.toHtmlEscaped(), html);
+    }
+
+    const QString &_notesPath;
+    bool _forExport;
+    int _embedCount = 0;
+    qsizetype _remainingHtml = 4 * 1024 * 1024;
+    QSet<int> _active;
+    QHash<QPair<int, QString>, Note> _resolved;
+    QHash<int, Source> _sources;
+};
+
+QStringList Note::wikiEmbedHeadings() {
+    const auto body = renderMarkdownBody(getNoteText(), QString(), false, true, true);
+    static const QRegularExpression invalidHeading(QStringLiteral(R"([\[\]|])"));
+    QStringList headings;
+    for (const auto &heading : embedHeadings(body.html)) {
+        if (!heading.title.isEmpty() && !heading.title.contains(invalidHeading)) {
+            headings.append(heading.title);
+        }
+    }
+    headings.removeDuplicates();
+    return headings;
+}
+
+QString Note::wikiHeadingLabel(const QString &markdown) {
+    const QByteArray data = (QStringLiteral("# ") + markdown).toUtf8();
+    QByteArray html;
+    unsigned flags = MD_DIALECT_GITHUB | MD_FLAG_WIKILINKS;
+    if (md_html(data.constData(), MD_SIZE(data.size()), &captureHtmlFragment, &html, flags, 0) !=
+        0) {
+        return markdown;
+    }
+    return renderedHeadingLabel(QString::fromUtf8(html));
+}
+
+QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,
+                                 bool forExport, bool base64Images) {
+    bool hasEmbeds = false;
+    return renderMarkdownHtml(std::move(str), notesPath, maxImageWidth, forExport, base64Images,
+                              isWikiLinkSupportEnabled(), hasEmbeds);
+}
+
+QString Note::renderMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,
+                                 bool forExport, bool base64Images, bool wikiLinks,
+                                 bool &hasEmbeds) {
+    const SettingsService settings;
+    QString windowsSlash;
+#ifdef Q_OS_WIN32
+    windowsSlash = QStringLiteral("/");
+#endif
+    auto body = renderMarkdownBody(std::move(str), notesPath, forExport, false, wikiLinks);
+    QString result = std::move(body.html);
+    hasEmbeds = false;
+    if (result.isEmpty()) {
+        return {};
+    }
+    if (wikiLinks) {
+        if (!body.embedMarker.isEmpty()) {
+            body.html = std::move(result);
+            NoteEmbedRenderer embeds(notesPath, forExport);
+            result = embeds.expand(std::move(body), *this);
+            hasEmbeds = embeds.hasEmbeds;
+        }
+        result = postProcessWikiLinksHtml(std::move(result), _noteSubFolderId);
     }
 
     // Add the "notelink" CSS class to internal note links so the
@@ -4780,7 +5209,7 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
         QStringLiteral(
             "a.wikilink { color: %1; text-decoration: underline; "
             "text-decoration-style: dotted; }"
-            "a.wikilink.broken { color: %2; text-decoration-style: dashed; }"
+            ".wikilink.broken { color: %2; text-decoration-style: dashed; }"
             "a.notelink { color: %3; text-decoration: underline; }")
             .arg(Utils::Schema::schemaSettings
                      ->getForegroundColor(MarkdownHighlighter::HighlighterState::Link)
@@ -4791,6 +5220,17 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
                  Utils::Schema::schemaSettings
                      ->getForegroundColor(MarkdownHighlighter::HighlighterState::LinkInternal)
                      .name());
+    const QString noteEmbedStyle =
+        QStringLiteral(
+            "blockquote.note-embed { margin: 1em 0; padding: 0.65em 1em; "
+            "border-left: 3px solid %1; background-color: %2; border-radius: 4px; }"
+            ".note-embed-source { font-size: small; margin: 0 0 0.75em 0; }"
+            ".note-embed-source a { font-weight: 600; text-decoration: none; }"
+            ".note-embed-source a:hover { text-decoration: underline; }"
+            "blockquote.note-embed-error { border-left-style: dashed; }")
+            .arg(darkModeColors ? QStringLiteral("#7795ae") : QStringLiteral("#56748e"),
+                 darkModeColors ? QStringLiteral("rgba(130, 160, 185, 0.10)")
+                                : QStringLiteral("rgba(80, 110, 135, 0.08)"));
 
     // do some more code formatting
     // the "pre" styles are for the full-width code block background color
@@ -4847,10 +5287,10 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
                      "border-width: 1px; "
                      "border-collapse: collapse; margin-top: 0.5em;}"
                      "th, td {padding: 2px 5px; border: 1px solid %6;}"
-                     "a { color: #FF9137; text-decoration: none; } %1 %2 %4 %7"
+                     "a { color: #FF9137; text-decoration: none; } %1 %2 %4 %7 %8"
                      "</style></head><body class=\"export\">%3</body></html>")
                      .arg(codeStyleSheet, exportStyleSheet, result, rtlStyle, codeBackgroundColor,
-                          tableBorderColor, wikiLinkStyle);
+                          tableBorderColor, wikiLinkStyle, hasEmbeds ? noteEmbedStyle : QString());
 
         // remove trailing newline in code blocks
         result.replace(QStringLiteral("\n</code>"), QStringLiteral("</code>"));
@@ -4873,20 +5313,21 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
                      "a.task-list-item-checkbox { color: #FF9137; text-decoration: none; cursor: "
                      "pointer; margin-right: 6px; }"
                      "a.task-list-item-checkbox:focus { outline: none; }"
-                     "%1 %3 %4 %6"
+                     "%1 %3 %4 %6 %8"
                      "</style></head><body class=\"preview\">%2</body></html>")
                      .arg(codeStyleSheet, result, rtlStyle, schemaStyles, tableBorderColor,
                           wikiLinkStyle,
                           Utils::Schema::schemaSettings
                               ->getForegroundColor(Utils::Schema::LinkHoverPresetIndex)
-                              .name());
+                              .name(),
+                          hasEmbeds ? noteEmbedStyle : QString());
         // remove trailing newline in code blocks
         result.replace(QStringLiteral("\n</code>"), QStringLiteral("</code>"));
     }
 
     // check if width of embedded local images is too high
     static const QRegularExpression imgRE(QStringLiteral("<img src=\"(file:\\/\\/[^\"]+)\""));
-    i = imgRE.globalMatch(result);
+    auto i = imgRE.globalMatch(result);
 
     auto getImageSizeFromCache = [](const QString &image) {
         auto cache = getImageSizeCache();
@@ -4898,7 +5339,7 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
     while (i.hasNext()) {
         const QRegularExpressionMatch match = i.next();
         const QString fileUrl = match.captured(1);
-        const QString fileName = QUrl(fileUrl).toLocalFile();
+        const QString fileName = QUrl(Utils::Misc::unescapeHtml(fileUrl, true)).toLocalFile();
 
         // Skip images that already have explicit width/height from Markdown
         // dimension attributes like { width=300 height=200 }
@@ -4960,9 +5401,8 @@ QString Note::textToMarkdownHtml(QString str, const QString &notesPath, int maxI
                 QRegularExpression::escape(windowsSlash + fileNameWithPercentSpaces) +
                 QStringLiteral(R"("(?! width=| height=))"));
 
-            result.replace(autoSizeRE,
-                           QStringLiteral(R"(<img width="%1" src="file://%2")")
-                               .arg(QString::number(displayWidth), windowsSlash + fileName));
+            result.replace(autoSizeRE, QStringLiteral(R"(<img width="%1" src="%2")")
+                                           .arg(QString::number(displayWidth), fileUrl));
         }
 
         // encode the image base64
