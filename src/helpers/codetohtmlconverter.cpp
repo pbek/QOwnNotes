@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "libraries/qmarkdowntextedit/qownlanguagedata.h"
+#include "markdownsyntaxhighlighter.h"
 
 QHash<QString, CodeToHtmlConverter::Lang> CodeToHtmlConverter::_langStringToEnum;
 
@@ -59,6 +60,35 @@ QString CodeToHtmlConverter::fenceLanguage(QString info) {
         return c.isSpace() || (hasAttributes && c == QLatin1Char('}'));
     });
     return info.left(end - info.cbegin());
+}
+
+bool CodeToHtmlConverter::isMarkdownLanguage(const QString &language) {
+    return language == QLatin1String("markdown") || language == QLatin1String("md");
+}
+
+QString CodeToHtmlConverter::fenceMarker(const QString &line) {
+    int start = 0;
+    while (start < line.size() && start < 4 && line.at(start) == QLatin1Char(' ')) ++start;
+    if (start == 4 || start == line.size()) return {};
+    const QChar marker = line.at(start);
+    if (marker != QLatin1Char('`') && marker != QLatin1Char('~')) return {};
+
+    int end = start;
+    while (end < line.size() && line.at(end) == marker) ++end;
+    return end - start >= 3 ? line.mid(start, end - start) : QString();
+}
+
+bool CodeToHtmlConverter::closesFence(const QString &line, const QString &marker) {
+    const QString closing = fenceMarker(line);
+    if (marker.isEmpty() || !closing.startsWith(marker)) return false;
+    for (int i = line.indexOf(closing) + closing.size(); i < line.size(); ++i) {
+        const QChar ch = line.at(i);
+        if (ch != QLatin1Char(' ') && ch != QLatin1Char('\t') &&
+            !(ch == QLatin1Char('\r') && i + 1 == line.size())) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void CodeToHtmlConverter::initCodeLangs() Q_DECL_NOTHROW {
@@ -122,7 +152,9 @@ void CodeToHtmlConverter::initCodeLangs() Q_DECL_NOTHROW {
         {QStringLiteral("forth"), CodeToHtmlConverter::CodeForth},
         {QStringLiteral("systemverilog"), CodeToHtmlConverter::CodeSystemVerilog},
         {QStringLiteral("sv"), CodeToHtmlConverter::CodeSystemVerilog},
-        {QStringLiteral("gdscript"), CodeToHtmlConverter::CodeGDScript}};
+        {QStringLiteral("gdscript"), CodeToHtmlConverter::CodeGDScript},
+        {QStringLiteral("markdown"), CodeToHtmlConverter::CodeMarkdown},
+        {QStringLiteral("md"), CodeToHtmlConverter::CodeMarkdown}};
 }
 
 QString CodeToHtmlConverter::process(const QString &input) const {
@@ -218,6 +250,8 @@ QString CodeToHtmlConverter::process(StringView input) const {
             break;
         case CodeYAML:
             return ymlHighlighter(input);
+        case CodeMarkdown:
+            return markdownHighlighter(input.toString());
         case CodeINI:
             return iniHighlighter(input);
         case CodeMake:
@@ -255,6 +289,53 @@ QString CodeToHtmlConverter::process(StringView input) const {
     highlightCode(input, sink, data, comment, jsxBudget);
     output.squeeze();
     return output;
+}
+
+QString CodeToHtmlConverter::markdownHighlighter(QString input, int fenceIndent, bool underline) {
+    input.replace(QLatin1String("\r\n"), QLatin1String("\n"));
+    input.replace(QLatin1Char('\r'), QLatin1Char('\n'));
+    if (fenceIndent > 0) {
+        const QRegularExpression indent(QStringLiteral("^ {1,%1}").arg(fenceIndent),
+                                        QRegularExpression::MultilineOption);
+        input.remove(indent);
+    }
+    const auto ranges = MarkdownSyntaxHighlighter::markdownCodeFormats(
+        input, underline ? MarkdownHighlighter::Underline : MarkdownHighlighter::None);
+
+    QString html;
+    int offset = 0;
+    for (const auto &range : ranges) {
+        const auto &format = range.format;
+        QString style;
+        if (format.foreground().style() == Qt::SolidPattern) {
+            style += QStringLiteral("color:%1;").arg(format.foreground().color().name());
+        }
+        if (format.background().style() == Qt::SolidPattern && format.background().isOpaque()) {
+            style += QStringLiteral("background-color:%1;").arg(format.background().color().name());
+        }
+        if (format.fontWeight() >= QFont::Bold) style += QStringLiteral("font-weight:bold;");
+        if (format.fontItalic()) style += QStringLiteral("font-style:italic;");
+        if (format.fontStrikeOut() || format.fontUnderline()) {
+            style += QStringLiteral("text-decoration:");
+            if (format.fontUnderline()) style += QStringLiteral(" underline");
+            if (format.fontStrikeOut()) style += QStringLiteral(" line-through");
+            style += QLatin1Char(';');
+        }
+        if (style.isEmpty()) continue;
+        html += escapeString(input.mid(offset, range.start - offset));
+        html += QStringLiteral("<span style=\"%1\">").arg(style);
+        html += escapeString(input.mid(range.start, range.length));
+        html += QStringLiteral("</span>");
+        offset = range.start + range.length;
+    }
+    html += escapeString(input.mid(offset));
+    if (fenceIndent > 0) {
+        // MD4C removes this indentation again when it renders the fenced block.
+        static const QRegularExpression lineStart(QStringLiteral("^(?=.)"),
+                                                  QRegularExpression::MultilineOption);
+        html.replace(lineStart, QString(fenceIndent, QLatin1Char(' ')));
+    }
+    return html;
 }
 
 QVector<CodeToHtmlConverter::HighlightRange> CodeToHtmlConverter::reactHighlights(

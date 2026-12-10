@@ -4257,6 +4257,75 @@ static void unmaskCodeBlocks(QString &str, const QStringList &maskedBlocks) {
     }
 }
 
+// Markdown examples can contain other fences and anything the preview would
+// normally rewrite, such as links and footnotes. Protect the whole example
+// until MD4C renders it. Match fence lines rather than arbitrary marker runs.
+static QList<QPair<QString, QString>> maskMarkdownFences(QString &text, bool highlight = false,
+                                                         bool underline = false) {
+    QList<QPair<QString, QString>> masked;
+    if (!text.contains(QLatin1String("markdown"), Qt::CaseInsensitive) &&
+        !text.contains(QLatin1String("md"), Qt::CaseInsensitive)) {
+        return masked;
+    }
+
+    QString prefix = QStringLiteral("\x01QONMARKDOWNFENCE");
+    while (text.contains(prefix)) prefix += QLatin1Char('X');
+    QString marker;
+    int opening = -1;
+    int body = 0;
+    int indent = 0;
+    const auto mask = [&](int closing, int end) {
+        const QString token = prefix + QString::number(masked.size()) + QLatin1Char('\x01');
+        QString original = text.mid(opening, end - opening);
+        if (highlight) {
+            original.replace(body - opening, closing - body,
+                             CodeToHtmlConverter::markdownHighlighter(
+                                 text.mid(body, closing - body), indent, underline));
+        }
+        masked.append({token, original});
+        text.replace(opening, end - opening, token);
+        return opening + int(token.size());
+    };
+
+    for (int start = 0; start < text.size();) {
+        const int newline = text.indexOf(QLatin1Char('\n'), start);
+        const int end = newline < 0 ? int(text.size()) : newline;
+        const int next = newline < 0 ? end : end + 1;
+        const QString line = text.mid(start, end - start);
+        if (!marker.isEmpty()) {
+            if (CodeToHtmlConverter::closesFence(line, marker)) {
+                marker.clear();
+                if (opening >= 0) {
+                    start = mask(start, end) + (newline >= 0 ? 1 : 0);
+                    opening = -1;
+                    continue;
+                }
+            }
+        } else {
+            const auto candidate = CodeToHtmlConverter::fenceMarker(line);
+            if (!candidate.isEmpty()) {
+                indent = line.indexOf(candidate);
+                const auto info = line.mid(indent + candidate.size());
+                if (candidate.at(0) != QLatin1Char('`') || !info.contains(QLatin1Char('`'))) {
+                    marker = candidate;
+                    if (CodeToHtmlConverter::isMarkdownLanguage(
+                            CodeToHtmlConverter::fenceLanguage(info))) {
+                        opening = start;
+                        body = next;
+                    }
+                }
+            }
+        }
+        start = next;
+    }
+    if (opening >= 0) mask(text.size(), text.size());
+    return masked;
+}
+
+static void unmaskMarkdownFences(QString &text, const QList<QPair<QString, QString>> &masked) {
+    for (const auto &fence : masked) text.replace(fence.first, fence.second);
+}
+
 /**
  * @brief Converts code blocks to highlighted code
  */
@@ -4524,6 +4593,7 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     // Mask code blocks and inline code to prevent link transformations from
     // modifying content inside them (e.g., <stdio.h> being converted to a link)
     // See: https://github.com/pbek/QOwnNotes/issues/3084
+    const auto maskedMarkdown = maskMarkdownFences(str);
     const QStringList maskedBlocks = maskCodeBlocks(str);
 
     // parse for relative file urls and make them absolute
@@ -4616,6 +4686,7 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
 
     // Restore masked code blocks after link transformations are done
     unmaskCodeBlocks(str, maskedBlocks);
+    unmaskMarkdownFences(str, maskedMarkdown);
 
     // check if there is a script that wants to modify the Markdown
     if (!embedded) {
@@ -4625,6 +4696,8 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
             str = preScriptResult;
         }
     }
+
+    const auto highlightedMarkdown = maskMarkdownFences(str, true, flags & MD_FLAG_UNDERLINE);
 
     // MD4C has no footnote extension. Convert footnote labels to HTML anchors
     // while leaving definition text at its original position in the note.
@@ -4766,6 +4839,7 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
             str.replace(embedLine, QStringLiteral("\\1") + embedMarker);
         }
     }
+    unmaskMarkdownFences(str, highlightedMarkdown);
     const auto data = str.toUtf8();
     if (data.size() == 0) {
         return {};

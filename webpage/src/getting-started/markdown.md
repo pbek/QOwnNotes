@@ -333,6 +333,8 @@ Currently, supported languages (and code block identifiers) are:
 - JavaScript, `js`
 - JSON, `json`
 - Makefile, `make`
+- Markdown, `markdown` or `md` (highlights source such as headings, emphasis,
+  lists, links, images, and inline code in the editor and preview)
 - Nix, `nix`
 - PHP, `php`
 - Python, `py`

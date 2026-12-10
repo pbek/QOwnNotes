@@ -153,6 +153,112 @@ void TestQMarkdownTextEdit::testReactCodeBlockRehighlightsEarlierLines() {
     QTRY_COMPARE(cardColor(), plainColor);
 }
 
+void TestQMarkdownTextEdit::testMarkdownCodeBlockHighlighting() {
+    QTextDocument document(
+        QStringLiteral("````markdown\n"
+                       "# Heading\n"
+                       "*italic* and **bold with _both_** and ~~strike~~.\n"
+                       "```text\n"
+                       "*code*\n"
+                       "```\n"
+                       "*still in the block*\n"
+                       "````\n\n"
+                       "~~~md\n"
+                       "*alias*\n"
+                       "~~~\n\n"
+                       "```\n"
+                       "*plain*\n"
+                       "```\n"));
+    MarkdownSyntaxHighlighter highlighter(&document);
+    highlighter.setHideFormattingSyntax(true);
+    highlighter.rehighlight();
+
+    const auto formatOf = [&](int line, const QString &token) {
+        const auto block = document.findBlockByNumber(line);
+        return formatAt(block, block.text().indexOf(token));
+    };
+    const auto plain = formatOf(14, QStringLiteral("plain"));
+    const auto heading = formatOf(1, QStringLiteral("Heading"));
+    QVERIFY(heading.fontWeight() >= QFont::Bold);
+    QCOMPARE(heading.fontPointSize(), plain.fontPointSize());
+    QVERIFY(formatOf(2, QStringLiteral("italic")).fontItalic());
+    QVERIFY(formatOf(2, QStringLiteral("bold")).fontWeight() >= QFont::Bold);
+    const auto both = formatOf(2, QStringLiteral("both"));
+    QVERIFY(both.fontItalic());
+    QVERIFY(both.fontWeight() >= QFont::Bold);
+    QVERIFY(formatOf(2, QStringLiteral("strike")).fontStrikeOut());
+    QCOMPARE(formatOf(2, QStringLiteral("*")).fontPointSize(), plain.fontPointSize());
+    QVERIFY(!formatOf(4, QStringLiteral("code")).fontItalic());
+    QVERIFY(formatOf(6, QStringLiteral("still")).fontItalic());
+    QVERIFY(formatOf(10, QStringLiteral("alias")).fontItalic());
+    QVERIFY(!plain.fontItalic());
+}
+
+void TestQMarkdownTextEdit::testMarkdownCodeBlockBasicSyntax() {
+    QTextDocument document(
+        QStringLiteral("```markdown\n"
+                       "Plain paragraph  \n\n"
+                       "Setext heading\n"
+                       "--------------\n\n"
+                       "> Quoted text\n\n"
+                       "- List item\n"
+                       "1. Numbered item\n\n"
+                       "[link](https://example.org) ![image](example.png)\n"
+                       "`inline code` and \\*escaped\\*\n\n"
+                       "***\n\n"
+                       "    Indented code\n"
+                       "```\n"));
+    MarkdownSyntaxHighlighter highlighter(&document);
+    highlighter.rehighlight();
+    const auto colorAt = [&](int line, int column = 0) {
+        return formatAt(document.findBlockByNumber(line), column).foreground();
+    };
+
+    const auto plain = colorAt(1);
+    for (const int line : {3, 6, 8, 9, 14, 16}) {
+        QVERIFY(colorAt(line) != plain);
+    }
+    const auto paragraph = document.findBlockByNumber(1);
+    QVERIFY(formatAt(paragraph, 0).background() != formatAt(paragraph, 16).background());
+    const auto links = document.findBlockByNumber(11);
+    QVERIFY(formatAt(links, 1).fontUnderline());
+    QVERIFY(colorAt(11, links.text().indexOf(QStringLiteral("image"))) != plain);
+    QVERIFY(colorAt(12, 1) != plain);
+    const auto code = document.findBlockByNumber(12);
+    QVERIFY(!formatAt(code, code.text().indexOf(QStringLiteral("escaped"))).fontItalic());
+}
+
+void TestQMarkdownTextEdit::testMarkdownCodeBlockRehighlightsEarlierLines() {
+    QPlainTextEdit editor;
+    editor.setPlainText(
+        QStringLiteral("```md\n"
+                       "*first\n"
+                       "second\n"
+                       "```\n"
+                       "After\n"));
+    auto *document = editor.document();
+    MarkdownSyntaxHighlighter highlighter(document);
+    highlighter.rehighlight();
+    const auto firstLine = document->findBlockByNumber(1);
+    const auto earlierIsItalic = [&]() { return formatAt(firstLine, 1).fontItalic(); };
+    QVERIFY(!earlierIsItalic());
+
+    QTextCursor cursor(document->findBlockByNumber(2));
+    cursor.movePosition(QTextCursor::EndOfBlock);
+    cursor.insertText(QStringLiteral("*"));
+    QTRY_VERIFY(earlierIsItalic());
+    editor.undo();
+    QTRY_VERIFY(!earlierIsItalic());
+
+    const auto after = document->findBlockByNumber(4);
+    QVERIFY(!MarkdownHighlighter::isCodeBlock(after.userState()));
+    cursor = QTextCursor(document->firstBlock());
+    cursor.insertText(QStringLiteral("`"));
+    QTRY_VERIFY(MarkdownHighlighter::isCodeBlock(after.userState()));
+    editor.undo();
+    QTRY_VERIFY(!MarkdownHighlighter::isCodeBlock(after.userState()));
+}
+
 void TestQMarkdownTextEdit::testLatexMathHighlighting() {
     QTextDocument document(
         QStringLiteral("Before $\\frac{x_1}{2} + \\$3$ and $$\\sqrt{4}$$ after.\n"

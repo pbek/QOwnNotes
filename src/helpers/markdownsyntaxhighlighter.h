@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QTextLayout>
+
 #include "codetohtmlconverter.h"
 #include "libraries/qmarkdowntextedit/markdownhighlighter.h"
 
@@ -10,8 +12,12 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
         HighlightingOptions highlightingOptions = HighlightingOption::None);
     ~MarkdownSyntaxHighlighter() override;
 
+    static QVector<QTextLayout::FormatRange> markdownCodeFormats(
+        const QString &source, HighlightingOptions options = HighlightingOption::None);
+
    protected:
     void highlightBlock(const QString &text) override;
+    void highlightMarkdownCode(const QString &text);
     void highlightReactCode(const QString &text);
     void highlightMath(const QString &text);
 
@@ -21,15 +27,18 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
     void formatMath(const QString &text, int start, int length);
 
     // Keep these between the library's language states and its tilde offset.
-    enum { Jsx = 280, Tsx = 282 };
+    enum { Jsx = 280, Tsx = 282, Markdown = 284 };
     struct Fence {
         QTextBlock opener;
         int first;
         int end;
         QVector<CodeToHtmlConverter::HighlightRange> ranges;
+        QString marker;
+        QVector<QTextLayout::FormatRange> markdownRanges;
     };
 
     static bool isReactState(int state);
+    static bool isMarkdownState(int state);
     static QTextBlock findOpener(QTextBlock block, int state);
     void cacheFence(const QTextBlock &opener, int state);
     void queueFenceRefresh(int position, int charsAdded);

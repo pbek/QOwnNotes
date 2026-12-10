@@ -92,6 +92,7 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
         // do the Markdown highlighting before the spellcheck highlighting
         // if we do it afterward, it overwrites the spellcheck highlighting
         highlightMarkdown(text);
+        highlightMarkdownCode(text);
         highlightReactCode(text);
         if (text.contains(QLatin1String("note://")) ||
             text.contains(QChar('.') + _defaultNoteFileExt)) {

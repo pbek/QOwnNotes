@@ -55,7 +55,8 @@ class CodeToHtmlConverter {
         CodeSystemVerilog,
         CodeGDScript,
         CodeConsole,
-        CodeR
+        CodeR,
+        CodeMarkdown
     };
 
    public:
@@ -68,6 +69,11 @@ class CodeToHtmlConverter {
 
     CodeToHtmlConverter(const QString &lang) Q_DECL_NOTHROW;
     Q_REQUIRED_RESULT static QString fenceLanguage(QString info);
+    Q_REQUIRED_RESULT static bool isMarkdownLanguage(const QString &language);
+    Q_REQUIRED_RESULT static QString fenceMarker(const QString &line);
+    Q_REQUIRED_RESULT static bool closesFence(const QString &line, const QString &marker);
+    Q_REQUIRED_RESULT static QString markdownHighlighter(QString input, int fenceIndent = 0,
+                                                         bool underline = false);
     Q_REQUIRED_RESULT QString process(StringView input) const;
     Q_REQUIRED_RESULT QVector<HighlightRange> reactHighlights(const QString &input) const;
 

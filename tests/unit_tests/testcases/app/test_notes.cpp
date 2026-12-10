@@ -2755,6 +2755,77 @@ void TestNotes::testMarkdownReactCodeFenceToHtml() {
     QVERIFY2(html.contains(expected), qPrintable(html));
 }
 
+void TestNotes::testMarkdownSourceCodeFenceToHtml_data() {
+    QTest::addColumn<QString>("fence");
+    QTest::addColumn<QString>("language");
+    QTest::newRow("backticks") << QStringLiteral("````") << QStringLiteral("markdown");
+    QTest::newRow("tildes") << QStringLiteral("~~~") << QStringLiteral("md");
+    QTest::newRow("indented") << QStringLiteral("  ~~~") << QStringLiteral("MARKDOWN");
+    QTest::newRow("attribute") << QStringLiteral("````") << QStringLiteral("{.md}");
+}
+
+void TestNotes::testMarkdownSourceCodeFenceToHtml() {
+    QFETCH(QString, fence);
+    QFETCH(QString, language);
+
+    Note note;
+    note.setNoteText(QStringLiteral("%1%2\n"
+                                    "# Heading\n"
+                                    "*italic* and **bold with *both* together** and ~~strike~~.\n"
+                                    "[link](example.md) and <img src=\"example.png\"> &amp;\n"
+                                    "![alt text](example.png) and `inline code`\n\n"
+                                    "\\*escaped\\*\n\n"
+                                    "> Quoted text\n\n"
+                                    "- List item\n"
+                                    "1. Numbered item\n\n"
+                                    "***\n\n"
+                                    "      indented code\n\n"
+                                    "```text\n"
+                                    "*literal inside the inner fence*\n"
+                                    "```\n"
+                                    "%1\n\n"
+                                    "```\n"
+                                    "*plain*\n"
+                                    "```\n")
+                         .arg(fence, language));
+
+    const QString html = note.toMarkdownHtml(QString(), 980, false);
+    QVERIFY2(html.contains(QStringLiteral("font-style:italic;\">italic</span>")), qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("font-weight:bold;\">bold with ")), qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("font-weight:bold;font-style:italic;\">both</span>")),
+             qPrintable(html));
+    QVERIFY2(html.contains(QStringLiteral("line-through;\">strike</span>")), qPrintable(html));
+    for (const auto &token :
+         {QStringLiteral("#"), QStringLiteral("alt text"), QStringLiteral("inline code"),
+          QStringLiteral("&gt; "), QStringLiteral("-"), QStringLiteral("1."), QStringLiteral("***"),
+          QStringLiteral("indented code")}) {
+        QVERIFY2(html.contains(
+                     QRegularExpression(QStringLiteral("<span style=\"color:[^\"]+\"> *%1</span>")
+                                            .arg(QRegularExpression::escape(token)))),
+                 qPrintable(html));
+    }
+    for (const auto &tag :
+         {QStringLiteral("<a href="), QStringLiteral("<img src="), QStringLiteral("<blockquote>"),
+          QStringLiteral("<ul>"), QStringLiteral("<ol"), QStringLiteral("<hr")}) {
+        QVERIFY2(!html.contains(tag), qPrintable(html));
+    }
+    QVERIFY2(html.contains(QStringLiteral("<pre><code>*plain*</code></pre>")), qPrintable(html));
+
+    QString source = html;
+    source.remove(QRegularExpression(QStringLiteral("</?span\\b[^>]*>")));
+    QVERIFY2(source.contains(QStringLiteral("*italic* and **bold with *both* together** and "
+                                            "&#126;&#126;strike&#126;&#126;.")),
+             qPrintable(source));
+    QVERIFY2(source.contains(QStringLiteral("[link]&#40;example.md&#41; and "
+                                            "&lt;img src=&quot;example.png&quot;&gt; &amp;amp;")),
+             qPrintable(source));
+    QVERIFY2(html.contains(QStringLiteral("\\*escaped\\*")), qPrintable(html));
+    QVERIFY2(source.contains(QStringLiteral("&#96;&#96;&#96;text\n"
+                                            "*literal inside the inner fence*\n"
+                                            "&#96;&#96;&#96;")),
+             qPrintable(source));
+}
+
 void TestNotes::testMarkdownCodeBlockPreviewPadding() {
     Note note;
     note.setNoteText(

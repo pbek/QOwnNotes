@@ -2,6 +2,9 @@
 
 ## 26.12.6
 
+- Fenced code blocks tagged `markdown` or `md` now highlight Markdown syntax in
+  the editor and preview without rendering the example as a formatted note
+  (for [#3892](https://github.com/pbek/QOwnNotes/issues/3892)).
 - Encrypting a note with YAML front matter now leaves the complete metadata block
   and the opening Markdown heading readable while encrypting the rest of the note.
   A blank line separates the heading from the encryption warning, and the editor

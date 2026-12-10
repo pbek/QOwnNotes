@@ -3,6 +3,52 @@
 #include <QTextDocument>
 #include <QTimer>
 #include <algorithm>
+#include <utility>
+
+QVector<QTextLayout::FormatRange> MarkdownSyntaxHighlighter::markdownCodeFormats(
+    const QString &source, HighlightingOptions options) {
+    QTextDocument document;
+    // Prevent the inline emphasis pass from treating escaped markers as delimiters.
+    // Substitute only in the scratch document, keeping all source offsets unchanged.
+    QString syntax = source;
+    static const QRegularExpression escapes(QStringLiteral(R"(\\(?:\\|([*_])))"));
+    auto matches = escapes.globalMatch(source);
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        if (match.capturedStart(1) >= 0) syntax[match.capturedStart(1)] = QChar(0x2022);
+    }
+    document.setPlainText(syntax);
+    // The library's constructor sets up shared defaults. Keep the application's
+    // active theme and highlighting rules when constructing this scratch highlighter.
+    auto formats = _formats;
+    auto rules = _highlightingRules;
+    MarkdownHighlighter highlighter(&document, options);
+    if (!formats.isEmpty()) _formats.swap(formats);
+    if (!rules.isEmpty()) _highlightingRules.swap(rules);
+    const auto inlineCode = _formats.value(InlineCodeBlock);
+    const auto nestedCode = _formats.value(CodeBlock);
+    const auto codeColor = _formats.value(CodeString).foreground();
+    if (inlineCode.foreground().style() == Qt::NoBrush ||
+        inlineCode.foreground() == nestedCode.foreground()) {
+        // The usual fixed font alone cannot distinguish inline code inside a fixed-font block.
+        _formats[InlineCodeBlock].setForeground(codeColor);
+    }
+    // Likewise, distinguish verbatim code from the surrounding Markdown source.
+    _formats[CodeBlock].setForeground(codeColor);
+    highlighter.rehighlight();
+    _formats[InlineCodeBlock] = inlineCode;
+    _formats[CodeBlock] = nestedCode;
+
+    QVector<QTextLayout::FormatRange> result;
+    for (auto block = document.firstBlock(); block.isValid(); block = block.next()) {
+        const auto ranges = block.layout()->formats();
+        for (auto range : ranges) {
+            range.start += block.position();
+            result.append(range);
+        }
+    }
+    return result;
+}
 
 MarkdownSyntaxHighlighter::MarkdownSyntaxHighlighter(QTextDocument *document,
                                                      HighlightingOptions highlightingOptions)
@@ -24,16 +70,84 @@ bool MarkdownSyntaxHighlighter::isReactState(int state) {
     return state == Jsx || state == Tsx || state == Jsx + tildeOffset || state == Tsx + tildeOffset;
 }
 
+bool MarkdownSyntaxHighlighter::isMarkdownState(int state) {
+    return state == Markdown || state == Markdown + tildeOffset;
+}
+
 void MarkdownSyntaxHighlighter::highlightBlock(const QString &text) {
     MarkdownHighlighter::highlightBlock(text);
     if (_markdownHighlightingEnabled) {
+        highlightMarkdownCode(text);
         highlightReactCode(text);
         highlightMath(text);
-        if (isReactState(currentBlockState()) || currentBlockState() == DisplayMath ||
+        if (isReactState(currentBlockState()) || isMarkdownState(currentBlockState()) ||
+            isMarkdownState(previousBlockState()) || currentBlockState() == DisplayMath ||
             previousBlockState() == DisplayMath || text.contains(QLatin1Char('$'))) {
             highlightWhitespaceMarkers(text);
         }
     }
+}
+
+void MarkdownSyntaxHighlighter::highlightMarkdownCode(const QString &text) {
+    const int previous = previousBlockState();
+    const auto formatFence = [&]() {
+        auto format = currentMaskedFormat();
+        if (!isHidingForCurrentBlock())
+            format.setFontPointSize(_formats[CodeBlock].fontPointSize());
+        setFormat(0, text.size(), format);
+    };
+
+    if (isMarkdownState(previous)) {
+        const int position = currentBlock().position();
+        if (!_fence.opener.isValid() || _fence.opener.userState() != previous ||
+            position < _fence.first || position > _fence.end) {
+            cacheFence(findOpener(currentBlock().previous(), previous), previous);
+        }
+        if (CodeToHtmlConverter::closesFence(text, _fence.marker)) {
+            setCurrentBlockState(previous == Markdown ? CodeBlockEnd : CodeBlockTildeEnd);
+            formatFence();
+            return;
+        }
+
+        setCurrentBlockState(previous);
+        const auto &codeFormat = _formats[CodeBlock];
+        setFormat(0, text.size(), codeFormat);
+        const int start = position - _fence.first;
+        const int end = start + text.size();
+        auto range = std::lower_bound(
+            _fence.markdownRanges.cbegin(), _fence.markdownRanges.cend(), start,
+            [](const auto &token, int pos) { return token.start + token.length <= pos; });
+        for (; range != _fence.markdownRanges.cend() && range->start < end; ++range) {
+            auto format = codeFormat;
+            // Keep the code block font and size even for headings or inline code.
+            if (range->format.hasProperty(QTextFormat::ForegroundBrush)) {
+                format.setForeground(range->format.foreground());
+            }
+            if (range->format.hasProperty(QTextFormat::BackgroundBrush)) {
+                format.setBackground(range->format.background());
+            }
+            if (range->format.fontWeight() >= QFont::Bold) format.setFontWeight(QFont::Bold);
+            if (range->format.fontItalic()) format.setFontItalic(true);
+            if (range->format.fontUnderline()) format.setFontUnderline(true);
+            if (range->format.fontStrikeOut()) format.setFontStrikeOut(true);
+            setFormat(range->start - start, range->length, format);
+        }
+        return;
+    }
+
+    if (isCodeBlock(previous) || previous == Comment || previous == FrontmatterBlock) return;
+    const auto marker = CodeToHtmlConverter::fenceMarker(text);
+    if (marker.isEmpty()) return;
+    const auto info = text.mid(text.indexOf(marker) + marker.size());
+    const bool tilde = marker.at(0) == QLatin1Char('~');
+    if ((!tilde && info.contains(QLatin1Char('`'))) ||
+        !CodeToHtmlConverter::isMarkdownLanguage(CodeToHtmlConverter::fenceLanguage(info))) {
+        return;
+    }
+
+    setCurrentBlockState(Markdown + (tilde ? tildeOffset : 0));
+    formatFence();
+    _fence = {};
 }
 
 void MarkdownSyntaxHighlighter::highlightReactCode(const QString &text) {
@@ -87,6 +201,39 @@ QTextBlock MarkdownSyntaxHighlighter::findOpener(QTextBlock block, int state) {
 }
 
 void MarkdownSyntaxHighlighter::cacheFence(const QTextBlock &opener, int state) {
+    const int start = opener.position() + opener.length();
+    if (isMarkdownState(state)) {
+        const auto openingLine = opener.text();
+        const auto marker = CodeToHtmlConverter::fenceMarker(openingLine);
+        const int indent = openingLine.indexOf(marker);
+        QString source;
+        QVector<int> lineStarts;
+        QVector<int> removedSpaces;
+        auto block = opener.next();
+        for (; block.isValid() && !CodeToHtmlConverter::closesFence(block.text(), marker);
+             block = block.next()) {
+            const auto line = block.text();
+            int removed = 0;
+            while (removed < indent && removed < line.size() &&
+                   line.at(removed) == QLatin1Char(' ')) {
+                ++removed;
+            }
+            lineStarts.append(source.size());
+            removedSpaces.append(block.position() - start - source.size() + removed);
+            source += line.mid(removed);
+            source += QLatin1Char('\n');
+        }
+        auto ranges = markdownCodeFormats(source, _highlightingOptions);
+        int line = 0;
+        for (auto &range : ranges) {
+            while (line + 1 < lineStarts.size() && range.start >= lineStarts.at(line + 1)) ++line;
+            range.start += removedSpaces.at(line);
+        }
+        const int end = block.isValid() ? block.position() : document()->characterCount();
+        _fence = {opener, start, end, {}, marker, std::move(ranges)};
+        return;
+    }
+
     const bool tilde = state >= CodeCpp + tildeOffset;
     const QLatin1String delimiter(tilde ? "~~~" : "```");
     QString code;
@@ -98,8 +245,7 @@ void MarkdownSyntaxHighlighter::cacheFence(const QTextBlock &opener, int state) 
     static const CodeToHtmlConverter jsx(QStringLiteral("jsx"));
     static const CodeToHtmlConverter tsx(QStringLiteral("tsx"));
     const auto &converter = state == Tsx || state == Tsx + tildeOffset ? tsx : jsx;
-    const int start = opener.position() + opener.length();
-    _fence = {opener, start, start + int(code.size()), converter.reactHighlights(code)};
+    _fence = {opener, start, start + int(code.size()), converter.reactHighlights(code), {}, {}};
 }
 
 void MarkdownSyntaxHighlighter::queueFenceRefresh(int position, int charsAdded) {
@@ -111,7 +257,7 @@ void MarkdownSyntaxHighlighter::queueFenceRefresh(int position, int charsAdded) 
     for (auto block = first.previous().isValid() ? first.previous() : first; block.isValid();
          block = block.next()) {
         const int state = block.userState();
-        if (isReactState(state)) {
+        if (isReactState(state) || isMarkdownState(state)) {
             const auto opener = findOpener(block, state);
             if (!_pendingFences.contains(opener)) _pendingFences.append(opener);
             while (block != last && block.next().userState() == state) block = block.next();
@@ -119,8 +265,8 @@ void MarkdownSyntaxHighlighter::queueFenceRefresh(int position, int charsAdded) 
         if (block == last) break;
     }
     if (schedule && !_pendingFences.isEmpty()) {
-        // A closing tag can change how earlier lines are parsed. Qt normally rehighlights
-        // only the edited lines and later blocks whose state changed.
+        // A closing tag or Markdown delimiter can change how earlier lines are parsed.
+        // Qt normally rehighlights only edited lines and later blocks whose state changed.
         QTimer::singleShot(0, this, &MarkdownSyntaxHighlighter::refreshFences);
     }
 }
@@ -133,8 +279,14 @@ void MarkdownSyntaxHighlighter::refreshFences() {
     for (const auto &opener : fences) {
         if (!opener.isValid() || opener.document() != document()) continue;
         const int state = opener.userState();
-        if (!isReactState(state)) continue;
-        for (auto block = opener.next(); block.isValid() && block.userState() == state;
+        if (!isReactState(state) && !isMarkdownState(state)) continue;
+        int closing = -1;
+        if (isMarkdownState(state)) {
+            cacheFence(opener, state);
+            closing = _fence.end;
+        }
+        for (auto block = opener.next();
+             block.isValid() && (block.userState() == state || block.position() <= closing);
              block = block.next()) {
             rehighlightBlock(block);
         }
