@@ -173,3 +173,29 @@ runs:
         fi
 
         echo "snap=${snaps[0]}" >> "${GITHUB_OUTPUT}"
+
+    - name: Collect Snapcraft failure logs
+      id: snapcraft-logs
+      # Do not publish raw logs from builds that use an Ubuntu Pro token.
+      if: ${{ failure() && inputs.ua-token == '' }}
+      shell: bash
+      run: |
+        shopt -s nullglob
+        logs=("${XDG_STATE_HOME:-${HOME}/.local/state}"/snapcraft/log/snapcraft-*.log)
+        if [ "${#logs[@]}" -eq 0 ]; then
+          echo "::warning::No Snapcraft execution logs were found"
+          exit 0
+        fi
+
+        log_dir="$(mktemp -d "${RUNNER_TEMP}/snapcraft-logs.XXXXXX")"
+        cp -- "${logs[@]}" "${log_dir}/"
+        echo "path=${log_dir}" >> "${GITHUB_OUTPUT}"
+
+    - name: Upload Snapcraft failure logs
+      if: ${{ failure() && steps.snapcraft-logs.outputs.path != '' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: snapcraft-logs-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ steps.snapcraft-logs.outputs.path }}
+        retention-days: 14
+        if-no-files-found: warn
