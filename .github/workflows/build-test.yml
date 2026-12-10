@@ -112,6 +112,7 @@ jobs:
       - if: matrix.os == 'ubuntu-latest'
         name: Build Linux tests
         timeout-minutes: 15
+        working-directory: ${{ github.workspace }}
         run: |
           cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" &&
           cmake --build build-tests --parallel 8
@@ -126,6 +127,7 @@ jobs:
       - if: contains( matrix.os, 'macos') && startsWith( matrix.qt-version, '6.' )
         name: Build macOS tests
         timeout-minutes: 15
+        working-directory: ${{ github.workspace }}
         run: |
           cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" &&
           cmake --build build-tests --parallel 8
