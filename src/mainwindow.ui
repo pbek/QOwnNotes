@@ -2643,6 +2643,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
   </action>
   <action name="actionInsert_footnote">
+   <property name="icon">
+    <iconset theme="format-text-superscript" resource="breeze-qownnotes.qrc">
+     <normaloff>:/icons/breeze-qownnotes/16x16/format-text-superscript.svg</normaloff>:/icons/breeze-qownnotes/16x16/format-text-superscript.svg</iconset>
+   </property>
    <property name="text">
     <string>Insert &amp;footnote</string>
    </property>
@@ -3228,6 +3232,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
   </action>
   <action name="actionInsert_note_embed">
+   <property name="icon">
+    <iconset theme="document-import" resource="breeze-qownnotes.qrc">
+     <normaloff>:/icons/breeze-qownnotes/16x16/document-import.svg</normaloff>:/icons/breeze-qownnotes/16x16/document-import.svg</iconset>
+   </property>
    <property name="text">
     <string>Insert note &amp;embed…</string>
    </property>
