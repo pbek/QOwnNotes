@@ -34,8 +34,10 @@
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QTemporaryDir>
+#include <QTextBlock>
 #include <QTextBrowser>
 #include <QTextDocument>
+#include <QTextLayout>
 #include <QTextStream>
 #include <QToolTip>
 #include <QTreeWidget>
@@ -54,6 +56,7 @@
 #include "entities/tag.h"
 #include "entities/trashitem.h"
 #include "helpers/notetabmenu.h"
+#include "libraries/qmarkdowntextedit/markdownhighlighter.h"
 #include "libraries/qmarkdowntextedit/qmarkdowntextedit.h"
 #include "libraries/qmarkdowntextedit/qplaintexteditsearchwidget.h"
 #include "mainwindow.h"
@@ -3665,8 +3668,41 @@ void TestNotes::testNoteLinkPreview() {
                                     source);
     QCOMPARE(wiki.note.getId(), target.getId());
     QCOMPARE(wiki.heading, markdown.heading);
+
+    // Model the active editor with a non-default heading color.
+    class EditorHighlighter : public MarkdownHighlighter {
+       public:
+        using MarkdownHighlighter::_formats;
+        using MarkdownHighlighter::_highlightingRules;
+        using MarkdownHighlighter::MarkdownHighlighter;
+    };
+    const auto formats = EditorHighlighter::_formats;
+    const auto rules = EditorHighlighter::_highlightingRules;
+    const auto restoreHighlighting = qScopeGuard([&] {
+        EditorHighlighter::_formats = formats;
+        EditorHighlighter::_highlightingRules = rules;
+    });
+    QTextDocument editorDocument;
+    editorDocument.setPlainText(QStringLiteral("# Editor heading"));
+    EditorHighlighter editorHighlighter(&editorDocument);
+    auto headingFormat = EditorHighlighter::_formats.value(MarkdownHighlighter::H1);
+    const QColor headingColor(QStringLiteral("#e69b55"));
+    headingFormat.setForeground(headingColor);
+    MarkdownHighlighter::setTextFormat(MarkdownHighlighter::H1, headingFormat);
+    const auto editorHeadingColor = [&] {
+        editorHighlighter.rehighlight();
+        for (const auto &range : editorDocument.firstBlock().layout()->formats()) {
+            if (range.start <= 2 && range.start + range.length > 2) {
+                return range.format.foreground().color();
+            }
+        }
+        return QColor();
+    };
+    QCOMPARE(editorHeadingColor(), headingColor);
+
     const auto section = wiki.previewHtml();
     QCOMPARE(section, markdown.previewHtml());
+    QCOMPARE(editorHeadingColor(), headingColor);
     QVERIFY(section.contains(QStringLiteral("<h2>Next <em>steps</em></h2>")));
     QVERIFY(section.contains(QStringLiteral("<strong>Start here.</strong>")));
     QVERIFY(section.contains(QStringLiteral("Image label")));

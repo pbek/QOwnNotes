@@ -2,7 +2,7 @@
 #include <QTextDocument>
 
 #include "entities/notefolder.h"
-#include "libraries/qmarkdowntextedit/markdownhighlighter.h"
+#include "helpers/markdownsyntaxhighlighter.h"
 #include "urlhandler.h"
 #include "utils/notefrontmatter.h"
 #include "widgets/navigationwidget.h"
@@ -89,8 +89,8 @@ QString UrlHandler::NoteLink::previewHtml() const {
         }
         QTextDocument document;
         document.setPlainText(text);
-        MarkdownHighlighter highlighter(&document);
-        highlighter.rehighlight();
+        const auto highlighter = MarkdownSyntaxHighlighter::createScratchHighlighter(document);
+        highlighter->rehighlight();
         const auto nodes = NavigationWidget::parseDocument(&document);
         const int index = NavigationWidget::linkedHeadingIndex(nodes, heading);
         if (index < 0 || nodes.at(index).pos < start) {

@@ -5,6 +5,18 @@
 #include <algorithm>
 #include <utility>
 
+std::unique_ptr<MarkdownHighlighter> MarkdownSyntaxHighlighter::createScratchHighlighter(
+    QTextDocument &document, HighlightingOptions options) {
+    // The library's constructor initializes shared formats and appends shared rules.
+    // Preserve the editor's settings while allowing defaults on first use.
+    auto formats = std::exchange(_formats, {});
+    auto rules = std::exchange(_highlightingRules, {});
+    auto highlighter = std::make_unique<MarkdownHighlighter>(&document, options);
+    if (!formats.isEmpty()) _formats.swap(formats);
+    if (!rules.isEmpty()) _highlightingRules.swap(rules);
+    return highlighter;
+}
+
 QVector<QTextLayout::FormatRange> MarkdownSyntaxHighlighter::markdownCodeFormats(
     const QString &source, HighlightingOptions options) {
     QTextDocument document;
@@ -18,13 +30,7 @@ QVector<QTextLayout::FormatRange> MarkdownSyntaxHighlighter::markdownCodeFormats
         if (match.capturedStart(1) >= 0) syntax[match.capturedStart(1)] = QChar(0x2022);
     }
     document.setPlainText(syntax);
-    // The library's constructor sets up shared defaults. Keep the application's
-    // active theme and highlighting rules when constructing this scratch highlighter.
-    auto formats = _formats;
-    auto rules = _highlightingRules;
-    MarkdownHighlighter highlighter(&document, options);
-    if (!formats.isEmpty()) _formats.swap(formats);
-    if (!rules.isEmpty()) _highlightingRules.swap(rules);
+    auto highlighter = createScratchHighlighter(document, options);
     const auto inlineCode = _formats.value(InlineCodeBlock);
     const auto nestedCode = _formats.value(CodeBlock);
     const auto codeColor = _formats.value(CodeString).foreground();
@@ -35,7 +41,7 @@ QVector<QTextLayout::FormatRange> MarkdownSyntaxHighlighter::markdownCodeFormats
     }
     // Likewise, distinguish verbatim code from the surrounding Markdown source.
     _formats[CodeBlock].setForeground(codeColor);
-    highlighter.rehighlight();
+    highlighter->rehighlight();
     _formats[InlineCodeBlock] = inlineCode;
     _formats[CodeBlock] = nestedCode;
 

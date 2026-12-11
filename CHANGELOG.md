@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.9
+
+- Fixed a regression in the note link previews introduced in 26.12.8: previewing
+  a link to a heading no longer resets the editor's syntax highlighting colors
+  (follow-up to [#3894](https://github.com/pbek/QOwnNotes/issues/3894)).
+
 ## 26.12.8
 
 - Pressing AltGr in a read-only note with the KOY keyboard layout no longer opens

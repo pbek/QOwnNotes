@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QTextLayout>
+#include <memory>
 
 #include "codetohtmlconverter.h"
 #include "libraries/qmarkdowntextedit/markdownhighlighter.h"
@@ -12,6 +13,8 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
         HighlightingOptions highlightingOptions = HighlightingOption::None);
     ~MarkdownSyntaxHighlighter() override;
 
+    static std::unique_ptr<MarkdownHighlighter> createScratchHighlighter(
+        QTextDocument &document, HighlightingOptions options = HighlightingOption::None);
     static QVector<QTextLayout::FormatRange> markdownCodeFormats(
         const QString &source, HighlightingOptions options = HighlightingOption::None);
 
