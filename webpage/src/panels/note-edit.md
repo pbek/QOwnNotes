@@ -10,6 +10,9 @@ Show [Note preview](note-preview.md) alongside it to check the rendered result
 as you write. See the [Markdown reference](../getting-started/markdown.md) for
 syntax examples.
 
+You can also [preview a linked note](note-preview.md#previewing-a-linked-note)
+directly from the editor without opening it.
+
 ## Read a second note beside the editor
 
 Choose **Note → View note → Open Reference Note…** and search by title or

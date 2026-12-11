@@ -131,6 +131,8 @@ class TestNotes : public QObject {
     void testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes();
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
     void testNoteEmbedRendering();
+    void testNoteLinkPreview();
+    void testNoteLinkPreviewCancellation();
     void testNoteEmbedAndWikiLinkSettingsAreIndependent();
     void testNoteEmbedRefreshAndErrors();
     void testNoteEmbedSourceContext();

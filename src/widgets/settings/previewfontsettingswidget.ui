@@ -48,6 +48,13 @@
       <string>Rendering</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_82">
+      <item row="6" column="0" colspan="4">
+       <widget class="QCheckBox" name="showNoteLinkPreviewsCheckBox">
+        <property name="text">
+         <string>Show note link previews</string>
+        </property>
+       </widget>
+      </item>
       <item row="5" column="0" colspan="4">
        <widget class="QCheckBox" name="noteTextViewRenderLatexMathCheckBox">
         <property name="text">

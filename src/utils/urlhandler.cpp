@@ -124,21 +124,9 @@ void jumpToNoteHeading(MainWindow *window, const QString &heading) {
         return;
     }
     const auto nodes = NavigationWidget::parseDocument(window->activeNoteTextEdit()->document());
-    const QString label = heading.simplified();
-    int fallback = -1;
-    for (const auto &node : nodes) {
-        if (node.text.compare(label, Qt::CaseInsensitive) == 0 ||
-            Note::wikiHeadingLabel(node.text).compare(label, Qt::CaseInsensitive) == 0) {
-            window->onNavigationWidgetPositionClicked(node.pos);
-            return;
-        }
-        // Preserve existing links that use only part of the heading.
-        if (fallback < 0 && node.text.contains(heading)) {
-            fallback = node.pos;
-        }
-    }
-    if (fallback >= 0) {
-        window->onNavigationWidgetPositionClicked(fallback);
+    const int index = NavigationWidget::linkedHeadingIndex(nodes, heading);
+    if (index >= 0) {
+        window->onNavigationWidgetPositionClicked(nodes.at(index).pos);
     }
 }
 }    // namespace
@@ -169,21 +157,10 @@ void UrlHandler::handleWikiLinkUrl(const QString &urlString, bool openInNewTab) 
         return;
     }
 
-    // Extract the target by stripping the scheme prefix and percent-decoding.
-    // Using QUrl::host() is avoided because Qt normalises the host to lowercase,
-    // which would corrupt note names that have uppercase letters.
-    // Use "wikilink:" (no double-slash) so Qt treats the rest as a URL path
-    // rather than an authority/host. The authority form "wikilink://name"
-    // causes Qt to parse the note name as a hostname, applying hostname
-    // validation (no spaces) and lowercasing, which corrupts note names.
-    static const QString scheme = QStringLiteral("wikilink:");
-    const QString rawTarget =
-        urlString.startsWith(scheme) ? urlString.mid(scheme.length()) : urlString;
-    const QString target = QUrl::fromPercentEncoding(rawTarget.toUtf8());
-
     auto mw = MainWindow::instance();
     const Note currentNote = mw->getCurrentNote();
-    const Note resolvedNote = Note::resolveWikiLink(target, currentNote.getNoteSubFolderId());
+    const auto link = resolveNoteLink(urlString, currentNote);
+    const Note &resolvedNote = link.note;
 
     if (resolvedNote.isFetched()) {
         if (openInNewTab) {
@@ -192,11 +169,12 @@ void UrlHandler::handleWikiLinkUrl(const QString &urlString, bool openInNewTab) 
             mw->setCurrentNote(resolvedNote);
         }
 
-        jumpToNoteHeading(mw, parseUrlWikiLinkParts(target).heading);
+        jumpToNoteHeading(mw, link.heading);
         return;
     }
 
-    const UrlWikiLinkParts parts = parseUrlWikiLinkParts(target);
+    const UrlWikiLinkParts parts =
+        parseUrlWikiLinkParts(wikiLinkTarget(urlString).section(QLatin1Char('|'), 0, 0));
     if (parts.noteName.isEmpty()) {
         return;
     }
@@ -284,23 +262,15 @@ void UrlHandler::handleNextcloudDeckUrl(const QString &urlString) {
 }
 
 void UrlHandler::handleNoteIdUrl(const QString &urlString, bool openInNewTab) {
-    static const QRegularExpression re(QStringLiteral(R"(^noteid:\/\/(\d+)$)"));
-    QRegularExpressionMatch match = re.match(urlString);
-
-    if (match.hasMatch()) {
-        int noteId = match.captured(1).toInt();
-        Note note = Note::fetch(noteId);
-        if (note.isFetched()) {
-            auto mw = MainWindow::instance();
-            if (openInNewTab) {
-                mw->openNoteInTab(note, true);
-            } else {
-                // set current note
-                mw->setCurrentNote(std::move(note));
-            }
-        }
+    auto mw = MainWindow::instance();
+    const auto link = resolveNoteLink(urlString, mw->getCurrentNote());
+    if (!link.note.isFetched()) {
+        return;
+    }
+    if (openInNewTab) {
+        mw->openNoteInTab(link.note, true);
     } else {
-        qWarning() << "NoteIdUrlHandler malformed url: " << urlString;
+        mw->setCurrentNote(link.note);
     }
 }
 
@@ -308,19 +278,14 @@ void UrlHandler::handleNoteUrl(const QString &urlString, const QString &fragment
                                bool openInNewTab) {
     qDebug() << __func__ << " - urlString:" << urlString << " - openInNewTab:" << openInNewTab;
 
-    Note note;
     const QUrl url(urlString);
     auto mw = MainWindow::instance();
     const auto &currentNote = mw->getCurrentNote();
 
     const bool isNoteFileUrl = Note::fileUrlIsNoteInCurrentNoteFolder(url);
 
-    if (isNoteFileUrl) {
-        note = Note::fetchByFileUrl(url);
-    } else {
-        // try to fetch a note from the url string
-        note = Note::fetchByUrlString(urlString);
-    }
+    auto link = resolveNoteLink(urlString, currentNote);
+    Note &note = link.note;
 
     // does this note really exist?
     if (note.isFetched()) {
@@ -336,7 +301,7 @@ void UrlHandler::handleNoteUrl(const QString &urlString, const QString &fragment
         }
 
         // Jump to the Markdown heading in the note that is represented by the url fragment
-        jumpToNoteHeading(mw, fragment);
+        jumpToNoteHeading(mw, fragment.isEmpty() ? link.heading : fragment);
     } else {
         QString fileName;
         QUrl filePath;

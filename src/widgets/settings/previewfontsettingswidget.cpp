@@ -25,6 +25,7 @@
 #include "utils/gui.h"
 #include "utils/mathpreview.h"
 #include "utils/misc.h"
+#include "widgets/notelinkpreview.h"
 
 PreviewFontSettingsWidget::PreviewFontSettingsWidget(QWidget *parent)
     : QWidget(parent), ui(new Ui::PreviewFontSettingsWidget) {
@@ -50,6 +51,10 @@ void PreviewFontSettingsWidget::readSettings() {
                    Utils::MathPreview::enabledByDefault)
             .toBool());
     ui->noteTextViewUseEditorStylesCheckBox->setChecked(Utils::Misc::isPreviewUseEditorStyles());
+    ui->showNoteLinkPreviewsCheckBox->setChecked(
+        settings
+            .value(QLatin1String(NoteLinkPreview::settingKey), NoteLinkPreview::enabledByDefault)
+            .toBool());
     ui->noteTextViewRefreshDebounceTimeSpinBox->setValue(
         Utils::Misc::getPreviewRefreshDebounceTime());
 
@@ -110,6 +115,8 @@ void PreviewFontSettingsWidget::storeSettings() {
                       ui->noteTextViewRenderLatexMathCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.useEditorStyles"),
                       ui->noteTextViewUseEditorStylesCheckBox->isChecked());
+    settings.setValue(QLatin1String(NoteLinkPreview::settingKey),
+                      ui->showNoteLinkPreviewsCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.useInternalExportStyling"),
                       ui->useInternalExportStylingCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.refreshDebounceTime"),

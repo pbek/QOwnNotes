@@ -4584,8 +4584,7 @@ static std::vector<ImageSize> *getImageSizeCache() {
  * @param base64Images
  * @return
  */
-Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
-                                            bool embedded, bool wikiLinks, bool noteEmbeds) {
+static unsigned markdownRenderingFlags(bool wikiLinks) {
     // MD4C flags
     unsigned flags = MD_DIALECT_GITHUB | MD_FLAG_WIKILINKS | MD_FLAG_LATEXMATHSPANS;
     // we parse the task lists ourselves
@@ -4606,6 +4605,35 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     if (!wikiLinks) {
         flags &= ~MD_FLAG_WIKILINKS;
     }
+    return flags;
+}
+
+static QString renderMd4c(const QString &markdown, unsigned flags) {
+    if (markdown.isEmpty()) {
+        return {};
+    }
+    const auto data = markdown.toUtf8();
+    QByteArray html;
+    if (md_html(data.constData(), MD_SIZE(data.size()), &captureHtmlFragment, &html, flags, 0) !=
+        0) {
+        qWarning() << "MD4C Failure!";
+        return {};
+    }
+    return QString::fromUtf8(html);
+}
+
+QString Note::renderLinkPreviewExcerpt(const QString &markdown) {
+    // Use the same Markdown dialect without any preview hooks, raw HTML, or embed expansion.
+    QString html =
+        renderMd4c(markdown, markdownRenderingFlags(isWikiLinkSupportEnabled()) | MD_FLAG_NOHTML);
+    static const QRegularExpression images(
+        QStringLiteral(R"re(<img src="[^"]*" alt="([^"]*)"[^>]*>)re"));
+    return html.replace(images, QStringLiteral("\\1"));
+}
+
+Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
+                                            bool embedded, bool wikiLinks, bool noteEmbeds) {
+    const unsigned flags = markdownRenderingFlags(wikiLinks);
 
     QString windowsSlash;
 
@@ -4876,20 +4904,8 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
         }
     }
     unmaskMarkdownFences(str, highlightedMarkdown);
-    const auto data = str.toUtf8();
-    if (data.size() == 0) {
-        return {};
-    }
-
-    QByteArray array;
-    const int renderResult =
-        md_html(data.data(), MD_SIZE(data.size()), &captureHtmlFragment, &array, flags, 0);
-
-    QString result;
-    if (renderResult == 0) {
-        result = QString::fromUtf8(array);
-    } else {
-        qWarning() << "MD4C Failure!";
+    QString result = renderMd4c(str, flags);
+    if (result.isEmpty()) {
         return {};
     }
 

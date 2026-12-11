@@ -421,6 +421,23 @@ QVector<Node> NavigationWidget::parseDocument(const QTextDocument *const documen
     return nodes;
 }
 
+int NavigationWidget::linkedHeadingIndex(const QVector<Node> &nodes, const QString &heading) {
+    const QString label = heading.simplified();
+    int fallback = -1;
+    for (int i = 0; i < nodes.size(); ++i) {
+        const QString &text = nodes.at(i).text;
+        if (text.compare(label, Qt::CaseInsensitive) == 0 ||
+            Note::wikiHeadingLabel(text).compare(label, Qt::CaseInsensitive) == 0) {
+            return i;
+        }
+        // Preserve existing links that use only part of the heading.
+        if (fallback < 0 && text.contains(heading)) {
+            fallback = i;
+        }
+    }
+    return fallback;
+}
+
 int NavigationWidget::headingPositionForCursor(const QTextCursor &cursor) {
     QTextBlock block = cursor.block();
     const auto rules = navigationScriptingRules();

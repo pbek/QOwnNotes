@@ -216,6 +216,11 @@ HtmlPreviewWidget::HtmlPreviewWidget(QWidget *parent)
     const bool darkMode = settings.value(QStringLiteral("darkMode")).toBool();
     _searchWidget->setDarkMode(darkMode);
 
+    connect(_htmlWidget, &QLiteHtmlWidget::linkHighlighted, this, [this](const QUrl &url) {
+        _highlightedLink = url;
+        emit linkHighlighted(url);
+    });
+
     // Handle disclosure links locally; forward ordinary links to the main window.
     connect(_htmlWidget, &HtmlPreviewWidgetInternal::anchorClicked, this, [this](const QUrl &url) {
         if (Utils::PreviewDetails::isToggleUrl(url)) {

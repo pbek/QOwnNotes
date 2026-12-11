@@ -60,9 +60,11 @@ class HtmlPreviewWidget final : public QWidget {
     QWidget *viewport() const;
     QScrollBar *verticalScrollBar() const;
     QScrollBar *horizontalScrollBar() const;
+    QUrl highlightedLink() const { return _highlightedLink; }
 
    Q_SIGNALS:
     void anchorClicked(const QUrl &url);
+    void linkHighlighted(const QUrl &url);
 
    protected:
     void keyPressEvent(QKeyEvent *event) override;
@@ -71,6 +73,7 @@ class HtmlPreviewWidget final : public QWidget {
     HtmlPreviewWidgetInternal *_htmlWidget;
     QLiteHtmlSearchWidget *_searchWidget;
     Utils::PreviewDetails _details;
+    QUrl _highlightedLink;
 };
 
 #endif

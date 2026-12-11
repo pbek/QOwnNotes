@@ -327,6 +327,7 @@ set(APP_SOURCE_FILES
     utils/previewdetails.h
     utils/schema.cpp
     utils/schema.h
+    utils/urlhandlerresolver.cpp
     widgets/logwidget.cpp
     widgets/label.cpp
     widgets/label.h
@@ -352,6 +353,8 @@ set(APP_SOURCE_FILES
     widgets/navigationwidget.h
     widgets/notepreviewwidget.cpp
     widgets/notepreviewwidget.h
+    widgets/notelinkpreview.cpp
+    widgets/notelinkpreview.h
     widgets/passwordlineedit.cpp
     widgets/passwordlineedit.h
     widgets/qrcodewidget.cpp

@@ -228,6 +228,7 @@ SOURCES += main.cpp\
     widgets/filenavigationwidget.cpp \
     widgets/backlinkwidget.cpp \
     widgets/notepreviewwidget.cpp \
+    widgets/notelinkpreview.cpp \
     api/noteapi.cpp \
     api/notesubfolderapi.cpp \
     api/tagapi.cpp \
@@ -315,7 +316,8 @@ SOURCES += main.cpp\
     managers/mediainsertionmanager.cpp \
     managers/navigationmanager.cpp \
     managers/notetreemanager.cpp \
-    utils/urlhandler.cpp
+    utils/urlhandler.cpp \
+    utils/urlhandlerresolver.cpp
 
 HEADERS  += mainwindow.h \
     helpers/nomenuiconstyle.h \
@@ -424,6 +426,7 @@ HEADERS  += mainwindow.h \
     widgets/filenavigationwidget.h \
     widgets/backlinkwidget.h \
     widgets/notepreviewwidget.h \
+    widgets/notelinkpreview.h \
     api/noteapi.h \
     api/notesubfolderapi.h \
     api/tagapi.h \

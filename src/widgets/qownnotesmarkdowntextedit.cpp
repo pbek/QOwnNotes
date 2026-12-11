@@ -690,7 +690,8 @@ QOwnNotesMarkdownTextEdit::QOwnNotesMarkdownTextEdit(QWidget *parent)
 }
 
 bool QOwnNotesMarkdownTextEdit::hoveredMarkdownLink(const QPoint &position, QTextCursor *linkCursor,
-                                                    bool includeLinkLabel, QString *embedTarget) {
+                                                    bool includeLinkLabel, QString *embedTarget,
+                                                    QString *linkTarget) {
     QTextCursor cursor = cursorForPosition(position);
     const QTextBlock block = cursor.block();
     const QString text = block.text();
@@ -787,6 +788,15 @@ bool QOwnNotesMarkdownTextEdit::hoveredMarkdownLink(const QPoint &position, QTex
             const int hitStart = parsedStart + hitOffset;
             const int hitEnd = hitStart + hitText.size();
             if (positionInBlock >= hitStart && positionInBlock < hitEnd) {
+                if (linkTarget != nullptr) {
+                    if ((parsedStart > 0 && text.at(parsedStart - 1) == QLatin1Char('!')) ||
+                        MarkdownHighlighter::isCodeBlock(block.userState()) ||
+                        block.userState() == MarkdownHighlighter::CodeBlockIndented ||
+                        highlighter()->isPosInACodeSpan(block.blockNumber(), hitStart)) {
+                        return false;
+                    }
+                    *linkTarget = it.value();
+                }
                 if (linkCursor != nullptr) {
                     linkCursor->setPosition(block.position() + hoverStart);
                     linkCursor->setPosition(block.position() + hoverEnd, QTextCursor::KeepAnchor);
@@ -798,6 +808,12 @@ bool QOwnNotesMarkdownTextEdit::hoveredMarkdownLink(const QPoint &position, QTex
     }
 
     return false;
+}
+
+QString QOwnNotesMarkdownTextEdit::noteLinkAt(const QPoint &position) {
+    QString target;
+    hoveredMarkdownLink(position, nullptr, true, nullptr, &target);
+    return target;
 }
 
 void QOwnNotesMarkdownTextEdit::clearHoveredLink() {
@@ -1134,19 +1150,7 @@ void QOwnNotesMarkdownTextEdit::openUrl(const QString &urlString, bool openInNew
     qDebug() << "QOwnNotesMarkdownTextEdit " << __func__ << " - 'urlString': " << urlString
              << " - 'openInNewTab': " << openInNewTab;
 
-    QString notesPath = NoteFolder::currentLocalPath();
-    QString windowsSlash = QString();
-
-#ifdef Q_OS_WIN32
-    // we need another slash for Windows
-    windowsSlash = QStringLiteral("/");
-#endif
-
-    auto urlCopy = urlString;
-
-    // parse for relative file urls and make them absolute
-    urlCopy.replace(QRegularExpression(QStringLiteral("^file:[\\/]{2}([^\\/].+)$")),
-                    QStringLiteral("file://") + windowsSlash + notesPath + QStringLiteral("/\\1"));
+    const auto urlCopy = UrlHandler::expandRelativeFileUrl(urlString);
 
     // Check if this is a note URL that should be handled specially
     QUrl url(urlCopy);

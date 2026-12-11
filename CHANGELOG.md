@@ -2,6 +2,10 @@
 
 ## 26.12.7
 
+- Hold Ctrl (Cmd on macOS) over a note link in the editor or preview to read
+  a short excerpt without opening the note. You can turn this off under
+  **Settings → Preview → Show note link previews**
+  (for [#3894](https://github.com/pbek/QOwnNotes/issues/3894)).
 - Note embeds are syntax highlighted in the editor. Ctrl-click an embed to
   open its source and jump to the selected heading. Both work even when
   wiki-style links are disabled

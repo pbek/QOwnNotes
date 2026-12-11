@@ -42,6 +42,7 @@ class NavigationWidget : public QTreeWidget {
 
     void parse(const QTextDocument *document, int textCursorPosition, int noteId = -1);
     static QVector<Node> parseDocument(const QTextDocument *const document);
+    static int linkedHeadingIndex(const QVector<Node> &nodes, const QString &heading);
     static int headingPositionForCursor(const QTextCursor &cursor);
     void clearCollapsedStateForNote(int noteId);
 

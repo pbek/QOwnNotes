@@ -3,6 +3,8 @@
 #include <QString>
 #include <QUrl>
 
+#include "entities/note.h"
+
 class MainWindow;
 
 /*
@@ -18,6 +20,14 @@ class UrlHandler {
     UrlHandler();
 
     static bool isUrlSchemeLocal(const QUrl& url);
+    struct NoteLink {
+        Note note;
+        QString heading;
+
+        QString previewHtml() const;
+    };
+    static NoteLink resolveNoteLink(const QString& url, const Note& source);
+    static QString expandRelativeFileUrl(QString url);
     static bool isInternalFragmentUrl(const QUrl& url) {
         return url.isRelative() && !url.fragment().isEmpty() &&
                (url.path().isEmpty() || url.path() == QStringLiteral("/"));
@@ -32,6 +42,7 @@ class UrlHandler {
     static void openNoteEmbed(const QString& target, bool openInNewTab);
 
    private:
+    static QString wikiLinkTarget(const QString& url);
     static void handleWikiLinkUrl(const QString& urlString, bool openInNewTab = false);
     static void handleNoteIdUrl(const QString& urlString, bool openInNewTab = false);
     static void handleNoteUrl(const QString& urlString, const QString& fragment,

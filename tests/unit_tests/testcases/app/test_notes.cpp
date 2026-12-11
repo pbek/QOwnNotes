@@ -67,6 +67,7 @@
 #include "utils/urlhandler.h"
 #include "widgets/backlinkwidget.h"
 #include "widgets/notedragtreewidget.h"
+#include "widgets/notelinkpreview.h"
 #include "widgets/savedpropertyviewswidget.h"
 
 #ifdef USE_QLITEHTML
@@ -3622,6 +3623,138 @@ void TestNotes::testNoteEmbedRendering() {
     QVERIFY(!literal.contains(QStringLiteral("class=\"note-embed\"")));
     QVERIFY(!literal.contains(QStringLiteral("QONEMBEDMARKER")));
     QVERIFY(literal.contains(QStringLiteral("wikilink:")));
+}
+
+void TestNotes::testNoteLinkPreview() {
+    SettingsService settings;
+    const auto wikiKey = QStringLiteral("Editor/wikiLinkSupport");
+    const auto previousWikiSetting = settings.value(wikiKey);
+    const auto restore = qScopeGuard([&] {
+        if (previousWikiSetting.isValid()) {
+            settings.setValue(wikiKey, previousWikiSetting);
+        } else {
+            settings.remove(wikiKey);
+        }
+    });
+    settings.setValue(wikiKey, true);
+
+    const auto name = uniqueTestName(QStringLiteral("Project plan"));
+    const auto folder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Hover Folder")));
+    const Note source =
+        createTestNote(uniqueTestName(QStringLiteral("Hover source")), folder.getId());
+    const Note duplicate = createTestNote(name);
+    const Note target = createTestNote(
+        name, folder.getId(),
+        QStringLiteral("---\nprivate: hidden metadata\n---\n# %1\n\nBefore the section.\n\n"
+                       "```md\n## False heading\n```\n\n## Next *steps* ##\n\n"
+                       "**Start here.** ![Image label](https://example.com/img.png)\n\n"
+                       "![[%1]]\n\nLater section\n-------------\n\nNot in this section.")
+            .arg(name));
+
+    const auto path = Note::urlEncodeNoteUrl(target.getFileName());
+    const auto markdown =
+        UrlHandler::resolveNoteLink(path + QStringLiteral("#Next%20steps"), source);
+    QCOMPARE(markdown.note.getId(), target.getId());
+    QCOMPARE(markdown.heading, QStringLiteral("Next steps"));
+    const auto root = UrlHandler::resolveNoteLink(QStringLiteral("../") + path, source);
+    QCOMPARE(root.note.getId(), duplicate.getId());
+
+    const auto wiki =
+        UrlHandler::resolveNoteLink(QStringLiteral("wikilink:%1%23Next%20steps%7CRead%20more")
+                                        .arg(Note::urlEncodeNoteUrl(name)),
+                                    source);
+    QCOMPARE(wiki.note.getId(), target.getId());
+    QCOMPARE(wiki.heading, markdown.heading);
+    const auto section = wiki.previewHtml();
+    QCOMPARE(section, markdown.previewHtml());
+    QVERIFY(section.contains(QStringLiteral("<h2>Next <em>steps</em></h2>")));
+    QVERIFY(section.contains(QStringLiteral("<strong>Start here.</strong>")));
+    QVERIFY(section.contains(QStringLiteral("Image label")));
+    QVERIFY(!section.contains(QStringLiteral("example.com")));
+    QVERIFY(!section.contains(QStringLiteral("note-embed")));
+    QVERIFY(!section.contains(QStringLiteral("Before the section.")));
+    QVERIFY(!section.contains(QStringLiteral("Not in this section.")));
+
+    const auto whole = UrlHandler::resolveNoteLink(path, source).previewHtml();
+    QVERIFY(whole.contains(QStringLiteral("Before the section.")));
+    QVERIFY(!whole.contains(QStringLiteral("hidden metadata")));
+    QVERIFY(UrlHandler::resolveNoteLink(path + QStringLiteral("#missing"), source)
+                .previewHtml()
+                .isEmpty());
+    QVERIFY(UrlHandler::resolveNoteLink(path + QStringLiteral("#False%20heading"), source)
+                .previewHtml()
+                .isEmpty());
+    QVERIFY(UrlHandler::resolveNoteLink(QStringLiteral("not-indexed.md"), source)
+                .previewHtml()
+                .isEmpty());
+    QVERIFY(UrlHandler::resolveNoteLink(QStringLiteral("https://example.com/Note.md"), source)
+                .previewHtml()
+                .isEmpty());
+    const auto attachmentFolder =
+        createTestNoteSubFolder(QStringLiteral("attachments"), folder.getId());
+    const Note attachment = createTestNote(QStringLiteral("Attachment"), attachmentFolder.getId());
+    QVERIFY(UrlHandler::resolveNoteLink(QStringLiteral("attachments/") + attachment.getFileName(),
+                                        source)
+                .previewHtml()
+                .isEmpty());
+
+    Note locked = createTestNote(uniqueTestName(QStringLiteral("Locked hover target")));
+    locked.setCryptoPassword(QStringLiteral("password"));
+    QVERIFY(!locked.encryptNoteText().isEmpty());
+    const auto encrypted =
+        UrlHandler::resolveNoteLink(Note::urlEncodeNoteUrl(locked.getFileName()), duplicate);
+    QVERIFY(encrypted.note.hasEncryptedNoteText());
+    QVERIFY(encrypted.previewHtml().isEmpty());
+
+    settings.setValue(wikiKey, false);
+    QVERIFY(
+        !UrlHandler::resolveNoteLink(QStringLiteral("wikilink:") + name, source).note.isFetched());
+}
+
+void TestNotes::testNoteLinkPreviewCancellation() {
+    QWidget viewport;
+    viewport.setMouseTracking(true);
+    NoteLinkPreview preview(&viewport);
+    preview.setEnabled(true);
+    const Note source;
+    QString link = QStringLiteral("target.md");
+    preview.watch(
+        &viewport, [&link](const QPoint &) { return link; },
+        [&source]() -> const Note & { return source; });
+    const auto *delay = preview.findChild<QTimer *>();
+    QVERIFY(delay != nullptr);
+    QVERIFY(!delay->isActive());
+    const auto hover = [&] {
+        QMouseEvent move(QEvent::MouseMove, QPointF(10, 10), QPointF(10, 10), Qt::NoButton,
+                         Qt::NoButton, Qt::ControlModifier);
+        QCoreApplication::sendEvent(&viewport, &move);
+    };
+
+    hover();
+    QVERIFY(delay->isActive());
+    const auto id = delay->timerId();
+    hover();
+    QCOMPARE(delay->timerId(), id);
+
+    QTest::keyClick(&viewport, Qt::Key_Escape);
+    QVERIFY(!delay->isActive());
+    hover();
+    QVERIFY(!delay->isActive());
+
+    link = QStringLiteral("other.md");
+    hover();
+    QVERIFY(delay->isActive());
+    QTest::keyRelease(&viewport, Qt::Key_Control);
+    QVERIFY(!delay->isActive());
+    hover();
+    QVERIFY(delay->isActive());
+    QEvent leave(QEvent::Leave);
+    QCoreApplication::sendEvent(&viewport, &leave);
+    QVERIFY(!delay->isActive());
+    hover();
+    QVERIFY(delay->isActive());
+    preview.cancel();
+    QVERIFY(!delay->isActive());
 }
 
 void TestNotes::testNoteEmbedAndWikiLinkSettingsAreIndependent() {

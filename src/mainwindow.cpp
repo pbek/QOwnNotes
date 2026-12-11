@@ -173,6 +173,7 @@
 #include "version.h"
 #include "widgets/filenavigationwidget.h"
 #include "widgets/htmlpreviewwidget.h"
+#include "widgets/notelinkpreview.h"
 #include "widgets/noterelationscene.h"
 #include "widgets/qownnotesmarkdowntextedit.h"
 
@@ -718,6 +719,30 @@ void MainWindow::initTreeWidgets() {
 void MainWindow::initNotePreviewAndTextEdits() {
     SettingsService settings;
 
+    _noteLinkPreview = new NoteLinkPreview(this);
+    const auto loadLinkPreviewSetting = [this] {
+        const bool enabled = SettingsService()
+                                 .value(QLatin1String(NoteLinkPreview::settingKey),
+                                        NoteLinkPreview::enabledByDefault)
+                                 .toBool();
+        _noteLinkPreview->setEnabled(enabled);
+    };
+    loadLinkPreviewSetting();
+    connect(this, &MainWindow::settingsChanged, _noteLinkPreview, loadLinkPreviewSetting);
+    const auto cancelOnScroll = [this](QWidget *viewport, QScrollBar *scrollbar) {
+        connect(scrollbar, &QScrollBar::valueChanged, _noteLinkPreview,
+                [this, viewport] { _noteLinkPreview->cancelFor(viewport); });
+    };
+    for (auto *editor : {ui->noteTextEdit, ui->encryptedNoteTextEdit}) {
+        _noteLinkPreview->watch(
+            editor->viewport(), [editor](const QPoint &pos) { return editor->noteLinkAt(pos); },
+            [this]() -> const Note & { return currentNote; });
+        cancelOnScroll(editor->viewport(), editor->verticalScrollBar());
+        cancelOnScroll(editor->viewport(), editor->horizontalScrollBar());
+        connect(editor, &QPlainTextEdit::textChanged, _noteLinkPreview,
+                [this, editor] { _noteLinkPreview->cancelFor(editor->viewport()); });
+    }
+
     // set the search frames for the note text edits
     const bool darkMode = settings.value(QStringLiteral("darkMode")).toBool();
     ui->noteTextEdit->initSearchFrame(ui->noteTextEditSearchFrame, darkMode);
@@ -797,6 +822,13 @@ void MainWindow::initNotePreviewAndTextEdits() {
 
     connect(_notePreviewWidget, &HtmlPreviewWidget::anchorClicked, this,
             &MainWindow::onNotePreviewAnchorClicked);
+    auto *preview = _notePreviewWidget;
+    _noteLinkPreview->watch(
+        preview->viewport(),
+        [preview](const QPoint &) { return preview->highlightedLink().toString(); },
+        [this]() -> const Note & { return _notePreviewLinkSource; });
+    connect(preview, &HtmlPreviewWidget::linkHighlighted, _noteLinkPreview,
+            [this, preview] { _noteLinkPreview->refresh(preview->viewport()); });
 
 #else
     ui->noteTextView->installEventFilter(this);
@@ -809,7 +841,13 @@ void MainWindow::initNotePreviewAndTextEdits() {
 
     connect(ui->noteTextView, &NotePreviewWidget::previewLinkClicked, this,
             &MainWindow::onNotePreviewAnchorClicked);
+    auto *preview = ui->noteTextView;
+    _noteLinkPreview->watch(
+        preview->viewport(), [preview](const QPoint &pos) { return preview->anchorAt(pos); },
+        [this]() -> const Note & { return _notePreviewLinkSource; });
 #endif
+    cancelOnScroll(preview->viewport(), preview->verticalScrollBar());
+    cancelOnScroll(preview->viewport(), preview->horizontalScrollBar());
 }
 
 void MainWindow::connectFileWatcher(bool delayed) {
@@ -1299,6 +1337,7 @@ bool MainWindow::restoreActiveNoteHistoryItem() {
 }
 
 MainWindow::~MainWindow() {
+    _noteLinkPreview->setEnabled(false);
     _noteRelationScene->stopDrawing();
     disableFullScreenMode();
 
@@ -3857,6 +3896,10 @@ void MainWindow::setCurrentNote(Note note, bool updateNoteText, bool updateSelec
 
     // update cursor position of previous note
     const int noteId = note.getId();
+    if (!currentNote.isSameFile(note)) {
+        _noteLinkPreview->cancel();
+        _notePreviewLinkSource = Note();
+    }
     if (currentNote.exists() && (currentNote.getId() != noteId)) {
         this->noteHistory.updateCursorPositionOfNote(this->currentNote, ui->noteTextEdit);
 
@@ -4484,12 +4527,15 @@ void MainWindow::setNoteTextFromNote(Note *note, bool updateNoteTextViewOnly,
                 html = Utils::MathPreview::render(html, mathColor, mathFontSize);
             }
 #ifdef USE_QLITEHTML
+            _noteLinkPreview->cancelFor(_notePreviewWidget->viewport());
             _notePreviewWidget->setHtml(html, noteReference);
 #else
+            _noteLinkPreview->cancelFor(ui->noteTextView->viewport());
             ui->noteTextView->setHtml(html, noteReference);
 #endif
             _notePreviewHash = hash;
         }
+        _notePreviewLinkSource = *note;
     }
 
     // update the slider when editing notes
@@ -4629,6 +4675,8 @@ QMenu *MainWindow::selectedNotesShareMenu() {
  * Un-sets the current note
  */
 void MainWindow::unsetCurrentNote() {
+    _noteLinkPreview->cancel();
+    _notePreviewLinkSource = Note();
     ui->noteTextEdit->setCurrentNoteReference(QString());
 
     // reset the current note
@@ -9056,6 +9104,9 @@ void MainWindow::on_actionShow_Hide_application_triggered() {
 }
 
 void MainWindow::on_noteEditTabWidget_currentChanged(int index) {
+    if (_noteLinkPreview != nullptr) {
+        _noteLinkPreview->cancel();
+    }
     _noteTabManager->on_noteEditTabWidget_currentChanged(index);
 }
 

@@ -111,6 +111,7 @@ class LayoutManager;
 class TagManager;
 class NoteOperationsManager;
 class NoteIndexManager;
+class NoteLinkPreview;
 struct StartupTiming;
 class SearchFilterManager;
 class MediaInsertionManager;
@@ -1067,6 +1068,8 @@ class MainWindow : public QMainWindow {
     QList<QAction *> _noteListContextMenuActions;
     QList<QAction *> _tagListContextMenuActions;
     QString _notePreviewHash;
+    NoteLinkPreview *_noteLinkPreview = nullptr;
+    Note _notePreviewLinkSource;
     bool _notePreviewHasEmbeds = false;
     int _gitCommitInterval;
     bool _noteEditIsCentralWidget;

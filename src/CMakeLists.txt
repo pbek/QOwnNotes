@@ -618,6 +618,8 @@ set(SOURCE_FILES
     widgets/backlinkwidget.h
     widgets/notepreviewwidget.cpp
     widgets/notepreviewwidget.h
+    widgets/notelinkpreview.cpp
+    widgets/notelinkpreview.h
     widgets/combobox.cpp
     widgets/combobox.h
     widgets/graphicsview.cpp
@@ -799,6 +801,7 @@ set(SOURCE_FILES
     utils/startuptiming.h
     utils/urlhandler.h
     utils/urlhandler.cpp
+    utils/urlhandlerresolver.cpp
     build_number.h
     main.cpp
     mainwindow.cpp

@@ -122,6 +122,7 @@ class Note {
     QString wikiEmbedTarget(const Note &source) const;
     QStringList wikiEmbedHeadings();
     static QString wikiHeadingLabel(const QString &markdown);
+    static QString renderLinkPreviewExcerpt(const QString &markdown);
     bool previewHasNoteEmbeds() const { return _noteHtmlHasEmbeds; }
 
     static Note fetchByName(const QString &name, const QString &noteSubFolderPathData,

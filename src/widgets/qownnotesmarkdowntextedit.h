@@ -46,6 +46,7 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     QMargins viewportMargins();
     void setText(const QString &text);
     void setCurrentNoteReference(const QString &noteReference);
+    QString noteLinkAt(const QPoint &position);
     static void setSpellCheckingEnabled(bool enabled);
     bool isSpellCheckingEnabled();
     void disableSpellChecking();
@@ -246,7 +247,8 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     void paintMarkdownImagePreviews();
     void refreshFoldingSidebar();
     bool hoveredMarkdownLink(const QPoint &position, QTextCursor *linkCursor,
-                             bool includeLinkLabel = false, QString *embedTarget = nullptr);
+                             bool includeLinkLabel = false, QString *embedTarget = nullptr,
+                             QString *linkTarget = nullptr);
     void updateHoveredLink(const QPoint &position, bool enabled);
     void clearHoveredLink();
     static bool isHeadingBlock(const QTextBlock &block, int *level = nullptr);
