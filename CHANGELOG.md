@@ -16,6 +16,28 @@
 - Note embeds (`![[Note]]` and `![[Note#Heading]]`) now work by default without
   enabling wiki-style links. You can turn embeds off separately in
   **Settings → Editor** (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
+- There was a new release of [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android),
+  [v26.12.0](https://github.com/qownnotes/qownnotes-android/releases/tag/v26.12.0)
+  - Empty a local note folder's trash from the **Trash** dialog. After confirmation,
+    deleted notes are permanently removed from the device. Live notes and Nextcloud
+    trash are unchanged (for [#60](https://github.com/qownnotes/qownnotes-android/issues/60))
+  - Render inline (`$…$`) and display (`$$…$$`) LaTeX math offline in the note
+    preview, with syntax highlighting in the editor
+  - Embed another note or heading section in the preview with `![[Note]]` or
+    `![[Note#Heading]]`, or choose **Insert note embed** from the editor toolbar.
+    The preview links back to the source
+    (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886))
+  - Turn off math rendering or note embeds in **Settings → Notes**
+- There was a new release of [QOwnNotes for Nextcloud](https://github.com/qownnotes/qownnotes-nextcloud),
+  [v26.12.2](https://github.com/qownnotes/qownnotes-nextcloud/releases/tag/v26.12.2)
+  - The live preview opens beside the editor by default. Saved browser preferences
+    are preserved
+  - Render LaTeX math locally in the note preview, with syntax highlighting in
+    the editor (for [#529](https://github.com/pbek/QOwnNotes/issues/529))
+  - Embed read-only previews of other notes or heading sections with `![[Note]]`
+    or `![[Note#Heading]]`, or choose **Insert note embed** from the note actions.
+    Open the source from the preview or Ctrl-click the embed in the editor
+    (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886))
 
 ## 26.12.6
 
