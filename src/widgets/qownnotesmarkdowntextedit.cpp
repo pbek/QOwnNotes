@@ -3555,11 +3555,15 @@ bool QOwnNotesMarkdownTextEdit::eventFilter(QObject *obj, QEvent *event) {
 
                 const auto controlModifierKeys = QList<int>() << Qt::Key_V;
 
+                // Qt can report the KOY layer key as key 0 with no text.
+                const int key = keyEvent->key();
+                const bool isTypingKey = key < 128 && (key != 0 || !keyEvent->text().isEmpty());
+
                 // show notification if user tries to edit a note while
                 // note editing is turned off
-                if (((keyEvent->key() < 128 || noModifierKeys.contains(keyEvent->key())) &&
+                if (((isTypingKey || noModifierKeys.contains(key)) &&
                      keyEvent->modifiers().testFlag(Qt::NoModifier)) ||
-                    (controlModifierKeys.contains(keyEvent->key()) &&
+                    (controlModifierKeys.contains(key) &&
                      keyEvent->modifiers().testFlag(Qt::ControlModifier) && isReadOnly())) {
                     if (MainWindow::instance() && MainWindow::instance()->doNoteEditingCheck()) {
                         // If the answer is overridden to Yes ("Don't ask again" with "Yes"),

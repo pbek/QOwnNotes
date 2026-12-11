@@ -2,6 +2,9 @@
 
 ## 26.12.7
 
+- Pressing AltGr in a read-only note with the KOY keyboard layout no longer opens
+  the **Note editing disabled** prompt
+  (for [#3897](https://github.com/pbek/QOwnNotes/issues/3897)).
 - Hold Ctrl (Cmd on macOS) over a note link in the editor or preview to read
   a short excerpt without opening the note. You can turn this off under
   **Settings → Preview → Show note link previews**
