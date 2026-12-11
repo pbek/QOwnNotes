@@ -5,6 +5,8 @@
 - Fixed a regression in the note link previews introduced in 26.12.8: previewing
   a link to a heading no longer resets the editor's syntax highlighting colors
   (follow-up to [#3894](https://github.com/pbek/QOwnNotes/issues/3894)).
+- The editor now dims the heading fragment (`#heading`) along with the filename
+  in internal Markdown links (follow-up to [#3735](https://github.com/pbek/QOwnNotes/issues/3735)).
 
 ## 26.12.8
 
