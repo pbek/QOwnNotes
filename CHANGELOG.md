@@ -1,21 +1,13 @@
 # QOwnNotes Changelog
 
-## 26.12.7
+## 26.12.8
 
 - Pressing AltGr in a read-only note with the KOY keyboard layout no longer opens
-  the **Note editing disabled** prompt
-  (for [#3897](https://github.com/pbek/QOwnNotes/issues/3897)).
+  the **Note editing disabled** prompt (for [#3897](https://github.com/pbek/QOwnNotes/issues/3897)).
 - Hold Ctrl (Cmd on macOS) over a note link in the editor or preview to read
   a short excerpt without opening the note. You can turn this off under
   **Settings → Preview → Show note link previews**
   (for [#3894](https://github.com/pbek/QOwnNotes/issues/3894)).
-- Note embeds are syntax highlighted in the editor. Ctrl-click an embed to
-  open its source and jump to the selected heading. Both work even when
-  wiki-style links are disabled
-  (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
-- Note embeds (`![[Note]]` and `![[Note#Heading]]`) now work by default without
-  enabling wiki-style links. You can turn embeds off separately in
-  **Settings → Editor** (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
 - There was a new release of [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android),
   [v26.12.0](https://github.com/qownnotes/qownnotes-android/releases/tag/v26.12.0)
   - Empty a local note folder's trash from the **Trash** dialog. After confirmation,
@@ -38,6 +30,16 @@
     or `![[Note#Heading]]`, or choose **Insert note embed** from the note actions.
     Open the source from the preview or Ctrl-click the embed in the editor
     (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886))
+
+## 26.12.7
+
+- Note embeds are syntax highlighted in the editor. Ctrl-click an embed to
+  open its source and jump to the selected heading. Both work even when
+  wiki-style links are disabled
+  (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
+- Note embeds (`![[Note]]` and `![[Note#Heading]]`) now work by default without
+  enabling wiki-style links. You can turn embeds off separately in
+  **Settings → Editor** (for [#3886](https://github.com/pbek/QOwnNotes/issues/3886)).
 
 ## 26.12.6
 
