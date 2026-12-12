@@ -20,7 +20,10 @@ dnf config-manager addrepo --from-repofile=https://download.opensuse.org/reposit
 dnf install qownnotes
 ```
 
-Change the portion `Fedora_42` in the above code with the version of Fedora you are using (i.e. `Fedora_41`, `Fedora_Rawhide` etc.).
+Replace `Fedora_42` in the command with the repository for your Fedora release.
+For Fedora 45, use `Fedora_45` once packages are published in the
+[QOwnNotes repository index](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/).
+For Fedora Rawhide, use `Fedora_Rawhide`.
 
 ## On systems with config-manager dnf plugin
 

@@ -1,5 +1,10 @@
 # QOwnNotes Changelog
 
+## 26.12.10
+
+- Added **Fedora 45** support to the QOwnNotes Open Build Service packaging
+  (see the [Fedora installation guide](https://www.qownnotes.org/installation/fedora.html)).
+
 ## 26.12.9
 
 - Fixed a regression in the note link previews introduced in 26.12.8: previewing

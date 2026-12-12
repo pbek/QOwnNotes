@@ -22,6 +22,7 @@ repositories=(
   Fedora_42
   Fedora_43
   Fedora_44
+  Fedora_45
   Fedora_Rawhide
   Raspbian_12
   Raspbian_13
