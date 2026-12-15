@@ -4,6 +4,15 @@
 
 - Added **Fedora 45** support to the QOwnNotes Open Build Service packaging
   (see the [Fedora installation guide](https://www.qownnotes.org/installation/fedora.html)).
+- There was a new release of [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android),
+  [v26.12.1](https://github.com/qownnotes/qownnotes-android/releases/tag/v26.12.1)
+  - Share text from another app to create a note, or share a web link to create
+    a note or save a bookmark. The bookmark sheet fetches the page title,
+    suggests existing tags, and updates an existing bookmark for the same page.
+    You can also add bookmarks by typing or pasting an address
+  - Clear the **Find in note** search field with one tap
+  - Select multiple lines and tap **Code** to wrap them in a fenced Markdown
+    code block. Single-line selections still use inline code
 
 ## 26.12.9
 
