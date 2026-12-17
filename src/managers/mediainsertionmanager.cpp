@@ -49,62 +49,58 @@ MediaInsertionManager::MediaInsertionManager(MainWindow *mainWindow, Ui::MainWin
  * edit
  */
 void MediaInsertionManager::on_actionInsert_image_triggered() {
-    auto *dialog = new ImageDialog(_mainWindow);
-    const int ret = dialog->exec();
-
-    if (ret == QDialog::Accepted) {
-        QString title = dialog->getImageTitle();
-
-        if (dialog->isDisableCopying()) {
-            QString pathOrUrl = dialog->getFilePathOrUrl();
-            auto url = QUrl(pathOrUrl);
-
-            if (!url.isValid()) {
-                return;
-            }
-
-            if (url.scheme() == QStringLiteral("file")) {
-                pathOrUrl = url.toLocalFile();
-            }
-
-            if (!url.scheme().startsWith(QStringLiteral("http"))) {
-                pathOrUrl = _mainWindow->currentNote.relativeFilePath(pathOrUrl);
-            }
-
-#ifdef Q_OS_WIN32
-            // make sure a local path on a different drive really works
-            if (Utils::Misc::fileExists(pathOrUrl)) {
-                pathOrUrl = QUrl::toPercentEncoding(pathOrUrl).prepend("file:///");
-            }
-#endif
-
-            // title must not be empty
-            if (title.isEmpty()) {
-                title = QStringLiteral("img");
-            }
-
-            insertNoteText(QStringLiteral("![") + title + QStringLiteral("](") + pathOrUrl +
-                           QStringLiteral(")"));
-        } else {
-            QFile *file = dialog->getImageFile();
-
-            if (file->size() > 0) {
-                insertMedia(file, title);
-            }
-        }
+    ImageDialog dialog(_mainWindow);
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
     }
 
-    delete (dialog);
+    QString title = dialog.getImageTitle();
+    const QString previewDimensions = dialog.previewDimensionAttributes();
+
+    if (dialog.isDisableCopying()) {
+        QString pathOrUrl = dialog.getFilePathOrUrl();
+        const QUrl url(pathOrUrl);
+        if (!url.isValid()) {
+            return;
+        }
+
+        if (url.scheme() == QStringLiteral("file")) {
+            pathOrUrl = url.toLocalFile();
+        }
+        if (!url.scheme().startsWith(QStringLiteral("http"))) {
+            pathOrUrl = _mainWindow->currentNote.relativeFilePath(pathOrUrl);
+        }
+
+#ifdef Q_OS_WIN32
+        // Make sure a local path on a different drive really works
+        if (Utils::Misc::fileExists(pathOrUrl)) {
+            pathOrUrl = QUrl::toPercentEncoding(pathOrUrl).prepend("file:///");
+        }
+#endif
+
+        if (title.isEmpty()) {
+            title = QStringLiteral("img");
+        }
+        insertNoteText(QStringLiteral("![%1](%2)%3").arg(title, pathOrUrl, previewDimensions));
+    } else {
+        QFile *file = dialog.getImageFile();
+        if (file != nullptr && file->size() > 0) {
+            insertMedia(file, std::move(title), previewDimensions);
+        }
+    }
 }
 
 /**
  * Inserts a media file into the current note
  */
-bool MediaInsertionManager::insertMedia(QFile *file, QString title) {
+bool MediaInsertionManager::insertMedia(QFile *file, QString title,
+                                        const QString &previewDimensions) {
     QString text =
-        _mainWindow->currentNote.getInsertMediaMarkdown(file, true, false, std::move(title));
+        _mainWindow->currentNote.getInsertMediaMarkdown(file, false, false, std::move(title));
 
     if (!text.isEmpty()) {
+        text += previewDimensions;
+        text += QLatin1Char('\n');
         ScriptingService *scriptingService = ScriptingService::instance();
         // attempts to ask a script for another Markdown text
         text = scriptingService->callInsertMediaHook(file, text);

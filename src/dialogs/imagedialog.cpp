@@ -80,6 +80,24 @@ QString ImageDialog::getFilePathOrUrl() { return ui->fileEdit->text().trimmed();
 
 QString ImageDialog::getImageTitle() { return ui->titleEdit->text(); }
 
+QString ImageDialog::previewDimensionAttributes() const {
+    QStringList attributes;
+    const int width = ui->previewWidthSpinBox->value();
+    const int height = ui->previewHeightSpinBox->value();
+
+    if (width > 0) {
+        attributes.append(QStringLiteral("width=%1").arg(width));
+    }
+    if (height > 0) {
+        attributes.append(QStringLiteral("height=%1").arg(height));
+    }
+    if (attributes.isEmpty()) {
+        return {};
+    }
+
+    return QStringLiteral("{%1}").arg(attributes.join(QLatin1Char(' ')));
+}
+
 void ImageDialog::on_openButton_clicked() {
     QStringList nameFilters;
     nameFilters << tr("Image files") +

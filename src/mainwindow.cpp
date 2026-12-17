@@ -19,7 +19,6 @@
 #include <dialogs/dictionarymanagerdialog.h>
 #include <dialogs/evernoteimportdialog.h>
 #include <dialogs/filedialog.h>
-#include <dialogs/imagedialog.h>
 #include <dialogs/joplinimportdialog.h>
 #include <dialogs/localtrashdialog.h>
 #include <dialogs/nextclouddeckdialog.h>
@@ -5770,52 +5769,7 @@ void MainWindow::on_action_Print_note_text_triggered() {
  * edit
  */
 void MainWindow::on_actionInsert_image_triggered() {
-    auto *dialog = new ImageDialog(this);
-    const int ret = dialog->exec();
-
-    if (ret == QDialog::Accepted) {
-        QString title = dialog->getImageTitle();
-
-        if (dialog->isDisableCopying()) {
-            QString pathOrUrl = dialog->getFilePathOrUrl();
-            auto url = QUrl(pathOrUrl);
-
-            if (!url.isValid()) {
-                return;
-            }
-
-            if (url.scheme() == QStringLiteral("file")) {
-                pathOrUrl = url.toLocalFile();
-            }
-
-            if (!url.scheme().startsWith(QStringLiteral("http"))) {
-                pathOrUrl = currentNote.relativeFilePath(pathOrUrl);
-            }
-
-#ifdef Q_OS_WIN32
-            // make sure a local path on a different drive really works
-            if (Utils::Misc::fileExists(pathOrUrl)) {
-                pathOrUrl = QUrl::toPercentEncoding(pathOrUrl).prepend("file:///");
-            }
-#endif
-
-            // title must not be empty
-            if (title.isEmpty()) {
-                title = QStringLiteral("img");
-            }
-
-            insertNoteText(QStringLiteral("![") + title + QStringLiteral("](") + pathOrUrl +
-                           QStringLiteral(")"));
-        } else {
-            QFile *file = dialog->getImageFile();
-
-            if (file->size() > 0) {
-                insertMedia(file, title);
-            }
-        }
-    }
-
-    delete (dialog);
+    _mediaInsertionManager->on_actionInsert_image_triggered();
 }
 
 /**

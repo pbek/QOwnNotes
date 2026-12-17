@@ -32,7 +32,8 @@ class MediaInsertionManager : public QObject {
                                    QObject *parent = nullptr);
 
     void handleInsertingFromMimeData(const QMimeData *mimeData);
-    bool insertMedia(QFile *file, QString title = QString());
+    bool insertMedia(QFile *file, QString title = QString(),
+                     const QString &previewDimensions = QString());
     bool insertAttachment(QFile *file, const QString &title = QString(),
                           const QString &fileName = QString());
     void insertNoteText(const QString &text);

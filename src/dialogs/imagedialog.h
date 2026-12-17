@@ -22,6 +22,8 @@ class ImageDialog : public MasterDialog {
 
     QString getImageTitle();
 
+    QString previewDimensionAttributes() const;
+
     bool isDisableCopying();
 
     QString getFilePathOrUrl();

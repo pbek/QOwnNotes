@@ -2,6 +2,10 @@
 
 ## 26.12.10
 
+- The **Insert image** dialog now lets you set an optional preview width,
+  height, or both in pixels. The values are saved as Markdown image attributes
+  and don't resize the image file
+  (follow-up to [#2898](https://github.com/pbek/QOwnNotes/issues/2898)).
 - Hold Ctrl (Cmd on macOS) over an embedded Markdown image link in the editor
   to see a larger preview. You can turn this off under
   **Settings → Editor → Show Markdown image previews on hover**
