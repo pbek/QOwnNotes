@@ -201,6 +201,16 @@
        </widget>
       </item>
       <item row="15" column="0" colspan="4">
+       <widget class="QCheckBox" name="showMarkdownImageHoverPreviewsCheckBox">
+        <property name="toolTip">
+         <string>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</string>
+        </property>
+        <property name="text">
+         <string>Show Markdown image previews on hover</string>
+        </property>
+       </widget>
+      </item>
+      <item row="16" column="0" colspan="4">
        <widget class="QCheckBox" name="headingFoldingCheckBox">
         <property name="toolTip">
          <string>Shows fold buttons for Markdown headings and allows collapsing their contents</string>
@@ -210,7 +220,7 @@
         </property>
        </widget>
       </item>
-      <item row="16" column="0" colspan="4">
+      <item row="17" column="0" colspan="4">
        <widget class="QCheckBox" name="hideFormattingSyntaxCheckBox">
         <property name="toolTip">
          <string>Hides markdown formatting syntax (like **, *, #) on lines that are not being edited</string>
@@ -220,14 +230,14 @@
         </property>
        </widget>
       </item>
-      <item row="17" column="0" colspan="4">
+      <item row="18" column="0" colspan="4">
        <widget class="QCheckBox" name="enableWikiLinkSupportCheckBox">
         <property name="text">
          <string>Enable wiki-style link support [[note name]]</string>
         </property>
        </widget>
       </item>
-       <item row="18" column="0" colspan="4">
+       <item row="19" column="0" colspan="4">
         <widget class="QCheckBox" name="wikiLinkFileNameAutoSelectCheckBox">
          <property name="toolTip">
           <string>Show the note filename selection when [[ is typed</string>
@@ -237,14 +247,14 @@
          </property>
         </widget>
        </item>
-        <item row="19" column="0" colspan="4">
+        <item row="20" column="0" colspan="4">
          <widget class="QCheckBox" name="noteEmbedSupportCheckBox">
           <property name="text">
            <string>Enable note embeds ![[note name]] in the preview</string>
           </property>
          </widget>
         </item>
-        <item row="20" column="0" colspan="4">
+        <item row="21" column="0" colspan="4">
          <widget class="QCheckBox" name="autocompleteSingleResultCheckBox">
          <property name="toolTip">
           <string>Applies to word, wiki-link, equation, script and Markdown LSP completions</string>
@@ -254,7 +264,7 @@
          </property>
         </widget>
        </item>
-        <item row="21" column="0" colspan="4">
+        <item row="22" column="0" colspan="4">
         <widget class="QCheckBox" name="autocompleteNoSpaceCheckBox">
          <property name="toolTip">
           <string>Do not append a space after autocompletion</string>

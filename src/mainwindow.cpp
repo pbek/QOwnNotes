@@ -720,15 +720,20 @@ void MainWindow::initNotePreviewAndTextEdits() {
     SettingsService settings;
 
     _noteLinkPreview = new NoteLinkPreview(this);
-    const auto loadLinkPreviewSetting = [this] {
-        const bool enabled = SettingsService()
-                                 .value(QLatin1String(NoteLinkPreview::settingKey),
-                                        NoteLinkPreview::enabledByDefault)
-                                 .toBool();
-        _noteLinkPreview->setEnabled(enabled);
+    const auto loadHoverPreviewSettings = [this] {
+        const SettingsService settings;
+        const bool linksEnabled = settings
+                                      .value(QLatin1String(NoteLinkPreview::settingKey),
+                                             NoteLinkPreview::enabledByDefault)
+                                      .toBool();
+        const bool imagesEnabled = settings
+                                       .value(QLatin1String(NoteLinkPreview::imageSettingKey),
+                                              NoteLinkPreview::imagesEnabledByDefault)
+                                       .toBool();
+        _noteLinkPreview->setEnabled(linksEnabled, imagesEnabled);
     };
-    loadLinkPreviewSetting();
-    connect(this, &MainWindow::settingsChanged, _noteLinkPreview, loadLinkPreviewSetting);
+    loadHoverPreviewSettings();
+    connect(this, &MainWindow::settingsChanged, _noteLinkPreview, loadHoverPreviewSettings);
     const auto cancelOnScroll = [this](QWidget *viewport, QScrollBar *scrollbar) {
         connect(scrollbar, &QScrollBar::valueChanged, _noteLinkPreview,
                 [this, viewport] { _noteLinkPreview->cancelFor(viewport); });
@@ -736,7 +741,13 @@ void MainWindow::initNotePreviewAndTextEdits() {
     for (auto *editor : {ui->noteTextEdit, ui->encryptedNoteTextEdit}) {
         _noteLinkPreview->watch(
             editor->viewport(), [editor](const QPoint &pos) { return editor->noteLinkAt(pos); },
-            [this]() -> const Note & { return currentNote; });
+            [this]() -> const Note & { return currentNote; },
+            [editor](const QPoint &pos) { return editor->markdownImageAt(pos); },
+            &QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap);
+        connect(editor, &QOwnNotesMarkdownTextEdit::markdownImageAvailable, _noteLinkPreview,
+                [this, editor](const QString &source) {
+                    _noteLinkPreview->imageAvailable(editor->viewport(), source);
+                });
         cancelOnScroll(editor->viewport(), editor->verticalScrollBar());
         cancelOnScroll(editor->viewport(), editor->horizontalScrollBar());
         connect(editor, &QPlainTextEdit::textChanged, _noteLinkPreview,
@@ -1337,7 +1348,7 @@ bool MainWindow::restoreActiveNoteHistoryItem() {
 }
 
 MainWindow::~MainWindow() {
-    _noteLinkPreview->setEnabled(false);
+    _noteLinkPreview->setEnabled(false, false);
     _noteRelationScene->stopDrawing();
     disableFullScreenMode();
 

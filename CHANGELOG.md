@@ -2,6 +2,10 @@
 
 ## 26.12.10
 
+- Hold Ctrl (Cmd on macOS) over an embedded Markdown image link in the editor
+  to see a larger preview. You can turn this off under
+  **Settings → Editor → Show Markdown image previews on hover**
+  (for [#3898](https://github.com/pbek/QOwnNotes/issues/3898)).
 - Added **Fedora 45** support to the QOwnNotes Open Build Service packaging
   (see the [Fedora installation guide](https://www.qownnotes.org/installation/fedora.html)).
 - There was a new release of [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android),

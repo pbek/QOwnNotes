@@ -2304,58 +2304,55 @@ void QOwnNotesMarkdownTextEdit::unfoldAllHeadings() {
     refreshFoldingSidebar();
 }
 
-/**
- * Resolves a raw Markdown image source string to a canonical URL string
- * suitable for loading (file://, data:image/, http(s)://, or Nextcloud
- * /core/preview path).
- */
-static QString resolveMarkdownImageSource(const QString &rawSource,
-                                          const QString &noteDirectoryPath) {
-    QString source = rawSource.trimmed();
+namespace {
+const QRegularExpression &markdownImagePattern() {
+    // Match the entire inline image, with a separate capture for the destination.
+    // Recursive groups allow nested brackets in alt text and parentheses in paths.
+    static const QRegularExpression pattern(QStringLiteral(
+        R"re(!(?<alt>\[(?:\\.|[^\[\]\\]++|(?&alt))*\])\(\s*)re"
+        R"re((?<source><[^<>]*>|(?:\\.|[^\s()\\]++|(?<parens>\((?:\\.|[^\s()\\]++|(?&parens))*\)))+))re"
+        R"re((?:\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?\s*\)(?:\s*\{[^}]*\})?)re"));
+    return pattern;
+}
+
+QString markdownImageNoteDirectory() {
+    if (auto *mainWindow = MainWindow::instance()) {
+        const QString currentNotePath = mainWindow->getCurrentNote().fullNoteFilePath();
+        if (!currentNotePath.isEmpty()) {
+            return QFileInfo(currentNotePath).absolutePath();
+        }
+    }
+    return NoteFolder::currentLocalPath();
+}
+
+QString resolveMarkdownImageSource(QString source, const QString &noteDirectoryPath) {
+    if (source.startsWith(QLatin1Char('<')) && source.endsWith(QLatin1Char('>'))) {
+        source = source.mid(1, source.size() - 2);
+    }
+
+    static const QRegularExpression escapedPunctuation(QStringLiteral(R"(\\([[:punct:]]))"));
+    source.replace(escapedPunctuation, QStringLiteral("\\1"));
+
     if (source.isEmpty()) {
-        return QString();
+        return {};
     }
 
-    // Handle angle-bracket wrapped paths: <path with spaces.png>
-    if (source.startsWith(QLatin1Char('<')) && source.endsWith(QLatin1Char('>')) &&
-        source.size() > 2) {
-        source = source.mid(1, source.size() - 2).trimmed();
+    // Legacy image links are relative to the note folder, even from a subfolder.
+    if (source.startsWith(QLatin1String("file://media/"))) {
+        const QString relativePath = QUrl::fromPercentEncoding(source.mid(7).toUtf8());
+        return QLatin1String("file://") +
+               QDir(NoteFolder::currentLocalPath()).absoluteFilePath(relativePath);
     }
 
-    // Data URIs are returned as-is
-    if (source.startsWith(QLatin1String("data:image/"), Qt::CaseInsensitive)) {
+    // Nextcloud preview paths are resolved later with authentication.
+    if (source.startsWith(QLatin1String("/core/preview"))) {
         return source;
     }
-
-    // Strip optional Markdown image title: path "title" or path 'title'
-    if (!source.startsWith(QLatin1Char('<'))) {
-        int splitPos = -1;
-        bool inSingleQuote = false;
-        bool inDoubleQuote = false;
-        for (int i = 0; i < source.size(); ++i) {
-            const QChar ch = source.at(i);
-            if (ch == QLatin1Char('"') && !inSingleQuote) {
-                inDoubleQuote = !inDoubleQuote;
-                continue;
-            }
-            if (ch == QLatin1Char('\'') && !inDoubleQuote) {
-                inSingleQuote = !inSingleQuote;
-                continue;
-            }
-            if (!inSingleQuote && !inDoubleQuote && ch.isSpace()) {
-                splitPos = i;
-                break;
-            }
-        }
-        if (splitPos > 0) {
-            source = source.left(splitPos).trimmed();
-        }
+    const QString localPath = QUrl::fromPercentEncoding(source.toUtf8());
+    // Check absolute paths before schemes so Windows drive letters work.
+    if (QFileInfo(localPath).isAbsolute()) {
+        return QLatin1String("file://") + localPath;
     }
-
-    if (source.isEmpty()) {
-        return QString();
-    }
-
     const QUrl sourceUrl(source);
     if (sourceUrl.isLocalFile()) {
         return QLatin1String("file://") + sourceUrl.toLocalFile();
@@ -2365,23 +2362,61 @@ static QString resolveMarkdownImageSource(const QString &rawSource,
         return source;
     }
 
-    // Nextcloud preview paths are resolved later with authentication
-    if (source.startsWith(QLatin1String("/core/preview"))) {
-        return source;
+    return QLatin1String("file://") + QDir(noteDirectoryPath).absoluteFilePath(localPath);
+}
+}    // namespace
+
+QString QOwnNotesMarkdownTextEdit::markdownImageAt(const QPoint &position) {
+    const QTextBlock block = cursorForPosition(position).block();
+    const QString text = block.text();
+    if (!text.contains(QLatin1String("![")) || !block.layout() ||
+        MarkdownHighlighter::isCodeBlock(block.userState()) ||
+        block.userState() == MarkdownHighlighter::CodeBlockIndented) {
+        return {};
     }
 
-    if (QFileInfo(source).isAbsolute()) {
-        return QLatin1String("file://") + source;
+    // Use the visual line and the character under the pointer, rather than the
+    // nearest caret, which can snap to a link from adjacent blank space.
+    const QPointF point =
+        QPointF(position) - blockBoundingGeometry(block).translated(contentOffset()).topLeft();
+    int character = -1;
+    for (int i = 0; i < block.layout()->lineCount(); ++i) {
+        const QTextLine line = block.layout()->lineAt(i);
+        if (line.naturalTextRect().contains(point)) {
+            character = line.xToCursor(point.x(), QTextLine::CursorOnCharacter);
+            break;
+        }
+    }
+    if (character < 0) {
+        return {};
     }
 
-    return QLatin1String("file://") + QDir(noteDirectoryPath).absoluteFilePath(source);
+    auto matches = markdownImagePattern().globalMatch(text);
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const int start = match.capturedStart();
+        if (character < start || character >= match.capturedEnd()) {
+            continue;
+        }
+        int before = start;
+        while (before > 0 && text.at(before - 1) == QLatin1Char('\\')) {
+            --before;
+        }
+        if ((start - before) % 2 != 0 ||
+            highlighter()->isPosInACodeSpan(block.blockNumber(), start)) {
+            return {};
+        }
+        return resolveMarkdownImageSource(match.captured(QStringLiteral("source")),
+                                          markdownImageNoteDirectory());
+    }
+    return {};
 }
 
 /**
  * Loads a pixmap from a resolved image source string and caches the result.
  * Failed loads are also cached to avoid repeated expensive lookups.
  */
-static QPixmap loadMarkdownImagePixmap(const QString &resolvedSource) {
+QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolvedSource) {
     static QHash<QString, QPixmap> imageCache;
     static QSet<QString> failedImageCache;
     static const QRegularExpression srcRegex(QStringLiteral("src=\"([^\"]+)\""));
@@ -2494,12 +2529,11 @@ static QPixmap loadMarkdownImagePixmap(const QString &resolvedSource) {
 
                 imageCache.insert(resolvedSource, pix);
 
-                // Trigger a repaint on all markdown text edit widgets so the
-                // newly downloaded image is shown without the user having to
-                // interact with the editor.
+                // Refresh both inline thumbnails and hover previews after downloading.
                 const auto widgets = QApplication::allWidgets();
                 for (QWidget *w : widgets) {
                     if (auto *edit = qobject_cast<QOwnNotesMarkdownTextEdit *>(w)) {
+                        Q_EMIT edit->markdownImageAvailable(resolvedSource);
                         if (edit->viewport()) {
                             edit->viewport()->update();
                         }
@@ -2531,17 +2565,7 @@ void QOwnNotesMarkdownTextEdit::paintMarkdownImagePreviews() {
         return;
     }
 
-    auto *mainWindow = MainWindow::instance();
-    QString noteDirectoryPath = NoteFolder::currentLocalPath();
-    if (mainWindow) {
-        const QString currentNotePath = mainWindow->getCurrentNote().fullNoteFilePath();
-        if (!currentNotePath.isEmpty()) {
-            noteDirectoryPath = QFileInfo(currentNotePath).absolutePath();
-        }
-    }
-
-    static const QRegularExpression imageRegex(
-        QStringLiteral(R"(!\[[^\]]*\]\(([^\n\)]*)\)(?:\s*\{[^}]*\})?)"));
+    const QString noteDirectoryPath = markdownImageNoteDirectory();
 
     struct PreviewDrawItem {
         QRect targetRect;
@@ -2586,7 +2610,7 @@ void QOwnNotesMarkdownTextEdit::paintMarkdownImagePreviews() {
             continue;
         }
 
-        QRegularExpressionMatchIterator iterator = imageRegex.globalMatch(text);
+        auto iterator = markdownImagePattern().globalMatch(text);
 
         while (iterator.hasNext()) {
             const QRegularExpressionMatch match = iterator.next();
@@ -2606,8 +2630,8 @@ void QOwnNotesMarkdownTextEdit::paintMarkdownImagePreviews() {
                 }
             }
 
-            const QString resolvedSource =
-                resolveMarkdownImageSource(match.captured(1), noteDirectoryPath);
+            const QString resolvedSource = resolveMarkdownImageSource(
+                match.captured(QStringLiteral("source")), noteDirectoryPath);
             const QPixmap pixmap = loadMarkdownImagePixmap(resolvedSource);
             if (pixmap.isNull()) {
                 continue;

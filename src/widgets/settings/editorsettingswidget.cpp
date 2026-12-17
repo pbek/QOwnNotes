@@ -20,6 +20,7 @@
 #include "services/settingsservice.h"
 #include "ui_editorsettingswidget.h"
 #include "utils/misc.h"
+#include "widgets/notelinkpreview.h"
 
 EditorSettingsWidget::EditorSettingsWidget(QWidget *parent)
     : QWidget(parent), ui(new Ui::EditorSettingsWidget) {
@@ -91,6 +92,11 @@ void EditorSettingsWidget::readSettings() {
         settings.value(QStringLiteral("Editor/hangingIndent"), false).toBool());
     ui->showMarkdownImagePreviewsCheckBox->setChecked(
         settings.value(QStringLiteral("Editor/showMarkdownImagePreviews"), true).toBool());
+    ui->showMarkdownImageHoverPreviewsCheckBox->setChecked(
+        settings
+            .value(QLatin1String(NoteLinkPreview::imageSettingKey),
+                   NoteLinkPreview::imagesEnabledByDefault)
+            .toBool());
     ui->editorWidthInDFMOnlyCheckBox->setChecked(
         settings.value(QStringLiteral("Editor/editorWidthInDFMOnly"), true).toBool());
     ui->vimModeCheckBox->setChecked(settings.value(QStringLiteral("Editor/vimMode")).toBool());
@@ -151,6 +157,8 @@ void EditorSettingsWidget::storeSettings() {
                       ui->hangingIndentCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/showMarkdownImagePreviews"),
                       ui->showMarkdownImagePreviewsCheckBox->isChecked());
+    settings.setValue(QLatin1String(NoteLinkPreview::imageSettingKey),
+                      ui->showMarkdownImageHoverPreviewsCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/editorWidthInDFMOnly"),
                       ui->editorWidthInDFMOnlyCheckBox->isChecked());
     settings.setValue(QStringLiteral("Editor/vimMode"), ui->vimModeCheckBox->isChecked());

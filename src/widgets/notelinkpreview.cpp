@@ -5,7 +5,9 @@
 #include <QCursor>
 #include <QKeyEvent>
 #include <QMouseEvent>
+#include <QPixmap>
 #include <QTextBrowser>
+#include <QTextImageFormat>
 #include <cmath>
 #include <utility>
 
@@ -31,27 +33,39 @@ NoteLinkPreview::NoteLinkPreview(QWidget *window) : QObject(window), _delay(this
 
 NoteLinkPreview::~NoteLinkPreview() { delete _popup.data(); }
 
-void NoteLinkPreview::setEnabled(bool enabled) {
-    if (enabled == _enabled) {
+void NoteLinkPreview::setEnabled(bool linksEnabled, bool imagesEnabled) {
+    if (linksEnabled == _linksEnabled && imagesEnabled == _imagesEnabled) {
         return;
     }
-    _enabled = enabled;
+    const bool wasEnabled = _linksEnabled || _imagesEnabled;
+    _linksEnabled = linksEnabled;
+    _imagesEnabled = imagesEnabled;
     _modifierHeld = false;
     cancel();
-    if (enabled) {
+    const bool enabled = linksEnabled || imagesEnabled;
+    if (enabled && !wasEnabled) {
         qApp->installEventFilter(this);
-    } else {
+    } else if (!enabled) {
         qApp->removeEventFilter(this);
     }
 }
 
 void NoteLinkPreview::watch(QWidget *viewport, std::function<QString(const QPoint &)> linkAt,
-                            std::function<const Note &()> source) {
-    _surfaces.append({viewport, std::move(linkAt), std::move(source)});
+                            std::function<const Note &()> source,
+                            std::function<QString(const QPoint &)> imageAt,
+                            std::function<QPixmap(const QString &)> loadImage) {
+    _surfaces.append(
+        {viewport, std::move(linkAt), std::move(source), std::move(imageAt), std::move(loadImage)});
+}
+
+void NoteLinkPreview::imageAvailable(QWidget *viewport, const QString &source) {
+    if (_waitingForImage && viewport == _viewport && source == _target) {
+        showPreview();
+    }
 }
 
 void NoteLinkPreview::refresh(QWidget *viewport) {
-    if (!_enabled || !_modifierHeld || !viewport || QApplication::mouseButtons() ||
+    if (!_modifierHeld || !viewport || QApplication::mouseButtons() ||
         QApplication::widgetAt(QCursor::pos()) != viewport) {
         return;
     }
@@ -71,6 +85,7 @@ void NoteLinkPreview::cancelFor(QWidget *viewport) {
 
 void NoteLinkPreview::dismiss() {
     _delay.stop();
+    _waitingForImage = false;
     if (_popup) {
         _popup->hide();
     }
@@ -82,15 +97,26 @@ void NoteLinkPreview::cancel() {
     _target.clear();
 }
 
+QString NoteLinkPreview::targetAt(const Surface &surface, const QPoint &pos, bool &isImage) const {
+    const QString image = _imagesEnabled && surface.imageAt ? surface.imageAt(pos) : QString();
+    isImage = !image.isEmpty();
+    if (isImage) {
+        return image;
+    }
+    return _linksEnabled ? surface.linkAt(pos) : QString();
+}
+
 void NoteLinkPreview::updateTarget(const Surface &surface, const QPoint &pos) {
-    const QString link = surface.linkAt(pos);
-    if (surface.viewport == _viewport && link == _target) {
+    bool isImage;
+    const QString target = targetAt(surface, pos, isImage);
+    if (surface.viewport == _viewport && target == _target && isImage == _targetIsImage) {
         return;
     }
     cancel();
-    if (!link.isEmpty()) {
+    if (!target.isEmpty()) {
         _viewport = surface.viewport;
-        _target = link;
+        _target = target;
+        _targetIsImage = isImage;
         _delay.start();
     }
 }
@@ -162,24 +188,41 @@ void NoteLinkPreview::showPreview() {
     }
     const auto pos = _viewport->mapFromGlobal(globalPos);
     QString html;
+    QPixmap image;
+    _waitingForImage = false;
     for (const auto &surface : _surfaces) {
-        if (surface.viewport == _viewport && surface.linkAt(pos) == _target) {
+        bool isImage;
+        if (surface.viewport != _viewport || targetAt(surface, pos, isImage) != _target ||
+            isImage != _targetIsImage) {
+            continue;
+        }
+        if (isImage) {
+            // Nextcloud image loading can process events while the request is in flight.
+            const QString target = _target;
+            const auto viewport = _viewport;
+            _waitingForImage = true;
+            image = surface.loadImage(target);
+            if (!_waitingForImage || _viewport != viewport || _target != target) {
+                return;
+            }
+            _waitingForImage = image.isNull();
+        } else {
             const Note &source = surface.source();
             if (source.isFetched()) {
                 html = UrlHandler::resolveNoteLink(_target, source).previewHtml();
             }
-            break;
         }
+        break;
     }
-    if (html.isEmpty()) {
+    if (html.isEmpty() && image.isNull()) {
         return;
     }
 
-    const int width = qMin(380, _viewport->width());
+    int width = qMin(_targetIsImage ? 480 : 380, _viewport->width());
     constexpr int gap = 16;
     const int below = _viewport->height() - pos.y() - gap;
     const int above = pos.y() - gap;
-    const int maxHeight = qMin(240, qMax(above, below));
+    const int maxHeight = qMin(_targetIsImage ? 360 : 240, qMax(above, below));
     if (width < 80 || maxHeight < 40) {
         return;
     }
@@ -218,7 +261,26 @@ void NoteLinkPreview::showPreview() {
     _popup->document()->setDefaultStyleSheet(
         QStringLiteral("a { color: #FF9137; }") +
         (useEditorStyles ? Utils::Schema::getSchemaStyles() : QString()));
-    _popup->setHtml(html);
+    if (_targetIsImage) {
+        // Fit the image and the document margin within the available popup space.
+        constexpr int padding = 18;
+        QSize size = image.size();
+        if (size.width() > width - padding || size.height() > maxHeight - padding) {
+            size.scale(width - padding, maxHeight - padding, Qt::KeepAspectRatio);
+        }
+        size = size.expandedTo(QSize(1, 1));
+        width = size.width() + padding;
+        _popup->clear();
+        const QUrl resource(QStringLiteral("qownnotes-hover-image"));
+        _popup->document()->addResource(QTextDocument::ImageResource, resource, image);
+        QTextImageFormat format;
+        format.setName(resource.toString());
+        format.setWidth(size.width());
+        format.setHeight(size.height());
+        _popup->textCursor().insertImage(format);
+    } else {
+        _popup->setHtml(html);
+    }
     _popup->document()->setTextWidth(width - 2);
     const int height = qMin(maxHeight, int(std::ceil(_popup->document()->size().height())) + 2);
     const int x = qBound(0, pos.x() + gap, _viewport->width() - width);

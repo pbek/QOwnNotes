@@ -12,6 +12,7 @@ class MainWindow;
 class QDragEnterEvent;
 class QDragMoveEvent;
 class QDropEvent;
+class QPixmap;
 class MarkdownLspIgnoredRules;
 class QOwnSpellChecker;
 
@@ -47,6 +48,9 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     void setText(const QString &text);
     void setCurrentNoteReference(const QString &noteReference);
     QString noteLinkAt(const QPoint &position);
+    QString markdownImageAt(const QPoint &position);
+    static QPixmap loadMarkdownImagePixmap(const QString &resolvedSource);
+
     static void setSpellCheckingEnabled(bool enabled);
     bool isSpellCheckingEnabled();
     void disableSpellChecking();
@@ -148,6 +152,9 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     void initializeMarkdownLsp();
     void setMarkdownLspDocumentPath(const QString &filePath, const QString &text);
     void closeMarkdownLspDocument();
+
+   Q_SIGNALS:
+    void markdownImageAvailable(const QString &source);
 
    public slots:
     /**
