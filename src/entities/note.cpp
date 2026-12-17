@@ -19,6 +19,7 @@
 #include <QFutureWatcher>
 #include <QHash>
 #include <QImageReader>
+#include <QImageWriter>
 #include <QMessageBox>
 #include <QMimeDatabase>
 #include <QQueue>
@@ -35,6 +36,7 @@
 #include <QUrl>
 #include <QXmlStreamReader>
 #include <QtConcurrent/QtConcurrentRun>
+#include <QtEndian>
 #include <algorithm>
 #include <atomic>
 #include <utility>
@@ -7183,11 +7185,103 @@ QString Note::createNoteHeader(const QString &name) {
     return header;
 }
 
+namespace {
+
+bool isAnimatedPng(const QString &path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly) || !file.seek(8)) {
+        return false;
+    }
+
+    // Qt reads only the first frame of APNG. Its animation control chunk precedes IDAT.
+    QByteArray header;
+    while ((header = file.read(8)).size() == 8) {
+        const QByteArray type = header.mid(4);
+        if (type == "acTL") {
+            return true;
+        }
+        if (type == "IDAT" || type == "IEND") {
+            break;
+        }
+        const quint32 length = qFromBigEndian<quint32>(header.constData());
+        if (!file.seek(file.pos() + length + 4)) {
+            break;
+        }
+    }
+    return false;
+}
+
+bool canReencodeImage(QImageReader &reader) {
+    const QByteArray format = reader.format();
+    if (format.isEmpty() || format == "svg" || format == "svgz" ||
+        (format == "png" && isAnimatedPng(reader.fileName()))) {
+        return false;
+    }
+
+    const int imageCount = reader.imageCount();
+    return imageCount <= 1 && (!reader.supportsAnimation() || imageCount == 1);
+}
+
+bool scaleDownImageIfNeeded(QImage &image, const SettingsService &settings) {
+    const QSize maximum(
+        settings.value(QStringLiteral("imageScaleDownMaximumWidth"), 1024).toInt(),
+        settings.value(QStringLiteral("imageScaleDownMaximumHeight"), 1024).toInt());
+    if (maximum.isEmpty() ||
+        (image.width() <= maximum.width() && image.height() <= maximum.height())) {
+        return false;
+    }
+
+    image = image.scaled(maximum, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    return true;
+}
+
+bool convertMediaToWebP(const QString &path, QTemporaryFile &converted,
+                        const SettingsService &settings) {
+    if (!QImageWriter::supportedImageFormats().contains("webp")) {
+        return false;
+    }
+
+    QImageReader reader(path);
+    reader.setDecideFormatFromContent(true);
+    if (reader.format() == "webp" || !canReencodeImage(reader)) {
+        return false;
+    }
+
+    reader.setAutoTransform(true);
+    QImage image = reader.read();
+    if (image.isNull()) {
+        return false;
+    }
+    if (settings.value(QStringLiteral("imageScaleDown"), false).toBool()) {
+        scaleDownImageIfNeeded(image, settings);
+    }
+
+    // Keep screenshots and other lossless inputs sharp. Qt uses lossless WebP at quality 100.
+    const int quality = reader.format() == "jpeg" ? 85 : 100;
+    if (!converted.open() || !image.save(&converted, "WEBP", quality) || !converted.flush() ||
+        !converted.seek(0)) {
+        return false;
+    }
+    // Some Qt WebP decoders reject very short files, even those written by Qt itself.
+    QImageReader previewReader(&converted, "webp");
+    if (!previewReader.size().isValid()) {
+        return false;
+    }
+    converted.close();
+    return true;
+}
+
+}    // namespace
+
 /**
  * Returns the Markdown of the inserted media file into a note
  */
 QString Note::getInsertMediaMarkdown(QFile *file, bool addNewLine, bool returnUrlOnly,
                                      QString title) const {
+    // The source can be a temporary file just written by the clipboard or download path.
+    if (file->isWritable() && !file->flush()) {
+        return {};
+    }
     // file->exists() is false on Arch Linux for QTemporaryFile!
     if (file->size() == 0) {
         return QLatin1String("");
@@ -7213,8 +7307,18 @@ QString Note::getInsertMediaMarkdown(QFile *file, bool addNewLine, bool returnUr
         }
     }
 
+    const SettingsService settings;
+    QTemporaryFile convertedFile;
+    const bool converted = settings.value(QStringLiteral("imageConvertToWebP"), false).toBool() &&
+                           convertMediaToWebP(file->fileName(), convertedFile, settings);
+    QFile *fileToCopy = file;
+    if (converted) {
+        suffix = QStringLiteral("webp");
+        fileToCopy = &convertedFile;
+    }
+
     // The name findAvailableFileName() would give this file on a first (no
-    // collision) pass -- base name plus the MIME-normalized suffix, not
+    // collision) pass -- base name plus the output suffix, not
     // necessarily the source file's own suffix. The existence check below
     // must test for *this* name: the file actually gets written with
     // `suffix`, so probing for file->fileName()'s original extension instead
@@ -7229,8 +7333,7 @@ QString Note::getInsertMediaMarkdown(QFile *file, bool addNewLine, bool returnUr
     bool useExistingFile = false;
     // check if image with the same name already exists in media folder
     if (Utils::Misc::fileNameExists(candidateFileName, mediaDir.path())) {
-        // file->fileName() wields a path!
-        auto fileHash = Utils::Misc::generateFileSha1Signature(file->fileName());
+        auto fileHash = Utils::Misc::generateFileSha1Signature(fileToCopy->fileName());
         auto newFileHash = Utils::Misc::generateFileSha1Signature(
             mediaDir.path() + QDir::separator() + candidateFileName);
 
@@ -7255,11 +7358,13 @@ QString Note::getInsertMediaMarkdown(QFile *file, bool addNewLine, bool returnUr
     const QString newFilePath = mediaDir.path() + QDir::separator() + newFileName;
 
     if (!useExistingFile) {
-        // copy the file to the media folder
-        file->copy(newFilePath);
-
-        QFile newFile(newFilePath);
-        scaleDownImageFileIfNeeded(newFile);
+        if (!fileToCopy->copy(newFilePath)) {
+            return {};
+        }
+        if (!converted) {
+            QFile newFile(newFilePath);
+            scaleDownImageFileIfNeeded(newFile);
+        }
     }
 
     auto mediaUrlString = mediaUrlStringForFileName(newFileName);
@@ -7553,40 +7658,26 @@ bool Note::scaleDownImageFileIfNeeded(QFile &file) {
         return true;
     }
 
-    QMimeDatabase db;
-    QMimeType type = db.mimeTypeForFile(file.fileName());
-
-    // we don't want to resize SVGs because Qt can't store them
-    if (type.name().contains("image/svg")) {
-        return true;
-    }
-
     QImage image;
-
-    if (!image.load(file.fileName())) {
+    {
+        QImageReader reader(file.fileName());
+        reader.setDecideFormatFromContent(true);
+        if (!canReencodeImage(reader)) {
+            return true;
+        }
+        reader.setAutoTransform(true);
+        image = reader.read();
+    }
+    if (image.isNull()) {
         return false;
     }
-
-    const int width = settings.value(QStringLiteral("imageScaleDownMaximumWidth"), 1024).toInt();
-    const int height = settings.value(QStringLiteral("imageScaleDownMaximumHeight"), 1024).toInt();
-
-    // don't scale if image is already small enough
-    if (image.width() <= width && image.height() <= height) {
+    if (!scaleDownImageIfNeeded(image, settings)) {
         return true;
     }
 
-    const QPixmap &pixmap = QPixmap::fromImage(
-        image.scaled(width, height, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-
-    if (!file.open(QIODevice::WriteOnly)) {
-        qWarning() << "Failed to open file for writing:" << file.fileName();
-        return false;
-    }
-
-    pixmap.save(&file);
-    file.close();
-
-    return true;
+    QSaveFile output(file.fileName());
+    return output.open(QIODevice::WriteOnly) &&
+           image.save(&output, QFileInfo(file).suffix().toLatin1().constData()) && output.commit();
 }
 
 /**

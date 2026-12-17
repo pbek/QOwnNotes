@@ -200,6 +200,16 @@ Just test yourself if you get sync conflicts and set a higher value if so.</stri
            </widget>
           </item>
           <item row="16" column="0" colspan="2">
+           <widget class="QCheckBox" name="imageConvertToWebPCheckBox">
+            <property name="toolTip">
+             <string>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</string>
+            </property>
+            <property name="text">
+             <string>Save inserted images as WebP</string>
+            </property>
+           </widget>
+          </item>
+          <item row="17" column="0" colspan="2">
            <widget class="QCheckBox" name="legacyLinkingCheckBox">
             <property name="toolTip">
              <string notr="true">note://, file://media, file://attachments</string>
@@ -209,7 +219,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</stri
             </property>
            </widget>
           </item>
-          <item row="17" column="0" colspan="2">
+          <item row="18" column="0" colspan="2">
            <widget class="QCheckBox" name="stripLeadingEmojiFromNoteFilenameCheckBox">
             <property name="toolTip">
              <string>When the note title starts with an emoji, the emoji will not be stored in the note filename</string>

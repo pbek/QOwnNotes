@@ -21,6 +21,7 @@
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QImageWriter>
 #include <QInputDialog>
 #include <QListWidgetItem>
 #include <QMessageBox>
@@ -79,6 +80,12 @@ void GeneralSettingsWidget::initialize() {
 
     // Set up the search engine combo-box
     initSearchEngineComboBox();
+
+    if (!QImageWriter::supportedImageFormats().contains("webp")) {
+        ui->imageConvertToWebPCheckBox->setEnabled(false);
+        ui->imageConvertToWebPCheckBox->setToolTip(
+            tr("WebP encoding is unavailable in this installation."));
+    }
 }
 
 /**
@@ -149,6 +156,8 @@ void GeneralSettingsWidget::readSettings() {
         settings.value(QStringLiteral("imageScaleDownMaximumWidth"), 1024).toInt());
     ui->imageScaleDownCheckBox->setChecked(scaleImageDown);
     ui->imageScalingFrame->setVisible(scaleImageDown);
+    ui->imageConvertToWebPCheckBox->setChecked(
+        settings.value(QStringLiteral("imageConvertToWebP"), false).toBool());
 
     ui->automaticNoteFolderDatabaseClosingCheckBox->setChecked(
         Utils::Misc::doAutomaticNoteFolderDatabaseClosing());
@@ -238,6 +247,8 @@ void GeneralSettingsWidget::storeSettings() {
 
     // Store image scaling settings
     settings.setValue(QStringLiteral("imageScaleDown"), ui->imageScaleDownCheckBox->isChecked());
+    settings.setValue(QStringLiteral("imageConvertToWebP"),
+                      ui->imageConvertToWebPCheckBox->isChecked());
     settings.setValue(QStringLiteral("imageScaleDownMaximumHeight"),
                       ui->maximumImageHeightSpinBox->value());
     settings.setValue(QStringLiteral("imageScaleDownMaximumWidth"),

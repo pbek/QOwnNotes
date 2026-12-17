@@ -2,6 +2,10 @@
 
 ## 26.12.10
 
+- **Settings → General → Save inserted images as WebP** converts images copied
+  into notes when you paste, drop, or insert them. It works with or without
+  image downscaling and preserves animated and vector images
+  (for [#3899](https://github.com/pbek/QOwnNotes/issues/3899)).
 - The **Insert image** dialog now lets you set an optional preview width,
   height, or both in pixels. The values are saved as Markdown image attributes
   and don't resize the image file

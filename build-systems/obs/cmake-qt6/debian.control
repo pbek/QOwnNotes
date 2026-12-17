@@ -23,7 +23,7 @@ Vcs-Browser: https://github.com/pbek/QOwnNotes/
 
 Package: qownnotes
 Architecture: any
-Recommends: qownnotes-l10n
+Recommends: qownnotes-l10n, qt6-image-formats-plugins
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},

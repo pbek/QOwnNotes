@@ -28,6 +28,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtwebsockets-devel
+Recommends:     qt6-qtimageformats
 %else
 BuildRequires:  fdupes
 BuildRequires:  update-desktop-files
@@ -45,6 +46,7 @@ BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6WebSockets)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Xml)
+Recommends:     qt6-imageformats
 %endif
 
 %description
