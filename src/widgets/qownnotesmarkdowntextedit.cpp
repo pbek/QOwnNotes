@@ -16,6 +16,7 @@
 #include <QDropEvent>
 #include <QEvent>
 #include <QEventLoop>
+#include <QFile>
 #include <QFileInfo>
 #include <QFont>
 #include <QFontDatabase>
@@ -27,6 +28,7 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
+#include <QMimeDatabase>
 #include <QMouseEvent>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -2412,17 +2414,27 @@ QString QOwnNotesMarkdownTextEdit::markdownImageAt(const QPoint &position) {
     return {};
 }
 
+namespace {
+MarkdownImage markdownImageFromData(const QByteArray &data) {
+    const QPixmap pixmap = QPixmap::fromImage(QImage::fromData(data));
+    if (pixmap.isNull()) {
+        return {};
+    }
+    return {pixmap, data.size(), QMimeDatabase().mimeTypeForData(data).name()};
+}
+}    // namespace
+
 /**
- * Loads a pixmap from a resolved image source string and caches the result.
+ * Loads and caches the pixmap and source file details for a Markdown image.
  * Failed loads are also cached to avoid repeated expensive lookups.
  */
-QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolvedSource) {
-    static QHash<QString, QPixmap> imageCache;
+MarkdownImage QOwnNotesMarkdownTextEdit::loadMarkdownImage(const QString &resolvedSource) {
+    static QHash<QString, MarkdownImage> imageCache;
     static QSet<QString> failedImageCache;
     static const QRegularExpression srcRegex(QStringLiteral("src=\"([^\"]+)\""));
 
     if (resolvedSource.isEmpty()) {
-        return QPixmap();
+        return {};
     }
 
     if (imageCache.contains(resolvedSource)) {
@@ -2430,35 +2442,37 @@ QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolv
     }
 
     if (failedImageCache.contains(resolvedSource)) {
-        return QPixmap();
+        return {};
     }
 
-    QImage image;
+    MarkdownImage image;
 
     if (resolvedSource.startsWith(QLatin1String("file://"))) {
         const QString localPath = resolvedSource.mid(7);
         QFileInfo info(localPath);
-        if (!info.exists() || !info.isFile()) {
+        QFile file(localPath);
+        if (!info.isFile() || !file.open(QIODevice::ReadOnly)) {
             failedImageCache.insert(resolvedSource);
-            return QPixmap();
+            return {};
         }
 
-        QImageReader reader(localPath);
+        const QString mimeType = QMimeDatabase().mimeTypeForData(&file).name();
+        QImageReader reader(&file);
         reader.setAutoTransform(true);
-        image = reader.read();
+        image = {QPixmap::fromImage(reader.read()), file.size(), mimeType};
     } else if (resolvedSource.startsWith(QLatin1String("data:image/"), Qt::CaseInsensitive)) {
         const int markerPos = resolvedSource.indexOf(QStringLiteral(";base64,"));
         if (markerPos < 0) {
             failedImageCache.insert(resolvedSource);
-            return QPixmap();
+            return {};
         }
 
         const QString base64 = resolvedSource.mid(markerPos + 8);
-        image = QImage::fromData(QByteArray::fromBase64(base64.toLatin1()));
+        image = markdownImageFromData(QByteArray::fromBase64(base64.toLatin1()));
     } else if (resolvedSource.startsWith(QLatin1String("/core/preview"))) {
         if (!CloudService::isCloudSupportEnabled()) {
             failedImageCache.insert(resolvedSource);
-            return QPixmap();
+            return {};
         }
 
         int width = 0;
@@ -2469,18 +2483,18 @@ QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolv
         const QRegularExpressionMatch srcMatch = srcRegex.match(inlineTag);
         if (!srcMatch.hasMatch()) {
             failedImageCache.insert(resolvedSource);
-            return QPixmap();
+            return {};
         }
 
         const QString dataUrl = srcMatch.captured(1);
         const int markerPos = dataUrl.indexOf(QStringLiteral(";base64,"));
         if (markerPos < 0) {
             failedImageCache.insert(resolvedSource);
-            return QPixmap();
+            return {};
         }
 
         const QString base64 = dataUrl.mid(markerPos + 8);
-        image = QImage::fromData(QByteArray::fromBase64(base64.toLatin1()));
+        image = markdownImageFromData(QByteArray::fromBase64(base64.toLatin1()));
     } else {
         // Remote URL: do not block the paint event with a synchronous download.
         // Start an async fetch; the result will be stored in the cache and the
@@ -2514,20 +2528,13 @@ QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolv
                     return;
                 }
 
-                const QByteArray data = reply->readAll();
-                const QImage img = QImage::fromData(data);
-                if (img.isNull()) {
+                const MarkdownImage image = markdownImageFromData(reply->readAll());
+                if (image.pixmap.isNull()) {
                     failedImageCache.insert(resolvedSource);
                     return;
                 }
 
-                const QPixmap pix = QPixmap::fromImage(img);
-                if (pix.isNull()) {
-                    failedImageCache.insert(resolvedSource);
-                    return;
-                }
-
-                imageCache.insert(resolvedSource, pix);
+                imageCache.insert(resolvedSource, image);
 
                 // Refresh both inline thumbnails and hover previews after downloading.
                 const auto widgets = QApplication::allWidgets();
@@ -2542,22 +2549,16 @@ QPixmap QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap(const QString &resolv
             });
         }
         // Return null for now; the next paint will pick up the cached pixmap.
-        return QPixmap();
+        return {};
     }
 
-    if (image.isNull()) {
+    if (image.pixmap.isNull()) {
         failedImageCache.insert(resolvedSource);
-        return QPixmap();
+        return {};
     }
 
-    const QPixmap pixmap = QPixmap::fromImage(image);
-    if (pixmap.isNull()) {
-        failedImageCache.insert(resolvedSource);
-        return QPixmap();
-    }
-
-    imageCache.insert(resolvedSource, pixmap);
-    return pixmap;
+    imageCache.insert(resolvedSource, image);
+    return image;
 }
 
 void QOwnNotesMarkdownTextEdit::paintMarkdownImagePreviews() {
@@ -2632,7 +2633,7 @@ void QOwnNotesMarkdownTextEdit::paintMarkdownImagePreviews() {
 
             const QString resolvedSource = resolveMarkdownImageSource(
                 match.captured(QStringLiteral("source")), noteDirectoryPath);
-            const QPixmap pixmap = loadMarkdownImagePixmap(resolvedSource);
+            const QPixmap pixmap = loadMarkdownImage(resolvedSource).pixmap;
             if (pixmap.isNull()) {
                 continue;
             }

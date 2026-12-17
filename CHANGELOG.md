@@ -11,7 +11,8 @@
   and don't resize the image file
   (follow-up to [#2898](https://github.com/pbek/QOwnNotes/issues/2898)).
 - Hold Ctrl (Cmd on macOS) over an embedded Markdown image link in the editor
-  to see a larger preview. You can turn this off under
+  to see a larger preview with the image's pixel dimensions, file size, and
+  MIME type. You can turn this off under
   **Settings → Editor → Show Markdown image previews on hover**
   (for [#3898](https://github.com/pbek/QOwnNotes/issues/3898)).
 - Added **Fedora 45** support to the QOwnNotes Open Build Service packaging

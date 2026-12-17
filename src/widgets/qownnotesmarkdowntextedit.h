@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QPixmap>
 #include <QTextBlock>
 #include <QTextEdit>
 
@@ -12,7 +13,6 @@ class MainWindow;
 class QDragEnterEvent;
 class QDragMoveEvent;
 class QDropEvent;
-class QPixmap;
 class MarkdownLspIgnoredRules;
 class QOwnSpellChecker;
 
@@ -24,6 +24,12 @@ class QAction;
     "/* BEGIN FONT SIZE OVERRIDE STYLESHEET */"
 #define QOWNNOTESMARKDOWNTEXTEDIT_OVERRIDE_FONT_SIZE_STYLESHEET_POST_STRING \
     "/* END FONT SIZE OVERRIDE STYLESHEET */"
+
+struct MarkdownImage {
+    QPixmap pixmap;
+    qint64 fileSize = 0;
+    QString mimeType;
+};
 
 class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     Q_OBJECT
@@ -49,7 +55,7 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
     void setCurrentNoteReference(const QString &noteReference);
     QString noteLinkAt(const QPoint &position);
     QString markdownImageAt(const QPoint &position);
-    static QPixmap loadMarkdownImagePixmap(const QString &resolvedSource);
+    static MarkdownImage loadMarkdownImage(const QString &resolvedSource);
 
     static void setSpellCheckingEnabled(bool enabled);
     bool isSpellCheckingEnabled();

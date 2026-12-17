@@ -742,7 +742,7 @@ void MainWindow::initNotePreviewAndTextEdits() {
             editor->viewport(), [editor](const QPoint &pos) { return editor->noteLinkAt(pos); },
             [this]() -> const Note & { return currentNote; },
             [editor](const QPoint &pos) { return editor->markdownImageAt(pos); },
-            &QOwnNotesMarkdownTextEdit::loadMarkdownImagePixmap);
+            &QOwnNotesMarkdownTextEdit::loadMarkdownImage);
         connect(editor, &QOwnNotesMarkdownTextEdit::markdownImageAvailable, _noteLinkPreview,
                 [this, editor](const QString &source) {
                     _noteLinkPreview->imageAvailable(editor->viewport(), source);

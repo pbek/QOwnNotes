@@ -7,12 +7,14 @@
 #include <functional>
 
 class Note;
-class QPixmap;
+struct MarkdownImage;
 class QPoint;
 class QTextBrowser;
 class QWidget;
 
 class NoteLinkPreview : public QObject {
+    Q_OBJECT
+
    public:
     explicit NoteLinkPreview(QWidget *window);
     ~NoteLinkPreview() override;
@@ -26,7 +28,7 @@ class NoteLinkPreview : public QObject {
     void watch(QWidget *viewport, std::function<QString(const QPoint &)> linkAt,
                std::function<const Note &()> source,
                std::function<QString(const QPoint &)> imageAt = {},
-               std::function<QPixmap(const QString &)> loadImage = {});
+               std::function<MarkdownImage(const QString &)> loadImage = {});
     void imageAvailable(QWidget *viewport, const QString &source);
     void refresh(QWidget *viewport);
     void cancelFor(QWidget *viewport);
@@ -41,13 +43,14 @@ class NoteLinkPreview : public QObject {
         std::function<QString(const QPoint &)> linkAt;
         std::function<const Note &()> source;
         std::function<QString(const QPoint &)> imageAt;
-        std::function<QPixmap(const QString &)> loadImage;
+        std::function<MarkdownImage(const QString &)> loadImage;
     };
 
     QString targetAt(const Surface &surface, const QPoint &pos, bool &isImage) const;
     void updateTarget(const Surface &surface, const QPoint &pos);
     void dismiss();
     void showPreview();
+    bool setImagePreview(const MarkdownImage &image, int &width, int maxHeight);
 
     QVector<Surface> _surfaces;
     QPointer<QWidget> _viewport;

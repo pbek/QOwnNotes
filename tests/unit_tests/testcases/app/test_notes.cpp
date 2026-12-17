@@ -3751,7 +3751,7 @@ void TestNotes::testNoteLinkPreviewCancellation() {
     QWidget viewport;
     viewport.setMouseTracking(true);
     NoteLinkPreview preview(&viewport);
-    preview.setEnabled(true);
+    preview.setEnabled(true, false);
     const Note source;
     QString link = QStringLiteral("target.md");
     preview.watch(

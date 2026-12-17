@@ -3,14 +3,15 @@
 #include <QAbstractTextDocumentLayout>
 #include <QApplication>
 #include <QCursor>
+#include <QFontMetrics>
 #include <QKeyEvent>
 #include <QMouseEvent>
-#include <QPixmap>
 #include <QTextBrowser>
 #include <QTextImageFormat>
 #include <cmath>
 #include <utility>
 
+#include "qownnotesmarkdowntextedit.h"
 #include "utils/misc.h"
 #include "utils/schema.h"
 #include "utils/urlhandler.h"
@@ -53,7 +54,7 @@ void NoteLinkPreview::setEnabled(bool linksEnabled, bool imagesEnabled) {
 void NoteLinkPreview::watch(QWidget *viewport, std::function<QString(const QPoint &)> linkAt,
                             std::function<const Note &()> source,
                             std::function<QString(const QPoint &)> imageAt,
-                            std::function<QPixmap(const QString &)> loadImage) {
+                            std::function<MarkdownImage(const QString &)> loadImage) {
     _surfaces.append(
         {viewport, std::move(linkAt), std::move(source), std::move(imageAt), std::move(loadImage)});
 }
@@ -188,7 +189,7 @@ void NoteLinkPreview::showPreview() {
     }
     const auto pos = _viewport->mapFromGlobal(globalPos);
     QString html;
-    QPixmap image;
+    MarkdownImage image;
     _waitingForImage = false;
     for (const auto &surface : _surfaces) {
         bool isImage;
@@ -205,7 +206,7 @@ void NoteLinkPreview::showPreview() {
             if (!_waitingForImage || _viewport != viewport || _target != target) {
                 return;
             }
-            _waitingForImage = image.isNull();
+            _waitingForImage = image.pixmap.isNull();
         } else {
             const Note &source = surface.source();
             if (source.isFetched()) {
@@ -214,7 +215,7 @@ void NoteLinkPreview::showPreview() {
         }
         break;
     }
-    if (html.isEmpty() && image.isNull()) {
+    if (html.isEmpty() && image.pixmap.isNull()) {
         return;
     }
 
@@ -262,22 +263,9 @@ void NoteLinkPreview::showPreview() {
         QStringLiteral("a { color: #FF9137; }") +
         (useEditorStyles ? Utils::Schema::getSchemaStyles() : QString()));
     if (_targetIsImage) {
-        // Fit the image and the document margin within the available popup space.
-        constexpr int padding = 18;
-        QSize size = image.size();
-        if (size.width() > width - padding || size.height() > maxHeight - padding) {
-            size.scale(width - padding, maxHeight - padding, Qt::KeepAspectRatio);
+        if (!setImagePreview(image, width, maxHeight)) {
+            return;
         }
-        size = size.expandedTo(QSize(1, 1));
-        width = size.width() + padding;
-        _popup->clear();
-        const QUrl resource(QStringLiteral("qownnotes-hover-image"));
-        _popup->document()->addResource(QTextDocument::ImageResource, resource, image);
-        QTextImageFormat format;
-        format.setName(resource.toString());
-        format.setWidth(size.width());
-        format.setHeight(size.height());
-        _popup->textCursor().insertImage(format);
     } else {
         _popup->setHtml(html);
     }
@@ -287,4 +275,51 @@ void NoteLinkPreview::showPreview() {
     _popup->setGeometry(x, below >= height ? pos.y() + gap : above - height, width, height);
     _popup->show();
     _popup->raise();
+}
+
+bool NoteLinkPreview::setImagePreview(const MarkdownImage &image, int &width, int maxHeight) {
+    const QSize resolution = image.pixmap.size();
+    const QString caption = tr("%1 × %2 px · %3")
+                                .arg(resolution.width())
+                                .arg(resolution.height())
+                                .arg(Utils::Misc::toHumanReadableByteSize(image.fileSize)) +
+                            QLatin1Char('\n') + image.mimeType;
+    auto *document = _popup->document();
+    document->setPlainText(caption);
+    document->setTextWidth(-1);
+
+    // Reserve space for the caption and its gap before fitting the image.
+    constexpr int border = 2;
+    constexpr int captionGap = 6;
+    const int captionWidth = qMin(width, int(std::ceil(document->idealWidth())) + border);
+    document->setTextWidth(captionWidth - border);
+    // The inline image shares a text baseline, so leave room for the line's descent.
+    const QFontMetrics metrics(document->defaultFont());
+    const int remainingHeight =
+        maxHeight - int(std::ceil(document->size().height())) - border - captionGap;
+    if (remainingHeight < metrics.lineSpacing()) {
+        return false;
+    }
+    const int imageMaxHeight = remainingHeight - metrics.descent() - qMax(0, metrics.leading());
+    const int padding = int(std::ceil(document->documentMargin() * 2)) + border;
+    const int imageMaxWidth = width - padding;
+    QSize size = resolution;
+    if (size.width() > imageMaxWidth || size.height() > imageMaxHeight) {
+        size.scale(imageMaxWidth, imageMaxHeight, Qt::KeepAspectRatio);
+    }
+    size = size.expandedTo(QSize(1, 1));
+    width = qMax(captionWidth, size.width() + padding);
+
+    const QUrl resource(QStringLiteral("qownnotes-hover-image"));
+    document->addResource(QTextDocument::ImageResource, resource, image.pixmap);
+    QTextImageFormat format;
+    format.setName(resource.toString());
+    format.setWidth(size.width());
+    format.setHeight(size.height());
+    QTextCursor cursor(document);
+    cursor.insertImage(format);
+    QTextBlockFormat captionFormat;
+    captionFormat.setTopMargin(captionGap);
+    cursor.insertBlock(captionFormat);
+    return true;
 }
