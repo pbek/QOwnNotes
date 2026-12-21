@@ -480,6 +480,7 @@ You can create simple todo lists with checkbox lists.
 ```
 
 ::: tip
+Press <kbd>Alt</kbd> + <kbd>L</kbd> in the note editor to insert a checkbox list item.
 You can check/un-check checkboxes in the preview.
 :::
 
