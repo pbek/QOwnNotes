@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 26.12.11
+
+- Fixed the **Fedora 45** package build on the Open Build Service by using
+  Fedora's versioned libgit2 development package
+  (for [#3905](https://github.com/pbek/QOwnNotes/issues/3905)).
+
 ## 26.12.10
 
 - **Settings → General → Save inserted images as WebP** converts images copied

@@ -18,8 +18,8 @@ BuildRequires:  pkgconfig(libsecret-1)
 %if 0%{?fedora} || 0%{?rhel}
 # Select the default OpenSSL provider instead of compatibility packages.
 BuildRequires:  openssl-devel
-# Rawhide only provides versioned libgit2 development packages.
-%if 0%{?fedora} != 99
+# Fedora 45 and newer provide libgit2 through versioned development packages.
+%if 0%{?fedora} < 45
 BuildRequires:  libgit2-devel
 %endif
 BuildRequires:  desktop-file-utils
