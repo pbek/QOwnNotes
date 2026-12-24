@@ -5,6 +5,9 @@
 - Fixed the **Fedora 45** package build on the Open Build Service by using
   Fedora's versioned libgit2 development package
   (for [#3905](https://github.com/pbek/QOwnNotes/issues/3905)).
+- Fixed HTML-to-Markdown conversion so that a line break before bold text is
+  preserved and only the intended text is formatted
+  (for [#3909](https://github.com/pbek/QOwnNotes/issues/3909)).
 
 ## 26.12.10
 
