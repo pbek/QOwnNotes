@@ -435,6 +435,15 @@ Use **Insert → Insert callout…** to add an empty callout, or select some lin
 to wrap them in one. You can also run it with **Find action** or assign a shortcut
 to it in the _Shortcuts settings_.
 
+The first line of a callout is also highlighted in the note editor. You can change
+the colors under **Callout (note)**, **Callout (tip)** and **Callout (warning)** in
+the _Editor fonts & colors settings_. The editor, the note preview and the exports
+use the same entries. If you use a dark color schema, exports use the default light
+colors.
+
+If you want to see callouts as ordinary blockquotes in the note preview and in
+exports, turn off **Render Markdown callouts** in the _Preview settings_.
+
 ::: tip
 Callouts are ordinary blockquotes in your note, so other Markdown applications can
 still show them. Other types and foldable callouts like `[!TIP]-` aren't supported
