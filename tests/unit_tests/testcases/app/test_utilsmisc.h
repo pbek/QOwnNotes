@@ -21,6 +21,8 @@ class TestUtilsMisc : public QObject {
     void testHtmlToMarkdownTables();
     void testHtmlToMarkdownTableSpecialChars();
     void testHtmlToMarkdownImages();
+    void testHtmlToMarkdownSimilarTagNames();
+    void testHtmlToMarkdownLinks();
     void testReplaceRemoteMarkdownImages();
     void testParseTaskList();
     void testToggleCheckboxesDoesNotCreateCheckboxListItems();

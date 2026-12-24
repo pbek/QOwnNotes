@@ -5,6 +5,11 @@
 - Fixed the **Fedora 45** package build on the Open Build Service by using
   Fedora's versioned libgit2 development package
   (for [#3905](https://github.com/pbek/QOwnNotes/issues/3905)).
+- Fixed HTML-to-Markdown conversion so that a line break before bold text is
+  preserved and only the intended text is formatted
+  (for [#3909](https://github.com/pbek/QOwnNotes/issues/3909)).
+- Fixed HTML-to-Markdown conversion so that links use their own `href` rather
+  than a URL from a `data-href` attribute or a surrounding HTML tag.
 - Blockquotes that start with `[!NOTE]`, `[!TIP]` or `[!WARNING]` are now shown as
   **callouts** in the note preview and in HTML and PDF exports. Use
   **Insert → Insert callout…** to add an empty callout or to wrap the selected
