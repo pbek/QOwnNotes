@@ -22,6 +22,7 @@
 
 #include "services/settingsservice.h"
 #include "ui_previewfontsettingswidget.h"
+#include "utils/callouts.h"
 #include "utils/gui.h"
 #include "utils/mathpreview.h"
 #include "utils/misc.h"
@@ -45,6 +46,7 @@ void PreviewFontSettingsWidget::readSettings() {
             .toBool());
     ui->noteTextViewUnderlineCheckBox->setChecked(
         settings.value(QStringLiteral("MainWindow/noteTextView.underline"), true).toBool());
+    ui->noteTextViewRenderCalloutsCheckBox->setChecked(Utils::Callouts::isRenderingEnabled());
     ui->noteTextViewRenderLatexMathCheckBox->setChecked(
         settings
             .value(QLatin1String(Utils::MathPreview::settingKey),
@@ -111,6 +113,8 @@ void PreviewFontSettingsWidget::storeSettings() {
                       ui->noteTextViewIgnoreCodeFontSizeCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.underline"),
                       ui->noteTextViewUnderlineCheckBox->isChecked());
+    settings.setValue(QLatin1String(Utils::Callouts::settingKey),
+                      ui->noteTextViewRenderCalloutsCheckBox->isChecked());
     settings.setValue(QLatin1String(Utils::MathPreview::settingKey),
                       ui->noteTextViewRenderLatexMathCheckBox->isChecked());
     settings.setValue(QStringLiteral("MainWindow/noteTextView.useEditorStyles"),

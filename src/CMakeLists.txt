@@ -797,6 +797,8 @@ set(SOURCE_FILES
     utils/savedpropertyview.h
     services/savedpropertyviewstore.cpp
     services/savedpropertyviewstore.h
+    utils/callouts.cpp
+    utils/callouts.h
     utils/markdownformatting.cpp
     utils/markdownformatting.h
     utils/schema.cpp

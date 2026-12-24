@@ -62,10 +62,12 @@
 #include "mainwindow.h"
 #include "services/savedpropertyviewstore.h"
 #include "services/settingsservice.h"
+#include "utils/callouts.h"
 #include "utils/directorycopy.h"
 #include "utils/gui.h"
 #include "utils/mathpreview.h"
 #include "utils/misc.h"
+#include "utils/schema.h"
 #include "utils/unlinkedmentions.h"
 #include "utils/urlhandler.h"
 #include "widgets/backlinkwidget.h"
@@ -3678,26 +3680,113 @@ void TestNotes::testCalloutRendering() {
     QCOMPARE(note.getNoteText(), markdown);
 }
 
+void TestNotes::testCalloutsKeepQuoteStructure_data() {
+    QTest::addColumn<QString>("markdown");
+    QTest::addColumn<int>("calloutCount");
+
+    // The unprefixed line is a lazy continuation, so there is only one blockquote
+    QTest::newRow("after lazy continuation")
+        << "> quoted\nlazy continuation\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("in lazy continuation") << "> quoted\n[!NOTE]\nlazy" << 0;
+    QTest::newRow("nested after lazy continuation")
+        << "> > quoted\nlazy continuation\n> > [!TIP]\n> > body" << 0;
+    QTest::newRow("in nested paragraph") << "> > quoted\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("in list item") << "> - item\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("setext heading") << "> [!NOTE]\n> ---\n> body" << 0;
+    QTest::newRow("before callout") << "> quoted\nlazy\n\n> [!NOTE]\n> body\nlazy" << 1;
+}
+
+void TestNotes::testCalloutsKeepQuoteStructure() {
+    QFETCH(QString, markdown);
+    QFETCH(int, calloutCount);
+
+    SettingsService settings;
+    const QString key = QLatin1String(Utils::Callouts::settingKey);
+    const auto restoreSetting = qScopeGuard([&]() { settings.remove(key); });
+    const auto render = [&](bool enabled) {
+        settings.setValue(key, enabled);
+        Note note;
+        note.setNoteText(markdown);
+        const QString html = note.toMarkdownHtml(QString(), 980);
+        return html.mid(html.indexOf(QStringLiteral("<body")));
+    };
+
+    QString html = render(true);
+    QCOMPARE(int(html.count(QStringLiteral("<blockquote class=\"callout "))), calloutCount);
+    // Apart from the header itself the HTML is the one of ordinary blockquotes
+    html.replace(QStringLiteral("<blockquote class=\"callout callout-note\">\n"
+                                "<p class=\"callout-title callout-title-note\">Note</p>\n<p>"),
+                 QStringLiteral("<blockquote>\n<p>[!NOTE]\n"));
+    QCOMPARE(html, render(false));
+}
+
+void TestNotes::testCalloutRenderingDisabled() {
+    SettingsService settings;
+    const QString key = QLatin1String(Utils::Callouts::settingKey);
+    const auto restoreSetting = qScopeGuard([&]() { settings.remove(key); });
+    settings.remove(key);
+    QVERIFY(Utils::Callouts::isRenderingEnabled());
+    settings.setValue(key, false);
+
+    const QString markdown = QStringLiteral("> [!TIP] Title\n> Some **text**\n\n> > [!NOTE]");
+    Note note;
+    note.setNoteText(markdown);
+    for (const bool forExport : {false, true}) {
+        const QString html = note.toMarkdownHtml(QString(), 980, forExport);
+        QVERIFY(html.contains(QStringLiteral(
+            "<blockquote>\n<p>[!TIP] Title\nSome <strong>text</strong></p>\n</blockquote>")));
+        QVERIFY(html.contains(QStringLiteral("<p>[!NOTE]</p>")));
+        QVERIFY(!html.contains(QStringLiteral("callout")));
+    }
+    QCOMPARE(note.getNoteText(), markdown);
+}
+
 void TestNotes::testCalloutStyle() {
     SettingsService settings;
-    const QVariant darkModeColors = settings.value(QStringLiteral("darkModeColors"));
-    const auto restoreSetting = qScopeGuard([&settings, &darkModeColors]() {
-        darkModeColors.isValid()
-            ? settings.setValue(QStringLiteral("darkModeColors"), darkModeColors)
-            : settings.remove(QStringLiteral("darkModeColors"));
+    const auto *schema = Utils::Schema::schemaSettings;
+    const QString currentKey = QStringLiteral("Editor/CurrentSchemaKey");
+    const QVariant currentSchema = settings.value(currentKey);
+    const QString lightKey = Utils::Schema::lightEditorSchemaKey();
+    const QString darkKey = QStringLiteral("EditorColorSchema-callout-test");
+    const QString colorKey = QStringLiteral("ForegroundColor");
+    const int index = Utils::Schema::CalloutWarningPresetIndex;
+    const QString customColorKey =
+        lightKey + QLatin1Char('/') + Utils::Schema::textSettingsKey(colorKey, index);
+    const QString customColorEnabledKey =
+        lightKey + QLatin1Char('/') +
+        Utils::Schema::textSettingsKey(QStringLiteral("ForegroundColorEnabled"), index);
+    const auto restoreSettings = qScopeGuard([&]() {
+        currentSchema.isValid() ? settings.setValue(currentKey, currentSchema)
+                                : settings.remove(currentKey);
+        settings.remove(customColorKey);
+        settings.remove(customColorEnabledKey);
+        settings.remove(darkKey);
     });
+    const auto style = [](const char *color, bool forExport = false) {
+        Note note;
+        note.setNoteText(QStringLiteral("> [!WARNING]\n> text"));
+        return note.toMarkdownHtml(QString(), 980, forExport)
+            .contains(QStringLiteral("blockquote.callout-warning { border-left-color: %1; }"
+                                     ".callout-title-warning { color: %1; }")
+                          .arg(QLatin1String(color)));
+    };
 
-    Note note;
-    note.setNoteText(QStringLiteral("> [!WARNING]\n> text"));
-    settings.setValue(QStringLiteral("darkModeColors"), false);
-    const QString light = QStringLiteral(".callout-title-warning { color: #8a5300; }");
-    QVERIFY(note.toMarkdownHtml(QString(), 980).contains(light));
-    settings.setValue(QStringLiteral("darkModeColors"), true);
-    note.resetNoteTextHtmlConversionHash();
-    QVERIFY(note.toMarkdownHtml(QString(), 980)
-                .contains(QStringLiteral(".callout-title-warning { color: #e8b04a; }")));
+    settings.setValue(darkKey + QStringLiteral("/BackgroundColorEnabled_-1"), true);
+    settings.setValue(darkKey + QStringLiteral("/BackgroundColor_-1"), QColor(32, 32, 32));
+    settings.setValue(currentKey, darkKey);
+    QVERIFY(schema->currentSchemaIsDark());
+    QVERIFY(style("#e8b04a"));
     // Exports are always light
-    QVERIFY(note.toMarkdownHtml(QString(), 980, true).contains(light));
+    QVERIFY(style("#8a5300", true));
+
+    settings.setValue(currentKey, lightKey);
+    QVERIFY(!schema->currentSchemaIsDark());
+    QVERIFY(style("#8a5300"));
+
+    settings.setValue(customColorKey, QColor(QStringLiteral("#123456")));
+    settings.setValue(customColorEnabledKey, true);
+    QVERIFY(style("#123456"));
+    QVERIFY(style("#123456", true));
 }
 
 void TestNotes::testNoteEmbedRendering() {

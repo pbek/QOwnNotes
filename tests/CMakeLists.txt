@@ -303,6 +303,8 @@ set(APP_SOURCE_FILES
     utils/git.cpp
     utils/git.h
     utils/listutils.cpp
+    utils/callouts.cpp
+    utils/callouts.h
     utils/markdownformatting.cpp
     utils/markdownformatting.h
     widgets/markdownformattoolbar.cpp

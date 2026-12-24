@@ -132,6 +132,9 @@ class TestNotes : public QObject {
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
     void testCalloutRendering_data();
     void testCalloutRendering();
+    void testCalloutsKeepQuoteStructure_data();
+    void testCalloutsKeepQuoteStructure();
+    void testCalloutRenderingDisabled();
     void testCalloutStyle();
     void testNoteEmbedRendering();
     void testNoteLinkPreview();

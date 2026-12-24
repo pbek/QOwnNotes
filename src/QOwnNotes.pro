@@ -213,6 +213,7 @@ SOURCES += main.cpp\
     utils/cli.cpp \
     utils/listutils.cpp \
     utils/notefolderdetection.cpp \
+    utils/callouts.cpp \
     utils/markdownformatting.cpp \
     utils/schema.cpp \
     dialogs/welcomedialog.cpp \
@@ -411,6 +412,7 @@ HEADERS  += mainwindow.h \
     utils/cli.h \
     utils/listutils.h \
     utils/notefolderdetection.h \
+    utils/callouts.h \
     utils/markdownformatting.h \
     utils/schema.h \
     utils/startuptiming.h \

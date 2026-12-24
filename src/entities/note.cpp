@@ -56,6 +56,7 @@
 #include "services/settingsservice.h"
 #include "tag.h"
 #include "trashitem.h"
+#include "utils/callouts.h"
 
 #ifdef Q_OS_WIN32
 // for restoreCreatedDate()
@@ -4577,75 +4578,7 @@ static std::vector<ImageSize> *getImageSizeCache() {
 }
 
 namespace {
-struct Callout {
-    QString type;
-    QString title;
-    // Position and length of "[!TYPE] title" in the Markdown text
-    qsizetype start = 0;
-    qsizetype length = 0;
-};
-
-/**
- * @brief Finds callout headers like "> [!NOTE] Title" on the first line of a
- * blockquote. Fenced code blocks are skipped. MD4C still decides whether the
- * line really starts a blockquote, see renderCallouts().
- */
-QVector<Callout> findCallouts(const QString &text) {
-    QVector<Callout> callouts;
-    if (!text.contains(QLatin1String("[!"))) {
-        return callouts;
-    }
-
-    // Quote and list markers in front of a line's content
-    static const QRegularExpression containersRE(
-        QStringLiteral(R"(^(?:[ \t]*(?:>|(?:[-+*]|\d{1,9}[.)])(?=[ \t])))*)"));
-    static const QRegularExpression listMarkerRE(QStringLiteral(R"((?:[-+*]|\d[.)]))"));
-    // More than four spaces after the ">" would be an indented code block.
-    // Foldable callouts like "[!TIP]-" are not supported.
-    static const QRegularExpression headerRE(
-        QStringLiteral(R"(^(?: {0,4}|\t)(\[!(NOTE|TIP|WARNING)\](?:[ \t]+(.*?))?)[ \t\r]*$)"),
-        QRegularExpression::CaseInsensitiveOption);
-    QString fence;
-    int fenceDepth = 0;
-    int previousDepth = 0;
-
-    for (qsizetype start = 0; start < text.size();) {
-        const qsizetype newline = text.indexOf(QLatin1Char('\n'), start);
-        const qsizetype end = newline < 0 ? text.size() : newline;
-        const QString line = text.mid(start, end - start);
-        const QString containers = containersRE.match(line).captured();
-        const QString content = line.mid(containers.size());
-        const int depth = int(containers.count(QLatin1Char('>')));
-
-        // A fence also ends together with the blockquote it was opened in
-        if (!fence.isEmpty() && depth < fenceDepth) {
-            fence.clear();
-        }
-        if (!fence.isEmpty()) {
-            if (CodeToHtmlConverter::closesFence(content.trimmed(), fence)) {
-                fence.clear();
-            }
-        } else {
-            fence = CodeToHtmlConverter::fenceMarker(content.trimmed());
-            fenceDepth = depth;
-            // The previous line must not belong to the same blockquote
-            const bool startsQuote = containers.endsWith(QLatin1Char('>')) &&
-                                     (depth > previousDepth || containers.contains(listMarkerRE));
-            if (startsQuote) {
-                const auto header = headerRE.match(content);
-                if (header.hasMatch()) {
-                    callouts.append({header.captured(2).toLower(), header.captured(3),
-                                     start + containers.size() + header.capturedStart(1),
-                                     header.capturedLength(1)});
-                }
-            }
-        }
-
-        previousDepth = depth;
-        start = end + 1;
-    }
-    return callouts;
-}
+using Utils::Callouts::Callout;
 
 /**
  * @brief Replaces the callout headers in @p text with the result of @p replacement
@@ -4665,69 +4598,90 @@ QString calloutTypeName(const QString &type) {
 }
 
 /**
- * @brief Turns the blockquotes that MD4C started with a callout marker into
- * callouts and restores the source of all other markers
+ * @brief Returns the empty quote line that has to follow a callout header if the next
+ * line starts a table, because MD4C only supports tables at the start of a paragraph
+ */
+QString calloutTableSeparator(const QString &text, const Callout &callout) {
+    static const QRegularExpression tableRE(QStringLiteral(
+        R"(^\r?\n([ \t>]*>)[^\n]*\n([ \t>]*>)(?=[^\n]*\|)[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t\r]*(?:\n|$))"));
+    const int end = callout.start + callout.length;
+    // The two lines of a table header are rarely longer
+    const auto table = tableRE.match(text.mid(end, 10000));
+    if (!table.hasMatch()) {
+        return {};
+    }
+    const int lineStart = int(text.lastIndexOf(QLatin1Char('\n'), callout.start)) + 1;
+    const auto depth = text.mid(lineStart, callout.start - lineStart).count(QLatin1Char('>'));
+    return table.captured(1).count(QLatin1Char('>')) == depth &&
+                   table.captured(2).count(QLatin1Char('>')) == depth
+               ? QLatin1Char('\n') + table.captured(1)
+               : QString();
+}
+
+/**
+ * @brief Turns the blockquotes that start with a callout marker into callouts and
+ * restores the source of all other markers
  */
 void renderCallouts(QString &html, const QString &source, const QVector<Callout> &callouts,
                     const QString &marker) {
     if (callouts.isEmpty()) {
         return;
     }
-    // Raw HTML and code keep the entity that starts the marker
-    const QRegularExpression markerRE(
-        QStringLiteral("(<blockquote>\n)?(<h1>)?(?:# )?(?:%1|&(?:amp;)?#%2;)%3([0-9]+)Z(?:</h1>)?")
-            .arg(marker.at(0))
-            .arg(marker.at(0).unicode())
-            .arg(marker.mid(1)));
+    const QRegularExpression markerRE(QStringLiteral("(<blockquote>\n<p>)?") + marker +
+                                      QStringLiteral("([0-9]+)Z(</p>|\n)?"));
     QString result;
     qsizetype offset = 0;
     auto matches = markerRE.globalMatch(html);
     while (matches.hasNext()) {
         const auto match = matches.next();
-        const Callout callout = callouts.value(match.captured(3).toInt());
+        const Callout callout = callouts.value(match.captured(2).toInt());
+        const QString ending = match.captured(3);
         result += html.mid(offset, match.capturedStart() - offset);
         offset = match.capturedEnd();
 
-        const bool isHeading = !match.captured(2).isEmpty();
-        if (isHeading && !match.captured(1).isEmpty()) {
-            // The name always identifies the type, so readers don't depend on the color
-            QString title = calloutTypeName(callout.type);
-            if (!callout.title.isEmpty() &&
-                callout.title.compare(title, Qt::CaseInsensitive) != 0) {
-                title += QStringLiteral(": ") + callout.title;
-            }
-            result += QStringLiteral(
-                          "<blockquote class=\"callout callout-%1\">\n"
-                          "<p class=\"callout-title callout-title-%1\">%2</p>")
-                          .arg(callout.type, title.toHtmlEscaped());
-        } else {
-            const QString original = source.mid(callout.start, callout.length).toHtmlEscaped();
-            result +=
-                match.captured(1) +
-                (isHeading ? QStringLiteral("<p>") + original + QStringLiteral("</p>") : original);
+        if (match.captured(1).isEmpty() || ending.isEmpty()) {
+            result += match.captured(1) +
+                      source.mid(callout.start, callout.length).toHtmlEscaped() + ending;
+            continue;
+        }
+
+        // The name always identifies the type, so readers don't depend on the color
+        QString title = calloutTypeName(callout.type);
+        if (!callout.title.isEmpty() && callout.title.compare(title, Qt::CaseInsensitive) != 0) {
+            title += QStringLiteral(": ") + callout.title;
+        }
+        result += QStringLiteral(
+                      "<blockquote class=\"callout callout-%1\">\n"
+                      "<p class=\"callout-title callout-title-%1\">%2</p>")
+                      .arg(callout.type, title.toHtmlEscaped());
+        // The lines after the header belong to the same paragraph
+        if (ending == QLatin1String("\n")) {
+            result += QStringLiteral("\n<p>");
         }
     }
     html = result + html.mid(offset);
 }
 
-QString calloutStyle(bool darkModeColors) {
+QString calloutStyle(bool forExport) {
     // The accent is limited to the border and the title, because QTextBrowser would
     // draw a background separately behind every line of the callout
     QString style = QStringLiteral(
         "blockquote.callout { padding-left: 1em; border-left: 4px solid; }"
         ".callout-title { font-weight: bold; }");
-    const auto addType = [&style](const QString &type, const QString &color) {
-        style += QStringLiteral(
-                     "blockquote.callout-%1 { border-left-color: %2; }"
-                     ".callout-title-%1 { color: %2; }")
-                     .arg(type, color);
-    };
-    addType(QStringLiteral("note"),
-            darkModeColors ? QStringLiteral("#7cb7ff") : QStringLiteral("#0b5cad"));
-    addType(QStringLiteral("tip"),
-            darkModeColors ? QStringLiteral("#6cc98a") : QStringLiteral("#1a7037"));
-    addType(QStringLiteral("warning"),
-            darkModeColors ? QStringLiteral("#e8b04a") : QStringLiteral("#8a5300"));
+    // Exports have a white background, so the accents of a dark schema can't be used
+    const auto *schema = Utils::Schema::schemaSettings;
+    const QString schemaKey = forExport && schema->currentSchemaIsDark()
+                                  ? Utils::Schema::lightEditorSchemaKey()
+                                  : QString();
+    for (const auto &type :
+         {QStringLiteral("note"), QStringLiteral("tip"), QStringLiteral("warning")}) {
+        style +=
+            QStringLiteral(
+                "blockquote.callout-%1 { border-left-color: %2; }"
+                ".callout-title-%1 { color: %2; }")
+                .arg(type, schema->getForegroundColor(Utils::Callouts::schemaIndex(type), schemaKey)
+                               .name());
+    }
     return style;
 }
 }    // namespace
@@ -4804,7 +4758,9 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     str.remove(0, Utils::NoteFrontMatter::bodyStart(str));
 
     // Callout titles are plain text, so protect them from the transformations below
-    const auto protectedCallouts = findCallouts(str);
+    const bool calloutsEnabled = Utils::Callouts::isRenderingEnabled();
+    const auto protectedCallouts =
+        calloutsEnabled ? Utils::Callouts::find(str) : QVector<Callout>();
     const QString protectedSource = protectedCallouts.isEmpty() ? QString() : str;
     replaceCallouts(str, protectedCallouts, [](int i) {
         return QStringLiteral(
@@ -4927,17 +4883,16 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
         }
     }
 
-    // Render callout headers as headings, so they never merge with the body. Start
-    // the marker with an entity, so it can be restored in raw HTML and code.
-    const auto callouts = findCallouts(str);
+    // Replace the callout headers with plain text, so the blockquotes keep their structure
+    const auto callouts = calloutsEnabled ? Utils::Callouts::find(str) : QVector<Callout>();
     const QString calloutSource = callouts.isEmpty() ? QString() : str;
     QString calloutMarker = QStringLiteral("QONCALLOUTMARKER");
     while (!callouts.isEmpty() && str.contains(calloutMarker)) {
         calloutMarker += QLatin1Char('X');
     }
-    replaceCallouts(str, callouts, [&calloutMarker](int i) {
-        return QStringLiteral("# &#81;") + calloutMarker.mid(1) + QString::number(i) +
-               QLatin1Char('Z');
+    replaceCallouts(str, callouts, [&](int i) {
+        return calloutMarker + QString::number(i) + QLatin1Char('Z') +
+               calloutTableSeparator(calloutSource, callouts.at(i));
     });
 
     const auto highlightedMarkdown = maskMarkdownFences(str, true, flags & MD_FLAG_UNDERLINE);
@@ -5560,10 +5515,10 @@ QString Note::renderMarkdownHtml(QString str, const QString &notesPath, int maxI
                  darkModeColors ? QStringLiteral("rgba(130, 160, 185, 0.10)")
                                 : QStringLiteral("rgba(80, 110, 135, 0.08)"));
 
-    const QString blockStyle = (hasEmbeds ? noteEmbedStyle : QString()) +
-                               (result.contains(QLatin1String("<blockquote class=\"callout "))
-                                    ? calloutStyle(darkModeColors)
-                                    : QString());
+    const QString blockStyle =
+        (hasEmbeds ? noteEmbedStyle : QString()) +
+        (result.contains(QLatin1String("<blockquote class=\"callout ")) ? calloutStyle(forExport)
+                                                                        : QString());
 
     // do some more code formatting
     // the "pre" styles are for the full-width code block background color
