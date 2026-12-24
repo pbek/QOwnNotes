@@ -1818,6 +1818,10 @@ void QOwnNotesMarkdownTextEdit::insertBlockQuote() {
     }
 }
 
+void QOwnNotesMarkdownTextEdit::insertCallout(const QString &type, const QString &title) {
+    Utils::MarkdownFormatting::insertCallout(this, type, title);
+}
+
 void QOwnNotesMarkdownTextEdit::insertFootnote() {
     const QString text = toPlainText();
 

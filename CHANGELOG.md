@@ -5,6 +5,10 @@
 - Fixed the **Fedora 45** package build on the Open Build Service by using
   Fedora's versioned libgit2 development package
   (for [#3905](https://github.com/pbek/QOwnNotes/issues/3905)).
+- Blockquotes that start with `[!NOTE]`, `[!TIP]` or `[!WARNING]` are now shown as
+  **callouts** in the note preview and in HTML and PDF exports. Use
+  **Insert → Insert callout…** to add an empty callout or to wrap the selected
+  lines (for [#3895](https://github.com/pbek/QOwnNotes/issues/3895)).
 
 ## 26.12.10
 

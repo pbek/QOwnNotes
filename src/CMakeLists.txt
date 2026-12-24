@@ -412,6 +412,9 @@ set(SOURCE_FILES
     dialogs/actiondialog.cpp
     dialogs/actiondialog.h
     dialogs/actiondialog.ui
+    dialogs/calloutdialog.cpp
+    dialogs/calloutdialog.h
+    dialogs/calloutdialog.ui
     dialogs/tabledialog.cpp
     dialogs/tabledialog.h
     dialogs/tabledialog.ui

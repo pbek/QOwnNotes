@@ -121,6 +121,8 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
      */
     void insertBlockQuote();
 
+    void insertCallout(const QString &type, const QString &title = QString());
+
     /**
      * Inserts a footnote reference with a free number at the current cursor
      * position and adds a footnote definition at the end of the note, where

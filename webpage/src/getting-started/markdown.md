@@ -412,6 +412,35 @@ in the _Editor settings_
 You can use the [shortcut](./shortcuts.md) <kbd>Ctrl + Shift + B</kbd> for marking text as blockquote.
 :::
 
+## Callouts
+
+A blockquote that starts with `[!NOTE]`, `[!TIP]` or `[!WARNING]` is shown as a
+callout in the note preview and in HTML and PDF exports.
+
+```markdown
+> [!NOTE]
+> Without a custom title, the callout is titled **Note**, **Tip** or **Warning**.
+
+> [!WARNING] Before upgrading
+> Back up your note folder first.
+>
+> - The text can contain any other Markdown
+```
+
+The type isn't case-sensitive and has to be on the first line of the blockquote.
+A custom title is shown as plain text after the name of the type, like
+_Warning: Before upgrading_.
+
+Use **Insert → Insert callout…** to add an empty callout, or select some lines first
+to wrap them in one. You can also run it with **Find action** or assign a shortcut
+to it in the _Shortcuts settings_.
+
+::: tip
+Callouts are ordinary blockquotes in your note, so other Markdown applications can
+still show them. Other types and foldable callouts like `[!TIP]-` aren't supported
+yet and stay blockquotes in the preview.
+:::
+
 ## Horizontal rule
 
 There are three ways to get a horizontal rule:

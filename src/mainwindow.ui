@@ -1256,6 +1256,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <addaction name="actionInsert_text_link"/>
     <addaction name="actionInsert_note_link"/>
     <addaction name="actionInsert_note_embed"/>
+    <addaction name="actionInsert_callout"/>
     <addaction name="actionInsert_image"/>
     <addaction name="actionInsert_attachment"/>
     <addaction name="actionInsert_table"/>
@@ -3238,6 +3239,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </property>
    <property name="text">
     <string>Insert note &amp;embed…</string>
+   </property>
+  </action>
+  <action name="actionInsert_callout">
+   <property name="icon">
+    <iconset theme="dialog-information" resource="breeze-qownnotes.qrc">
+     <normaloff>:/icons/breeze-qownnotes/16x16/dialog-information.svg</normaloff>:/icons/breeze-qownnotes/16x16/dialog-information.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Insert call&amp;out…</string>
    </property>
   </action>
   <action name="actionImport_notes_from_Joplin">

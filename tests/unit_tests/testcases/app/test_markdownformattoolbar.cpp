@@ -159,6 +159,56 @@ void TestMarkdownFormatToolbar::testCodeAndLinks() {
     QCOMPARE(editor.toPlainText(), QStringLiteral("label"));
 }
 
+void TestMarkdownFormatToolbar::testInsertCallout_data() {
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<int>("start");
+    QTest::addColumn<int>("end");
+    QTest::addColumn<QString>("title");
+    // The "|" marks the expected cursor position
+    QTest::addColumn<QString>("expected");
+
+    QTest::newRow("empty note") << "" << 0 << 0 << "" << "> [!TIP]\n> |";
+    QTest::newRow("title") << "" << 0 << 0 << "  a\n b " << "> [!TIP] a b\n> |";
+    QTest::newRow("empty line between text")
+        << "one\n\ntwo" << 4 << 4 << "" << "one\n\n> [!TIP]\n> |\n\ntwo";
+    QTest::newRow("inside a line") << "onetwo" << 3 << 3 << "" << "one\n\n> [!TIP]\n> |\n\ntwo";
+    QTest::newRow("next to a quote") << "> one\n" << 6 << 6 << "" << "> one\n\n> [!TIP]\n> |";
+    QTest::newRow("partial lines")
+        << "one\ntwo\nthree" << 1 << 5 << "a" << "> [!TIP] a\n> one\n> two|\n\nthree";
+    QTest::newRow("end at column zero")
+        << "one\ntwo\nthree" << 0 << 8 << "" << "> [!TIP]\n> one\n> two|\n\nthree";
+    QTest::newRow("reversed selection")
+        << "one\ntwo\nthree" << 8 << 0 << "" << "> [!TIP]\n> one\n> two|\n\nthree";
+    QTest::newRow("indentation and nesting") << "- a\n    - b\n\n> c\n    d" << 0 << 21 << ""
+                                             << "> [!TIP]\n> - a\n>     - b\n>\n> > c\n>     d|";
+    QTest::newRow("tabs") << "- a\n\t- b\n```\n\tc\n```" << 0 << 19 << ""
+                          << "> [!TIP]\n> - a\n>     - b\n> ```\n> \tc\n> ```|";
+}
+
+void TestMarkdownFormatToolbar::testInsertCallout() {
+    QFETCH(QString, text);
+    QFETCH(int, start);
+    QFETCH(int, end);
+    QFETCH(QString, title);
+    QFETCH(QString, expected);
+
+    QPlainTextEdit editor;
+    editor.setPlainText(text);
+    selectText(editor, start, end);
+    Utils::MarkdownFormatting::insertCallout(&editor, QStringLiteral("TIP"), title);
+    QString result = editor.toPlainText();
+    result.insert(editor.textCursor().position(), QLatin1Char('|'));
+    QCOMPARE(result, expected);
+    QVERIFY(!editor.textCursor().hasSelection());
+    editor.undo();
+    QCOMPARE(editor.toPlainText(), text);
+    QVERIFY(!editor.document()->isUndoAvailable());
+
+    editor.setReadOnly(true);
+    Utils::MarkdownFormatting::insertCallout(&editor, QStringLiteral("TIP"), title);
+    QCOMPARE(editor.toPlainText(), text);
+}
+
 void TestMarkdownFormatToolbar::testActionStateAndMenu() {
     QPlainTextEdit editor;
     MarkdownFormatToolbar toolbar(&editor);

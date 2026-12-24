@@ -241,6 +241,7 @@ SOURCES += main.cpp\
     dialogs/storedimagesdialog.cpp \
     dialogs/storedattachmentsdialog.cpp \
     dialogs/actiondialog.cpp \
+    dialogs/calloutdialog.cpp \
     dialogs/tabledialog.cpp \
     dialogs/markdowntabledialog.cpp \
     libraries/qtcsv/src/sources/reader.cpp \
@@ -439,6 +440,7 @@ HEADERS  += mainwindow.h \
     dialogs/storedimagesdialog.h \
     dialogs/storedattachmentsdialog.h \
     dialogs/actiondialog.h \
+    dialogs/calloutdialog.h \
     dialogs/tabledialog.h \
     dialogs/markdowntabledialog.h \
     libraries/qtcsv/src/include/qtcsv_global.h \
@@ -548,6 +550,7 @@ FORMS    += mainwindow.ui \
     dialogs/storedimagesdialog.ui \
     dialogs/storedattachmentsdialog.ui \
     dialogs/actiondialog.ui \
+    dialogs/calloutdialog.ui \
     dialogs/tabledialog.ui \
     dialogs/markdowntabledialog.ui \
     dialogs/notedialog.ui \

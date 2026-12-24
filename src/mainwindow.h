@@ -838,6 +838,7 @@ class MainWindow : public QMainWindow {
 
     void on_actionInsert_note_link_triggered();
     void on_actionInsert_note_embed_triggered();
+    void on_actionInsert_callout_triggered();
 
     void on_actionImport_notes_from_Joplin_triggered();
 

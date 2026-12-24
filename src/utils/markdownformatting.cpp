@@ -3,7 +3,10 @@
 #include <QPlainTextEdit>
 #include <QRegularExpression>
 #include <QStringList>
+#include <QTextBlock>
 #include <QTextDocumentFragment>
+
+#include "helpers/codetohtmlconverter.h"
 
 void Utils::MarkdownFormatting::applyFormatter(QPlainTextEdit *editor, const QString &formatter,
                                                bool multilineInlineHighlighting) {
@@ -205,6 +208,68 @@ void Utils::MarkdownFormatting::toggleBlockQuote(QPlainTextEdit *editor) {
         cursor.setPosition(start);
         cursor.setPosition(start + text.size(), QTextCursor::KeepAnchor);
     }
+    cursor.endEditBlock();
+    editor->setTextCursor(cursor);
+}
+
+void Utils::MarkdownFormatting::insertCallout(QPlainTextEdit *editor, const QString &type,
+                                              const QString &title) {
+    if (editor->isReadOnly()) {
+        return;
+    }
+    const bool wrapSelection = editor->textCursor().hasSelection();
+    QTextCursor cursor = wrapSelection ? fullLineSelectionCursor(editor) : editor->textCursor();
+    QString selectedText = cursor.selectedText();
+    selectedText.replace(QChar::ParagraphSeparator, QLatin1Char('\n'));
+
+    QString header = QStringLiteral("> [!%1]").arg(type);
+    if (!title.simplified().isEmpty()) {
+        header += QLatin1Char(' ') + title.simplified();
+    }
+    QStringList lines{header};
+    QString fence;
+    const QStringList bodyLines = selectedText.split(QLatin1Char('\n'));
+    for (QString line : bodyLines) {
+        if (fence.isEmpty()) {
+            fence = CodeToHtmlConverter::fenceMarker(line);
+            // The quote marker shifts tab stops, so expand the indentation outside of
+            // fenced code to keep nested lists and indented code blocks intact
+            int indent = 0;
+            int column = 0;
+            for (; indent < line.size() && line.at(indent).isSpace(); ++indent) {
+                column += line.at(indent) == QLatin1Char('\t') ? 4 - column % 4 : 1;
+            }
+            line.replace(0, indent, QString(column, QLatin1Char(' ')));
+        } else if (CodeToHtmlConverter::closesFence(line, fence)) {
+            fence.clear();
+        }
+        // Keep the space on an empty callout, so the text can be entered right away
+        lines << (line.trimmed().isEmpty() && wrapSelection ? QStringLiteral(">")
+                                                            : QStringLiteral("> ") + line);
+    }
+    QString markup = lines.join(QLatin1Char('\n'));
+
+    // Separate the callout from the surrounding text, so they don't get merged
+    QTextCursor startCursor(editor->document());
+    startCursor.setPosition(cursor.selectionStart());
+    if (!startCursor.atBlockStart()) {
+        markup.prepend(QStringLiteral("\n\n"));
+    } else if (!startCursor.block().previous().text().trimmed().isEmpty()) {
+        markup.prepend(QLatin1Char('\n'));
+    }
+    QTextCursor endCursor(editor->document());
+    endCursor.setPosition(cursor.selectionEnd());
+    QString suffix;
+    if (!endCursor.atBlockEnd()) {
+        suffix = QStringLiteral("\n\n");
+    } else if (!endCursor.block().next().text().trimmed().isEmpty()) {
+        suffix = QLatin1Char('\n');
+    }
+
+    const int start = cursor.selectionStart();
+    cursor.beginEditBlock();
+    cursor.insertText(markup + suffix);
+    cursor.setPosition(start + int(markup.size()));
     cursor.endEditBlock();
     editor->setTextCursor(cursor);
 }
