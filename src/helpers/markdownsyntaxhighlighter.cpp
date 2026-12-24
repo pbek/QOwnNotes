@@ -5,6 +5,10 @@
 #include <algorithm>
 #include <utility>
 
+#include "utils/callouts.h"
+#include "utils/notefrontmatter.h"
+#include "utils/schema.h"
+
 std::unique_ptr<MarkdownHighlighter> MarkdownSyntaxHighlighter::createScratchHighlighter(
     QTextDocument &document, HighlightingOptions options) {
     // The library's constructor initializes shared formats and appends shared rules.
@@ -62,7 +66,10 @@ MarkdownSyntaxHighlighter::MarkdownSyntaxHighlighter(QTextDocument *document,
     if (document) {
         _contentsConnection = connect(document, &QTextDocument::contentsChange, this,
                                       [this](int position, int removed, int added) {
-                                          if (removed || added) queueFenceRefresh(position, added);
+                                          if (removed || added) {
+                                              queueFenceRefresh(position, added);
+                                              queueCalloutRefresh();
+                                          }
                                       });
     }
 }
@@ -85,10 +92,12 @@ void MarkdownSyntaxHighlighter::highlightBlock(const QString &text) {
     if (_markdownHighlightingEnabled) {
         highlightMarkdownCode(text);
         highlightReactCode(text);
+        highlightCallout(text);
         highlightMath(text);
         if (isReactState(currentBlockState()) || isMarkdownState(currentBlockState()) ||
             isMarkdownState(previousBlockState()) || currentBlockState() == DisplayMath ||
-            previousBlockState() == DisplayMath || text.contains(QLatin1Char('$'))) {
+            previousBlockState() == DisplayMath || text.contains(QLatin1Char('$')) ||
+            text.contains(QLatin1String("[!"))) {
             highlightWhitespaceMarkers(text);
         }
     }
@@ -297,6 +306,78 @@ void MarkdownSyntaxHighlighter::refreshFences() {
             rehighlightBlock(block);
         }
     }
+}
+
+void MarkdownSyntaxHighlighter::setCalloutFormats(const QString &schemaKey) {
+    const auto *schema = Utils::Schema::schemaSettings;
+    const auto setCalloutFormat = [&](int key, int schemaIndex) {
+        QTextCharFormat format;
+        schema->setFormatStyle(BlockQuote, format, schemaKey);
+        format.setForeground(schema->getForegroundColor(schemaIndex, schemaKey));
+        format.setFontWeight(QFont::Bold);
+        setTextFormat(static_cast<HighlighterState>(key), std::move(format));
+    };
+    setCalloutFormat(CalloutNote, Utils::Schema::CalloutNotePresetIndex);
+    setCalloutFormat(CalloutTip, Utils::Schema::CalloutTipPresetIndex);
+    setCalloutFormat(CalloutWarning, Utils::Schema::CalloutWarningPresetIndex);
+}
+
+void MarkdownSyntaxHighlighter::highlightCallout(const QString &text) {
+    const auto block = currentBlock();
+    _highlightedCallouts.erase(
+        std::remove_if(_highlightedCallouts.begin(), _highlightedCallouts.end(),
+                       [&block](const CalloutHeader &header) { return header.block == block; }),
+        _highlightedCallouts.end());
+    if (!text.contains(QLatin1String("[!"))) return;
+
+    _hasCalloutSyntax = true;
+    if (_calloutRevision != document()->revision()) findCalloutHeaders();
+    for (const auto &header : std::as_const(_calloutHeaders)) {
+        if (header.block != block) continue;
+        setFormat(header.start, header.length,
+                  _formats.value(static_cast<HighlighterState>(header.format)));
+        _highlightedCallouts.append(header);
+    }
+}
+
+void MarkdownSyntaxHighlighter::findCalloutHeaders() {
+    // Whether a line starts a callout depends on the lines around it, like code fences.
+    const auto text = document()->toPlainText();
+    const int bodyStart = Utils::NoteFrontMatter::bodyStart(text);
+    _calloutRevision = document()->revision();
+    _hasCalloutSyntax = text.contains(QLatin1String("[!"));
+    _calloutHeaders.clear();
+    const auto callouts = Utils::Callouts::find(text.mid(bodyStart));
+    for (const auto &callout : callouts) {
+        const int position = bodyStart + callout.start;
+        const auto block = document()->findBlock(position);
+        const int format = callout.type == QLatin1String("tip")       ? CalloutTip
+                           : callout.type == QLatin1String("warning") ? CalloutWarning
+                                                                      : CalloutNote;
+        _calloutHeaders.append({block, format, position - block.position(), callout.length});
+    }
+}
+
+void MarkdownSyntaxHighlighter::queueCalloutRefresh() {
+    if (!_hasCalloutSyntax || _calloutRefreshPending) return;
+    _calloutRefreshPending = true;
+    QTimer::singleShot(0, this, &MarkdownSyntaxHighlighter::refreshCallouts);
+}
+
+void MarkdownSyntaxHighlighter::refreshCallouts() {
+    _calloutRefreshPending = false;
+    if (!_markdownHighlightingEnabled) return;
+    findCalloutHeaders();
+    // Rehighlight only the lines that became or no longer are a callout header.
+    QVector<QTextBlock> blocks;
+    const auto addChanged = [&blocks](const auto &headers, const auto &others) {
+        for (const auto &header : headers) {
+            if (header.block.isValid() && !others.contains(header)) blocks.append(header.block);
+        }
+    };
+    addChanged(_highlightedCallouts, _calloutHeaders);
+    addChanged(_calloutHeaders, _highlightedCallouts);
+    for (const auto &block : std::as_const(blocks)) rehighlightBlock(block);
 }
 
 void MarkdownSyntaxHighlighter::highlightMath(const QString &text) {

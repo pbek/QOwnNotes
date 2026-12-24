@@ -94,6 +94,7 @@ void QOwnNotesMarkdownHighlighter::highlightBlock(const QString &text) {
         highlightMarkdown(text);
         highlightMarkdownCode(text);
         highlightReactCode(text);
+        highlightCallout(text);
         if (text.contains(QLatin1String("note://")) ||
             text.contains(QChar('.') + _defaultNoteFileExt)) {
             highlightBrokenNotesLink(text);

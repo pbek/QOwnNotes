@@ -1010,6 +1010,7 @@ void QOwnNotesMarkdownTextEdit::setStyles() {
     setFormatStyle(MarkdownHighlighter::HighlighterState::Italic);
     setFormatStyle(MarkdownHighlighter::HighlighterState::StUnderline);
     setFormatStyle(MarkdownHighlighter::HighlighterState::BlockQuote);
+    QOwnNotesMarkdownHighlighter::setCalloutFormats();
     setFormatStyle(MarkdownHighlighter::HighlighterState::CodeBlock);
     setFormatStyle(MarkdownHighlighter::HighlighterState::Comment);
     setFormatStyle(MarkdownHighlighter::HighlighterState::MaskedSyntax);
