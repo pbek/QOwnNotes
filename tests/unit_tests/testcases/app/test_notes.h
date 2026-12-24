@@ -130,6 +130,9 @@ class TestNotes : public QObject {
     void testWikiLinkSupportDisabledLeavesPlainText();
     void testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes();
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
+    void testCalloutRendering_data();
+    void testCalloutRendering();
+    void testCalloutStyle();
     void testNoteEmbedRendering();
     void testNoteLinkPreview();
     void testNoteLinkPreviewCancellation();
