@@ -925,14 +925,17 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         }
     }
 
+    // Tag names have to be matched completely from here on, so that for example "<br>" or "<body>"
+    // isn't taken for "<b>" and "<ul>" isn't taken for "<u>"
+
     // Handle strikethrough
-    text.replace(QRegularExpression(QStringLiteral("<(s|strike|del).*?>(.+?)<\\/\\1>"),
+    text.replace(QRegularExpression(QStringLiteral("<(s|strike|del)(?:\\s[^>]*)?>(.+?)<\\/\\1>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("~~\\2~~"));
 
     // Handle underline (convert to emphasis since Markdown doesn't have native underline)
-    text.replace(QRegularExpression(QStringLiteral("<u.*?>(.+?)<\\/u>"),
+    text.replace(QRegularExpression(QStringLiteral("<u(?:\\s[^>]*)?>(.+?)<\\/u>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("_\\1_"));
@@ -1004,15 +1007,15 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("**\\1**"));
-    text.replace(QRegularExpression(QStringLiteral("<b.*?>(.+?)<\\/b>"),
+    text.replace(QRegularExpression(QStringLiteral("<b(?:\\s[^>]*)?>(.+?)<\\/b>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("**\\1**"));
-    text.replace(QRegularExpression(QStringLiteral("<em.*?>(.+?)<\\/em>"),
+    text.replace(QRegularExpression(QStringLiteral("<em(?:\\s[^>]*)?>(.+?)<\\/em>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("*\\1*"));
-    text.replace(QRegularExpression(QStringLiteral("<i.*?>(.+?)<\\/i>"),
+    text.replace(QRegularExpression(QStringLiteral("<i(?:\\s[^>]*)?>(.+?)<\\/i>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("*\\1*"));
@@ -1053,7 +1056,7 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("\\1"));
 
-    text.replace(QRegularExpression(QStringLiteral("<li.*?>(.+?)<\\/li>"),
+    text.replace(QRegularExpression(QStringLiteral("<li(?:\\s[^>]*)?>(.+?)<\\/li>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("- \\1\n"));
@@ -1083,7 +1086,7 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         QStringLiteral(""));
 
     // Handle paragraphs
-    text.replace(QRegularExpression(QStringLiteral("<p.*?>(.+?)</p>"),
+    text.replace(QRegularExpression(QStringLiteral("<p(?:\\s[^>]*)?>(.+?)</p>"),
                                     QRegularExpression::CaseInsensitiveOption |
                                         QRegularExpression::DotMatchesEverythingOption),
                  QStringLiteral("\n\n\\1\n\n"));

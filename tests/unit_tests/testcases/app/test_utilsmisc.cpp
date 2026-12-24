@@ -449,6 +449,37 @@ void TestUtilsMisc::testHtmlToMarkdownImages() {
              QStringLiteral("![](https://a.com/1.png?a=1&b=2)"));
 }
 
+void TestUtilsMisc::testHtmlToMarkdownSimilarTagNames() {
+    // Tags like "<br>" or "<body>" must not be taken for "<b>"
+    QCOMPARE(htmlToMarkdown(QStringLiteral("First line<br>Second line with <b>bold</b> text")),
+             QStringLiteral("First line\nSecond line with **bold** text"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<html><body><p>Text with <b class=\"x\">bold</b> words</p></body></html>")),
+             QStringLiteral("Text with **bold** words"));
+
+    // "<input>" is not "<i>" and "<embed>" is not "<em>"
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<input type=\"checkbox\"> Task with <i>italic</i>")),
+             QStringLiteral("Task with *italic*"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<embed src=\"a.mp4\">Text with <em>italic</em>")),
+             QStringLiteral("Text with *italic*"));
+
+    // "<ul>" is not "<u>" and "<span>" is not "<s>"
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<ul><li>Item</li></ul><p>Text <u>underline</u></p>")),
+             QStringLiteral("- Item\n\nText _underline_"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<span>Price</span> <s>10</s> <span>5</span>")),
+             QStringLiteral("Price ~~10~~ 5"));
+
+    // "<link>" is not "<li>"
+    QCOMPARE(
+        htmlToMarkdown(QStringLiteral("<link href=\"a.css\"><p>Text</p><ul><li>Item</li></ul>")),
+        QStringLiteral("Text\n\n- Item"));
+
+    // "<picture>" is not "<p>"
+    QCOMPARE(htmlToMarkdown(
+                 QStringLiteral("<picture><img src=\"https://a.com/1.png\"></picture><p>Text</p>")),
+             QStringLiteral("![](https://a.com/1.png)\n\nText"));
+}
+
 void TestUtilsMisc::testReplaceRemoteMarkdownImages() {
     const QString markdown = QStringLiteral(
         "Text ![Alt](https://a.com/1.png) more\n"
