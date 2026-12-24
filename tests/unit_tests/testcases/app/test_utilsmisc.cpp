@@ -480,6 +480,17 @@ void TestUtilsMisc::testHtmlToMarkdownSimilarTagNames() {
              QStringLiteral("![](https://a.com/1.png)\n\nText"));
 }
 
+void TestUtilsMisc::testHtmlToMarkdownLinks() {
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<address data-href=\"/wrong\">See <a href=\"/right\">here</a></address>")),
+             QStringLiteral("See [here](/right)"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<a data-href=\"/wrong\" href=\"/right\">here</a>")),
+             QStringLiteral("[here](/right)"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<a title='Text href=\"/wrong\"' href=\"/right\" aria-label=\"a > b\">here</a>")),
+             QStringLiteral("[here](/right)"));
+}
+
 void TestUtilsMisc::testReplaceRemoteMarkdownImages() {
     const QString markdown = QStringLiteral(
         "Text ![Alt](https://a.com/1.png) more\n"

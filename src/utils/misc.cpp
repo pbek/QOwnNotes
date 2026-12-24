@@ -1065,11 +1065,14 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         QRegularExpression(QStringLiteral("<br.*?>"), QRegularExpression::CaseInsensitiveOption),
         QStringLiteral("\n"));
 
-    // Handle links (must be after images)
-    text.replace(QRegularExpression(QStringLiteral("<a[^>]+href=\"(.+?)\".*?>(.+?)<\\/a>"),
-                                    QRegularExpression::CaseInsensitiveOption |
-                                        QRegularExpression::DotMatchesEverythingOption),
-                 QStringLiteral("[\\2](\\1)"));
+    // Handle links after images. Match href only on an anchor and outside quoted attributes.
+    text.replace(
+        QRegularExpression(
+            QStringLiteral(R"re(<a(?=\s)(?:"[^"]*"|'[^']*'|[^"'<>])*?)re"
+                           R"re(\shref="([^"]+)"(?:"[^"]*"|'[^']*'|[^"'<>])*>(.+?)</a>)re"),
+            QRegularExpression::CaseInsensitiveOption |
+                QRegularExpression::DotMatchesEverythingOption),
+        QStringLiteral("[\\2](\\1)"));
 
     // Handle div and span (just extract content)
     text.replace(

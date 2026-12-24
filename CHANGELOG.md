@@ -8,6 +8,8 @@
 - Fixed HTML-to-Markdown conversion so that a line break before bold text is
   preserved and only the intended text is formatted
   (for [#3909](https://github.com/pbek/QOwnNotes/issues/3909)).
+- Fixed HTML-to-Markdown conversion so that links use their own `href` rather
+  than a URL from a `data-href` attribute or a surrounding HTML tag.
 
 ## 26.12.10
 
