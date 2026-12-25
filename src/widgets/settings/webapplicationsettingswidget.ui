@@ -297,7 +297,17 @@
               <property name="alternatingRowColors">
                <bool>true</bool>
               </property>
-             </widget>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="refreshConnectedDevicesButton">
+               <property name="text">
+                <string>Refresh</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
           </item>
           <item row="8" column="0" colspan="4">
            <widget class="QGroupBox" name="clipboardPairingGroupBox">
@@ -345,16 +355,6 @@
             </layout>
            </widget>
           </item>
-            <item>
-             <widget class="QPushButton" name="refreshConnectedDevicesButton">
-              <property name="text">
-               <string>Refresh</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
         </layout>
        </widget>
       </item>
