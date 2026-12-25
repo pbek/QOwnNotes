@@ -16,7 +16,6 @@
 
 #ifndef INTEGRATION_TESTS
 #include <mainwindow.h>
-#include <utils/gui.h>
 #endif
 
 #include <utils/misc.h>
@@ -25,15 +24,18 @@
 #include <QBuffer>
 #include <QClipboard>
 #include <QDir>
+#include <QImageReader>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QMessageBox>
+#include <QPointer>
+#include <QRegularExpression>
 #include <QSslError>
 #include <QSysInfo>
 #include <QWebSocket>
 #include <QtWebSockets>
 #include <memory>
 
-#include "metricsservice.h"
 #include "services/cryptoservice.h"
 #include "services/settingsservice.h"
 
@@ -43,6 +45,7 @@ QT_USE_NAMESPACE
 
 namespace {
 const auto tokenSettingKey = QStringLiteral("webAppClientService/token");
+constexpr auto maxMessageSize = 20 * 1024 * 1024;
 
 struct TokenCache {
     QString storedValue;
@@ -53,6 +56,35 @@ TokenCache &tokenCache() {
     static TokenCache cache;
     return cache;
 }
+
+#ifndef INTEGRATION_TESTS
+bool validImageSize(QImageReader &reader) {
+    constexpr auto maxImagePixels = 40'000'000;
+    const QSize size = reader.size();
+    return !size.isEmpty() && qint64(size.width()) * size.height() <= maxImagePixels;
+}
+
+bool validNoteImage(const QString &dataUrl) {
+    static const QRegularExpression header(
+        QStringLiteral("\\Adata:image/(jpeg|jpg|png|gif|webp);base64,"));
+    const auto match = header.match(dataUrl);
+    if (!match.hasMatch()) {
+        return false;
+    }
+    const auto decoded = QByteArray::fromBase64Encoding(dataUrl.mid(match.capturedEnd()).toLatin1(),
+                                                        QByteArray::AbortOnBase64DecodingErrors);
+    if (!decoded) {
+        return false;
+    }
+    QByteArray imageData = decoded.decoded;
+    QBuffer buffer(&imageData);
+    buffer.open(QIODevice::ReadOnly);
+    const QByteArray format = match.captured(1).toLatin1();
+    QImageReader reader(&buffer, format == "jpg" ? QByteArray("jpeg") : format);
+    reader.setAutoDetectImageFormat(false);
+    return validImageSize(reader);
+}
+#endif
 }    // namespace
 
 WebAppClientService *WebAppClientService::_instance = nullptr;
@@ -67,6 +99,8 @@ WebAppClientService::WebAppClientService(QObject *parent) : QObject(parent) {
     }
 
     _webSocket = new QWebSocket();
+    _webSocket->setMaxAllowedIncomingFrameSize(maxMessageSize);
+    _webSocket->setMaxAllowedIncomingMessageSize(maxMessageSize);
     _heartbeatText = "qon-ping";
     generateSessionId();
 
@@ -94,16 +128,26 @@ void WebAppClientService::open() {
         return;
     }
 
-    _url = getServerUrl() + "/ws/" + token;
-    // we don't want to show the token in the log
-    qDebug() << "Opening socket connection to " << getServerUrl();
-    _webSocket->open(_url);
+    static const QRegularExpression tokenPattern(QStringLiteral("\\A[0-9a-zA-Z]{1,128}\\z"));
+    QUrl url(getServerUrl(), QUrl::StrictMode);
+    const QString host = url.host();
+    const bool loopback = host == "localhost" || host == "127.0.0.1" || host == "::1";
+    if (!url.isValid() || host.isEmpty() || !url.userInfo().isEmpty() || url.hasQuery() ||
+        url.hasFragment() || (url.scheme() != "wss" && !(loopback && url.scheme() == "ws")) ||
+        !tokenPattern.match(token).hasMatch()) {
+        qWarning() << "Invalid Web Application URL or pairing token; use WSS for remote relays";
+        return;
+    }
+
+    QString path = url.path();
+    while (path.endsWith('/')) {
+        path.chop(1);
+    }
+    url.setPath(path + "/ws/" + token);
+    _webSocket->open(url);
 }
 
-void WebAppClientService::close() {
-    _webSocket->close();
-    _url = "";
-}
+void WebAppClientService::close() { _webSocket->close(); }
 
 /**
  * Keeps the current clipboard content
@@ -142,9 +186,6 @@ bool WebAppClientService::sendClipboard() const {
         return false;
     }
 
-    qDebug() << __func__ << "_clipboardMimeType: " << _clipboardMimeType;
-    qDebug() << __func__ << "_clipboardContent: " << _clipboardContent;
-
     sendInsertIntoClipboard(_clipboardMimeType, _clipboardContent);
     return true;
 }
@@ -153,8 +194,6 @@ bool WebAppClientService::sendClipboardAsText() const {
     if (_clipboardTextContent == "") {
         return false;
     }
-
-    qDebug() << __func__ << "_clipboardTextContent: " << _clipboardTextContent;
 
     sendInsertIntoClipboard(QStringLiteral("text/plain"), _clipboardTextContent);
     return true;
@@ -198,7 +237,6 @@ void WebAppClientService::sendRegister() const {
     QJsonObject jsonObject;
     jsonObject["command"] = "register";
     jsonObject["connectionName"] = getOrGenerateConnectionName();
-    jsonObject["sessionId"] = _sessionId;
 
     QJsonDocument jsonDoc(jsonObject);
     _webSocket->sendTextMessage(jsonDoc.toJson(QJsonDocument::Compact));
@@ -343,8 +381,7 @@ void WebAppClientService::onConnected() {
     _reconnectFailedCount = 0;
     _heartbeatFailedCount = 0;
 
-    Utils::Misc::printInfo(
-        tr("QOwnNotes is now connected via websocket to %1").arg(getServerUrl()));
+    Utils::Misc::printInfo(tr("QOwnNotes is now connected to the web application relay"));
 
     // Send registration with connection name to the server
     sendRegister();
@@ -358,32 +395,41 @@ void WebAppClientService::onDisconnected() {
     _timerHeartbeat.stop();
     _timerReconnect.start(_reconnectTime);
 
-    Utils::Misc::printInfo(
-        tr("QOwnNotes is now disconnected from websocket to %1").arg(getServerUrl()));
+    Utils::Misc::printInfo(tr("QOwnNotes is now disconnected from the web application relay"));
 
     emit connectionStateChanged(false);
     emit connectedDevicesUpdated(QStringList());
 }
 
+bool WebAppClientService::confirmTransfer(const QString &title, const QString &text) {
+#ifndef INTEGRATION_TESTS
+    MainWindow *mainWindow = MainWindow::instance();
+    if (mainWindow == nullptr || _transferPromptOpen) {
+        return false;
+    }
+    const QPointer<WebAppClientService> service(this);
+    _transferPromptOpen = true;
+    const auto answer = QMessageBox::question(mainWindow, title, text,
+                                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    if (service != nullptr) {
+        service->_transferPromptOpen = false;
+        return answer == QMessageBox::Yes && service->checkIsConnected();
+    }
+#else
+    Q_UNUSED(title);
+    Q_UNUSED(text);
+#endif
+    return false;
+}
+
 void WebAppClientService::onTextMessageReceived(const QString &message) {
+    if (message == _heartbeatText) {
+        return;
+    }
     QJsonDocument jsonResponse = QJsonDocument::fromJson(message.toUtf8());
     QJsonObject jsonObject = jsonResponse.object();
     const QString command = jsonObject.value(QStringLiteral("command")).toString();
-    MetricsService::instance()->sendVisitIfEnabled("webapp/command/" + command);
-    qDebug() << __func__ << "message: " << message;
-    qDebug() << __func__ << "command: " << command;
-
-    if (message == _heartbeatText) {
-        // Ignore heartbeat messages
-        return;
-    }
-
-    if (command == "showWarning") {
-        // Ignore the multiple-devices warning; it is no longer shown to the user
-        // since connected devices are now shown in the settings dialog instead
-        const QString msg = jsonObject.value(QStringLiteral("msg")).toString();
-        qDebug() << "Web app server message (suppressed warning): " << msg;
-    } else if (command == "connectedDevices") {
+    if (command == "connectedDevices") {
         // Receive the list of connected devices from the server
         const QJsonArray devicesArray = jsonObject.value(QStringLiteral("devices")).toArray();
         QStringList deviceNames;
@@ -394,22 +440,29 @@ void WebAppClientService::onTextMessageReceived(const QString &message) {
     } else if (command == "insertFile") {
 #ifndef INTEGRATION_TESTS
         MainWindow *mainWindow = MainWindow::instance();
-        if (mainWindow == nullptr) {
+        if (mainWindow == nullptr || _transferPromptOpen) {
             return;
         }
 
         const QString fileDataUrl = jsonObject.value(QStringLiteral("file")).toString();
-
-        if (Utils::Gui::question(mainWindow, tr("Image received"),
-                                 tr("Insert image received from QOwnNotes web application?"),
-                                 QStringLiteral("webapp-insert-image")) == QMessageBox::Yes) {
-            // insert image into current note
-            mainWindow->insertDataUrlAsFileIntoCurrentNote(fileDataUrl);
+        const QPointer<WebAppClientService> service(this);
+        const bool accepted = confirmTransfer(
+            tr("Image received"),
+            tr("Insert an image from a device connected to the web application relay?"));
+        if (service == nullptr || !checkIsConnected()) {
+            return;
         }
-
-        _webSocket->sendTextMessage(R"({"command": "confirmInsert"})");
+        const bool inserted = accepted && validNoteImage(fileDataUrl) &&
+                              mainWindow->insertDataUrlAsFileIntoCurrentNote(fileDataUrl);
+        QJsonObject response{{"command", "confirmInsert"}, {"inserted", inserted}};
+        const auto transferId = jsonObject.value(QStringLiteral("transferId")).toString();
+        if (!transferId.isEmpty() && transferId.size() <= 64) {
+            response["transferId"] = transferId;
+        }
+        _webSocket->sendTextMessage(QJsonDocument(response).toJson(QJsonDocument::Compact));
 #endif
     } else if (command == "insertIntoClipboard") {
+#ifndef INTEGRATION_TESTS
         const QString sessionId = jsonObject.value(QStringLiteral("sessionId")).toString();
 
         // Skip messages from our own session to prevent clipboard loops
@@ -418,15 +471,22 @@ void WebAppClientService::onTextMessageReceived(const QString &message) {
             return;
         }
 
-        QClipboard *clipboard = QApplication::clipboard();
         const QString mimeType = jsonObject.value(QStringLiteral("mimeType")).toString();
         const QString content = jsonObject.value(QStringLiteral("content")).toString();
-        qDebug() << __func__ << "mimeType: " << mimeType;
-        qDebug() << __func__ << "content: " << content.left(200);
 
-#ifndef INTEGRATION_TESTS
         MainWindow *mainWindow = MainWindow::instance();
+        if (mainWindow == nullptr ||
+            (mimeType != "text/plain" && mimeType != "text/html" && mimeType != "image/png")) {
+            return;
+        }
+        if (!confirmTransfer(
+                tr("Clipboard content received"),
+                tr("Replace your clipboard with content from a device connected to the web "
+                   "application relay?"))) {
+            return;
+        }
 
+        QClipboard *clipboard = QApplication::clipboard();
         if (mimeType == "text/plain") {
             clipboard->setText(content, QClipboard::Clipboard);
             mainWindow->showStatusBarMessage(
@@ -443,23 +503,37 @@ void WebAppClientService::onTextMessageReceived(const QString &message) {
                 tr("HTML received from web app and copied to clipboard"), QStringLiteral("📋"),
                 5000);
         } else if (mimeType == "image/png") {
-            const QByteArray imageData = QByteArray::fromBase64(content.toUtf8());
-            QImage image;
-            image.loadFromData(imageData);
+            auto decoded = QByteArray::fromBase64Encoding(content.toLatin1(),
+                                                          QByteArray::AbortOnBase64DecodingErrors);
+            if (!decoded) {
+                return;
+            }
+            QByteArray imageData = std::move(decoded.decoded);
+            QBuffer buffer(&imageData);
+            buffer.open(QIODevice::ReadOnly);
+            QImageReader reader(&buffer, "png");
+            reader.setAutoDetectImageFormat(false);
+            if (!validImageSize(reader)) {
+                return;
+            }
+            const QImage image = reader.read();
+            if (image.isNull()) {
+                return;
+            }
             clipboard->setImage(image, QClipboard::Clipboard);
             mainWindow->showStatusBarMessage(
                 tr("Image received from web app and copied to clipboard"), QStringLiteral("📋"),
                 5000);
-        } else {
-            qWarning() << "Unknown mime data type from web app: " << mimeType;
         }
 #endif
-    } else {
-        qWarning() << "Unknown message from web app: " << message;
     }
 }
 
-void WebAppClientService::onSslErrors(const QList<QSslError> &errors) { qCritical() << errors; }
+void WebAppClientService::onSslErrors(const QList<QSslError> &errors) {
+    for (const auto &error : errors) {
+        qWarning() << "Web Application TLS certificate error:" << error.error();
+    }
+}
 
 void WebAppClientService::onSendHeartbeatText() {
     auto sendByte = _webSocket->sendTextMessage(_heartbeatText);

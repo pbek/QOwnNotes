@@ -66,7 +66,7 @@ class WebAppClientService : public QObject {
     QString _clipboardMimeType;
     QString _clipboardContent;
     QString _clipboardTextContent;
-    QString _url;
+    bool _transferPromptOpen = false;
     const int _heartbeatTime = 600000;    // heartbeat data transmission time interval in ms
     const int _reconnectHeartbeatTimerCount =
         10;                              // needs heartbeat reconnection transmission failures
@@ -79,6 +79,7 @@ class WebAppClientService : public QObject {
     QString _sessionId;
 
     void generateSessionId();
+    bool confirmTransfer(const QString &title, const QString &text);
     void sendInsertIntoClipboard(const QString &mimeType, const QString &content) const;
     bool keepClipboard();
 };

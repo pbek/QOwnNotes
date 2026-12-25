@@ -1,5 +1,12 @@
 # QOwnNotes Changelog
 
+## Unreleased
+
+- The web application integration now asks before inserting an image or replacing the
+  desktop clipboard, and reports whether an image was actually inserted.
+- Removed sensitive payloads from web application logs, restricted unencrypted relay
+  connections to loopback, and bounded incoming WebSocket messages and clipboard images.
+
 ## 26.12.11
 
 - Fixed the **Fedora 45** package build on the Open Build Service by using
