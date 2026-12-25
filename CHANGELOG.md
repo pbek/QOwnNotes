@@ -1,14 +1,13 @@
 # QOwnNotes Changelog
 
-## Unreleased
+## 26.12.11
 
+- Clipboard transfers now require a separate pairing token, shared between exactly
+  two updated QOwnNotes desktops. Existing photo pairing continues to work.
 - The web application integration now asks before inserting an image or replacing the
   desktop clipboard, and reports whether an image was actually inserted.
 - Removed sensitive payloads from web application logs, restricted unencrypted relay
   connections to loopback, and bounded incoming WebSocket messages and clipboard images.
-
-## 26.12.11
-
 - Fixed the **Fedora 45** package build on the Open Build Service by using
   Fedora's versioned libgit2 development package
   (for [#3905](https://github.com/pbek/QOwnNotes/issues/3905)).

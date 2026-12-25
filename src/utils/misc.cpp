@@ -2759,7 +2759,8 @@ QString Utils::Misc::generateDebugInformation(bool withGitHubLineBreaks, bool an
                                  "languageToolApiKey",
                                  "webSocketServerService/token",
                                  "webSocketServerService/bookmarkSuggestionApiToken",
-                                 "webAppClientService/token"};
+                                 "webAppClientService/token",
+                                 "webAppClientService/clipboardToken"};
 
     // under macOS we have to ignore some keys
 #ifdef Q_OS_MAC

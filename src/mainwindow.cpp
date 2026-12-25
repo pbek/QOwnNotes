@@ -9335,8 +9335,12 @@ void MainWindow::on_actionSend_clipboard_triggered() {
 
     // We need a delay because otherwise the clipboard can't be properly accessed on some systems
     QTimer::singleShot(1000, this, [this] {
-        if (_webAppClientService->sendClipboard()) {
-            showStatusBarMessage(tr("Clipboard sent successfully"), QStringLiteral("✅"), 3000);
+        if (_webAppClientService == nullptr || !_webAppClientService->checkClipboardPaired()) {
+            showStatusBarMessage(tr("No paired clipboard desktop is connected"),
+                                 QStringLiteral("⚠️"), 5000);
+        } else if (_webAppClientService->sendClipboard()) {
+            showStatusBarMessage(tr("Clipboard sent to paired desktop"), QStringLiteral("✅"),
+                                 3000);
         } else {
             showStatusBarMessage(tr("Failed to send clipboard"), QStringLiteral("⚠️"), 5000);
         }
@@ -9350,8 +9354,11 @@ void MainWindow::on_actionSend_clipboard_as_text_triggered() {
 
     // We need a delay because otherwise the clipboard can't be properly accessed on some systems
     QTimer::singleShot(1000, this, [this] {
-        if (_webAppClientService->sendClipboardAsText()) {
-            showStatusBarMessage(tr("Clipboard text sent successfully"), QStringLiteral("✅"),
+        if (_webAppClientService == nullptr || !_webAppClientService->checkClipboardPaired()) {
+            showStatusBarMessage(tr("No paired clipboard desktop is connected"),
+                                 QStringLiteral("⚠️"), 5000);
+        } else if (_webAppClientService->sendClipboardAsText()) {
+            showStatusBarMessage(tr("Clipboard text sent to paired desktop"), QStringLiteral("✅"),
                                  3000);
         } else {
             showStatusBarMessage(tr("Failed to send clipboard text"), QStringLiteral("⚠️"), 5000);

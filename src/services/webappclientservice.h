@@ -37,9 +37,12 @@ class WebAppClientService : public QObject {
     static QString getDefaultServerUrl();
     static QString getOrGenerateToken();
     static void setToken(const QString &token);
+    static QString getClipboardToken();
+    static bool setClipboardToken(const QString &token);
     static QString getOrGenerateConnectionName();
     static QString generateDefaultConnectionName();
     bool checkIsConnected() const;
+    bool checkClipboardPaired() const;
     void sendRequestConnectedDevices() const;
     void sendRegister() const;
     void open();
@@ -63,6 +66,11 @@ class WebAppClientService : public QObject {
     static WebAppClientService *_instance;
 
     QWebSocket *_webSocket{};
+    QWebSocket *_clipboardSocket{};
+    QTimer _clipboardReconnect;
+    QString _clipboardToken;
+    bool _clipboardPeerReady = false;
+    quint64 _clipboardPairGeneration = 0;
     QString _clipboardMimeType;
     QString _clipboardContent;
     QString _clipboardTextContent;
@@ -80,6 +88,8 @@ class WebAppClientService : public QObject {
 
     void generateSessionId();
     bool confirmTransfer(const QString &title, const QString &text);
-    void sendInsertIntoClipboard(const QString &mimeType, const QString &content) const;
+    void openClipboardSocket();
+    void onClipboardMessageReceived(const QString &message);
+    bool sendInsertIntoClipboard(const QString &mimeType, const QString &content) const;
     bool keepClipboard();
 };

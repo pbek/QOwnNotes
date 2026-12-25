@@ -50,6 +50,7 @@ void WebApplicationSettingsWidget::readSettings() {
 
     ui->webAppServerUrlLineEdit->setText(WebAppClientService::getServerUrl());
     ui->webAppTokenLineEdit->setText(WebAppClientService::getOrGenerateToken());
+    ui->clipboardTokenLineEdit->setText(WebAppClientService::getClipboardToken());
     ui->webAppConnectionNameLineEdit->setText(WebAppClientService::getOrGenerateConnectionName());
 }
 
@@ -64,6 +65,16 @@ void WebApplicationSettingsWidget::storeSettings() {
     if (ui->webAppTokenLineEdit->isModified()) {
         WebAppClientService::setToken(ui->webAppTokenLineEdit->text());
         ui->webAppTokenLineEdit->setModified(false);
+    }
+    if (ui->clipboardTokenLineEdit->isModified()) {
+        if (WebAppClientService::setClipboardToken(ui->clipboardTokenLineEdit->text().trimmed())) {
+            ui->clipboardTokenLineEdit->setModified(false);
+        } else {
+            QMessageBox::warning(this, tr("Clipboard pairing"),
+                                 tr("Could not save the clipboard pairing token. Generate a token "
+                                    "or paste the complete 32-character token from the other "
+                                    "desktop. Use a different token from the photo token."));
+        }
     }
 
     settings.setValue(QStringLiteral("webAppClientService/connectionName"),
@@ -89,6 +100,17 @@ void WebApplicationSettingsWidget::on_webAppGenerateTokenButton_clicked() {
     ui->webAppTokenLineEdit->setText(Utils::Misc::generateRandomString(32));
     ui->webAppTokenLineEdit->setModified(true);
     ui->webAppTokenLineEdit->setEchoMode(QLineEdit::EchoMode::Normal);
+}
+
+void WebApplicationSettingsWidget::on_clipboardGenerateTokenButton_clicked() {
+    ui->clipboardTokenLineEdit->setText(Utils::Misc::generateRandomString(32));
+    ui->clipboardTokenLineEdit->setModified(true);
+    ui->clipboardShowTokenButton->setChecked(true);
+    on_clipboardShowTokenButton_clicked(true);
+}
+
+void WebApplicationSettingsWidget::on_clipboardShowTokenButton_clicked(bool checked) {
+    ui->clipboardTokenLineEdit->setEchoMode(checked ? QLineEdit::Normal : QLineEdit::Password);
 }
 
 void WebApplicationSettingsWidget::on_enableWebApplicationCheckBox_toggled() {

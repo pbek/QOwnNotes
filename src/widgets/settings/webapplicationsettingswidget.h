@@ -40,6 +40,8 @@ class WebApplicationSettingsWidget : public QWidget {
     void on_webAppShowTokenButton_clicked();
     void on_webAppCopyTokenButton_clicked();
     void on_webAppGenerateTokenButton_clicked();
+    void on_clipboardGenerateTokenButton_clicked();
+    void on_clipboardShowTokenButton_clicked(bool checked);
     void on_enableWebApplicationCheckBox_toggled();
     void on_webAppTokenLineEdit_textChanged(const QString &arg1);
     void on_showQRCodeButton_clicked();

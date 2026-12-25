@@ -286,7 +286,7 @@
            </property>
           </widget>
          </item>
-         <item row="7" column="0" colspan="4">
+          <item row="7" column="0" colspan="4">
           <widget class="QGroupBox" name="connectedDevicesGroupBox">
            <property name="title">
             <string>Connected devices</string>
@@ -298,7 +298,53 @@
                <bool>true</bool>
               </property>
              </widget>
-            </item>
+          </item>
+          <item row="8" column="0" colspan="4">
+           <widget class="QGroupBox" name="clipboardPairingGroupBox">
+            <property name="title">
+             <string>Clipboard pairing</string>
+            </property>
+            <layout class="QGridLayout" name="clipboardPairingLayout">
+             <item row="0" column="0" colspan="3">
+              <widget class="QLabel" name="clipboardPairingHelpLabel">
+               <property name="text">
+                <string>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLineEdit" name="clipboardTokenLineEdit">
+               <property name="echoMode">
+                <enum>QLineEdit::EchoMode::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>Clipboard pairing token</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QToolButton" name="clipboardShowTokenButton">
+               <property name="text">
+                <string>Show</string>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QPushButton" name="clipboardGenerateTokenButton">
+               <property name="text">
+                <string>Generate token</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
             <item>
              <widget class="QPushButton" name="refreshConnectedDevicesButton">
               <property name="text">

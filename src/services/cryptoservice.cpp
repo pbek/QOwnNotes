@@ -45,6 +45,7 @@ const QStringList &encryptedSettingsKeys() {
         QStringLiteral("ai/openrouter/apiKey"),
         QStringLiteral("ai/groq/apiKey"),
         QStringLiteral("ai/openai/apiKey"),
+        QStringLiteral("webAppClientService/clipboardToken"),
     };
     return keys;
 }

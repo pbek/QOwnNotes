@@ -45,7 +45,9 @@ QT_USE_NAMESPACE
 
 namespace {
 const auto tokenSettingKey = QStringLiteral("webAppClientService/token");
+const auto clipboardTokenSettingKey = QStringLiteral("webAppClientService/clipboardToken");
 constexpr auto maxMessageSize = 20 * 1024 * 1024;
+const QRegularExpression clipboardTokenPattern(QStringLiteral("\\A[0-9a-zA-Z]{32}\\z"));
 
 struct TokenCache {
     QString storedValue;
@@ -55,6 +57,28 @@ struct TokenCache {
 TokenCache &tokenCache() {
     static TokenCache cache;
     return cache;
+}
+
+TokenCache &clipboardTokenCache() {
+    static TokenCache cache;
+    return cache;
+}
+
+QUrl relayUrl(const QString &endpoint) {
+    QUrl url(WebAppClientService::getServerUrl(), QUrl::StrictMode);
+    const QString host = url.host();
+    const bool loopback = host == "localhost" || host == "127.0.0.1" || host == "::1";
+    if (!url.isValid() || host.isEmpty() || !url.userInfo().isEmpty() || url.hasQuery() ||
+        url.hasFragment() || (url.scheme() != "wss" && !(loopback && url.scheme() == "ws"))) {
+        return {};
+    }
+
+    QString path = url.path();
+    while (path.endsWith('/')) {
+        path.chop(1);
+    }
+    url.setPath(path + endpoint);
+    return url;
 }
 
 #ifndef INTEGRATION_TESTS
@@ -112,7 +136,32 @@ WebAppClientService::WebAppClientService(QObject *parent) : QObject(parent) {
     connect(&_timerHeartbeat, SIGNAL(timeout()), this, SLOT(onSendHeartbeatText()));
     connect(&_timerReconnect, SIGNAL(timeout()), this, SLOT(onReconnect()));
 
+    _clipboardSocket = new QWebSocket(QString(), QWebSocketProtocol::VersionLatest, this);
+    _clipboardSocket->setMaxAllowedIncomingFrameSize(maxMessageSize);
+    _clipboardSocket->setMaxAllowedIncomingMessageSize(maxMessageSize);
+    _clipboardReconnect.setSingleShot(true);
+    connect(&_clipboardReconnect, &QTimer::timeout, this,
+            &WebAppClientService::openClipboardSocket);
+    connect(_clipboardSocket, &QWebSocket::sslErrors, this, &WebAppClientService::onSslErrors);
+    connect(_clipboardSocket, &QWebSocket::connected, this, [this]() {
+        const QJsonObject auth{{"token", _clipboardToken}};
+        _clipboardSocket->sendTextMessage(QJsonDocument(auth).toJson(QJsonDocument::Compact));
+        _clipboardToken.clear();
+    });
+    connect(_clipboardSocket, &QWebSocket::stateChanged, this,
+            [this](QAbstractSocket::SocketState state) {
+                if (state == QAbstractSocket::UnconnectedState) {
+                    _clipboardToken.clear();
+                    _clipboardPeerReady = false;
+                    ++_clipboardPairGeneration;
+                    _clipboardReconnect.start(_reconnectTime);
+                }
+            });
+    connect(_clipboardSocket, &QWebSocket::textMessageReceived, this,
+            &WebAppClientService::onClipboardMessageReceived);
+
     open();
+    openClipboardSocket();
 
     initClipboardService();
 }
@@ -129,25 +178,39 @@ void WebAppClientService::open() {
     }
 
     static const QRegularExpression tokenPattern(QStringLiteral("\\A[0-9a-zA-Z]{1,128}\\z"));
-    QUrl url(getServerUrl(), QUrl::StrictMode);
-    const QString host = url.host();
-    const bool loopback = host == "localhost" || host == "127.0.0.1" || host == "::1";
-    if (!url.isValid() || host.isEmpty() || !url.userInfo().isEmpty() || url.hasQuery() ||
-        url.hasFragment() || (url.scheme() != "wss" && !(loopback && url.scheme() == "ws")) ||
-        !tokenPattern.match(token).hasMatch()) {
+    const QUrl url = relayUrl(QStringLiteral("/ws/") + token);
+    if (url.isEmpty() || !tokenPattern.match(token).hasMatch()) {
         qWarning() << "Invalid Web Application URL or pairing token; use WSS for remote relays";
         return;
     }
 
-    QString path = url.path();
-    while (path.endsWith('/')) {
-        path.chop(1);
-    }
-    url.setPath(path + "/ws/" + token);
     _webSocket->open(url);
 }
 
 void WebAppClientService::close() { _webSocket->close(); }
+
+void WebAppClientService::openClipboardSocket() {
+    if (_clipboardSocket == nullptr ||
+        _clipboardSocket->state() != QAbstractSocket::UnconnectedState) {
+        return;
+    }
+    const QUrl url = relayUrl(QStringLiteral("/ws/clipboard-pair"));
+    if (url.isEmpty() || SettingsService().value(clipboardTokenSettingKey).toString().isEmpty()) {
+        return;
+    }
+    _clipboardToken = getClipboardToken();
+    if (!_clipboardToken.isEmpty()) {
+        if (_clipboardToken == getOrGenerateToken()) {
+            qWarning() << "Clipboard pairing requires a different token from photo pairing";
+            _clipboardToken.clear();
+        } else {
+            _clipboardSocket->open(url);
+        }
+    } else {
+        // The configured keychain entry may not be readable at startup yet.
+        _clipboardReconnect.start(_reconnectTime);
+    }
+}
 
 /**
  * Keeps the current clipboard content
@@ -186,8 +249,7 @@ bool WebAppClientService::sendClipboard() const {
         return false;
     }
 
-    sendInsertIntoClipboard(_clipboardMimeType, _clipboardContent);
-    return true;
+    return sendInsertIntoClipboard(_clipboardMimeType, _clipboardContent);
 }
 
 bool WebAppClientService::sendClipboardAsText() const {
@@ -195,8 +257,7 @@ bool WebAppClientService::sendClipboardAsText() const {
         return false;
     }
 
-    sendInsertIntoClipboard(QStringLiteral("text/plain"), _clipboardTextContent);
-    return true;
+    return sendInsertIntoClipboard(QStringLiteral("text/plain"), _clipboardTextContent);
 }
 
 void WebAppClientService::initClipboardService() {
@@ -210,10 +271,10 @@ void WebAppClientService::initClipboardService() {
     });
 }
 
-void WebAppClientService::sendInsertIntoClipboard(const QString &mimeType,
+bool WebAppClientService::sendInsertIntoClipboard(const QString &mimeType,
                                                   const QString &content) const {
-    if (!_webSocket->isValid()) {
-        return;
+    if (!checkClipboardPaired()) {
+        return false;
     }
 
     QJsonObject jsonObject;
@@ -223,7 +284,8 @@ void WebAppClientService::sendInsertIntoClipboard(const QString &mimeType,
     jsonObject["content"] = content;
 
     QJsonDocument jsonDoc(jsonObject);
-    _webSocket->sendTextMessage(jsonDoc.toJson(QJsonDocument::Compact));
+    const QByteArray data = jsonDoc.toJson(QJsonDocument::Compact);
+    return data.size() <= maxMessageSize && _clipboardSocket->sendTextMessage(data) > 0;
 }
 
 /**
@@ -262,6 +324,10 @@ void WebAppClientService::sendRequestConnectedDevices() const {
  */
 bool WebAppClientService::checkIsConnected() const {
     return _webSocket != nullptr && _webSocket->state() == QAbstractSocket::ConnectedState;
+}
+
+bool WebAppClientService::checkClipboardPaired() const {
+    return _clipboardSocket != nullptr && _clipboardSocket->isValid() && _clipboardPeerReady;
 }
 
 QString WebAppClientService::getServerUrl() {
@@ -314,6 +380,56 @@ void WebAppClientService::setToken(const QString &token) {
     tokenCache() = {stored, token};
 }
 
+QString WebAppClientService::getClipboardToken() {
+    const QString stored = SettingsService().value(clipboardTokenSettingKey).toString();
+    if (stored.isEmpty()) {
+        return {};
+    }
+    auto &cache = clipboardTokenCache();
+    if (stored != cache.storedValue) {
+        const QString token = CryptoService::instance()->decryptToString(stored);
+        if (!clipboardTokenPattern.match(token).hasMatch()) {
+            return {};
+        }
+        cache = {stored, token};
+    }
+    return cache.token;
+}
+
+bool WebAppClientService::setClipboardToken(const QString &token) {
+    SettingsService settings;
+    auto *crypto = CryptoService::instance();
+    if (token.isEmpty()) {
+        const QString stored = settings.value(clipboardTokenSettingKey).toString();
+        settings.remove(clipboardTokenSettingKey);
+        clipboardTokenCache() = {};
+        if (!stored.isEmpty() && CryptoService::isKeychainReference(stored)) {
+            crypto->deleteSecret(stored);
+        }
+    } else {
+        if (!clipboardTokenPattern.match(token).hasMatch() || token == getOrGenerateToken()) {
+            return false;
+        }
+        const QString stored = crypto->encryptToString(
+            token, CryptoService::webAppTokenKeychainKey() + QStringLiteral("/clipboard"));
+        if (stored.isEmpty()) {
+            return false;
+        }
+        settings.setValue(clipboardTokenSettingKey, stored);
+        clipboardTokenCache() = {stored, token};
+    }
+
+    if (auto *service = instance(); service != nullptr && service->_clipboardSocket != nullptr) {
+        service->_clipboardPeerReady = false;
+        ++service->_clipboardPairGeneration;
+        service->_clipboardToken.clear();
+        service->_clipboardSocket->abort();
+        service->_clipboardReconnect.stop();
+        service->openClipboardSocket();
+    }
+    return true;
+}
+
 /**
  * Generates the default connection name using the QOwnNotes session name,
  * the current user/home dir name, and the hostname
@@ -362,6 +478,11 @@ QString WebAppClientService::getDefaultServerUrl() {
 WebAppClientService::~WebAppClientService() {
     _timerHeartbeat.stop();
     _timerReconnect.stop();
+    _clipboardReconnect.stop();
+    if (_clipboardSocket != nullptr) {
+        _clipboardSocket->disconnect(this);
+        delete _clipboardSocket;
+    }
 
     if (_webSocket != nullptr) {
         _webSocket->disconnect(this);
@@ -413,7 +534,7 @@ bool WebAppClientService::confirmTransfer(const QString &title, const QString &t
                                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (service != nullptr) {
         service->_transferPromptOpen = false;
-        return answer == QMessageBox::Yes && service->checkIsConnected();
+        return answer == QMessageBox::Yes;
     }
 #else
     Q_UNUSED(title);
@@ -461,7 +582,21 @@ void WebAppClientService::onTextMessageReceived(const QString &message) {
         }
         _webSocket->sendTextMessage(QJsonDocument(response).toJson(QJsonDocument::Compact));
 #endif
-    } else if (command == "insertIntoClipboard") {
+    }
+}
+
+void WebAppClientService::onClipboardMessageReceived(const QString &message) {
+    const QJsonObject jsonObject = QJsonDocument::fromJson(message.toUtf8()).object();
+    const QString command = jsonObject.value(QStringLiteral("command")).toString();
+    if (command == "clipboardPairReady") {
+        const bool ready = jsonObject.value(QStringLiteral("ready")).toBool();
+        if (ready != _clipboardPeerReady) {
+            ++_clipboardPairGeneration;
+            _clipboardPeerReady = ready;
+        }
+        return;
+    }
+    if (command == "insertIntoClipboard" && checkClipboardPaired()) {
 #ifndef INTEGRATION_TESTS
         const QString sessionId = jsonObject.value(QStringLiteral("sessionId")).toString();
 
@@ -479,10 +614,12 @@ void WebAppClientService::onTextMessageReceived(const QString &message) {
             (mimeType != "text/plain" && mimeType != "text/html" && mimeType != "image/png")) {
             return;
         }
-        if (!confirmTransfer(
-                tr("Clipboard content received"),
-                tr("Replace your clipboard with content from a device connected to the web "
-                   "application relay?"))) {
+        const QPointer<WebAppClientService> service(this);
+        const auto generation = _clipboardPairGeneration;
+        if (!confirmTransfer(tr("Clipboard content received"),
+                             tr("Replace your clipboard with content from the paired desktop?")) ||
+            service == nullptr || !checkClipboardPaired() ||
+            generation != _clipboardPairGeneration) {
             return;
         }
 
