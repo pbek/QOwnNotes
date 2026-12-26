@@ -15,6 +15,7 @@
 
 #include "entities/cloudconnection.h"
 #include "entities/notefolder.h"
+#include "libraries/md4c/src/md4c-html.h"
 #include "services/settingsservice.h"
 #include "utils/listutils.h"
 #include "utils/misc.h"
@@ -489,6 +490,112 @@ void TestUtilsMisc::testHtmlToMarkdownLinks() {
     QCOMPARE(htmlToMarkdown(QStringLiteral(
                  "<a title='Text href=\"/wrong\"' href=\"/right\" aria-label=\"a > b\">here</a>")),
              QStringLiteral("[here](/right)"));
+}
+
+static QString renderMarkdown(const QString &markdown) {
+    const QByteArray data = markdown.toUtf8();
+    QByteArray html;
+    md_html(
+        data.constData(), MD_SIZE(data.size()),
+        [](const MD_CHAR *text, MD_SIZE size, void *userData) {
+            static_cast<QByteArray *>(userData)->append(text, int(size));
+        },
+        &html, MD_DIALECT_GITHUB, 0);
+
+    return QString::fromUtf8(html);
+}
+
+void TestUtilsMisc::testHtmlToMarkdownCodeBlocks() {
+    // Indentation, blank lines and special characters of code have to be kept
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<p>Text</p><pre><code>#include &lt;stdio.h&gt;\n\n\nint main() {\n    return "
+                 "0;\n}\n</code></pre><p>More</p>")),
+             QStringLiteral("Text\n\n```\n#include <stdio.h>\n\n\nint main() {\n    return 0;\n}\n"
+                            "```\n\nMore"));
+
+    // The first line can be indented too and the language is used
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre class=\"x\"><code class=\"hljs language-python\">"
+                                           "\n    if a &lt; b:\n        pass\n</code></pre>")),
+             QStringLiteral("```python\n    if a < b:\n        pass\n```"));
+
+    // Tags of a syntax highlighter are removed and not converted to Markdown
+    QCOMPARE(
+        htmlToMarkdown(QStringLiteral("<pre><b>if</b> x:\n    <a href=\"/print\">print</a>(<span "
+                                      "class=\"s\">&quot;a&quot;</span>)</pre>")),
+        QStringLiteral("```\nif x:\n    print(\"a\")\n```"));
+
+    // Lines can also be separated by tags
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre>a {<br>  b<br/>}</pre>")),
+             QStringLiteral("```\na {\n  b\n}\n```"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<pre><code><div>a {<br></div><div><span>  b</span><br></div><div>}<br></div>"
+                 "</code></pre>")),
+             QStringLiteral("```\na {\n  b\n}\n```"));
+
+    // Existing Markdown code blocks are kept, but other "```" are normal text
+    QCOMPARE(htmlToMarkdown(QStringLiteral("Text\n```\n  <b>code</b> &lt;\n```\n<b>bold</b>")),
+             QStringLiteral("Text\n```\n  <b>code</b> &lt;\n```\n**bold**"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("Between ``` and <b>bold</b> &lt; ```")),
+             QStringLiteral("Between ``` and **bold** < ```"));
+
+    // Their fences can be indented by up to three spaces or be longer
+    const QString indentedCodeBlock =
+        QStringLiteral("  ```html\n  <b>literal</b> &lt;\n    `a`\n   ```");
+    QCOMPARE(htmlToMarkdown(indentedCodeBlock), indentedCodeBlock);
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<b>Text</b>\n\n") + indentedCodeBlock +
+                            QStringLiteral("\n<b>bold</b>")),
+             QStringLiteral("**Text**\n\n") + indentedCodeBlock + QStringLiteral("\n**bold**"));
+    const QString longerCodeBlock =
+        QStringLiteral("````\n<b>1</b>\n```\n<b>2</b>\n```\n<b>3</b>\n````");
+    QCOMPARE(htmlToMarkdown(longerCodeBlock), longerCodeBlock);
+
+    // Only a line with nothing but the fence closes a code block
+    const QString codeBlockWithInfoLine =
+        QStringLiteral("````html\n````example\n<b>literal</b>\n````");
+    QCOMPARE(htmlToMarkdown(codeBlockWithInfoLine), codeBlockWithInfoLine);
+    const QString codeBlockWithBackticks =
+        QStringLiteral("```\n<b>1</b> inline```marker\n<b>2</b>\n``` \t");
+    QCOMPARE(htmlToMarkdown(codeBlockWithBackticks + QStringLiteral("\n<b>bold</b>")),
+             codeBlockWithBackticks + QStringLiteral("\n**bold**"));
+    const QString codeBlockWithTildes = QStringLiteral("~~~\n<pre>\n```\n~~~");
+    QCOMPARE(htmlToMarkdown(codeBlockWithTildes + QStringLiteral("\n<pre>a</pre>")),
+             codeBlockWithTildes + QStringLiteral("\n\n```\na\n```"));
+
+    // A fence that isn't closed or that belongs to the code of a pre block doesn't protect the
+    // text after it
+    QCOMPARE(htmlToMarkdown(QStringLiteral("````\n<b>1</b>\n```\n<b>2</b>\n```")),
+             QStringLiteral("````\n**1**\n```\n<b>2</b>\n```"));
+    QCOMPARE(htmlToMarkdown(
+                 QStringLiteral("<pre>\n```js\na\n```</pre>\n<b>bold</b>\n<pre>b\n```\n</pre>")),
+             QStringLiteral("````\n```js\na\n```\n````\n\n**bold**\n\n````\nb\n```\n````"));
+
+    // Text that looks like an internal placeholder isn't replaced
+    QCOMPARE(htmlToMarkdown(
+                 QStringLiteral("<p>___CODE_BLOCK_PLACEHOLDER_0___ 0; &#0;0;</p><pre>first</pre>")),
+             QStringLiteral("___CODE_BLOCK_PLACEHOLDER_0___ 0; &#0;0;\n\n```\nfirst\n```"));
+
+    // The code must not be able to close its own code block
+    const QString nestedCodeBlock =
+        htmlToMarkdown(QStringLiteral("<pre>Text\n~~~\n```\na &lt; b\n```\n~~~</pre><p>More</p>"));
+    QCOMPARE(nestedCodeBlock,
+             QStringLiteral("````\nText\n~~~\n```\na < b\n```\n~~~\n````\n\nMore"));
+    QCOMPARE(renderMarkdown(nestedCodeBlock),
+             QStringLiteral("<pre><code>Text\n~~~\n```\na < b\n```\n~~~\n</code></pre>\n"
+                            "<p>More</p>\n"));
+}
+
+void TestUtilsMisc::testHtmlToMarkdownEntities() {
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<p>Use <code>&lt;div&gt;</code> if a &lt; b</p>")),
+             QStringLiteral("Use `<div>` if a < b"));
+
+    // Entities must only be decoded once
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<code>&amp;lt;</code> is &lt;")),
+             QStringLiteral("`&lt;` is <"));
+
+    QCOMPARE(htmlToMarkdown(QStringLiteral("caf&eacute;&nbsp;&mdash; &#39;x&#x27; &unknown; &")),
+             QString::fromUtf8("caf\xC3\xA9 \xE2\x80\x94 'x' &unknown; &"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("&#128512; &#x1F600;")),
+             QString::fromUtf8("\xF0\x9F\x98\x80 \xF0\x9F\x98\x80"));
 }
 
 void TestUtilsMisc::testReplaceRemoteMarkdownImages() {
