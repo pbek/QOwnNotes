@@ -809,6 +809,45 @@ QString Utils::Misc::makePathRelativeToPortableDataPathIfNeeded(QString path) {
 }
 
 /**
+ * Decodes all HTML entities in a single pass, without touching line breaks and spaces
+ *
+ * @param text
+ * @return
+ */
+static QString decodeHtmlEntities(const QString &text) {
+    static const QRegularExpression re(
+        QStringLiteral("&(?:#(\\d+)|#[xX]([0-9A-Fa-f]+)|[A-Za-z][A-Za-z0-9]*);"));
+
+    QString result;
+    int lastPosition = 0;
+    QRegularExpressionMatchIterator i = re.globalMatch(text);
+
+    while (i.hasNext()) {
+        const QRegularExpressionMatch match = i.next();
+        const QString entity = match.captured(0);
+        QString replacement;
+
+        if (entity.startsWith(QLatin1String("&#"))) {
+            bool ok;
+            const char32_t code = match.capturedLength(1) > 0 ? match.captured(1).toUInt(&ok)
+                                                              : match.captured(2).toUInt(&ok, 16);
+            replacement = ok && code > 0 && code <= QChar::LastValidCodePoint
+                              ? QString::fromUcs4(&code, 1)
+                              : entity;
+        } else {
+            replacement = Utils::Misc::unescapeHtml(entity);
+        }
+
+        result += text.mid(lastPosition, match.capturedStart() - lastPosition) + replacement;
+        lastPosition = match.capturedEnd();
+    }
+
+    result += text.mid(lastPosition);
+
+    return result.replace(QChar(QChar::Nbsp), QLatin1Char(' '));
+}
+
+/**
  * Converts html tags to Markdown
  *
  * @param text
@@ -823,21 +862,29 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     // we can get those from Google Chrome via the clipboard
     text.remove(QChar(0));
 
-    // Protect existing Markdown code blocks from being processed
-    QRegularExpression existingCodeBlockRe(QStringLiteral("```[^`]*```"),
-                                           QRegularExpression::DotMatchesEverythingOption);
-    QStringList existingCodeBlocks;
+    // Protect existing Markdown code blocks from being processed, their fences are at the start of
+    // a line. Other "```" are just text of a web page.
+    QRegularExpression existingCodeBlockRe(QStringLiteral("^```[^`]*^```"),
+                                           QRegularExpression::MultilineOption);
+    QStringList codeBlocks;
     QRegularExpressionMatchIterator codeBlockIt = existingCodeBlockRe.globalMatch(text);
     int placeholderIndex = 0;
 
     while (codeBlockIt.hasNext()) {
         QRegularExpressionMatch match = codeBlockIt.next();
         QString codeBlock = match.captured(0);
-        existingCodeBlocks.append(codeBlock);
+        codeBlocks.append(codeBlock);
         QString placeholder =
             QStringLiteral("___CODE_BLOCK_PLACEHOLDER_%1___").arg(placeholderIndex++);
         text.replace(codeBlock, placeholder);
     }
+
+    const auto restoreCodeBlocks = [&codeBlocks](QString &string) {
+        for (int i = 0; i < codeBlocks.size(); ++i) {
+            QString placeholder = QStringLiteral("___CODE_BLOCK_PLACEHOLDER_%1___").arg(i);
+            string.replace(placeholder, codeBlocks[i]);
+        }
+    };
 
     // remove some blocks
     text.remove(QRegularExpression(QStringLiteral("<head.*?>(.+?)<\\/head>"),
@@ -925,6 +972,51 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         }
     }
 
+    // Convert pre blocks to Markdown code blocks and protect them too, so that their indentation,
+    // blank lines and special characters aren't changed
+    static const QRegularExpression preRe(
+        QStringLiteral("<pre(?:\\s[^>]*)?>(.*?)<\\/pre>"),
+        QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
+    static const QRegularExpression codeLanguageRe(
+        QStringLiteral("^\\s*<code[^>]+class=\"[^\"]*language-([^\"\\s]+)"),
+        QRegularExpression::CaseInsensitiveOption);
+    // Some highlighters use "<div>code<br></div>" for a line, which is just one line break
+    static const QRegularExpression codeLineBreakRe(
+        QStringLiteral("(?:<br[^>]*>(?:<\\/span>)*)?<\\/div>|<br[^>]*>"),
+        QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression htmlTagRe(QStringLiteral("<[^>]+>"));
+    QRegularExpressionMatchIterator preIt = preRe.globalMatch(text);
+
+    while (preIt.hasNext()) {
+        const QRegularExpressionMatch match = preIt.next();
+        QString code = match.captured(1);
+        const QString language = codeLanguageRe.match(code).captured(1);
+
+        // The pre block could contain an already protected Markdown code block
+        if (code.contains(QLatin1String("___CODE_BLOCK_PLACEHOLDER_"))) {
+            restoreCodeBlocks(code);
+        }
+
+        code.replace(codeLineBreakRe, QStringLiteral("\n"));
+        code.remove(htmlTagRe);
+        code = decodeHtmlEntities(code);
+
+        // Remove line breaks at the start and whitespace at the end, but keep the indentation of
+        // the first line
+        while (code.startsWith(QLatin1Char('\n'))) {
+            code.remove(0, 1);
+        }
+        while (!code.isEmpty() && code.at(code.size() - 1).isSpace()) {
+            code.chop(1);
+        }
+
+        codeBlocks.append(QStringLiteral("```") + language + QStringLiteral("\n") + code +
+                          QStringLiteral("\n```"));
+        text.replace(
+            match.captured(0),
+            QStringLiteral("\n\n___CODE_BLOCK_PLACEHOLDER_%1___\n\n").arg(placeholderIndex++));
+    }
+
     // Tag names have to be matched completely from here on, so that for example "<br>" or "<body>"
     // isn't taken for "<b>" and "<ul>" isn't taken for "<u>"
 
@@ -982,19 +1074,6 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     text.replace(QRegularExpression(QStringLiteral("<img[^>]*\\ssrc=([\"'])(.+?)\\1[^>]*>"),
                                     QRegularExpression::CaseInsensitiveOption),
                  QStringLiteral("![](\\2)"));
-
-    // Handle code blocks with language first
-    text.replace(QRegularExpression(QStringLiteral("<pre[^>]*><code[^>]+class=\"[^\"]*language-([^"
-                                                   "\"\\s]+)[^\"]*\"[^>]*>(.+?)<\\/code><\\/pre>"),
-                                    QRegularExpression::CaseInsensitiveOption |
-                                        QRegularExpression::DotMatchesEverythingOption),
-                 QStringLiteral("\n\n```\\1\n\\2\n```\n\n"));
-
-    // Handle pre blocks
-    text.replace(QRegularExpression(QStringLiteral("<pre.*?>(.+?)<\\/pre>"),
-                                    QRegularExpression::CaseInsensitiveOption |
-                                        QRegularExpression::DotMatchesEverythingOption),
-                 QStringLiteral("\n\n```\n\\1\n```\n\n"));
 
     // Handle standalone code blocks
     text.replace(QRegularExpression(QStringLiteral("<code.*?>(.+?)<\\/code>"),
@@ -1098,55 +1177,7 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     text.remove(
         QRegularExpression(QStringLiteral("<[^>]+>"), QRegularExpression::CaseInsensitiveOption));
 
-    // Decode HTML entities manually to preserve linebreaks
-    // Common HTML entities
-    text.replace(QStringLiteral("&amp;"), QStringLiteral("&"));
-    text.replace(QStringLiteral("&lt;"), QStringLiteral("<"));
-    text.replace(QStringLiteral("&gt;"), QStringLiteral(">"));
-    text.replace(QStringLiteral("&quot;"), QStringLiteral("\""));
-    text.replace(QStringLiteral("&apos;"), QStringLiteral("'"));
-    text.replace(QStringLiteral("&#39;"), QStringLiteral("'"));
-    text.replace(QStringLiteral("&nbsp;"), QStringLiteral(" "));
-
-    // Decode numeric HTML entities (&#xxx; and &#xHH;)
-    QRegularExpression numericEntityRe(QStringLiteral("&#(\\d+);"));
-    QRegularExpressionMatchIterator it = numericEntityRe.globalMatch(text);
-    QList<QPair<QString, QString>> replacements;
-
-    while (it.hasNext()) {
-        QRegularExpressionMatch match = it.next();
-        bool ok;
-        int charCode = match.captured(1).toInt(&ok);
-        if (ok && charCode > 0) {
-            QString entity = match.captured(0);
-            QString replacement = QString(QChar(charCode));
-            replacements.append(qMakePair(entity, replacement));
-        }
-    }
-
-    for (const auto &pair : replacements) {
-        text.replace(pair.first, pair.second);
-    }
-
-    // Decode hex numeric HTML entities (&#xHH;)
-    QRegularExpression hexEntityRe(QStringLiteral("&#x([0-9A-Fa-f]+);"));
-    it = hexEntityRe.globalMatch(text);
-    replacements.clear();
-
-    while (it.hasNext()) {
-        QRegularExpressionMatch match = it.next();
-        bool ok;
-        int charCode = match.captured(1).toInt(&ok, 16);
-        if (ok && charCode > 0) {
-            QString entity = match.captured(0);
-            QString replacement = QString(QChar(charCode));
-            replacements.append(qMakePair(entity, replacement));
-        }
-    }
-
-    for (const auto &pair : replacements) {
-        text.replace(pair.first, pair.second);
-    }
+    text = decodeHtmlEntities(text);
 
     // Clean up excessive whitespace
     text.replace(QRegularExpression(QStringLiteral("[ \\t]+\n")), QStringLiteral("\n"));
@@ -1156,10 +1187,7 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     text.replace(QRegularExpression(QStringLiteral("\n\n\n+")), QStringLiteral("\n\n"));
 
     // Restore protected code blocks
-    for (int i = 0; i < existingCodeBlocks.size(); ++i) {
-        QString placeholder = QStringLiteral("___CODE_BLOCK_PLACEHOLDER_%1___").arg(i);
-        text.replace(placeholder, existingCodeBlocks[i]);
-    }
+    restoreCodeBlocks(text);
 
     // Trim leading/trailing whitespace
     text = text.trimmed();

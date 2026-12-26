@@ -6574,13 +6574,6 @@ void MainWindow::insertHtmlAsMarkdownIntoCurrentNote(QString html) {
 
     showStatusBarMessage(tr("Downloading images finished"), QStringLiteral("🖼️"), 3000);
 
-    // remove all html tags
-    static const QRegularExpression tagRE(QStringLiteral("<.+?>"));
-    html.remove(tagRE);
-
-    // unescape some html special characters
-    html = Utils::Misc::unescapeHtml(std::move(html)).trimmed();
-
     QOwnNotesMarkdownTextEdit *textEdit = activeNoteTextEdit();
     QTextCursor c = textEdit->textCursor();
 

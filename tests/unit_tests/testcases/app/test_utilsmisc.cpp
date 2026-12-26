@@ -491,6 +491,56 @@ void TestUtilsMisc::testHtmlToMarkdownLinks() {
              QStringLiteral("[here](/right)"));
 }
 
+void TestUtilsMisc::testHtmlToMarkdownCodeBlocks() {
+    // Indentation, blank lines and special characters of code have to be kept
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<p>Text</p><pre><code>#include &lt;stdio.h&gt;\n\n\nint main() {\n    return "
+                 "0;\n}\n</code></pre><p>More</p>")),
+             QStringLiteral("Text\n\n```\n#include <stdio.h>\n\n\nint main() {\n    return 0;\n}\n"
+                            "```\n\nMore"));
+
+    // The first line can be indented too and the language is used
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre class=\"x\"><code class=\"hljs language-python\">"
+                                           "\n    if a &lt; b:\n        pass\n</code></pre>")),
+             QStringLiteral("```python\n    if a < b:\n        pass\n```"));
+
+    // Tags of a syntax highlighter are removed and not converted to Markdown
+    QCOMPARE(
+        htmlToMarkdown(QStringLiteral("<pre><b>if</b> x:\n    <a href=\"/print\">print</a>(<span "
+                                      "class=\"s\">&quot;a&quot;</span>)</pre>")),
+        QStringLiteral("```\nif x:\n    print(\"a\")\n```"));
+
+    // Lines can also be separated by tags
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre>a {<br>  b<br/>}</pre>")),
+             QStringLiteral("```\na {\n  b\n}\n```"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral(
+                 "<pre><code><div>a {<br></div><div><span>  b</span><br></div><div>}<br></div>"
+                 "</code></pre>")),
+             QStringLiteral("```\na {\n  b\n}\n```"));
+
+    // Existing Markdown code blocks are kept, but other "```" are normal text
+    QCOMPARE(htmlToMarkdown(QStringLiteral("Text\n```\n  <b>code</b> &lt;\n```\n<b>bold</b>")),
+             QStringLiteral("Text\n```\n  <b>code</b> &lt;\n```\n**bold**"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("Between ``` and <b>bold</b> &lt; ```")),
+             QStringLiteral("Between ``` and **bold** < ```"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre>Text\n~~~\n```\na &lt; b\n```\n~~~</pre>")),
+             QStringLiteral("```\nText\n~~~\n```\na < b\n```\n~~~\n```"));
+}
+
+void TestUtilsMisc::testHtmlToMarkdownEntities() {
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<p>Use <code>&lt;div&gt;</code> if a &lt; b</p>")),
+             QStringLiteral("Use `<div>` if a < b"));
+
+    // Entities must only be decoded once
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<code>&amp;lt;</code> is &lt;")),
+             QStringLiteral("`&lt;` is <"));
+
+    QCOMPARE(htmlToMarkdown(QStringLiteral("caf&eacute;&nbsp;&mdash; &#39;x&#x27; &unknown; &")),
+             QString::fromUtf8("caf\xC3\xA9 \xE2\x80\x94 'x' &unknown; &"));
+    QCOMPARE(htmlToMarkdown(QStringLiteral("&#128512; &#x1F600;")),
+             QString::fromUtf8("\xF0\x9F\x98\x80 \xF0\x9F\x98\x80"));
+}
+
 void TestUtilsMisc::testReplaceRemoteMarkdownImages() {
     const QString markdown = QStringLiteral(
         "Text ![Alt](https://a.com/1.png) more\n"
