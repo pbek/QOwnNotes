@@ -23,6 +23,12 @@
   can change in the color schema. You can turn off the rendering with
   **Settings → Preview → Render Markdown callouts**
   (for [#3895](https://github.com/pbek/QOwnNotes/issues/3895)).
+- The note editor now highlights **Nano (XNO) payment links** (`nano:nano_…`).
+  You can open them from the editor if your system has an app registered to
+  handle them (for [#227](https://github.com/pbek/qmarkdowntextedit/pull/227),
+  thank you, @dhyabi2).
+- Repeated links on the same line can now be opened from each occurrence in
+  the note editor.
 
 ## 26.12.10
 
