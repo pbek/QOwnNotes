@@ -1,6 +1,7 @@
 #include "test_qmarkdowntextedit.h"
 
 #include <QApplication>
+#include <QScopeGuard>
 #include <QTextBlock>
 #include <QTextLayout>
 #include <QtTest>
@@ -275,6 +276,8 @@ void TestQMarkdownTextEdit::testCalloutHighlighting_data() {
                              << int(Utils::Schema::CalloutWarningPresetIndex);
     QTest::newRow("nested") << "> text\n> > [!NOTE]" << 1 << header << note;
     QTest::newRow("in list") << "- > [!NOTE]" << 0 << header << note;
+    QTest::newRow("after empty quote line in list") << "- >\n  > [!NOTE]" << 1 << header << none;
+    QTest::newRow("outdented from empty quote in list") << "- >\n> [!NOTE]" << 1 << header << note;
     QTest::newRow("after front matter") << "---\na: b\n---\n> [!NOTE]" << 3 << header << note;
     QTest::newRow("after non-ASCII text")
         << QString::fromUtf8("\xc3\xa4 \xf0\x9f\x98\x80\n\n> [!NOTE]") << 2 << header << note;
@@ -301,7 +304,7 @@ void TestQMarkdownTextEdit::testCalloutHighlighting() {
 
     QTextDocument document(text);
     MarkdownSyntaxHighlighter highlighter(&document);
-    MarkdownSyntaxHighlighter::setCalloutFormats();
+    highlighter.setCalloutFormats();
     highlighter.rehighlight();
 
     const auto block = document.findBlockByNumber(line);
@@ -329,7 +332,7 @@ void TestQMarkdownTextEdit::testCalloutRehighlighting() {
     editor.setPlainText(QStringLiteral("text\n\n> [!NOTE]\n> body"));
     auto *document = editor.document();
     MarkdownSyntaxHighlighter highlighter(document);
-    MarkdownSyntaxHighlighter::setCalloutFormats();
+    highlighter.setCalloutFormats();
     highlighter.rehighlight();
     const auto accent =
         Utils::Schema::schemaSettings->getForegroundColor(Utils::Schema::CalloutNotePresetIndex);
@@ -362,6 +365,45 @@ void TestQMarkdownTextEdit::testCalloutRehighlighting() {
     editor.setPlainText(QStringLiteral("> [!NOTE]\n> [!NOTE]"));
     QTRY_VERIFY(isHighlighted(0));
     QTRY_VERIFY(!isHighlighted(1));
+}
+
+void TestQMarkdownTextEdit::testCalloutHighlightingKeepsEachSchema() {
+    SettingsService settings;
+    const QString editorSchema = QStringLiteral("EditorColorSchema-callout-editor-test");
+    const QString exportSchema = QStringLiteral("EditorColorSchema-callout-export-test");
+    const auto restoreSettings = qScopeGuard([&]() {
+        settings.remove(editorSchema);
+        settings.remove(exportSchema);
+    });
+    const int index = Utils::Schema::CalloutNotePresetIndex;
+    const auto setAccent = [&](const QString &schemaKey, const QColor &color) {
+        const QString prefix = schemaKey + QLatin1Char('/');
+        settings.setValue(prefix + Utils::Schema::textSettingsKey(
+                                       QStringLiteral("ForegroundColorEnabled"), index),
+                          true);
+        settings.setValue(
+            prefix + Utils::Schema::textSettingsKey(QStringLiteral("ForegroundColor"), index),
+            color);
+    };
+    const QColor editorColor(QStringLiteral("#78b9fa"));
+    const QColor exportColor(QStringLiteral("#123456"));
+    setAccent(editorSchema, editorColor);
+    setAccent(exportSchema, exportColor);
+
+    const QString text = QStringLiteral("> [!NOTE]");
+    QTextDocument editor(text);
+    MarkdownSyntaxHighlighter editorHighlighter(&editor);
+    editorHighlighter.setCalloutFormats(editorSchema);
+    {
+        QTextDocument exported(text);
+        MarkdownSyntaxHighlighter exportHighlighter(&exported);
+        exportHighlighter.setCalloutFormats(exportSchema);
+        exportHighlighter.rehighlight();
+        QCOMPARE(formatAt(exported.firstBlock(), 2).foreground().color(), exportColor);
+    }
+
+    editorHighlighter.rehighlight();
+    QCOMPARE(formatAt(editor.firstBlock(), 2).foreground().color(), editorColor);
 }
 
 void TestQMarkdownTextEdit::testLatexMathHighlighting() {

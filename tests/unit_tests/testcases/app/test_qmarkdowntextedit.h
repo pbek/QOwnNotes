@@ -27,6 +27,7 @@ class TestQMarkdownTextEdit : public QObject {
     void testCalloutHighlighting_data();
     void testCalloutHighlighting();
     void testCalloutRehighlighting();
+    void testCalloutHighlightingKeepsEachSchema();
     void testLatexMathHighlighting();
     void testLatexDisplayMathRehighlighting();
     void testCodeBlockLanguageAliases_data();

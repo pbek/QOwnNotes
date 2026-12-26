@@ -310,16 +310,16 @@ void MarkdownSyntaxHighlighter::refreshFences() {
 
 void MarkdownSyntaxHighlighter::setCalloutFormats(const QString &schemaKey) {
     const auto *schema = Utils::Schema::schemaSettings;
-    const auto setCalloutFormat = [&](int key, int schemaIndex) {
+    // Print and PDF export can use a different schema from the editor.
+    for (const int schemaIndex :
+         {Utils::Schema::CalloutNotePresetIndex, Utils::Schema::CalloutTipPresetIndex,
+          Utils::Schema::CalloutWarningPresetIndex}) {
         QTextCharFormat format;
         schema->setFormatStyle(BlockQuote, format, schemaKey);
         format.setForeground(schema->getForegroundColor(schemaIndex, schemaKey));
         format.setFontWeight(QFont::Bold);
-        setTextFormat(static_cast<HighlighterState>(key), std::move(format));
-    };
-    setCalloutFormat(CalloutNote, Utils::Schema::CalloutNotePresetIndex);
-    setCalloutFormat(CalloutTip, Utils::Schema::CalloutTipPresetIndex);
-    setCalloutFormat(CalloutWarning, Utils::Schema::CalloutWarningPresetIndex);
+        _calloutFormats.insert(schemaIndex, format);
+    }
 }
 
 void MarkdownSyntaxHighlighter::highlightCallout(const QString &text) {
@@ -334,8 +334,9 @@ void MarkdownSyntaxHighlighter::highlightCallout(const QString &text) {
     if (_calloutRevision != document()->revision()) findCalloutHeaders();
     for (const auto &header : std::as_const(_calloutHeaders)) {
         if (header.block != block) continue;
-        setFormat(header.start, header.length,
-                  _formats.value(static_cast<HighlighterState>(header.format)));
+        const auto format = _calloutFormats.constFind(header.schemaIndex);
+        if (format == _calloutFormats.constEnd()) continue;
+        setFormat(header.start, header.length, format.value());
         _highlightedCallouts.append(header);
     }
 }
@@ -351,10 +352,8 @@ void MarkdownSyntaxHighlighter::findCalloutHeaders() {
     for (const auto &callout : callouts) {
         const int position = bodyStart + callout.start;
         const auto block = document()->findBlock(position);
-        const int format = callout.type == QLatin1String("tip")       ? CalloutTip
-                           : callout.type == QLatin1String("warning") ? CalloutWarning
-                                                                      : CalloutNote;
-        _calloutHeaders.append({block, format, position - block.position(), callout.length});
+        _calloutHeaders.append({block, Utils::Callouts::schemaIndex(callout.type),
+                                position - block.position(), callout.length});
     }
 }
 

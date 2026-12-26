@@ -3692,6 +3692,10 @@ void TestNotes::testCalloutsKeepQuoteStructure_data() {
         << "> > quoted\nlazy continuation\n> > [!TIP]\n> > body" << 0;
     QTest::newRow("in nested paragraph") << "> > quoted\n> [!NOTE]\n> body" << 0;
     QTest::newRow("in list item") << "> - item\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("after empty quote line in list item") << "- >\n  > [!NOTE]\n  > body" << 0;
+    QTest::newRow("after empty nested quote line in list item")
+        << "> 1. >\n>    > [!NOTE]\n>    > body" << 0;
+    QTest::newRow("outdented from empty quote in list item") << "- >\n> [!NOTE]\n> body" << 1;
     QTest::newRow("setext heading") << "> [!NOTE]\n> ---\n> body" << 0;
     QTest::newRow("before callout") << "> quoted\nlazy\n\n> [!NOTE]\n> body\nlazy" << 1;
 }

@@ -15,8 +15,7 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
 
     static std::unique_ptr<MarkdownHighlighter> createScratchHighlighter(
         QTextDocument &document, HighlightingOptions options = HighlightingOption::None);
-    // Set the callout header formats that are shared by all highlighters.
-    static void setCalloutFormats(const QString &schemaKey = QString());
+    void setCalloutFormats(const QString &schemaKey = QString());
     static QVector<QTextLayout::FormatRange> markdownCodeFormats(
         const QString &source, HighlightingOptions options = HighlightingOption::None);
 
@@ -43,17 +42,15 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
         QVector<QTextLayout::FormatRange> markdownRanges;
     };
 
-    // Keep these format keys distinct from the library's and our own block states.
-    enum { CalloutNote = 74, CalloutTip = 75, CalloutWarning = 76 };
     struct CalloutHeader {
         QTextBlock block;
-        int format;
+        int schemaIndex;
         int start;
         int length;
 
         bool operator==(const CalloutHeader &other) const {
-            return block == other.block && format == other.format && start == other.start &&
-                   length == other.length;
+            return block == other.block && schemaIndex == other.schemaIndex &&
+                   start == other.start && length == other.length;
         }
     };
 
@@ -69,6 +66,7 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
 
     Fence _fence{};
     QVector<QTextBlock> _pendingFences;
+    QHash<int, QTextCharFormat> _calloutFormats;
     QVector<CalloutHeader> _calloutHeaders;
     QVector<CalloutHeader> _highlightedCallouts;
     int _calloutRevision = -1;

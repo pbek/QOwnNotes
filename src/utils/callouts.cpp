@@ -59,9 +59,57 @@ bool followsEmptyQuoteLine(const QString &text, int lineStart, const QString &co
     const int previousStart =
         lineStart > 1 ? int(text.lastIndexOf(QLatin1Char('\n'), lineStart - 2)) + 1 : 0;
     const QString previous = text.mid(previousStart, lineStart - previousStart);
+    const auto quoteDepth = containers.count(QLatin1Char('>'));
     static const QRegularExpression emptyQuoteRE(QStringLiteral(R"(^[\s>]*$)"));
-    return emptyQuoteRE.match(previous).hasMatch() &&
-           previous.count(QLatin1Char('>')) >= containers.count(QLatin1Char('>'));
+    if (emptyQuoteRE.match(previous).hasMatch()) {
+        return previous.count(QLatin1Char('>')) >= quoteDepth;
+    }
+
+    // An empty quote can also be the first line of a list item. Its continuation
+    // must reach the list item's content column; an outdented quote starts anew.
+    static const QRegularExpression emptyListQuoteRE(
+        QStringLiteral(R"(^(?:[ \t]*(?:>|(?:[-+*]|\d{1,9}[.)])[ \t]+))*[ \t]*>\s*$)"));
+    if (!emptyListQuoteRE.match(previous).hasMatch() ||
+        previous.count(QLatin1Char('>')) < quoteDepth) {
+        return false;
+    }
+    const auto column = [](const QString &line, qsizetype end) {
+        qsizetype result = 0;
+        for (qsizetype i = 0; i < end; ++i) {
+            result += line.at(i) == QLatin1Char('\t') ? 4 - result % 4 : 1;
+        }
+        return result;
+    };
+    const auto quoteContentColumn = [&column](const QString &line, qsizetype quote) {
+        if (quote < 0) {
+            return qsizetype(0);
+        }
+        const auto next = line.at(quote + 1);
+        return column(line, quote + 1) +
+               (next == QLatin1Char(' ') || next == QLatin1Char('\t') ? 1 : 0);
+    };
+    static const QRegularExpression listPrefixRE(QStringLiteral(R"((?:[-+*]|\d{1,9}[.)])[ \t]+)"));
+    auto listPrefixes = listPrefixRE.globalMatch(previous);
+    while (listPrefixes.hasNext()) {
+        const auto prefix = listPrefixes.next();
+        const auto outerQuoteDepth = previous.left(prefix.capturedStart()).count(QLatin1Char('>'));
+        if (outerQuoteDepth >= quoteDepth) {
+            break;
+        }
+        qsizetype parentQuote = -1;
+        for (qsizetype depth = 0; depth < outerQuoteDepth; ++depth) {
+            parentQuote = containers.indexOf(QLatin1Char('>'), parentQuote + 1);
+        }
+        const auto quote = containers.indexOf(QLatin1Char('>'), parentQuote + 1);
+        const auto previousParentQuote =
+            previous.lastIndexOf(QLatin1Char('>'), prefix.capturedStart());
+        if (column(containers, quote) - quoteContentColumn(containers, parentQuote) <
+            column(previous, prefix.capturedEnd()) -
+                quoteContentColumn(previous, previousParentQuote)) {
+            return false;
+        }
+    }
+    return true;
 }
 }    // namespace
 
