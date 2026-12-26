@@ -862,29 +862,40 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     // we can get those from Google Chrome via the clipboard
     text.remove(QChar(0));
 
-    // Protect existing Markdown code blocks from being processed, their fences are at the start of
-    // a line. Other "```" are just text of a web page.
-    QRegularExpression existingCodeBlockRe(QStringLiteral("^```[^`]*^```"),
-                                           QRegularExpression::MultilineOption);
+    // Protect existing Markdown code blocks from being processed. Their fences are at the start of
+    // a line, can be indented by up to three spaces, and the closing fence is at least as long as
+    // the opening one. Other "```" are just text of a web page.
+    static const QRegularExpression existingCodeBlockRe(
+        QStringLiteral("^ {0,3}(`{3,})(?!`)[^`]*+(?:(?!\\1)`++[^`]*+)*+"
+                       "(?<=\\n|\\n |\\n  |\\n   )\\1`*+"),
+        QRegularExpression::MultilineOption);
     QStringList codeBlocks;
-    QRegularExpressionMatchIterator codeBlockIt = existingCodeBlockRe.globalMatch(text);
-    int placeholderIndex = 0;
 
-    while (codeBlockIt.hasNext()) {
-        QRegularExpressionMatch match = codeBlockIt.next();
-        QString codeBlock = match.captured(0);
+    // Stores a code block and returns its placeholder. All null characters were removed from the
+    // text above, so nothing else in it can look like a placeholder.
+    const auto protectCodeBlock = [&codeBlocks](const QString &codeBlock) -> QString {
         codeBlocks.append(codeBlock);
-        QString placeholder =
-            QStringLiteral("___CODE_BLOCK_PLACEHOLDER_%1___").arg(placeholderIndex++);
-        text.replace(codeBlock, placeholder);
-    }
+        return QChar(0) + QString::number(codeBlocks.size() - 1) + QLatin1Char(';');
+    };
 
     const auto restoreCodeBlocks = [&codeBlocks](QString &string) {
         for (int i = 0; i < codeBlocks.size(); ++i) {
-            QString placeholder = QStringLiteral("___CODE_BLOCK_PLACEHOLDER_%1___").arg(i);
-            string.replace(placeholder, codeBlocks[i]);
+            string.replace(QChar(0) + QString::number(i) + QLatin1Char(';'), codeBlocks.at(i));
         }
     };
+
+    QString protectedText;
+    int lastPosition = 0;
+    QRegularExpressionMatchIterator codeBlockIt = existingCodeBlockRe.globalMatch(text);
+
+    while (codeBlockIt.hasNext()) {
+        const QRegularExpressionMatch match = codeBlockIt.next();
+        protectedText += text.mid(lastPosition, match.capturedStart() - lastPosition) +
+                         protectCodeBlock(match.captured(0));
+        lastPosition = match.capturedEnd();
+    }
+
+    text = protectedText + text.mid(lastPosition);
 
     // remove some blocks
     text.remove(QRegularExpression(QStringLiteral("<head.*?>(.+?)<\\/head>"),
@@ -978,14 +989,18 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         QStringLiteral("<pre(?:\\s[^>]*)?>(.*?)<\\/pre>"),
         QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
     static const QRegularExpression codeLanguageRe(
-        QStringLiteral("^\\s*<code[^>]+class=\"[^\"]*language-([^\"\\s]+)"),
+        QStringLiteral("^\\s*<code[^>]+class=\"[^\"]*language-([^\"\\s`]+)"),
         QRegularExpression::CaseInsensitiveOption);
     // Some highlighters use "<div>code<br></div>" for a line, which is just one line break
     static const QRegularExpression codeLineBreakRe(
         QStringLiteral("(?:<br[^>]*>(?:<\\/span>)*)?<\\/div>|<br[^>]*>"),
         QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression htmlTagRe(QStringLiteral("<[^>]+>"));
+    static const QRegularExpression codeFenceRe(QStringLiteral("^ *(`{3,})"),
+                                                QRegularExpression::MultilineOption);
     QRegularExpressionMatchIterator preIt = preRe.globalMatch(text);
+    protectedText.clear();
+    lastPosition = 0;
 
     while (preIt.hasNext()) {
         const QRegularExpressionMatch match = preIt.next();
@@ -993,7 +1008,7 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         const QString language = codeLanguageRe.match(code).captured(1);
 
         // The pre block could contain an already protected Markdown code block
-        if (code.contains(QLatin1String("___CODE_BLOCK_PLACEHOLDER_"))) {
+        if (code.contains(QChar(0))) {
             restoreCodeBlocks(code);
         }
 
@@ -1010,12 +1025,27 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
             code.chop(1);
         }
 
-        codeBlocks.append(QStringLiteral("```") + language + QStringLiteral("\n") + code +
-                          QStringLiteral("\n```"));
-        text.replace(
-            match.captured(0),
-            QStringLiteral("\n\n___CODE_BLOCK_PLACEHOLDER_%1___\n\n").arg(placeholderIndex++));
+        // The fence has to be longer than every fence in the code, or the code would close it
+        QString fence = QStringLiteral("```");
+        QRegularExpressionMatchIterator codeFenceIt = codeFenceRe.globalMatch(code);
+
+        while (codeFenceIt.hasNext()) {
+            const QString codeFence = codeFenceIt.next().captured(1);
+
+            if (codeFence.size() >= fence.size()) {
+                fence = codeFence + QLatin1Char('`');
+            }
+        }
+
+        protectedText += text.mid(lastPosition, match.capturedStart() - lastPosition) +
+                         QStringLiteral("\n\n") +
+                         protectCodeBlock(fence + language + QLatin1Char('\n') + code +
+                                          QLatin1Char('\n') + fence) +
+                         QStringLiteral("\n\n");
+        lastPosition = match.capturedEnd();
     }
+
+    text = protectedText + text.mid(lastPosition);
 
     // Tag names have to be matched completely from here on, so that for example "<br>" or "<body>"
     // isn't taken for "<b>" and "<ul>" isn't taken for "<u>"
@@ -1186,11 +1216,11 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     // replace multiple line breaks
     text.replace(QRegularExpression(QStringLiteral("\n\n\n+")), QStringLiteral("\n\n"));
 
-    // Restore protected code blocks
-    restoreCodeBlocks(text);
-
     // Trim leading/trailing whitespace
     text = text.trimmed();
+
+    // Restore protected code blocks, a fence at the start of the text keeps its indentation
+    restoreCodeBlocks(text);
 
     return text;
 }

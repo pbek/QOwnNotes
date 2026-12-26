@@ -15,6 +15,7 @@
 
 #include "entities/cloudconnection.h"
 #include "entities/notefolder.h"
+#include "libraries/md4c/src/md4c-html.h"
 #include "services/settingsservice.h"
 #include "utils/listutils.h"
 #include "utils/misc.h"
@@ -491,6 +492,19 @@ void TestUtilsMisc::testHtmlToMarkdownLinks() {
              QStringLiteral("[here](/right)"));
 }
 
+static QString renderMarkdown(const QString &markdown) {
+    const QByteArray data = markdown.toUtf8();
+    QByteArray html;
+    md_html(
+        data.constData(), MD_SIZE(data.size()),
+        [](const MD_CHAR *text, MD_SIZE size, void *userData) {
+            static_cast<QByteArray *>(userData)->append(text, int(size));
+        },
+        &html, MD_DIALECT_GITHUB, 0);
+
+    return QString::fromUtf8(html);
+}
+
 void TestUtilsMisc::testHtmlToMarkdownCodeBlocks() {
     // Indentation, blank lines and special characters of code have to be kept
     QCOMPARE(htmlToMarkdown(QStringLiteral(
@@ -523,8 +537,31 @@ void TestUtilsMisc::testHtmlToMarkdownCodeBlocks() {
              QStringLiteral("Text\n```\n  <b>code</b> &lt;\n```\n**bold**"));
     QCOMPARE(htmlToMarkdown(QStringLiteral("Between ``` and <b>bold</b> &lt; ```")),
              QStringLiteral("Between ``` and **bold** < ```"));
-    QCOMPARE(htmlToMarkdown(QStringLiteral("<pre>Text\n~~~\n```\na &lt; b\n```\n~~~</pre>")),
-             QStringLiteral("```\nText\n~~~\n```\na < b\n```\n~~~\n```"));
+
+    // Their fences can be indented by up to three spaces or be longer
+    const QString indentedCodeBlock =
+        QStringLiteral("  ```html\n  <b>literal</b> &lt;\n    `a`\n   ```");
+    QCOMPARE(htmlToMarkdown(indentedCodeBlock), indentedCodeBlock);
+    QCOMPARE(htmlToMarkdown(QStringLiteral("<b>Text</b>\n\n") + indentedCodeBlock +
+                            QStringLiteral("\n<b>bold</b>")),
+             QStringLiteral("**Text**\n\n") + indentedCodeBlock + QStringLiteral("\n**bold**"));
+    const QString longerCodeBlock =
+        QStringLiteral("````\n<b>1</b>\n```\n<b>2</b>\n```\n<b>3</b>\n````");
+    QCOMPARE(htmlToMarkdown(longerCodeBlock), longerCodeBlock);
+
+    // Text that looks like an internal placeholder isn't replaced
+    QCOMPARE(htmlToMarkdown(
+                 QStringLiteral("<p>___CODE_BLOCK_PLACEHOLDER_0___ 0; &#0;0;</p><pre>first</pre>")),
+             QStringLiteral("___CODE_BLOCK_PLACEHOLDER_0___ 0; &#0;0;\n\n```\nfirst\n```"));
+
+    // The code must not be able to close its own code block
+    const QString nestedCodeBlock =
+        htmlToMarkdown(QStringLiteral("<pre>Text\n~~~\n```\na &lt; b\n```\n~~~</pre><p>More</p>"));
+    QCOMPARE(nestedCodeBlock,
+             QStringLiteral("````\nText\n~~~\n```\na < b\n```\n~~~\n````\n\nMore"));
+    QCOMPARE(renderMarkdown(nestedCodeBlock),
+             QStringLiteral("<pre><code>Text\n~~~\n```\na < b\n```\n~~~\n</code></pre>\n"
+                            "<p>More</p>\n"));
 }
 
 void TestUtilsMisc::testHtmlToMarkdownEntities() {
