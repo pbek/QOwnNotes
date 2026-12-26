@@ -1010,6 +1010,9 @@ void QOwnNotesMarkdownTextEdit::setStyles() {
     setFormatStyle(MarkdownHighlighter::HighlighterState::Italic);
     setFormatStyle(MarkdownHighlighter::HighlighterState::StUnderline);
     setFormatStyle(MarkdownHighlighter::HighlighterState::BlockQuote);
+    if (auto *noteHighlighter = dynamic_cast<QOwnNotesMarkdownHighlighter *>(highlighter())) {
+        noteHighlighter->setCalloutFormats();
+    }
     setFormatStyle(MarkdownHighlighter::HighlighterState::CodeBlock);
     setFormatStyle(MarkdownHighlighter::HighlighterState::Comment);
     setFormatStyle(MarkdownHighlighter::HighlighterState::MaskedSyntax);
@@ -1816,6 +1819,10 @@ void QOwnNotesMarkdownTextEdit::insertBlockQuote() {
 
         c.insertText(selectedText);
     }
+}
+
+void QOwnNotesMarkdownTextEdit::insertCallout(const QString &type, const QString &title) {
+    Utils::MarkdownFormatting::insertCallout(this, type, title);
 }
 
 void QOwnNotesMarkdownTextEdit::insertFootnote() {

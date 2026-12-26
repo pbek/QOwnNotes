@@ -1,6 +1,7 @@
 #include "test_qmarkdowntextedit.h"
 
 #include <QApplication>
+#include <QScopeGuard>
 #include <QTextBlock>
 #include <QTextLayout>
 #include <QtTest>
@@ -257,6 +258,152 @@ void TestQMarkdownTextEdit::testMarkdownCodeBlockRehighlightsEarlierLines() {
     QTRY_VERIFY(MarkdownHighlighter::isCodeBlock(after.userState()));
     editor.undo();
     QTRY_VERIFY(!MarkdownHighlighter::isCodeBlock(after.userState()));
+}
+
+void TestQMarkdownTextEdit::testCalloutHighlighting_data() {
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<int>("line");
+    QTest::addColumn<QString>("header");
+    QTest::addColumn<int>("schemaIndex");
+
+    const int note = Utils::Schema::CalloutNotePresetIndex;
+    const int none = 0;
+    const auto header = QStringLiteral("[!NOTE]");
+    QTest::newRow("note") << "text\n\n> [!NOTE]\n> body" << 2 << header << note;
+    QTest::newRow("tip with title") << "> [!tip] Some *title*\n> body" << 0 << "[!tip] Some *title*"
+                                    << int(Utils::Schema::CalloutTipPresetIndex);
+    QTest::newRow("warning") << "> [!WARNING]" << 0 << "[!WARNING]"
+                             << int(Utils::Schema::CalloutWarningPresetIndex);
+    QTest::newRow("nested") << "> text\n> > [!NOTE]" << 1 << header << note;
+    QTest::newRow("in list") << "- > [!NOTE]" << 0 << header << note;
+    QTest::newRow("after empty quote line in list") << "- >\n  > [!NOTE]" << 1 << header << none;
+    QTest::newRow("outdented from empty quote in list") << "- >\n> [!NOTE]" << 1 << header << note;
+    QTest::newRow("after front matter") << "---\na: b\n---\n> [!NOTE]" << 3 << header << note;
+    QTest::newRow("after non-ASCII text")
+        << QString::fromUtf8("\xc3\xa4 \xf0\x9f\x98\x80\n\n> [!NOTE]") << 2 << header << note;
+
+    QTest::newRow("unsupported type") << "> [!DANGER]" << 0 << "[!DANGER]" << none;
+    QTest::newRow("foldable") << "> [!NOTE]- Title" << 0 << header << none;
+    QTest::newRow("not first line") << "> text\n> [!NOTE]" << 1 << header << none;
+    QTest::newRow("after lazy continuation")
+        << "> quoted\nlazy\n> [!NOTE]\n> body" << 2 << header << none;
+    QTest::newRow("no quote") << "[!NOTE]" << 0 << header << none;
+    QTest::newRow("fenced code") << "```\n> [!NOTE]\n```" << 1 << header << none;
+    QTest::newRow("Markdown code") << "```markdown\n> [!NOTE]\n```" << 1 << header << none;
+    QTest::newRow("indented code") << "    > [!NOTE]" << 0 << header << none;
+    QTest::newRow("quoted code") << "> ```\n> > [!NOTE]\n> ```" << 1 << header << none;
+    QTest::newRow("inline code") << "> `[!NOTE]`" << 0 << header << none;
+    QTest::newRow("raw HTML") << "<pre>\n> [!NOTE]\n</pre>" << 1 << header << none;
+}
+
+void TestQMarkdownTextEdit::testCalloutHighlighting() {
+    QFETCH(QString, text);
+    QFETCH(int, line);
+    QFETCH(QString, header);
+    QFETCH(int, schemaIndex);
+
+    QTextDocument document(text);
+    MarkdownSyntaxHighlighter highlighter(&document);
+    highlighter.setCalloutFormats();
+    highlighter.rehighlight();
+
+    const auto block = document.findBlockByNumber(line);
+    const int start = block.text().indexOf(header);
+    const auto accentOf = [](int index) {
+        return Utils::Schema::schemaSettings->getForegroundColor(index);
+    };
+    for (int i = 0; i < block.text().size(); ++i) {
+        const bool inHeader = i >= start && i < start + header.size();
+        const auto color = formatAt(block, i).foreground().color();
+        if (schemaIndex != 0 && inHeader) {
+            QCOMPARE(color, accentOf(schemaIndex));
+            QVERIFY(formatAt(block, i).fontWeight() >= QFont::Bold);
+        } else {
+            QVERIFY(color != accentOf(Utils::Schema::CalloutNotePresetIndex));
+            QVERIFY(color != accentOf(Utils::Schema::CalloutTipPresetIndex));
+            QVERIFY(color != accentOf(Utils::Schema::CalloutWarningPresetIndex));
+        }
+    }
+    QCOMPARE(document.toPlainText(), text);
+}
+
+void TestQMarkdownTextEdit::testCalloutRehighlighting() {
+    QPlainTextEdit editor;
+    editor.setPlainText(QStringLiteral("text\n\n> [!NOTE]\n> body"));
+    auto *document = editor.document();
+    MarkdownSyntaxHighlighter highlighter(document);
+    highlighter.setCalloutFormats();
+    highlighter.rehighlight();
+    const auto accent =
+        Utils::Schema::schemaSettings->getForegroundColor(Utils::Schema::CalloutNotePresetIndex);
+    const auto isHighlighted = [&](int line) {
+        return formatAt(document->findBlockByNumber(line), 3).foreground().color() == accent;
+    };
+    QVERIFY(isHighlighted(2));
+
+    // Edits in other lines decide whether the header starts a blockquote
+    QTextCursor cursor(document);
+    cursor.insertText(QStringLiteral("> "));
+    cursor.setPosition(document->findBlockByNumber(1).position());
+    cursor.insertText(QStringLiteral("lazy"));
+    QTRY_VERIFY(!isHighlighted(2));
+    cursor.setPosition(document->findBlockByNumber(1).position());
+    cursor.movePosition(QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+    cursor.removeSelectedText();
+    QTRY_VERIFY(isHighlighted(2));
+
+    // Lines can also be moved or completed
+    cursor.movePosition(QTextCursor::Start);
+    cursor.insertText(QStringLiteral("first\n"));
+    QTRY_VERIFY(isHighlighted(3));
+    QVERIFY(!isHighlighted(2));
+    cursor.setPosition(document->findBlockByNumber(3).position());
+    cursor.movePosition(QTextCursor::EndOfBlock);
+    cursor.insertText(QStringLiteral("-"));
+    QTRY_VERIFY(!isHighlighted(3));
+
+    editor.setPlainText(QStringLiteral("> [!NOTE]\n> [!NOTE]"));
+    QTRY_VERIFY(isHighlighted(0));
+    QTRY_VERIFY(!isHighlighted(1));
+}
+
+void TestQMarkdownTextEdit::testCalloutHighlightingKeepsEachSchema() {
+    SettingsService settings;
+    const QString editorSchema = QStringLiteral("EditorColorSchema-callout-editor-test");
+    const QString exportSchema = QStringLiteral("EditorColorSchema-callout-export-test");
+    const auto restoreSettings = qScopeGuard([&]() {
+        settings.remove(editorSchema);
+        settings.remove(exportSchema);
+    });
+    const int index = Utils::Schema::CalloutNotePresetIndex;
+    const auto setAccent = [&](const QString &schemaKey, const QColor &color) {
+        const QString prefix = schemaKey + QLatin1Char('/');
+        settings.setValue(prefix + Utils::Schema::textSettingsKey(
+                                       QStringLiteral("ForegroundColorEnabled"), index),
+                          true);
+        settings.setValue(
+            prefix + Utils::Schema::textSettingsKey(QStringLiteral("ForegroundColor"), index),
+            color);
+    };
+    const QColor editorColor(QStringLiteral("#78b9fa"));
+    const QColor exportColor(QStringLiteral("#123456"));
+    setAccent(editorSchema, editorColor);
+    setAccent(exportSchema, exportColor);
+
+    const QString text = QStringLiteral("> [!NOTE]");
+    QTextDocument editor(text);
+    MarkdownSyntaxHighlighter editorHighlighter(&editor);
+    editorHighlighter.setCalloutFormats(editorSchema);
+    {
+        QTextDocument exported(text);
+        MarkdownSyntaxHighlighter exportHighlighter(&exported);
+        exportHighlighter.setCalloutFormats(exportSchema);
+        exportHighlighter.rehighlight();
+        QCOMPARE(formatAt(exported.firstBlock(), 2).foreground().color(), exportColor);
+    }
+
+    editorHighlighter.rehighlight();
+    QCOMPARE(formatAt(editor.firstBlock(), 2).foreground().color(), editorColor);
 }
 
 void TestQMarkdownTextEdit::testLatexMathHighlighting() {

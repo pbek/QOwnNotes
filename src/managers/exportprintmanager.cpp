@@ -411,6 +411,7 @@ void ExportPrintManager::setHighlighterSchemaStyles(QOwnNotesMarkdownHighlighter
     for (const int state : states) {
         setHighlighterFormatStyle(highlighter, state, schemaKey);
     }
+    highlighter->setCalloutFormats(schemaKey);
 }
 
 void ExportPrintManager::setHighlighterFormatStyle(QOwnNotesMarkdownHighlighter *highlighter,

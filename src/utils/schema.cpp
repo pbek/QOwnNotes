@@ -29,6 +29,16 @@
 Utils::Schema::Settings* Utils::Schema::schemaSettings = nullptr;
 
 namespace {
+QColor defaultCalloutColor(int index, bool darkBackground) {
+    if (index == Utils::Schema::CalloutTipPresetIndex) {
+        return darkBackground ? QColor(0x6c, 0xc9, 0x8a) : QColor(0x1a, 0x70, 0x37);
+    }
+    if (index == Utils::Schema::CalloutWarningPresetIndex) {
+        return darkBackground ? QColor(0xe8, 0xb0, 0x4a) : QColor(0x8a, 0x53, 0x00);
+    }
+    return darkBackground ? QColor(0x7c, 0xb7, 0xff) : QColor(0x0b, 0x5c, 0xad);
+}
+
 void applyEditorLigatures(QFont& font) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
     if (SettingsService().value(QStringLiteral("Editor/enableFontLigatures"), false).toBool()) {
@@ -237,6 +247,12 @@ QColor Utils::Schema::Settings::getForegroundColor(int index, QString schemaKey)
         color = QColor(0xf0, 0x70, 0x00);
     }
 
+    if (!color.isValid() && isCalloutPreset(index)) {
+        // Choose a default that is readable on the background of the schema
+        color = defaultCalloutColor(
+            index, getBackgroundColor(TextPresetIndex, schemaKey).lightness() < 128);
+    }
+
     if (!color.isValid() && (index == MarkdownHighlighter::Whitespace)) {
         color = getForegroundColor(MarkdownHighlighter::MaskedSyntax, schemaKey);
     }
@@ -292,7 +308,7 @@ QColor Utils::Schema::Settings::getBackgroundColor(int index, QString schemaKey)
         color = getBackgroundColor(MarkdownHighlighter::Link, schemaKey);
     }
 
-    if (!color.isValid() && (index == LinkHoverPresetIndex)) {
+    if (!color.isValid() && (index == LinkHoverPresetIndex || isCalloutPreset(index))) {
         color = getBackgroundColor(TextPresetIndex, schemaKey);
     }
 
@@ -464,6 +480,11 @@ QFont Utils::Schema::Settings::getEditorFont(int index) const {
     } else {
         return getEditorTextFont();
     }
+}
+
+bool Utils::Schema::isCalloutPreset(int index) {
+    return index == CalloutNotePresetIndex || index == CalloutTipPresetIndex ||
+           index == CalloutWarningPresetIndex;
 }
 
 QString Utils::Schema::getSchemaStyles() {

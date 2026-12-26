@@ -412,6 +412,9 @@ set(SOURCE_FILES
     dialogs/actiondialog.cpp
     dialogs/actiondialog.h
     dialogs/actiondialog.ui
+    dialogs/calloutdialog.cpp
+    dialogs/calloutdialog.h
+    dialogs/calloutdialog.ui
     dialogs/tabledialog.cpp
     dialogs/tabledialog.h
     dialogs/tabledialog.ui
@@ -794,6 +797,8 @@ set(SOURCE_FILES
     utils/savedpropertyview.h
     services/savedpropertyviewstore.cpp
     services/savedpropertyviewstore.h
+    utils/callouts.cpp
+    utils/callouts.h
     utils/markdownformatting.cpp
     utils/markdownformatting.h
     utils/schema.cpp

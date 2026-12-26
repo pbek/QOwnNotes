@@ -62,10 +62,12 @@
 #include "mainwindow.h"
 #include "services/savedpropertyviewstore.h"
 #include "services/settingsservice.h"
+#include "utils/callouts.h"
 #include "utils/directorycopy.h"
 #include "utils/gui.h"
 #include "utils/mathpreview.h"
 #include "utils/misc.h"
+#include "utils/schema.h"
 #include "utils/unlinkedmentions.h"
 #include "utils/urlhandler.h"
 #include "widgets/backlinkwidget.h"
@@ -3581,6 +3583,214 @@ void TestNotes::testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks() {
     QVERIFY(html.contains(resolvedName));
     QVERIFY(html.contains(QStringLiteral("class=\"wikilink\"")));
     QVERIFY(html.contains(QStringLiteral("class=\"wikilink broken\"")));
+}
+
+void TestNotes::testCalloutRendering_data() {
+    QTest::addColumn<QString>("markdown");
+    QTest::addColumn<QStringList>("expected");
+    QTest::addColumn<int>("calloutCount");
+
+    const auto start = [](const char *type, const char *title) {
+        return QStringLiteral(
+                   "<blockquote class=\"callout callout-%1\">\n"
+                   "<p class=\"callout-title callout-title-%1\">%2</p>")
+            .arg(QLatin1String(type), QLatin1String(title));
+    };
+
+    // Titles
+    QTest::newRow("default title")
+        << "> [!NOTE]\n> Some **text**"
+        << QStringList{start("note", "Note") + "\n<p>Some <strong>text</strong></p>"} << 1;
+    QTest::newRow("explicit title")
+        << "> [!WARNING] Before upgrading\n> Back up first."
+        << QStringList{start("warning", "Warning: Before upgrading")} << 1;
+    QTest::newRow("casing and spacing")
+        << "text\n>   [!tIp]\t Hint  \r\n> body" << QStringList{start("tip", "Tip: Hint")} << 1;
+    QTest::newRow("title repeats the type")
+        << "> [!TIP] tip\n> body" << QStringList{start("tip", "Tip")} << 1;
+    QTest::newRow("header only") << "> [!NOTE]" << QStringList{start("note", "Note")} << 1;
+    QTest::newRow("title is plain text")
+        << "> [!NOTE] <img src=x> & **b** `c` [d](e) https://example.org <note://f>\n> body"
+        << QStringList{start("note",
+                             "Note: &lt;img src=x&gt; &amp; **b** `c` [d](e) https://example.org "
+                             "&lt;note://f&gt;")}
+        << 1;
+
+    // Bodies
+    QTest::newRow("list and blank line")
+        << "> [!TIP]\n> - one\n>   - two\n>\n> last\n\nafter"
+        << QStringList{start("tip", "Tip") + "\n<ul>", "<p>last</p>\n</blockquote>\n<p>after</p>"}
+        << 1;
+    QTest::newRow("table") << "> [!TIP]\n> | a | b |\n> | - | - |\n> | 1 | 2 |"
+                           << QStringList{"<table>"} << 1;
+    QTest::newRow("code block") << "> [!TIP]\n> ```\n> > [!NOTE]\n> ```"
+                                << QStringList{"&gt; [!NOTE]\n"} << 1;
+    QTest::newRow("nested") << "> [!TIP]\n> text\n> > [!NOTE]\n> > inner"
+                            << QStringList{start("tip", "Tip"), start("note", "Note")} << 2;
+    QTest::newRow("in list") << "- > [!NOTE]\n  > body" << QStringList{start("note", "Note")} << 1;
+    QTest::newRow("after fenced quote")
+        << "> ```\n> code\n\n> [!NOTE]\n> body" << QStringList{start("note", "Note")} << 1;
+
+    // No callouts
+    QTest::newRow("ordinary quote") << "> text" << QStringList{"<blockquote>\n<p>text</p>"} << 0;
+    QTest::newRow("unsupported type")
+        << "> [!DANGER] text" << QStringList{"<blockquote>\n<p>[!DANGER] text</p>"} << 0;
+    QTest::newRow("foldable") << "> [!TIP]- a\n\ntext\n\n> [!TIP]+ b"
+                              << QStringList{"<p>[!TIP]- a</p>", "<p>[!TIP]+ b</p>"} << 0;
+    QTest::newRow("not first line")
+        << "> text\n> [!NOTE]" << QStringList{"<p>text\n[!NOTE]</p>"} << 0;
+    QTest::newRow("after empty quote line")
+        << ">\n> [!NOTE]" << QStringList{"<blockquote>\n<p>[!NOTE]</p>"} << 0;
+    QTest::newRow("not a quote") << "[!NOTE] text" << QStringList{"<p>[!NOTE] text</p>"} << 0;
+    QTest::newRow("escaped") << "> \\[!NOTE]" << QStringList{"<p>[!NOTE]</p>"} << 0;
+    QTest::newRow("backtick fence")
+        << "```\n> [!NOTE] a & b\n```" << QStringList{"&gt; [!NOTE] a &amp; b</code>"} << 0;
+    QTest::newRow("tilde fence") << "~~~\n> [!NOTE]\n~~~" << QStringList{"&gt; [!NOTE]</code>"}
+                                 << 0;
+    QTest::newRow("indented code")
+        << "    > [!NOTE] a & b" << QStringList{"<code>&gt; [!NOTE] a &amp; b</code>"} << 0;
+    QTest::newRow("quoted indented code")
+        << ">     [!NOTE]" << QStringList{"<code>[!NOTE]</code>"} << 0;
+    QTest::newRow("inline code") << "Use `> [!NOTE]`" << QStringList{"<code>&gt; [!NOTE]</code>"}
+                                 << 0;
+    QTest::newRow("multiline inline code")
+        << "Use `a\n> [!NOTE] b` c" << QStringList{"Note: b` c"} << 1;
+    QTest::newRow("raw html") << "<pre>\n> [!NOTE] text\n</pre>"
+                              << QStringList{"<pre>\n> [!NOTE] text\n</pre>"} << 0;
+}
+
+void TestNotes::testCalloutRendering() {
+    QFETCH(QString, markdown);
+    QFETCH(QStringList, expected);
+    QFETCH(int, calloutCount);
+
+    Note note;
+    note.setNoteText(markdown);
+    for (const bool forExport : {false, true}) {
+        const QString html = note.toMarkdownHtml(QString(), 980, forExport);
+        const QString body = html.mid(html.indexOf(QStringLiteral("<body")));
+        for (const QString &part : expected) {
+            QVERIFY2(body.contains(part), qPrintable(body));
+        }
+        QCOMPARE(int(html.count(QStringLiteral("<blockquote class=\"callout "))), calloutCount);
+        QVERIFY2(!body.contains(QStringLiteral("CALLOUT")), qPrintable(body));
+        // The style is only needed for notes with callouts
+        QCOMPARE(html.contains(QStringLiteral("blockquote.callout ")), calloutCount > 0);
+    }
+    QCOMPARE(note.getNoteText(), markdown);
+}
+
+void TestNotes::testCalloutsKeepQuoteStructure_data() {
+    QTest::addColumn<QString>("markdown");
+    QTest::addColumn<int>("calloutCount");
+
+    // The unprefixed line is a lazy continuation, so there is only one blockquote
+    QTest::newRow("after lazy continuation")
+        << "> quoted\nlazy continuation\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("in lazy continuation") << "> quoted\n[!NOTE]\nlazy" << 0;
+    QTest::newRow("nested after lazy continuation")
+        << "> > quoted\nlazy continuation\n> > [!TIP]\n> > body" << 0;
+    QTest::newRow("in nested paragraph") << "> > quoted\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("in list item") << "> - item\n> [!NOTE]\n> body" << 0;
+    QTest::newRow("after empty quote line in list item") << "- >\n  > [!NOTE]\n  > body" << 0;
+    QTest::newRow("after empty nested quote line in list item")
+        << "> 1. >\n>    > [!NOTE]\n>    > body" << 0;
+    QTest::newRow("outdented from empty quote in list item") << "- >\n> [!NOTE]\n> body" << 1;
+    QTest::newRow("setext heading") << "> [!NOTE]\n> ---\n> body" << 0;
+    QTest::newRow("before callout") << "> quoted\nlazy\n\n> [!NOTE]\n> body\nlazy" << 1;
+}
+
+void TestNotes::testCalloutsKeepQuoteStructure() {
+    QFETCH(QString, markdown);
+    QFETCH(int, calloutCount);
+
+    SettingsService settings;
+    const QString key = QLatin1String(Utils::Callouts::settingKey);
+    const auto restoreSetting = qScopeGuard([&]() { settings.remove(key); });
+    const auto render = [&](bool enabled) {
+        settings.setValue(key, enabled);
+        Note note;
+        note.setNoteText(markdown);
+        const QString html = note.toMarkdownHtml(QString(), 980);
+        return html.mid(html.indexOf(QStringLiteral("<body")));
+    };
+
+    QString html = render(true);
+    QCOMPARE(int(html.count(QStringLiteral("<blockquote class=\"callout "))), calloutCount);
+    // Apart from the header itself the HTML is the one of ordinary blockquotes
+    html.replace(QStringLiteral("<blockquote class=\"callout callout-note\">\n"
+                                "<p class=\"callout-title callout-title-note\">Note</p>\n<p>"),
+                 QStringLiteral("<blockquote>\n<p>[!NOTE]\n"));
+    QCOMPARE(html, render(false));
+}
+
+void TestNotes::testCalloutRenderingDisabled() {
+    SettingsService settings;
+    const QString key = QLatin1String(Utils::Callouts::settingKey);
+    const auto restoreSetting = qScopeGuard([&]() { settings.remove(key); });
+    settings.remove(key);
+    QVERIFY(Utils::Callouts::isRenderingEnabled());
+    settings.setValue(key, false);
+
+    const QString markdown = QStringLiteral("> [!TIP] Title\n> Some **text**\n\n> > [!NOTE]");
+    Note note;
+    note.setNoteText(markdown);
+    for (const bool forExport : {false, true}) {
+        const QString html = note.toMarkdownHtml(QString(), 980, forExport);
+        QVERIFY(html.contains(QStringLiteral(
+            "<blockquote>\n<p>[!TIP] Title\nSome <strong>text</strong></p>\n</blockquote>")));
+        QVERIFY(html.contains(QStringLiteral("<p>[!NOTE]</p>")));
+        QVERIFY(!html.contains(QStringLiteral("callout")));
+    }
+    QCOMPARE(note.getNoteText(), markdown);
+}
+
+void TestNotes::testCalloutStyle() {
+    SettingsService settings;
+    const auto *schema = Utils::Schema::schemaSettings;
+    const QString currentKey = QStringLiteral("Editor/CurrentSchemaKey");
+    const QVariant currentSchema = settings.value(currentKey);
+    const QString lightKey = Utils::Schema::lightEditorSchemaKey();
+    const QString darkKey = QStringLiteral("EditorColorSchema-callout-test");
+    const QString colorKey = QStringLiteral("ForegroundColor");
+    const int index = Utils::Schema::CalloutWarningPresetIndex;
+    const QString customColorKey =
+        lightKey + QLatin1Char('/') + Utils::Schema::textSettingsKey(colorKey, index);
+    const QString customColorEnabledKey =
+        lightKey + QLatin1Char('/') +
+        Utils::Schema::textSettingsKey(QStringLiteral("ForegroundColorEnabled"), index);
+    const auto restoreSettings = qScopeGuard([&]() {
+        currentSchema.isValid() ? settings.setValue(currentKey, currentSchema)
+                                : settings.remove(currentKey);
+        settings.remove(customColorKey);
+        settings.remove(customColorEnabledKey);
+        settings.remove(darkKey);
+    });
+    const auto style = [](const char *color, bool forExport = false) {
+        Note note;
+        note.setNoteText(QStringLiteral("> [!WARNING]\n> text"));
+        return note.toMarkdownHtml(QString(), 980, forExport)
+            .contains(QStringLiteral("blockquote.callout-warning { border-left-color: %1; }"
+                                     ".callout-title-warning { color: %1; }")
+                          .arg(QLatin1String(color)));
+    };
+
+    settings.setValue(darkKey + QStringLiteral("/BackgroundColorEnabled_-1"), true);
+    settings.setValue(darkKey + QStringLiteral("/BackgroundColor_-1"), QColor(32, 32, 32));
+    settings.setValue(currentKey, darkKey);
+    QVERIFY(schema->currentSchemaIsDark());
+    QVERIFY(style("#e8b04a"));
+    // Exports are always light
+    QVERIFY(style("#8a5300", true));
+
+    settings.setValue(currentKey, lightKey);
+    QVERIFY(!schema->currentSchemaIsDark());
+    QVERIFY(style("#8a5300"));
+
+    settings.setValue(customColorKey, QColor(QStringLiteral("#123456")));
+    settings.setValue(customColorEnabledKey, true);
+    QVERIFY(style("#123456"));
+    QVERIFY(style("#123456", true));
 }
 
 void TestNotes::testNoteEmbedRendering() {

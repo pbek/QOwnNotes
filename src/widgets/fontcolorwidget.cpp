@@ -243,6 +243,9 @@ void FontColorWidget::initTextTreeWidgetItems() {
     addTextTreeWidgetItem(tr("Header, level 6"), MarkdownHighlighter::H6);
     addTextTreeWidgetItem(tr("Horizontal rule"), MarkdownHighlighter::HorizontalRule);
     addTextTreeWidgetItem(tr("Block quote"), MarkdownHighlighter::BlockQuote);
+    addTextTreeWidgetItem(tr("Callout (note)"), Utils::Schema::CalloutNotePresetIndex);
+    addTextTreeWidgetItem(tr("Callout (tip)"), Utils::Schema::CalloutTipPresetIndex);
+    addTextTreeWidgetItem(tr("Callout (warning)"), Utils::Schema::CalloutWarningPresetIndex);
     addTextTreeWidgetItem(tr("Table"), MarkdownHighlighter::Table);
     addTextTreeWidgetItem(tr("(HTML) Comment"), MarkdownHighlighter::Comment);
     addTextTreeWidgetItem(tr("Masked syntax",
@@ -339,7 +342,8 @@ void FontColorWidget::updateSchemeEditFrame() {
 
     bool isCurrentLineBackgroundColorIndex =
         index == MarkdownHighlighter::HighlighterState::CurrentLineBackgroundColor;
-    const bool isLinkHoverIndex = index == Utils::Schema::LinkHoverPresetIndex;
+    const bool isColorOnlyIndex =
+        index == Utils::Schema::LinkHoverPresetIndex || Utils::Schema::isCalloutPreset(index);
     const bool isWhitespaceIndex = index == MarkdownHighlighter::Whitespace;
 
     const bool showTextFormatControls =
@@ -352,8 +356,8 @@ void FontColorWidget::updateSchemeEditFrame() {
     ui->fontComboBox->setVisible(showTextFormatControls);
     ui->foregroundColorCheckBox->setVisible(!isCurrentLineBackgroundColorIndex);
     ui->foregroundColorButton->setVisible(!isCurrentLineBackgroundColorIndex);
-    ui->backgroundColorCheckBox->setVisible(!isLinkHoverIndex && !isWhitespaceIndex);
-    ui->backgroundColorButton->setVisible(!isLinkHoverIndex && !isWhitespaceIndex);
+    ui->backgroundColorCheckBox->setVisible(!isColorOnlyIndex && !isWhitespaceIndex);
+    ui->backgroundColorButton->setVisible(!isColorOnlyIndex && !isWhitespaceIndex);
     ui->label->setVisible(showTextFormatControls);
 
     if (index >= 0) {

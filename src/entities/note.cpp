@@ -56,6 +56,7 @@
 #include "services/settingsservice.h"
 #include "tag.h"
 #include "trashitem.h"
+#include "utils/callouts.h"
 
 #ifdef Q_OS_WIN32
 // for restoreCreatedDate()
@@ -4576,6 +4577,115 @@ static std::vector<ImageSize> *getImageSizeCache() {
     return &_imageSizesCache;
 }
 
+namespace {
+using Utils::Callouts::Callout;
+
+/**
+ * @brief Replaces the callout headers in @p text with the result of @p replacement
+ */
+template <typename Replacement>
+void replaceCallouts(QString &text, const QVector<Callout> &callouts, Replacement replacement) {
+    for (int i = int(callouts.size()) - 1; i >= 0; --i) {
+        text.replace(callouts.at(i).start, callouts.at(i).length, replacement(i));
+    }
+}
+
+QString calloutTypeName(const QString &type) {
+    if (type == QLatin1String("tip")) {
+        return QObject::tr("Tip");
+    }
+    return type == QLatin1String("warning") ? QObject::tr("Warning") : QObject::tr("Note");
+}
+
+/**
+ * @brief Returns the empty quote line that has to follow a callout header if the next
+ * line starts a table, because MD4C only supports tables at the start of a paragraph
+ */
+QString calloutTableSeparator(const QString &text, const Callout &callout) {
+    static const QRegularExpression tableRE(QStringLiteral(
+        R"(^\r?\n([ \t>]*>)[^\n]*\n([ \t>]*>)(?=[^\n]*\|)[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t\r]*(?:\n|$))"));
+    const int end = callout.start + callout.length;
+    // The two lines of a table header are rarely longer
+    const auto table = tableRE.match(text.mid(end, 10000));
+    if (!table.hasMatch()) {
+        return {};
+    }
+    const int lineStart = int(text.lastIndexOf(QLatin1Char('\n'), callout.start)) + 1;
+    const auto depth = text.mid(lineStart, callout.start - lineStart).count(QLatin1Char('>'));
+    return table.captured(1).count(QLatin1Char('>')) == depth &&
+                   table.captured(2).count(QLatin1Char('>')) == depth
+               ? QLatin1Char('\n') + table.captured(1)
+               : QString();
+}
+
+/**
+ * @brief Turns the blockquotes that start with a callout marker into callouts and
+ * restores the source of all other markers
+ */
+void renderCallouts(QString &html, const QString &source, const QVector<Callout> &callouts,
+                    const QString &marker) {
+    if (callouts.isEmpty()) {
+        return;
+    }
+    const QRegularExpression markerRE(QStringLiteral("(<blockquote>\n<p>)?") + marker +
+                                      QStringLiteral("([0-9]+)Z(</p>|\n)?"));
+    QString result;
+    qsizetype offset = 0;
+    auto matches = markerRE.globalMatch(html);
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const Callout callout = callouts.value(match.captured(2).toInt());
+        const QString ending = match.captured(3);
+        result += html.mid(offset, match.capturedStart() - offset);
+        offset = match.capturedEnd();
+
+        if (match.captured(1).isEmpty() || ending.isEmpty()) {
+            result += match.captured(1) +
+                      source.mid(callout.start, callout.length).toHtmlEscaped() + ending;
+            continue;
+        }
+
+        // The name always identifies the type, so readers don't depend on the color
+        QString title = calloutTypeName(callout.type);
+        if (!callout.title.isEmpty() && callout.title.compare(title, Qt::CaseInsensitive) != 0) {
+            title += QStringLiteral(": ") + callout.title;
+        }
+        result += QStringLiteral(
+                      "<blockquote class=\"callout callout-%1\">\n"
+                      "<p class=\"callout-title callout-title-%1\">%2</p>")
+                      .arg(callout.type, title.toHtmlEscaped());
+        // The lines after the header belong to the same paragraph
+        if (ending == QLatin1String("\n")) {
+            result += QStringLiteral("\n<p>");
+        }
+    }
+    html = result + html.mid(offset);
+}
+
+QString calloutStyle(bool forExport) {
+    // The accent is limited to the border and the title, because QTextBrowser would
+    // draw a background separately behind every line of the callout
+    QString style = QStringLiteral(
+        "blockquote.callout { padding-left: 1em; border-left: 4px solid; }"
+        ".callout-title { font-weight: bold; }");
+    // Exports have a white background, so the accents of a dark schema can't be used
+    const auto *schema = Utils::Schema::schemaSettings;
+    const QString schemaKey = forExport && schema->currentSchemaIsDark()
+                                  ? Utils::Schema::lightEditorSchemaKey()
+                                  : QString();
+    for (const auto &type :
+         {QStringLiteral("note"), QStringLiteral("tip"), QStringLiteral("warning")}) {
+        style +=
+            QStringLiteral(
+                "blockquote.callout-%1 { border-left-color: %2; }"
+                ".callout-title-%1 { color: %2; }")
+                .arg(type, schema->getForegroundColor(Utils::Callouts::schemaIndex(type), schemaKey)
+                               .name());
+    }
+    return style;
+}
+}    // namespace
+
 /**
  * Converts a Markdown string for a note to html
  *
@@ -4646,6 +4756,18 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
 
     // Hide front matter from the preview even when its YAML is unsupported by the panel.
     str.remove(0, Utils::NoteFrontMatter::bodyStart(str));
+
+    // Callout titles are plain text, so protect them from the transformations below
+    const bool calloutsEnabled = Utils::Callouts::isRenderingEnabled();
+    const auto protectedCallouts =
+        calloutsEnabled ? Utils::Callouts::find(str) : QVector<Callout>();
+    const QString protectedSource = protectedCallouts.isEmpty() ? QString() : str;
+    replaceCallouts(str, protectedCallouts, [](int i) {
+        return QStringLiteral(
+                   "\x01"
+                   "CALLOUT_%1\x01")
+            .arg(i);
+    });
 
     // Mask code blocks and inline code to prevent link transformations from
     // modifying content inside them (e.g., <stdio.h> being converted to a link)
@@ -4744,6 +4866,13 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     // Restore masked code blocks after link transformations are done
     unmaskCodeBlocks(str, maskedBlocks);
     unmaskMarkdownFences(str, maskedMarkdown);
+    for (int i = 0; i < protectedCallouts.size(); ++i) {
+        const auto &callout = protectedCallouts.at(i);
+        str.replace(QStringLiteral("\x01"
+                                   "CALLOUT_%1\x01")
+                        .arg(i),
+                    protectedSource.mid(callout.start, callout.length));
+    }
 
     // check if there is a script that wants to modify the Markdown
     if (!embedded) {
@@ -4753,6 +4882,18 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
             str = preScriptResult;
         }
     }
+
+    // Replace the callout headers with plain text, so the blockquotes keep their structure
+    const auto callouts = calloutsEnabled ? Utils::Callouts::find(str) : QVector<Callout>();
+    const QString calloutSource = callouts.isEmpty() ? QString() : str;
+    QString calloutMarker = QStringLiteral("QONCALLOUTMARKER");
+    while (!callouts.isEmpty() && str.contains(calloutMarker)) {
+        calloutMarker += QLatin1Char('X');
+    }
+    replaceCallouts(str, callouts, [&](int i) {
+        return calloutMarker + QString::number(i) + QLatin1Char('Z') +
+               calloutTableSeparator(calloutSource, callouts.at(i));
+    });
 
     const auto highlightedMarkdown = maskMarkdownFences(str, true, flags & MD_FLAG_UNDERLINE);
 
@@ -4910,6 +5051,7 @@ Note::MarkdownBody Note::renderMarkdownBody(QString str, const QString &notesPat
     if (result.isEmpty()) {
         return {};
     }
+    renderCallouts(result, calloutSource, callouts, calloutMarker);
 
     // Inject width/height attributes from the #qon-dim URL fragment into
     // the HTML <img> tags and remove the fragment from the src attribute.
@@ -5373,6 +5515,11 @@ QString Note::renderMarkdownHtml(QString str, const QString &notesPath, int maxI
                  darkModeColors ? QStringLiteral("rgba(130, 160, 185, 0.10)")
                                 : QStringLiteral("rgba(80, 110, 135, 0.08)"));
 
+    const QString blockStyle =
+        (hasEmbeds ? noteEmbedStyle : QString()) +
+        (result.contains(QLatin1String("<blockquote class=\"callout ")) ? calloutStyle(forExport)
+                                                                        : QString());
+
     // do some more code formatting
     // the "pre" styles are for the full-width code block background color
     codeStyleSheet += QString(
@@ -5431,7 +5578,7 @@ QString Note::renderMarkdownHtml(QString str, const QString &notesPath, int maxI
                      "a { color: #FF9137; text-decoration: none; } %1 %2 %4 %7 %8"
                      "</style></head><body class=\"export\">%3</body></html>")
                      .arg(codeStyleSheet, exportStyleSheet, result, rtlStyle, codeBackgroundColor,
-                          tableBorderColor, wikiLinkStyle, hasEmbeds ? noteEmbedStyle : QString());
+                          tableBorderColor, wikiLinkStyle, blockStyle);
 
         // remove trailing newline in code blocks
         result.replace(QStringLiteral("\n</code>"), QStringLiteral("</code>"));
@@ -5461,7 +5608,7 @@ QString Note::renderMarkdownHtml(QString str, const QString &notesPath, int maxI
                           Utils::Schema::schemaSettings
                               ->getForegroundColor(Utils::Schema::LinkHoverPresetIndex)
                               .name(),
-                          hasEmbeds ? noteEmbedStyle : QString());
+                          blockStyle);
         // remove trailing newline in code blocks
         result.replace(QStringLiteral("\n</code>"), QStringLiteral("</code>"));
     }

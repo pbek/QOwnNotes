@@ -16,6 +16,7 @@
 
 #include <dialogs/actiondialog.h>
 #include <dialogs/attachmentdialog.h>
+#include <dialogs/calloutdialog.h>
 #include <dialogs/dictionarymanagerdialog.h>
 #include <dialogs/evernoteimportdialog.h>
 #include <dialogs/filedialog.h>
@@ -5580,6 +5581,17 @@ void MainWindow::on_actionInsert_note_embed_triggered() {
     }
     cursor.insertText(markup);
     editor->setTextCursor(cursor);
+}
+
+void MainWindow::on_actionInsert_callout_triggered() {
+    if (!currentNote.isFetched() || !doNoteEditingCheck()) {
+        return;
+    }
+    const Note source = currentNote;
+    CalloutDialog dialog(this);
+    if (dialog.exec() == QDialog::Accepted && currentNote.isSameFile(source)) {
+        activeNoteTextEdit()->insertCallout(dialog.type(), dialog.title());
+    }
 }
 
 void MainWindow::on_action_DuplicateText_triggered() { activeNoteTextEdit()->duplicateText(); }

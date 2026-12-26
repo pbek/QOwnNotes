@@ -15,6 +15,7 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
 
     static std::unique_ptr<MarkdownHighlighter> createScratchHighlighter(
         QTextDocument &document, HighlightingOptions options = HighlightingOption::None);
+    void setCalloutFormats(const QString &schemaKey = QString());
     static QVector<QTextLayout::FormatRange> markdownCodeFormats(
         const QString &source, HighlightingOptions options = HighlightingOption::None);
 
@@ -23,6 +24,7 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
     void highlightMarkdownCode(const QString &text);
     void highlightReactCode(const QString &text);
     void highlightMath(const QString &text);
+    void highlightCallout(const QString &text);
 
    private:
     // Keep display math distinct from the library's inline and code block states.
@@ -40,14 +42,35 @@ class MarkdownSyntaxHighlighter : public MarkdownHighlighter {
         QVector<QTextLayout::FormatRange> markdownRanges;
     };
 
+    struct CalloutHeader {
+        QTextBlock block;
+        int schemaIndex;
+        int start;
+        int length;
+
+        bool operator==(const CalloutHeader &other) const {
+            return block == other.block && schemaIndex == other.schemaIndex &&
+                   start == other.start && length == other.length;
+        }
+    };
+
     static bool isReactState(int state);
     static bool isMarkdownState(int state);
     static QTextBlock findOpener(QTextBlock block, int state);
     void cacheFence(const QTextBlock &opener, int state);
     void queueFenceRefresh(int position, int charsAdded);
     void refreshFences();
+    void findCalloutHeaders();
+    void queueCalloutRefresh();
+    void refreshCallouts();
 
     Fence _fence{};
     QVector<QTextBlock> _pendingFences;
+    QHash<int, QTextCharFormat> _calloutFormats;
+    QVector<CalloutHeader> _calloutHeaders;
+    QVector<CalloutHeader> _highlightedCallouts;
+    int _calloutRevision = -1;
+    bool _hasCalloutSyntax = false;
+    bool _calloutRefreshPending = false;
     QMetaObject::Connection _contentsConnection;
 };

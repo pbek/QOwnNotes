@@ -16,6 +16,13 @@
   (for [#3909](https://github.com/pbek/QOwnNotes/issues/3909)).
 - Fixed HTML-to-Markdown conversion so that links use their own `href` rather
   than a URL from a `data-href` attribute or a surrounding HTML tag.
+- Blockquotes that start with `[!NOTE]`, `[!TIP]` or `[!WARNING]` are now shown as
+  **callouts** in the note preview and in HTML and PDF exports. Use
+  **Insert → Insert callout…** to add an empty callout or to wrap the selected
+  lines. Callout headers are also highlighted in the note editor, with colors you
+  can change in the color schema. You can turn off the rendering with
+  **Settings → Preview → Render Markdown callouts**
+  (for [#3895](https://github.com/pbek/QOwnNotes/issues/3895)).
 
 ## 26.12.10
 

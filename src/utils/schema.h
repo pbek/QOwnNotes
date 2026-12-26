@@ -72,6 +72,12 @@ class Settings {
 extern Settings* schemaSettings;
 const int TextPresetIndex = -1;
 const int LinkHoverPresetIndex = -2;
+const int CalloutNotePresetIndex = -3;
+const int CalloutTipPresetIndex = -4;
+const int CalloutWarningPresetIndex = -5;
+
+// Callout accents only have a foreground color
+bool isCalloutPreset(int index);
 
 QString textSettingsKey(const QString& key, int index);
 
