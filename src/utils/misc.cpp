@@ -62,6 +62,7 @@
 #include <utility>
 
 #include "gui.h"
+#include "helpers/codetohtmlconverter.h"
 #include "services/settingsservice.h"
 #if (QT_VERSION < QT_VERSION_CHECK(5, 6, 0))
 #include <QHostInfo>
@@ -848,6 +849,82 @@ static QString decodeHtmlEntities(const QString &text) {
 }
 
 /**
+ * Finds the Markdown code blocks in a text that can also contain HTML
+ *
+ * A fence that is never closed is normal text. Fences in an HTML pre block belong to its code and
+ * are skipped.
+ *
+ * @param text
+ * @param preRe regular expression for HTML pre blocks
+ * @return start and end positions of the code blocks
+ */
+static QVector<QPair<int, int>> findMarkdownCodeBlocks(const QString &text,
+                                                       const QRegularExpression &preRe) {
+    QVector<QPair<int, int>> codeBlocks;
+    QStringList unclosedMarkers;
+    QString marker;
+    QRegularExpressionMatch pre = preRe.match(text);
+    int blockStart = 0;
+    int bodyStart = 0;
+    int lineStart = 0;
+
+    while (lineStart < text.size() || !marker.isEmpty()) {
+        if (lineStart >= text.size()) {
+            // The code block isn't closed, go on after its first line
+            unclosedMarkers.append(marker);
+            marker.clear();
+            lineStart = bodyStart;
+            continue;
+        }
+
+        if (marker.isEmpty() && pre.hasMatch() && pre.capturedStart() < lineStart) {
+            const int preEnd = pre.capturedEnd();
+            pre = preRe.match(text, preEnd);
+
+            if (preEnd > lineStart) {
+                const int newline = text.indexOf(QLatin1Char('\n'), preEnd);
+                lineStart = newline < 0 ? text.size() : newline + 1;
+            }
+            continue;
+        }
+
+        const int newline = text.indexOf(QLatin1Char('\n'), lineStart);
+        const int lineEnd = newline < 0 ? text.size() : newline;
+        const QString line = text.mid(lineStart, lineEnd - lineStart);
+
+        if (marker.isEmpty()) {
+            const QString opening = CodeToHtmlConverter::fenceMarker(line);
+            // If a marker isn't closed anymore, then a longer one isn't closed too
+            const bool isUnclosed =
+                std::any_of(unclosedMarkers.cbegin(), unclosedMarkers.cend(),
+                            [&opening](const QString &m) { return opening.startsWith(m); });
+            // "```" with more backticks after it is inline code
+            const bool isInlineCode =
+                opening.startsWith(QLatin1Char('`')) &&
+                line.indexOf(QLatin1Char('`'), line.indexOf(opening) + opening.size()) >= 0;
+
+            if (!opening.isEmpty() && !isUnclosed && !isInlineCode) {
+                marker = opening;
+                blockStart = lineStart;
+                bodyStart = lineEnd + 1;
+            }
+        } else if (CodeToHtmlConverter::closesFence(line, marker)) {
+            codeBlocks.append(qMakePair(blockStart, lineEnd));
+            marker.clear();
+
+            // A pre tag in the code block doesn't start an HTML pre block
+            if (pre.hasMatch() && pre.capturedStart() < lineEnd) {
+                pre = preRe.match(text, lineEnd);
+            }
+        }
+
+        lineStart = lineEnd + 1;
+    }
+
+    return codeBlocks;
+}
+
+/**
  * Converts html tags to Markdown
  *
  * @param text
@@ -862,13 +939,9 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
     // we can get those from Google Chrome via the clipboard
     text.remove(QChar(0));
 
-    // Protect existing Markdown code blocks from being processed. Their fences are at the start of
-    // a line, can be indented by up to three spaces, and the closing fence is at least as long as
-    // the opening one. Other "```" are just text of a web page.
-    static const QRegularExpression existingCodeBlockRe(
-        QStringLiteral("^ {0,3}(`{3,})(?!`)[^`]*+(?:(?!\\1)`++[^`]*+)*+"
-                       "(?<=\\n|\\n |\\n  |\\n   )\\1`*+"),
-        QRegularExpression::MultilineOption);
+    static const QRegularExpression preRe(
+        QStringLiteral("<pre(?:\\s[^>]*)?>(.*?)<\\/pre>"),
+        QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
     QStringList codeBlocks;
 
     // Stores a code block and returns its placeholder. All null characters were removed from the
@@ -884,15 +957,15 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         }
     };
 
+    // Protect existing Markdown code blocks from being processed
     QString protectedText;
     int lastPosition = 0;
-    QRegularExpressionMatchIterator codeBlockIt = existingCodeBlockRe.globalMatch(text);
+    const auto existingCodeBlocks = findMarkdownCodeBlocks(text, preRe);
 
-    while (codeBlockIt.hasNext()) {
-        const QRegularExpressionMatch match = codeBlockIt.next();
-        protectedText += text.mid(lastPosition, match.capturedStart() - lastPosition) +
-                         protectCodeBlock(match.captured(0));
-        lastPosition = match.capturedEnd();
+    for (const auto &block : existingCodeBlocks) {
+        protectedText += text.mid(lastPosition, block.first - lastPosition) +
+                         protectCodeBlock(text.mid(block.first, block.second - block.first));
+        lastPosition = block.second;
     }
 
     text = protectedText + text.mid(lastPosition);
@@ -985,9 +1058,6 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
 
     // Convert pre blocks to Markdown code blocks and protect them too, so that their indentation,
     // blank lines and special characters aren't changed
-    static const QRegularExpression preRe(
-        QStringLiteral("<pre(?:\\s[^>]*)?>(.*?)<\\/pre>"),
-        QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
     static const QRegularExpression codeLanguageRe(
         QStringLiteral("^\\s*<code[^>]+class=\"[^\"]*language-([^\"\\s`]+)"),
         QRegularExpression::CaseInsensitiveOption);
@@ -996,8 +1066,6 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
         QStringLiteral("(?:<br[^>]*>(?:<\\/span>)*)?<\\/div>|<br[^>]*>"),
         QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression htmlTagRe(QStringLiteral("<[^>]+>"));
-    static const QRegularExpression codeFenceRe(QStringLiteral("^ *(`{3,})"),
-                                                QRegularExpression::MultilineOption);
     QRegularExpressionMatchIterator preIt = preRe.globalMatch(text);
     protectedText.clear();
     lastPosition = 0;
@@ -1027,13 +1095,13 @@ QString Utils::Misc::htmlToMarkdown(QString text) {
 
         // The fence has to be longer than every fence in the code, or the code would close it
         QString fence = QStringLiteral("```");
-        QRegularExpressionMatchIterator codeFenceIt = codeFenceRe.globalMatch(code);
+        const QStringList codeLines = code.split(QLatin1Char('\n'));
 
-        while (codeFenceIt.hasNext()) {
-            const QString codeFence = codeFenceIt.next().captured(1);
+        for (const QString &line : codeLines) {
+            const QString marker = CodeToHtmlConverter::fenceMarker(line);
 
-            if (codeFence.size() >= fence.size()) {
-                fence = codeFence + QLatin1Char('`');
+            if (marker.startsWith(fence)) {
+                fence = marker + QLatin1Char('`');
             }
         }
 

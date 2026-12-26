@@ -549,6 +549,26 @@ void TestUtilsMisc::testHtmlToMarkdownCodeBlocks() {
         QStringLiteral("````\n<b>1</b>\n```\n<b>2</b>\n```\n<b>3</b>\n````");
     QCOMPARE(htmlToMarkdown(longerCodeBlock), longerCodeBlock);
 
+    // Only a line with nothing but the fence closes a code block
+    const QString codeBlockWithInfoLine =
+        QStringLiteral("````html\n````example\n<b>literal</b>\n````");
+    QCOMPARE(htmlToMarkdown(codeBlockWithInfoLine), codeBlockWithInfoLine);
+    const QString codeBlockWithBackticks =
+        QStringLiteral("```\n<b>1</b> inline```marker\n<b>2</b>\n``` \t");
+    QCOMPARE(htmlToMarkdown(codeBlockWithBackticks + QStringLiteral("\n<b>bold</b>")),
+             codeBlockWithBackticks + QStringLiteral("\n**bold**"));
+    const QString codeBlockWithTildes = QStringLiteral("~~~\n<pre>\n```\n~~~");
+    QCOMPARE(htmlToMarkdown(codeBlockWithTildes + QStringLiteral("\n<pre>a</pre>")),
+             codeBlockWithTildes + QStringLiteral("\n\n```\na\n```"));
+
+    // A fence that isn't closed or that belongs to the code of a pre block doesn't protect the
+    // text after it
+    QCOMPARE(htmlToMarkdown(QStringLiteral("````\n<b>1</b>\n```\n<b>2</b>\n```")),
+             QStringLiteral("````\n**1**\n```\n<b>2</b>\n```"));
+    QCOMPARE(htmlToMarkdown(
+                 QStringLiteral("<pre>\n```js\na\n```</pre>\n<b>bold</b>\n<pre>b\n```\n</pre>")),
+             QStringLiteral("````\n```js\na\n```\n````\n\n**bold**\n\n````\nb\n```\n````"));
+
     // Text that looks like an internal placeholder isn't replaced
     QCOMPARE(htmlToMarkdown(
                  QStringLiteral("<p>___CODE_BLOCK_PLACEHOLDER_0___ 0; &#0;0;</p><pre>first</pre>")),
