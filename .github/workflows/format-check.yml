@@ -27,6 +27,7 @@ jobs:
           name: qownnotes-devenv
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - name: 🔧 Install devenv.sh
-        run: nix profile add nixpkgs#devenv
+        # Pin before the libgit2 2.0 regression: https://github.com/NixOS/nixpkgs/issues/606560
+        run: nix profile add github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6#devenv
       - name: 🔨 Build the devenv shell and run formating check
         run: devenv shell just -- format
