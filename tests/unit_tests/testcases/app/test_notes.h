@@ -52,6 +52,7 @@ class TestNotes : public QObject {
     void testEmojiDisplayName();
     void testResourceFileNames_data();
     void testResourceFileNames();
+    void testMoveNoteWithSeveralLinksOnOneLine();
     void testResourceCopyContainment_data();
     void testResourceCopyContainment();
     void testNoteFileWritesStayInsideNoteFolder();
