@@ -40,6 +40,7 @@ By default QOwnNotes creates the **filename of a note** from the **heading 1** (
 
 ## Emphasis
 
+<!-- prettier-ignore -->
 ```markdown
 Emphasis, aka italics, with *asterisks* or _underscores_.
 
@@ -79,6 +80,7 @@ You can use the [shortcut](./shortcuts.md) <kbd>Alt + Shift + S</kbd> to strike 
 
 There are many ways to create lists.
 
+<!-- prettier-ignore -->
 ```markdown
 1. First ordered list item
 2. Another item
@@ -417,6 +419,7 @@ You can use the [shortcut](./shortcuts.md) <kbd>Ctrl + Shift + B</kbd> for marki
 There are three ways to get a horizontal rule:
 hyphens, asterisks or underscores.
 
+<!-- prettier-ignore -->
 ```markdown
 Three or more...
 
