@@ -16,6 +16,9 @@
   (for [#3909](https://github.com/pbek/QOwnNotes/issues/3909)).
 - Fixed HTML-to-Markdown conversion so that links use their own `href` rather
   than a URL from a `data-href` attribute or a surrounding HTML tag.
+- **Paste HTML as Markdown** and browser web clips now preserve code block
+  indentation and blank lines, and keep angle brackets in code and text
+  (for [#3913](https://github.com/pbek/QOwnNotes/issues/3913), thank you, @Claniel).
 - Blockquotes that start with `[!NOTE]`, `[!TIP]` or `[!WARNING]` are now shown as
   **callouts** in the note preview and in HTML and PDF exports. Use
   **Insert → Insert callout…** to add an empty callout or to wrap the selected
