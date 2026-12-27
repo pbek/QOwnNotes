@@ -57,6 +57,7 @@
 #include "tag.h"
 #include "trashitem.h"
 #include "utils/callouts.h"
+#include "utils/urlhandler.h"
 
 #ifdef Q_OS_WIN32
 // for restoreCreatedDate()
@@ -85,6 +86,7 @@ void copyNoteResource(const QString &sourceDirectory, const QString &destination
     if (resourceFile.exists() &&
         Utils::Misc::isPathInDirectory(resourceFile.fileName(), sourceDirectory) &&
         Utils::Misc::isPathInDirectory(destination, destinationDirectory)) {
+        QDir().mkpath(QFileInfo(destination).path());
         resourceFile.copy(destination);
     }
 }
@@ -133,59 +135,172 @@ static const QRegularExpression &wikiLinkRegex() {
     return regex;
 }
 
-// Matches links to files in a media or attachments folder. Folder names can contain parentheses
-// (up to two levels), but the address doesn't go on after the end of its link. If its ")" is
-// missing, it stops before the next link. Links to websites are skipped, even with "media/" in
-// their address.
-// Captures the part in brackets, the address and the file name.
-// The limit of 20 parentheses keeps the search from failing in long lines that are full of them.
-// "(?<=\))\G[^][\n]*\]" continues after a picture inside of a link:
-// [![a](media/a.png)](media/b.png)
-static QRegularExpression fileLinkRegex(const QString &linkStart, const QString &folderName) {
-    return QRegularExpression(
-        QStringLiteral(
-            R"((%1\[.*?\]|(?<=\))\G[^][\n]*\])\()"
-            R"(((?![ \t]*<?(?!(?i:file):)[a-zA-Z][\w+.-]+:)(?:[^()\n]*)"
-            R"((?:\((?!(?<=\]\()[^()\n]*%2/)(?:[^()\n]++|\([^()\n]*\))*+\)|(?<!\])\()){0,20})"
-            R"([^()\n]*%2/((?:[^()[\n]++|\[(?![^][\n]*\]\()|(?<!\])\()+))\))")
-            .arg(linkStart, folderName));
-}
+// The address of a link to a file in the media or attachments folder
+struct FileLink {
+    int start;
+    int folderLength;    // Length of the part before the file name, like "../media/"
+    QString fileName;
+};
 
-static const QRegularExpression &mediaFileLinkRegex() {
-    static const QRegularExpression regex =
-        fileLinkRegex(QStringLiteral("!"), QStringLiteral("media"));
-    return regex;
-}
-
-static const QRegularExpression &attachmentFileLinkRegex() {
-    static const QRegularExpression regex = fileLinkRegex(QString(), QStringLiteral("attachments"));
-    return regex;
-}
-
-// Adds the files of all links. getMediaFileList() and getAttachmentsFileList() only have the last
-// one of a line.
-static QStringList withFilesOfAllLinks(QStringList fileList, const QString &text,
-                                       const QRegularExpression &linkRegex) {
-    QRegularExpressionMatchIterator i = linkRegex.globalMatch(text);
-
-    while (i.hasNext()) {
-        const QString fileName = i.next().captured(3);
-        const QString decodedFileName = QUrl::fromPercentEncoding(fileName.toUtf8());
-        if (Utils::Misc::isSafeRelativePath(decodedFileName) &&
-            !fileList.contains(decodedFileName)) {
-            fileList << decodedFileName;
+// Replaces inline and fenced code by "x", so that no links are found in it
+static QString maskCode(QString text, unsigned int parserFlags = 0) {
+    // With one byte for each character, MD4C returns the positions in the text
+    QByteArray markdown(text.size(), '%');
+    for (int i = 0; i < text.size(); ++i) {
+        if (text.at(i).unicode() < 128) {
+            markdown[i] = char(text.at(i).unicode());
         }
     }
 
-    return fileList;
+    struct Scan {
+        QString &text;
+        const QByteArray &markdown;
+        bool inCodeBlock;
+    } scan{text, markdown, false};
+    MD_PARSER parser{};
+    parser.flags = MD_DIALECT_GITHUB | MD_FLAG_WIKILINKS | parserFlags;
+    parser.enter_block = [](MD_BLOCKTYPE type, void *, void *data) {
+        static_cast<Scan *>(data)->inCodeBlock = type == MD_BLOCK_CODE;
+        return 0;
+    };
+    parser.leave_block = [](MD_BLOCKTYPE, void *, void *data) {
+        static_cast<Scan *>(data)->inCodeBlock = false;
+        return 0;
+    };
+    parser.enter_span = [](MD_SPANTYPE, void *, void *) { return 0; };
+    parser.leave_span = parser.enter_span;
+    parser.text = [](MD_TEXTTYPE type, const MD_CHAR *code, MD_SIZE size, void *data) {
+        auto &scan = *static_cast<Scan *>(data);
+        const auto start = quintptr(code) - quintptr(scan.markdown.constData());
+        // MD4C can also return text of its own, like a line break
+        if (start >= quintptr(scan.markdown.size())) {
+            return 0;
+        }
+
+        if (type == MD_TEXT_CODE && scan.inCodeBlock) {
+            // Links in indented code can be clicked in the editor, only replace inline code there
+            const QString line = scan.text.mid(int(start), int(size));
+            scan.text.replace(int(start), int(size), maskCode(line, MD_FLAG_NOINDENTEDCODEBLOCKS));
+        } else if (type == MD_TEXT_CODE || type == MD_TEXT_FENCED_CODE) {
+            std::fill_n(scan.text.begin() + int(start), int(size), QLatin1Char('x'));
+        }
+        return 0;
+    };
+    md_parse(markdown.constData(), MD_SIZE(markdown.size()), &parser, &scan);
+    return text;
 }
 
-// The file name in a link can be encoded already, like "my%20map.png", or be the plain name, like
-// "100%.png". Returns the decoded name if there is such a file.
-static QString decodedIfFileExists(const QString &fileName, const QString &folderPath) {
-    QUrl url;
-    url.setPath(fileName, QUrl::TolerantMode);
-    return QFile::exists(folderPath + QChar('/') + url.path()) ? url.path() : fileName;
+// Checks if a relative link leads to a file in another folder, like a "media" folder next to the
+// note folder. After a move, "notePaths" are the old and the new folder of the note.
+static bool leadsToOtherFolder(const QString &linkPath, const QString &fileName, const QDir &folder,
+                               const QStringList &notePaths) {
+    for (const QString &notePath : notePaths) {
+        const QDir linkedFolder(QDir::cleanPath(notePath + QChar('/') + linkPath));
+        if (linkedFolder.exists(fileName)) {
+            return linkedFolder != folder;
+        }
+    }
+
+    // Without a file, only change addresses in the note folder. "/media/usb/map.png" can lead to a
+    // mounted drive.
+    const QDir linkedFolder(QDir::cleanPath(notePaths.first() + QChar('/') + linkPath));
+    return (linkPath.startsWith(QChar('/')) || linkedFolder != folder) && !folder.exists(fileName);
+}
+
+// Finds the links to files in the media or attachments folder, like "](../media/map.png)". Links to
+// websites are left out, even with "media/" in their address.
+static QVector<FileLink> findFileLinks(const QString &text, const QString &folderName,
+                                       const QStringList &notePaths) {
+    // Paths can contain pairs of parentheses, like "map (1).png"
+    const QString pair = QStringLiteral(R"(\((?:[^()\n]++|\([^()\n]*+\))*+\))");
+    const QRegularExpression linkRegex(
+        QStringLiteral(
+            R"(\]\([ \t]*<?((?:/?(?:\.\.?/+)*+|file(?::|%3A)//)%1/(?![^()\s]*/%1/))"
+            R"(|((?:file://|(?:\w:)?/(?!/)|(?:\./)?\.\./)(?:[^"()\n]*%2)*[^"()\n]*(?<=/)%1/)))"
+            R"((?=((?:[^()\n]++|%2)++(?=\))|[^)\n]++)\)))")
+            .arg(folderName, pair));
+    // The end of an address like <media/map.png>, a position like "#page=2" or a title
+    static const QRegularExpression endRegex(
+        QStringLiteral(R"((#[^.\s>]*)?>?([ \t]+(".*"|'.*'))?[ \t]*$)"));
+    static const QRegularExpression blankLineRegex(QStringLiteral(R"(\n\s*\n)"));
+    const QDir folder(NoteFolder::currentLocalPath() + QChar('/') + folderName);
+    static const QRegularExpression escapedBracketRegex(QStringLiteral(R"(\\[\\\[\]])"));
+    const QString maskedText = maskCode(text).replace(escapedBracketRegex, QStringLiteral("xx"));
+    QVector<FileLink> links;
+    QRegularExpressionMatchIterator i = linkRegex.globalMatch(maskedText);
+
+    while (i.hasNext()) {
+        const QRegularExpressionMatch match = i.next();
+        // Text like "](media/map.png)" without an open "[" before it in the paragraph is no link.
+        // The outer link of "[![small](media/small.png)](media/map.png)" starts at the first "[".
+        int start = int(match.capturedStart());
+        int brackets = 1;
+        while (start >= 0 && brackets > 0) {
+            const int end = start;
+            start = end > 0 ? int(maskedText.lastIndexOf(QChar('['), end - 1)) : -1;
+            const QString part = maskedText.mid(start, end - start);
+            brackets += int(part.count(QLatin1String("]("))) - 1;
+            if (part.contains(blankLineRegex)) {
+                start = -1;
+            }
+        }
+        if (start < 0) {
+            continue;
+        }
+
+        const QString path = match.captured(2);
+        const QString name =
+            text.mid(int(match.capturedStart(3)), int(match.capturedLength(3))).remove(endRegex);
+        const QString fileName = QUrl::fromPercentEncoding(name.toUtf8());
+
+        if (path.isEmpty()) {
+            // "file://media/" always leads to the note folder
+            if (!match.captured(1).startsWith(QLatin1String("file")) &&
+                leadsToOtherFolder(match.captured(1), fileName, folder, notePaths)) {
+                continue;
+            }
+        } else {
+            // Full paths, file URLs and "../Notes/media/" can also lead to other folders
+            const QString localPath =
+                path.startsWith(QLatin1String("file://"))
+                    ? QUrl(UrlHandler::expandRelativeFileUrl(path)).toLocalFile()
+                    : QUrl::fromPercentEncoding(path.toUtf8());
+            // The link dialog writes such an address in portable mode
+            const QUrl portableUrl(
+                QStringLiteral("../") +
+                Utils::Misc::makePathRelativeToPortableDataPathIfNeeded(folder.path()) +
+                QChar('/'));
+            const QDir noteDir(notePaths.first());
+            if (QDir(QDir::cleanPath(noteDir.filePath(localPath))) != folder &&
+                path != QStringLiteral("file://") + portableUrl.toString(QUrl::FullyEncoded)) {
+                continue;
+            }
+        }
+
+        links.append({int(match.capturedStart(1)), int(match.capturedLength(1)), fileName});
+    }
+
+    return links;
+}
+
+// Changes the folder in the links to media files or attachments, for example from "../media/" to
+// "media/". Links that start with "file://" only change in exported notes.
+static void replaceLinkFolder(QString &text, const QString &folderName,
+                              const QStringList &notePaths, QString newFolder,
+                              bool replaceFileUrls = false) {
+    const QVector<FileLink> links = findFileLinks(text, folderName, notePaths);
+    // The old link setting gives "file%3A//media/", which can't be opened
+    newFolder.replace(QLatin1String("file%3A"), QLatin1String("file:"));
+
+    const QDir folder(NoteFolder::currentLocalPath() + QChar('/') + folderName);
+    // Start with the last link to keep the positions of the others
+    for (auto link = links.crbegin(); link != links.crend(); ++link) {
+        // Without its file, a full path in an exported note can still work
+        if (text.mid(link->start, 7) != QLatin1String("file://") ||
+            (replaceFileUrls && folder.exists(link->fileName))) {
+            text.replace(link->start, link->folderLength, newFolder);
+        }
+    }
 }
 
 static const QRegularExpression &noteEmbedLineRegex() {
@@ -1316,10 +1431,12 @@ bool Note::copyToPath(const QString &destinationPath, QString noteFolderPath,
             return true;
         }
 
+        const QStringList notePaths{fullNoteFileDirPath()};
+
         // Copy media files to the media folder inside destinationPath
-        const QStringList mediaFileList =
-            withFilesOfAllLinks(getMediaFileList(), getNoteText(), mediaFileLinkRegex());
-        if (!mediaFileList.empty()) {
+        const QVector<FileLink> mediaLinks =
+            findFileLinks(getNoteText(), QStringLiteral("media"), notePaths);
+        if (!mediaLinks.empty()) {
             const QDir mediaDir(noteFolderPath + QDir::separator() + QStringLiteral("media"));
 
             // Create the media folder if it doesn't exist
@@ -1327,15 +1444,15 @@ bool Note::copyToPath(const QString &destinationPath, QString noteFolderPath,
                 mediaDir.mkpath(mediaDir.path());
             }
 
-            for (const QString &fileName : mediaFileList) {
-                copyNoteResource(NoteFolder::currentMediaPath(), mediaDir.path(), fileName);
+            for (const FileLink &link : mediaLinks) {
+                copyNoteResource(NoteFolder::currentMediaPath(), mediaDir.path(), link.fileName);
             }
         }
 
         // Copy attachment files to the attachments folder inside destinationPath
-        const QStringList attachmentFileList =
-            withFilesOfAllLinks(getAttachmentsFileList(), getNoteText(), attachmentFileLinkRegex());
-        if (!attachmentFileList.empty()) {
+        const QVector<FileLink> attachmentLinks =
+            findFileLinks(getNoteText(), QStringLiteral("attachments"), notePaths);
+        if (!attachmentLinks.empty()) {
             const QDir attachmentsDir(noteFolderPath + QDir::separator() +
                                       QStringLiteral("attachments"));
 
@@ -1344,16 +1461,16 @@ bool Note::copyToPath(const QString &destinationPath, QString noteFolderPath,
                 attachmentsDir.mkpath(attachmentsDir.path());
             }
 
-            for (const QString &fileName : attachmentFileList) {
+            for (const FileLink &link : attachmentLinks) {
                 copyNoteResource(NoteFolder::currentAttachmentsPath(), attachmentsDir.path(),
-                                 fileName);
+                                 link.fileName);
             }
         }
 
         // Rewrite media and attachment links in the destination note file so they
         // point to the correct location at the root of the destination note folder
         // (depth=0, so no "../" prefixes are needed)
-        if (!mediaFileList.empty() || !attachmentFileList.empty()) {
+        if (!mediaLinks.empty() || !attachmentLinks.empty()) {
             QFile destFile(destinationFileName);
 
             if (destFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -1362,15 +1479,10 @@ bool Note::copyToPath(const QString &destinationPath, QString noteFolderPath,
 
                 const QString originalContent = noteContent;
 
-                // Normalize image links: replace any (../)*media/ with media/
-                static const QRegularExpression mediaRe(
-                    QStringLiteral(R"((!\[.*?\])\((?:\.\.\/)*media/(.+?)\))"));
-                noteContent.replace(mediaRe, QStringLiteral(R"(\1(media/\2))"));
-
-                // Normalize attachment links: replace any (../)*attachments/ with attachments/
-                static const QRegularExpression attachRe(
-                    QStringLiteral(R"((\[.*?\])\((?:\.\.\/)*attachments/(.+?)\))"));
-                noteContent.replace(attachRe, QStringLiteral(R"(\1(attachments/\2))"));
+                replaceLinkFolder(noteContent, QStringLiteral("media"), notePaths,
+                                  QStringLiteral("media/"));
+                replaceLinkFolder(noteContent, QStringLiteral("attachments"), notePaths,
+                                  QStringLiteral("attachments/"));
 
                 if (noteContent != originalContent) {
                     if (destFile.open(QIODevice::WriteOnly | QIODevice::Text |
@@ -1403,57 +1515,23 @@ bool Note::exportToPath(const QString &destinationPath, bool withAttachedFiles) 
     auto absolutePath = fileInfo.absolutePath();
 
     if (withAttachedFiles) {
-        // check if there are media files in the note
-        const QStringList mediaFileList =
-            withFilesOfAllLinks(getMediaFileList(), getNoteText(), mediaFileLinkRegex());
+        const QStringList notePaths{fullNoteFileDirPath()};
 
-        if (!mediaFileList.empty()) {
-            qDebug() << __func__ << " - 'mediaFileList': " << mediaFileList;
-
-            // copy all images to the destination folder
-            for (const QString &fileName : mediaFileList) {
-                copyNoteResource(NoteFolder::currentMediaPath(), absolutePath, fileName);
-            }
-
-            QRegularExpressionMatchIterator i = mediaFileLinkRegex().globalMatch(noteText);
-
-            // remove the "media/" part from the file names in the note text
-            while (i.hasNext()) {
-                QRegularExpressionMatch match = i.next();
-                const QString wholeLinkText = match.captured(0);
-                const QString titlePart = match.captured(1);
-                const QString fileName = match.captured(3);
-
-                noteText.replace(wholeLinkText,
-                                 titlePart + QStringLiteral("(./") + fileName + QChar(')'));
-            }
+        // copy all images to the destination folder
+        for (const FileLink &link : findFileLinks(noteText, QStringLiteral("media"), notePaths)) {
+            copyNoteResource(NoteFolder::currentMediaPath(), absolutePath, link.fileName);
         }
 
-        // check if there are attachment files in the note
-        const QStringList attachmentFileList =
-            withFilesOfAllLinks(getAttachmentsFileList(), getNoteText(), attachmentFileLinkRegex());
-
-        if (!attachmentFileList.empty()) {
-            qDebug() << __func__ << " - 'attachmentFileList': " << attachmentFileList;
-
-            // copy all attachment to the destination folder
-            for (const QString &fileName : attachmentFileList) {
-                copyNoteResource(NoteFolder::currentAttachmentsPath(), absolutePath, fileName);
-            }
-
-            QRegularExpressionMatchIterator i = attachmentFileLinkRegex().globalMatch(noteText);
-
-            // remove the "attachments/" part from the file names in the note text
-            while (i.hasNext()) {
-                QRegularExpressionMatch match = i.next();
-                const QString wholeLinkText = match.captured(0);
-                const QString titlePart = match.captured(1);
-                const QString fileName = match.captured(3);
-
-                noteText.replace(wholeLinkText,
-                                 titlePart + QStringLiteral("(./") + fileName + QChar(')'));
-            }
+        // copy all attachments to the destination folder
+        for (const FileLink &link :
+             findFileLinks(noteText, QStringLiteral("attachments"), notePaths)) {
+            copyNoteResource(NoteFolder::currentAttachmentsPath(), absolutePath, link.fileName);
         }
+
+        // remove the "media/" and "attachments/" parts from the file names in the note text
+        replaceLinkFolder(noteText, QStringLiteral("media"), notePaths, QStringLiteral("./"), true);
+        replaceLinkFolder(noteText, QStringLiteral("attachments"), notePaths, QStringLiteral("./"),
+                          true);
     }
 
     qDebug() << "exporting note file: " << destinationPath;
@@ -1522,34 +1600,16 @@ QStringList Note::getMediaFileList() const {
 
 bool Note::hasMediaFiles() { return !getMediaFileList().empty(); }
 
-bool Note::updateRelativeMediaFileLinks() {
-    QRegularExpressionMatchIterator i = mediaFileLinkRegex().globalMatch(_noteText);
-    const QString mediaPath = NoteFolder::currentMediaPath();
-    bool textWasUpdated = false;
+bool Note::updateRelativeMediaFileLinks(const QString &oldNotePath) {
     QString newText = getNoteText();
-
-    while (i.hasNext()) {
-        QRegularExpressionMatch match = i.next();
-        QString filePath = match.captured(2);
-
-        if (filePath.startsWith(QLatin1String("file://"))) {
-            continue;
-        }
-
-        const QString wholeLinkText = match.captured(0);
-        const QString titlePart = match.captured(1);
-        const QString fileName = match.captured(3);
-
-        filePath = mediaUrlStringForFileName(decodedIfFileExists(fileName, mediaPath));
-        newText.replace(wholeLinkText, titlePart + QChar('(') + filePath + QChar(')'));
-        textWasUpdated = true;
+    replaceLinkFolder(newText, QStringLiteral("media"), {oldNotePath, fullNoteFileDirPath()},
+                      mediaUrlStringForFileName(QString()));
+    if (newText == getNoteText()) {
+        return false;
     }
 
-    if (textWasUpdated) {
-        storeNewText(std::move(newText));
-    }
-
-    return textWasUpdated;
+    storeNewText(std::move(newText));
+    return true;
 }
 
 /**
@@ -1582,34 +1642,16 @@ QStringList Note::getAttachmentsFileList() const {
 
 bool Note::hasAttachments() { return !getAttachmentsFileList().empty(); }
 
-bool Note::updateRelativeAttachmentFileLinks() {
-    QRegularExpressionMatchIterator i = attachmentFileLinkRegex().globalMatch(_noteText);
-    const QString attachmentsPath = NoteFolder::currentAttachmentsPath();
-    bool textWasUpdated = false;
+bool Note::updateRelativeAttachmentFileLinks(const QString &oldNotePath) {
     QString newText = getNoteText();
-
-    while (i.hasNext()) {
-        QRegularExpressionMatch match = i.next();
-        QString filePath = match.captured(2);
-
-        if (filePath.startsWith(QLatin1String("file://"))) {
-            continue;
-        }
-
-        const QString wholeLinkText = match.captured(0);
-        const QString titlePart = match.captured(1);
-        const QString fileName = match.captured(3);
-
-        filePath = attachmentUrlStringForFileName(decodedIfFileExists(fileName, attachmentsPath));
-        newText.replace(wholeLinkText, titlePart + QChar('(') + filePath + QChar(')'));
-        textWasUpdated = true;
+    replaceLinkFolder(newText, QStringLiteral("attachments"), {oldNotePath, fullNoteFileDirPath()},
+                      attachmentUrlStringForFileName(QString()));
+    if (newText == getNoteText()) {
+        return false;
     }
 
-    if (textWasUpdated) {
-        storeNewText(std::move(newText));
-    }
-
-    return textWasUpdated;
+    storeNewText(std::move(newText));
+    return true;
 }
 
 /**
@@ -6603,7 +6645,8 @@ QHash<Note, QSet<LinkHit>> Note::findLinkedNotes(QVector<Note> noteList,
                 Note::urlEncodeNoteUrl(relativePathToNote, escapeSlashes);
 
             // Search for links to the relative file path in note
-            // The "#" is for notes with a fragment (link to heading in note)
+            // The "#" is for notes with a fragment (link to heading in note), the heading and the
+            // text after it must stay when the link is updated
             addTextToLinkedNoteHashIfFound(
                 note, noteText, QStringLiteral("<") + relativeFilePath + QStringLiteral(">"));
             addTextToLinkedNoteHashIfFound(
@@ -6616,7 +6659,7 @@ QHash<Note, QSet<LinkHit>> Note::findLinkedNotes(QVector<Note> noteList,
                 note, noteText,
                 QRegularExpression(QStringLiteral(R"(\[([^\[\]]+?)\]\()") +
                                    QRegularExpression::escape(relativeFilePath) +
-                                   QStringLiteral(R"(#.+\))")));
+                                   QStringLiteral("#")));
         }
 
         // Also search for non-URL-encoded filename (for links like <My Note.md>)
@@ -6632,7 +6675,7 @@ QHash<Note, QSet<LinkHit>> Note::findLinkedNotes(QVector<Note> noteList,
                 note, noteText,
                 QRegularExpression(QStringLiteral(R"(\[([^\[\]]+?)\]\()") +
                                    QRegularExpression::escape(relativePathToNote) +
-                                   QStringLiteral(R"(#.+\))")));
+                                   QStringLiteral("#")));
         }
 
         // Search for legacy note:// protocol links
@@ -6645,7 +6688,7 @@ QHash<Note, QSet<LinkHit>> Note::findLinkedNotes(QVector<Note> noteList,
         addTextToLinkedNoteHashIfFound(
             note, noteText,
             QRegularExpression(QStringLiteral(R"(\[([^\[\]]+?)\]\()") +
-                               QRegularExpression::escape(noteUrl) + QStringLiteral(R"(#.+\))")));
+                               QRegularExpression::escape(noteUrl) + QStringLiteral("#")));
 
         // Also check if the note name with underscores replaced by hyphens matches
         // This allows links like <note://Link-test2> to match notes like "Link test2"
@@ -6663,7 +6706,7 @@ QHash<Note, QSet<LinkHit>> Note::findLinkedNotes(QVector<Note> noteList,
                 note, noteText,
                 QRegularExpression(QStringLiteral(R"(\[([^\[\]]+?)\]\()") +
                                    QRegularExpression::escape(noteUrlWithHyphens) +
-                                   QStringLiteral(R"(#.+\))")));
+                                   QStringLiteral("#")));
         }
     }
 
@@ -7143,7 +7186,8 @@ bool Note::handleLinkedNotesAfterMoving(const QHash<Note, QSet<LinkHit>> &linked
                 urlEncodeNoteUrl(getFilePathRelativeToNote(linkedNote));
             const QString newMarkdown = linkText.isEmpty()
                                             ? "<" + relativeFilePath + ">"
-                                            : "[" + linkText + "](" + relativeFilePath + ")";
+                                            : "[" + linkText + "](" + relativeFilePath +
+                                                  (oldMarkdown.endsWith('#') ? "#" : ")");
 
             if (noteText.contains(oldMarkdown)) {
                 noteText.replace(oldMarkdown, newMarkdown);

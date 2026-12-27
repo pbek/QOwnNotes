@@ -631,42 +631,126 @@ void TestNotes::testResourceFileNames() {
 }
 
 void TestNotes::testMoveNoteWithSeveralLinksOnOneLine() {
-    QVERIFY(QDir().mkpath(NoteFolder::currentMediaPath()));
-    QFile map(QDir(NoteFolder::currentMediaPath()).filePath(QStringLiteral("city map.png")));
-    QVERIFY(map.open(QIODevice::WriteOnly));
-    map.close();
     NoteSubFolder subFolder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Links")));
     Note note = createTestNote(
         uniqueTestName(QStringLiteral("Links")), subFolder.getId(),
         QStringLiteral("[website](https://example.com) with code 4417, "
                        "see [all](attachments/) or [contract](attachments/contract.pdf)\n"
-                       "[offer](attachments/100%_final.pdf)\n"
-                       "![map](media/city%20map.png) walk to ![room](media/room.png)\n"
-                       "[plan](media/plan.png)\n"
+                       "[3] itinerary.pdf](attachments/3%5D%20itinerary.pdf)\n"
+                       "C:\\\\[contract](attachments/contract.pdf)\n"
+                       "[offer](attachments/100%_final.pdf) ![خريطة](media/خريطة (1).png)\n"
+                       "![map](media/city%20map.png) walk to ![room](<media/room.png> \"Room\")\n"
+                       "[plan](media/plan.png) ![legacy](file%3A//media/legacy.png)\n"
+                       "[usb](file:///media/usb/plan.pdf) ![drive](/media/usb/map.png)\n"
                        "[![small](media/small.png){ width=300 }](media/big.png)\n"
                        "[![shop](media/shop.png)](https://example.com/media/shop.jpg)\n"
                        "![open](media/open.png ![next (2)](media/next.png)\n"
                        "![old](file:///Notes%20(old%20(2019))/media/old.png) "
-                       "![cut](file:///Notes%20(cut/media/cut.png)"));
+                       "![cut](file:///Notes%20(cut/media/cut.png)\n"
+                       "![map](file://media/map.png) Markdown example: `](media/example.png)`\n"
+                       "![remote](//example.com/media/remote.png)\n"
+                       "- ```\n      ```\n  [example](attachments/example.pdf)\n  ```\n\n"
+                       "\t[indented](attachments/indented.pdf) `](attachments/example.pdf)`\n"
+                       "\n[docs](https://example.org) Search for ](media/example.png) or "
+                       "![named](../") +
+            QDir(notesPath).dirName() + QStringLiteral("/media/named.png)"));
 
-    // Moving a note must only change the addresses of its media files and attachments
-    QVERIFY(note.updateRelativeMediaFileLinks());
-    QVERIFY(note.updateRelativeAttachmentFileLinks());
+    // Moving a note must only change the folders of its media files and attachments
+    QVERIFY(note.updateRelativeMediaFileLinks(notesPath));
+    QVERIFY(note.updateRelativeAttachmentFileLinks(notesPath));
     QCOMPARE(note.getNoteText().remove(QChar('\r')),
-             QStringLiteral("[website](https://example.com) with code 4417, "
-                            "see [all](attachments/) or [contract](../attachments/contract.pdf)\n"
-                            "[offer](../attachments/100%25_final.pdf)\n"
-                            "![map](../media/city%20map.png) walk to ![room](../media/room.png)\n"
-                            "[plan](media/plan.png)\n"
-                            "[![small](../media/small.png){ width=300 }](../media/big.png)\n"
-                            "[![shop](../media/shop.png)](https://example.com/media/shop.jpg)\n"
-                            "![open](media/open.png ![next (2)](../media/next.png)\n"
-                            "![old](file:///Notes%20(old%20(2019))/media/old.png) "
-                            "![cut](file:///Notes%20(cut/media/cut.png)"));
+             QStringLiteral(
+                 "[website](https://example.com) with code 4417, "
+                 "see [all](attachments/) or [contract](../attachments/contract.pdf)\n"
+                 "[3] itinerary.pdf](../attachments/3%5D%20itinerary.pdf)\n"
+                 "C:\\\\[contract](../attachments/contract.pdf)\n"
+                 "[offer](../attachments/100%_final.pdf) ![خريطة](../media/خريطة (1).png)\n"
+                 "![map](../media/city%20map.png) walk to ![room](<../media/room.png> \"Room\")\n"
+                 "[plan](../media/plan.png) ![legacy](../media/legacy.png)\n"
+                 "[usb](file:///media/usb/plan.pdf) ![drive](/media/usb/map.png)\n"
+                 "[![small](../media/small.png){ width=300 }](../media/big.png)\n"
+                 "[![shop](../media/shop.png)](https://example.com/media/shop.jpg)\n"
+                 "![open](../media/open.png ![next (2)](../media/next.png)\n"
+                 "![old](file:///Notes%20(old%20(2019))/media/old.png) "
+                 "![cut](file:///Notes%20(cut/media/cut.png)\n"
+                 "![map](file://media/map.png) Markdown example: `](media/example.png)`\n"
+                 "![remote](//example.com/media/remote.png)\n"
+                 "- ```\n      ```\n  [example](attachments/example.pdf)\n  ```\n\n"
+                 "\t[indented](../attachments/indented.pdf) `](attachments/example.pdf)`\n"
+                 "\n[docs](https://example.org) Search for ](media/example.png) or "
+                 "![named](../media/named.png)"));
 
-    QVERIFY(map.remove());
     QVERIFY(QFile::remove(note.fullNoteFilePath()));
     QVERIFY(note.remove(false));
+    QVERIFY(subFolder.remove());
+}
+
+void TestNotes::testMoveNoteWithLinksToOtherFolder() {
+    // The links lead to the folders in "Trips" and "Berlin", not to the ones of the note folder
+    NoteSubFolder trips = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Trips")));
+    NoteSubFolder berlin = createTestNoteSubFolder(QStringLiteral("Berlin"), trips.getId());
+    NoteSubFolder paris = createTestNoteSubFolder(QStringLiteral("Paris"), trips.getId());
+    const QString fileName = uniqueTestName(QStringLiteral("my plan")) + QStringLiteral(".pdf");
+    for (const QString &path : {notesPath, trips.fullPath(), berlin.fullPath()}) {
+        for (const QString &folder : {QStringLiteral("/media"), QStringLiteral("/attachments")}) {
+            QVERIFY(QDir().mkpath(path + folder));
+            QFile file(path + folder + QChar('/') + fileName);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+    }
+
+    const QString url = QString::fromLatin1(QUrl::toPercentEncoding(fileName));
+    const QString text = QStringLiteral(
+        "[plan](../media/%1) ![plan](../media/%1) [plan](/media/%1) "
+        "[plan](../media/%1#section-2.1) [plan](../attachments/%1#page=2) "
+        "![plan](../attachments/%1) ![old](%2media/%1)");
+    for (const int subFolderId : {paris.getId(), 0}) {
+        Note note = createTestNote(uniqueTestName(QStringLiteral("Links")), subFolderId,
+                                   text.arg(url, QStringLiteral("../../../")));
+
+        // Only the old link, which leads to no file, must change
+        QVERIFY(note.updateRelativeMediaFileLinks(berlin.fullPath()));
+        QVERIFY(!note.updateRelativeAttachmentFileLinks(berlin.fullPath()));
+        QCOMPARE(note.getNoteText(),
+                 text.arg(url, subFolderId > 0 ? QStringLiteral("../../") : QString()));
+
+        QVERIFY(QFile::remove(note.fullNoteFilePath()));
+        QVERIFY(note.remove(false));
+    }
+
+    QVERIFY(QFile::remove(NoteFolder::currentMediaPath() + QChar('/') + fileName));
+    QVERIFY(QFile::remove(NoteFolder::currentAttachmentsPath() + QChar('/') + fileName));
+    QVERIFY(QDir(trips.fullPath()).removeRecursively());
+    QVERIFY(paris.remove());
+    QVERIFY(berlin.remove());
+    QVERIFY(trips.remove());
+}
+
+void TestNotes::testMoveNoteWithLinkToHeading() {
+    SettingsService settings;
+    const QString key = QStringLiteral("MessageBoxOverride/note-replace-outgoing-links");
+    settings.setValue(key, static_cast<int>(QMessageBox::Yes));
+    const auto restore = qScopeGuard([&]() { settings.remove(key); });
+
+    NoteSubFolder subFolder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Links")));
+    Note targetNote = createTestNote(uniqueTestName(QStringLiteral("Links")));
+    const QString target = targetNote.getFileName();
+    const QString name = uniqueTestName(QStringLiteral("Links"));
+    const QString text =
+        QStringLiteral("# ") + name +
+        QStringLiteral("\n\n[plan](%1#day-(1)) for the trip (3 days), [all](%1)\n");
+    Note note = createTestNote(name, 0, text.arg(target));
+    Note oldNote = note;
+
+    // The heading and the text between the links must stay
+    note.setNoteSubFolder(subFolder);
+    QVERIFY(note.handleNoteMoving(oldNote));
+    QCOMPARE(note.getNoteText().remove(QChar('\r')), text.arg(QStringLiteral("../") + target));
+
+    for (Note *testNote : {&note, &oldNote, &targetNote}) {
+        QVERIFY(QFile::remove(testNote->fullNoteFilePath()));
+        QVERIFY(testNote->remove(false));
+    }
     QVERIFY(subFolder.remove());
 }
 
@@ -714,13 +798,43 @@ void TestNotes::testResourceCopyContainment() {
     QVERIFY(QFile::link(secretPath, QDir(resourceDirectory).filePath(outsideLinkName)));
     QVERIFY(QFile::link(safePath, QDir(resourceDirectory).filePath(insideLinkName)));
 #endif
-    // All links are on one line
-    const QString format = media ? QStringLiteral("![image](media/%1) ")
-                                 : QStringLiteral("[attachment](attachments/%1) ");
-    const QString text = format.arg(QString::fromLatin1(QUrl::toPercentEncoding(safeName))) +
-                         format.arg(QStringLiteral("..%2F") + secretName) +
-                         format.arg(outsideLinkName) + format.arg(insideLinkName);
-    Note note = createTestNote(uniqueTestName(QStringLiteral("ResourceContainment")), 0, text);
+    QFile remote(QDir(resourceDirectory).filePath(QStringLiteral("remote.png")));
+    QVERIFY(remote.open(QIODevice::WriteOnly));
+    remote.close();
+    const QString pathName = uniqueTestName(QStringLiteral("path"));
+    const QString urlName = uniqueTestName(QStringLiteral("url"));
+    QVERIFY(safe.copy(QDir(resourceDirectory).filePath(pathName)));
+    QVERIFY(safe.copy(QDir(resourceDirectory).filePath(urlName)));
+    const QString folderName = QDir(resourceDirectory).dirName();
+    // The note is in "Berlin" and also has a link to the media or attachments folder in "Trips"
+    NoteSubFolder trips = createTestNoteSubFolder(uniqueTestName(QStringLiteral("Trips")));
+    NoteSubFolder berlin = createTestNoteSubFolder(QStringLiteral("Berlin"), trips.getId());
+    const QString otherDirectory = trips.fullPath() + QChar('/') + folderName;
+    QVERIFY(QDir().mkpath(otherDirectory));
+    QVERIFY(remote.copy(otherDirectory + QStringLiteral("/remote.png")));
+    const QString fullPath = QDir::fromNativeSeparators(resourceDirectory) + QChar('/');
+    // The second one is how the link dialog writes it in portable mode
+    const QString fileUrl =
+        media ? QUrl::fromLocalFile(fullPath).toString(QUrl::FullyEncoded)
+              : QStringLiteral("file://../%1/%2/").arg(QDir(notesPath).dirName(), folderName);
+    // Returns the note text with all links on one line
+    const auto noteText = [&](const QString &address, const QString &path, const QString &url) {
+        const QString format = media ? QStringLiteral("[![image](%1%2)](%1%3) ")
+                                     : QStringLiteral("[3] attachment](%1%2) [attachment](%1%3) ");
+        const QString safeUrl = QString::fromLatin1(QUrl::toPercentEncoding(safeName));
+        return format.arg(address, safeUrl, insideLinkName) +
+               format.arg(address, outsideLinkName, QStringLiteral("..%2F") + secretName) +
+               QStringLiteral(
+                   "![path](%1%5) ![url](%4%6) [usb](file:///run/%3/usb/%3/%2) "
+                   "![remote](https://example.com/%3/remote.png) "
+                   "![remote](//example.com/%3/remote.png) `![code](../../%3/remote.png)` "
+                   "[![other](../%3/remote.png)](../%3/remote.png)")
+                   .arg(path, safeUrl, folderName, url, pathName, urlName) +
+               QStringLiteral(" [missing](%1manual.html#section-2.1)").arg(fileUrl);
+    };
+    Note note =
+        createTestNote(uniqueTestName(QStringLiteral("ResourceContainment")), berlin.getId(),
+                       noteText(QStringLiteral("../../%1/").arg(folderName), fullPath, fileUrl));
     const auto copyOrExport = [&]() {
         if (!exportNote) {
             return note.copyToPath(destination);
@@ -751,6 +865,18 @@ void TestNotes::testResourceCopyContainment() {
     copiedSafe.close();
     QVERIFY(!QFileInfo::exists(QDir(destination).filePath(secretName)));
     QVERIFY(!QFileInfo::exists(temporaryDirectory.filePath(secretName)));
+    QVERIFY(QFileInfo::exists(QDir(outputDirectory).filePath(pathName)));
+    QVERIFY(QFileInfo::exists(QDir(outputDirectory).filePath(urlName)));
+    QVERIFY(!QFileInfo::exists(QDir(outputDirectory).filePath(QStringLiteral("remote.png"))));
+
+    // Only the folders of the files must change in the saved note
+    QFile savedNote(
+        QDir(destination).filePath(exportNote ? QStringLiteral("note.md") : note.getFileName()));
+    QVERIFY(savedNote.open(QIODevice::ReadOnly | QIODevice::Text));
+    QCOMPARE(QString::fromUtf8(savedNote.readAll()),
+             exportNote ? noteText(QStringLiteral("./"), QStringLiteral("./"), QStringLiteral("./"))
+                        : noteText(folderName + QChar('/'), folderName + QChar('/'), fileUrl));
+    savedNote.close();
 
 #ifdef Q_OS_UNIX
     QVERIFY(!QFileInfo::exists(QDir(outputDirectory).filePath(outsideLinkName)));
@@ -776,6 +902,12 @@ void TestNotes::testResourceCopyContainment() {
     QVERIFY(note.remove(false));
     QVERIFY(QFile::remove(secretPath));
     QVERIFY(QFile::remove(safePath));
+    QVERIFY(remote.remove());
+    QVERIFY(QFile::remove(QDir(resourceDirectory).filePath(pathName)));
+    QVERIFY(QFile::remove(QDir(resourceDirectory).filePath(urlName)));
+    QVERIFY(QDir(trips.fullPath()).removeRecursively());
+    QVERIFY(berlin.remove());
+    QVERIFY(trips.remove());
     QVERIFY(destinationFolder.remove());
 }
 
