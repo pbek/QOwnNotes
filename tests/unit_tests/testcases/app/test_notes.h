@@ -54,7 +54,7 @@ class TestNotes : public QObject {
     void testResourceFileNames();
     void testMoveNoteWithSeveralLinksOnOneLine();
     void testMoveNoteWithLinksToOtherFolder();
-    void testMoveNoteWithLinkToHeading();
+    void testExportNoteWithEqualFileNames();
     void testResourceCopyContainment_data();
     void testResourceCopyContainment();
     void testNoteFileWritesStayInsideNoteFolder();

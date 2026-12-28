@@ -6,7 +6,6 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QSignalBlocker>
-#include <algorithm>
 #include <memory>
 
 #include "entities/note.h"
@@ -176,19 +175,12 @@ static bool updateOutgoingRelativeNoteLinks(Note &movedNote, const MovedNoteInfo
         for (const LinkHit &linkHit : linkHits) {
             const QString oldMarkdown = linkHit.markdown;
             const QString linkText = linkHit.text;
-
-            if (oldMarkdown.startsWith(QStringLiteral("[["))) {
-                continue;
-            }
-
             const QString relativeFilePath =
                 Note::urlEncodeNoteUrl(movedNote.getFilePathRelativeToNote(linkedNote));
             const QString newMarkdown =
-                linkText.isEmpty()
-                    ? QStringLiteral("<") + relativeFilePath + QStringLiteral(">")
-                    : QStringLiteral("[") + linkText + QStringLiteral("](") + relativeFilePath +
-                          (oldMarkdown.endsWith(QLatin1Char('#')) ? QStringLiteral("#")
-                                                                  : QStringLiteral(")"));
+                linkText.isEmpty() ? QStringLiteral("<") + relativeFilePath + QStringLiteral(">")
+                                   : QStringLiteral("[") + linkText + QStringLiteral("](") +
+                                         relativeFilePath + QStringLiteral(")");
 
             if (noteText.contains(oldMarkdown)) {
                 noteText.replace(oldMarkdown, newMarkdown);
@@ -205,7 +197,7 @@ static bool updateOutgoingRelativeNoteLinks(Note &movedNote, const MovedNoteInfo
 }
 
 static bool updateRelativeAssetLinksAfterMove(Note &movedNote, const MovedNoteInfo &movedNoteInfo,
-                                              const QVector<QDir> &movedFolders) {
+                                              const QString &assetFolderName) {
     QString noteText = movedNote.getNoteText();
     QFile noteFile(movedNote.fullNoteFilePath());
     if (noteFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -213,40 +205,72 @@ static bool updateRelativeAssetLinksAfterMove(Note &movedNote, const MovedNoteIn
         noteFile.close();
     }
 
+    bool changed = false;
+
     const QDir oldNoteDir(QFileInfo(movedNoteInfo.oldFullNotePath).dir());
     const QDir newNoteDir(QFileInfo(movedNote.fullNoteFilePath()).dir());
 
-    // The folder in links like "](../media/foo.png)" and autolinks like "<../../media/foo.png>".
-    // Without "../", a link leads to a website or into the folder of the note.
-    static const QRegularExpression folderRe(
-        QStringLiteral(R"((?:\]\(|<)(?:\.?/)?(\.\./[^()<>\s]*?(?:media|attachments)/))"));
-    QString newText;
-    int end = 0;
-    auto iterator = folderRe.globalMatch(noteText);
-    while (iterator.hasNext()) {
-        const auto match = iterator.next();
-        const QString oldFolder =
-            oldNoteDir.absoluteFilePath(Note::urlDecodeNoteUrl(match.captured(1)));
-        const auto containsFolder = [&oldFolder](const QDir &movedFolder) {
-            return !movedFolder.relativeFilePath(oldFolder).startsWith(QStringLiteral(".."));
-        };
-        if (std::any_of(movedFolders.begin(), movedFolders.end(), containsFolder)) {
-            // This folder moved too, so the link must not lead to its old place
-            continue;
+    const auto rewriteTarget = [&](const QString &target) -> QString {
+        if (target.startsWith(QStringLiteral("file://"))) {
+            return target;
         }
-        const QString newFolder = QDir::cleanPath(newNoteDir.relativeFilePath(oldFolder));
-        newText += noteText.mid(end, match.capturedStart(1) - end) +
-                   Utils::Misc::encodeFilePath(newFolder) + QLatin1Char('/');
-        end = int(match.capturedEnd(1));
-    }
-    newText += noteText.mid(end);
 
-    if (newText == noteText) {
-        return false;
+        const int hashPos = target.indexOf(QLatin1Char('#'));
+        const int queryPos = target.indexOf(QLatin1Char('?'));
+        int suffixPos = -1;
+        if ((hashPos >= 0) && (queryPos >= 0)) {
+            suffixPos = qMin(hashPos, queryPos);
+        } else {
+            suffixPos = qMax(hashPos, queryPos);
+        }
+
+        QString pathPart = suffixPos >= 0 ? target.left(suffixPos) : target;
+        const QString suffix = suffixPos >= 0 ? target.mid(suffixPos) : QString();
+
+        const QString decodedPathPart = Note::urlDecodeNoteUrl(pathPart);
+        if (!decodedPathPart.contains(assetFolderName + QLatin1Char('/'))) {
+            return target;
+        }
+
+        const QString absoluteAssetPath = oldNoteDir.absoluteFilePath(decodedPathPart);
+        const QString newRelativePath = newNoteDir.relativeFilePath(absoluteAssetPath);
+        const QString encodedRelativePath = Utils::Misc::encodeFilePath(newRelativePath);
+        return encodedRelativePath + suffix;
+    };
+
+    // Markdown links and image links
+    static const QRegularExpression markdownTargetRe(QStringLiteral(R"(\]\(([^)\s]+)\))"));
+    auto markdownIterator = markdownTargetRe.globalMatch(noteText);
+    while (markdownIterator.hasNext()) {
+        const auto match = markdownIterator.next();
+        const QString oldTarget = match.captured(1);
+        const QString newTarget = rewriteTarget(oldTarget);
+        if (newTarget != oldTarget) {
+            noteText.replace(QStringLiteral("](") + oldTarget + QStringLiteral(")"),
+                             QStringLiteral("](") + newTarget + QStringLiteral(")"));
+            changed = true;
+        }
     }
 
-    movedNote.storeNewText(std::move(newText));
-    return true;
+    // Autolinks like <../../media/foo.png>
+    static const QRegularExpression autoLinkRe(QStringLiteral(R"(<([^>\s]+)>)"));
+    auto autoLinkIterator = autoLinkRe.globalMatch(noteText);
+    while (autoLinkIterator.hasNext()) {
+        const auto match = autoLinkIterator.next();
+        const QString oldTarget = match.captured(1);
+        const QString newTarget = rewriteTarget(oldTarget);
+        if (newTarget != oldTarget) {
+            noteText.replace(QStringLiteral("<") + oldTarget + QStringLiteral(">"),
+                             QStringLiteral("<") + newTarget + QStringLiteral(">"));
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        movedNote.storeNewText(std::move(noteText));
+    }
+
+    return changed;
 }
 
 static bool hasSelectedAncestor(const NoteSubFolder &noteSubFolder,
@@ -753,8 +777,6 @@ void NoteSubFolderTree::moveNoteSubFoldersToParent(QTreeWidget *treeWidget, int 
 
     const QString destinationParentPath =
         destinationParentId == 0 ? NoteFolder::currentLocalPath() : destinationParent.fullPath();
-    QVector<QDir> movedFolders;
-    QVector<QVector<MovedNoteInfo>> movedNotesList;
     int movedCount = 0;
     bool forceReload = false;
 
@@ -789,26 +811,13 @@ void NoteSubFolderTree::moveNoteSubFoldersToParent(QTreeWidget *treeWidget, int 
         Tag::renameNoteSubFolderPathsOfLinks(oldRelativePath, newRelativePath);
 
         movedCount++;
-        movedFolders << QDir(oldPath);
-        movedNotesList << movedNotes;
-    }
-
-    // All folders have to be at their new place before the links between them are updated
-    if (migrateRelativeLinks) {
-        for (const auto &movedNotes : movedNotesList) {
+        if (migrateRelativeLinks) {
             for (const auto &movedNoteInfo : movedNotes) {
                 Note movedNote = Note::fetch(movedNoteInfo.oldNote.getId());
                 if (!movedNote.isFetched()) {
                     qWarning() << __func__ << "Moved note couldn't be fetched by id:"
                                << movedNoteInfo.oldNote.getId();
                     continue;
-                }
-
-                // This reads the note file, so it has to come before the note links are updated
-                const bool relativeAssetLinksUpdated =
-                    updateRelativeAssetLinksAfterMove(movedNote, movedNoteInfo, movedFolders);
-                if (relativeAssetLinksUpdated) {
-                    forceReload = true;
                 }
 
                 const bool relativeNoteLinksUpdated =
@@ -819,11 +828,20 @@ void NoteSubFolderTree::moveNoteSubFoldersToParent(QTreeWidget *treeWidget, int 
                     forceReload = true;
                 }
 
-                // The relative links already start from the new folder
-                const QString notePath = movedNote.fullNoteFileDirPath();
-                const bool mediaFileLinksUpdated = movedNote.updateRelativeMediaFileLinks(notePath);
+                const bool relativeAssetLinksUpdated =
+                    updateRelativeAssetLinksAfterMove(movedNote, movedNoteInfo,
+                                                      QStringLiteral("media")) ||
+                    updateRelativeAssetLinksAfterMove(movedNote, movedNoteInfo,
+                                                      QStringLiteral("attachments"));
+                if (relativeAssetLinksUpdated) {
+                    forceReload = true;
+                }
+
+                const QString oldNotePath = QFileInfo(movedNoteInfo.oldFullNotePath).path();
+                const bool mediaFileLinksUpdated =
+                    movedNote.updateRelativeMediaFileLinks(oldNotePath);
                 const bool attachmentFileLinksUpdated =
-                    movedNote.updateRelativeAttachmentFileLinks(notePath);
+                    movedNote.updateRelativeAttachmentFileLinks(oldNotePath);
                 if (relativeAssetLinksUpdated || mediaFileLinksUpdated ||
                     attachmentFileLinksUpdated) {
                     movedNote.storeNoteTextFileToDisk();
