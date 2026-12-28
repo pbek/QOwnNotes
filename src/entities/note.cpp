@@ -141,11 +141,14 @@ struct FileLink {
     int start;
     int folderLength;    // Length of the part before the file name, like "../media/"
     QString fileName;
+    int labelEnd;
+    int nameStart;    // The start of the file name at the end of the label, or -1
 };
 
 // Replaces code, HTML tags and addresses that contain other links by "x", so that no links are
-// found in them
-static QString maskNonLinks(QString text, unsigned int parserFlags = 0) {
+// found in them. Adds the position of the address of each Markdown link to "addresses".
+static QString maskNonLinks(QString text, QSet<int> &addresses, int offset = 0,
+                            unsigned int parserFlags = 0) {
     // Escaped characters like "\[" don't start or end a link. "\`" can end code.
     static const QRegularExpression escapedRegex(QStringLiteral(R"(\\[!-/:-@\[-_{-~])"));
     text.replace(escapedRegex, QStringLiteral("xx"));
@@ -168,6 +171,8 @@ static QString maskNonLinks(QString text, unsigned int parserFlags = 0) {
     struct Scan {
         QString &text;
         const QByteArray &markdown;
+        QSet<int> &addresses;
+        const int offset;
         QString html;
         bool inCodeBlock;
 
@@ -183,11 +188,16 @@ static QString maskNonLinks(QString text, unsigned int parserFlags = 0) {
 
         void maskAddress(const MD_ATTRIBUTE &address) {
             const int start = position(address.text);
-            if (start >= 0 && text.mid(start, int(address.size)).contains(QLatin1String("]("))) {
+            if (start < 0) {
+                return;
+            }
+
+            addresses.insert(offset + start);
+            if (text.mid(start, int(address.size)).contains(QLatin1String("]("))) {
                 mask(start, int(address.size));
             }
         }
-    } scan{text, markdown, QString(text.size(), QChar(' ')), false};
+    } scan{text, markdown, addresses, offset, QString(text.size(), QChar(' ')), false};
     MD_PARSER parser{};
     parser.flags = MD_DIALECT_GITHUB | parserFlags;
     parser.enter_block = [](MD_BLOCKTYPE type, void *, void *data) {
@@ -225,7 +235,9 @@ static QString maskNonLinks(QString text, unsigned int parserFlags = 0) {
 
         if (type == MD_TEXT_HTML || (type == MD_TEXT_CODE && scan.inCodeBlock)) {
             // Links in HTML blocks and indented code can be clicked in the editor
-            scan.text.replace(start, int(size), maskNonLinks(part, MD_FLAG_NOHTML));
+            scan.text.replace(
+                start, int(size),
+                maskNonLinks(part, scan.addresses, scan.offset + start, MD_FLAG_NOHTML));
         } else if (type == MD_TEXT_CODE || type == MD_TEXT_FENCED_CODE) {
             scan.mask(start, int(size));
         }
@@ -265,37 +277,79 @@ static bool leadsToFolder(const QString &linkPath, const QString &fileName, cons
            (folder.exists(fileName) && QDir::cleanPath(linkPath).contains(parentRegex));
 }
 
+// Returns where the file name at the end of a label starts, or -1. The label of an inserted file
+// can be "contract.v3](signed).pdf" while the file is called "contract.pdf" or "contract-1.pdf".
+static int findNameStart(const QString &text, int labelEnd, const QString &fileName) {
+    static const QRegularExpression numberRegex(QStringLiteral(R"((-\d+)?$)"));
+    const QString storedName = fileName.section(QChar('.'), 0, 0);
+    const QString number = numberRegex.match(storedName).captured();
+    QString name = QRegularExpression::escape(storedName.left(storedName.size() - number.size()));
+    name += QStringLiteral("(%1)?").arg(QRegularExpression::escape(number));
+    if (storedName.size() >= 200) {
+        // Longer names are cut when a file is inserted
+        name += QStringLiteral(R"([^./\n]*)");
+    }
+
+    // The name is behind a "[" or, after all other links, behind a space. The text
+    // "contract.pdf](trip.md) and [Offer](signed).pdf" isn't one name.
+    const QRegularExpression nameRegex(
+        QStringLiteral(R"((\[%1(?!.*\]\(.*\[.*\]\()| %1(?!.*\[))(\.[^/\n]*)?$)").arg(name));
+    // File names have at most 255 characters
+    const int minimum = qMax(0, labelEnd - 256);
+    const QString label = text.mid(minimum, labelEnd - minimum);
+    const QRegularExpressionMatch nameMatch = nameRegex.match(label);
+    if (nameMatch.hasMatch()) {
+        return minimum + int(nameMatch.capturedStart()) + 1;
+    }
+
+    // In another title, like "[Offer](signed).pdf]", the ".pdf" shows that "signed" isn't a link.
+    // In "[Offer](signed)]", it could be one.
+    static const QRegularExpression titleRegex(QStringLiteral(R"(\]\([^()/\n]*\)(\.\w+)?$)"));
+    const QRegularExpressionMatch match = titleRegex.match(label);
+    if (!match.hasMatch()) {
+        return -1;
+    }
+    return match.capturedLength(1) > 0 ? minimum + int(match.capturedStart()) : labelEnd;
+}
+
 // Finds the links to files in the media or attachments folder, like "](../media/map.png)". Links to
 // websites are left out, even with "media/" in their address.
 static QVector<FileLink> findFileLinks(const QString &text, const QString &folderName,
                                        const QStringList &notePaths) {
-    // Paths can contain pairs of parentheses, like "map (1).png". On Windows,
-    // "//example.com/media/" would be a folder on another computer.
+    // Paths can contain pairs of parentheses, like "map (1).png". The folder of
+    // "media/media/map.png" is the first "media/". On Windows, "//example.com/media/" would be a
+    // folder on another computer.
     const QRegularExpression linkRegex(
-        QStringLiteral(R"(\]\([ \t]*<?(?!//)((?:(?![ \t]["'])[^()\n]|%2)*%1/))"
-                       R"((?=((?:[^()\n]|%2)++(?=\))|[^)\n]++)\)))")
+        QStringLiteral(
+            R"(\]\([ \t]*+<?(?!//|(?!file:)\w+://)((?:(?![ \t]["'])[^()\n]|%2)*(?<![/(<\s]%1/)%1/))"
+            R"((?=((?:[^()\n]|%2)++(?=\))|[^)\n]++)\)))")
             .arg(folderName, QStringLiteral(R"(\([^()\n]*\))")));
     // The end of an address like <media/map.png>, a position like "#page=2" or a title
     static const QRegularExpression endRegex(
         QStringLiteral(R"((#[^.\s>]*)?>?([ \t]+(".*"|'.*'))?[ \t]*$)"));
     const QDir folder(NoteFolder::currentLocalPath() + QChar('/') + folderName);
     QVector<FileLink> links;
-    const QString maskedText = maskNonLinks(text);
+    QSet<int> addresses;
+    const QString maskedText = maskNonLinks(text, addresses);
     QRegularExpressionMatchIterator i = linkRegex.globalMatch(maskedText);
 
     int pos = 0;
     int openBrackets = 0;
+    bool hasLink = false;
     bool hasImage = false;
 
     while (i.hasNext()) {
         const QRegularExpressionMatch match = i.next();
+        const int labelEnd = int(match.capturedStart());
         // Text like "](media/map.png)" is only a link after an open "[" in the same line
-        for (; pos < match.capturedStart(); ++pos) {
+        for (; pos < labelEnd; ++pos) {
             if (text.at(pos) == QChar('\n')) {
                 openBrackets = 0;
+                hasLink = false;
                 hasImage = false;
             } else if (maskedText.at(pos) == QChar('[')) {
                 ++openBrackets;
+                hasLink = true;
             } else if (maskedText.at(pos) == QChar(']') && maskedText.at(pos + 1) == QChar('(')) {
                 openBrackets = qMax(0, openBrackets - 1);
             }
@@ -318,27 +372,45 @@ static QVector<FileLink> findFileLinks(const QString &text, const QString &folde
         const QString name =
             text.mid(int(match.capturedStart(2)), int(match.capturedLength(2))).remove(endRegex);
         const QString fileName = QDir::cleanPath(QUrl::fromPercentEncoding(name.toUtf8()));
-        // A dropped file called "3](signed).pdf" gets the label "[3](signed).pdf]"
-        const bool isLink = openBrackets > 0 || fileName.contains(QLatin1String("]("));
-        if (isLink && leadsToFolder(path, fileName, folder, notePaths)) {
-            links.append({start, folderLength, fileName});
+        const bool isLink = addresses.contains(start);
+        int nameStart = isLink || !hasLink ? -1 : findNameStart(text, labelEnd, fileName);
+        if (nameStart >= 0 && name.contains(QChar(' '))) {
+            // The address of an inserted file has no space, so this label was typed by hand
+            nameStart = labelEnd;
+        }
+        if ((isLink || openBrackets > 0 || nameStart >= 0) &&
+            leadsToFolder(path, fileName, folder, notePaths)) {
+            links.append({start, folderLength, fileName, labelEnd, nameStart});
         }
     }
 
     return links;
 }
 
+static void replaceLinkFolder(QString &text, const FileLink &link, const QString &newFolder) {
+    text.replace(link.start, link.folderLength, newFolder);
+
+    // Without "\]\(" in its label, a link like "[contract.v3](signed).pdf](contract.pdf)" would
+    // open "signed"
+    if (link.nameStart >= 0) {
+        const int length = link.labelEnd - link.nameStart;
+        text.replace(link.nameStart, length,
+                     text.mid(link.nameStart, length)
+                         .replace(QLatin1String("]("), QLatin1String(R"(\]\()")));
+    }
+}
+
 // Changes the folder in the links to media files or attachments, for example from "../media/" to
 // "media/". Links that start with "file://" stay as they are.
-static void replaceLinkFolder(QString &text, const QString &folderName,
-                              const QStringList &notePaths, QString newFolder) {
+static void replaceLinkFolders(QString &text, const QString &folderName,
+                               const QStringList &notePaths, QString newFolder) {
     const QVector<FileLink> links = findFileLinks(text, folderName, notePaths);
     newFolder.replace(QLatin1String("file%3A"), QLatin1String("file:"));
 
     // Start with the last link to keep the positions of the others
     for (auto link = links.crbegin(); link != links.crend(); ++link) {
         if (text.mid(link->start, 7) != QLatin1String("file://")) {
-            text.replace(link->start, link->folderLength, newFolder);
+            replaceLinkFolder(text, *link, newFolder);
         }
     }
 }
@@ -1519,10 +1591,10 @@ bool Note::copyToPath(const QString &destinationPath, QString noteFolderPath,
 
                 const QString originalContent = noteContent;
 
-                replaceLinkFolder(noteContent, QStringLiteral("media"), notePaths,
-                                  QStringLiteral("media/"));
-                replaceLinkFolder(noteContent, QStringLiteral("attachments"), notePaths,
-                                  QStringLiteral("attachments/"));
+                replaceLinkFolders(noteContent, QStringLiteral("media"), notePaths,
+                                   QStringLiteral("media/"));
+                replaceLinkFolders(noteContent, QStringLiteral("attachments"), notePaths,
+                                   QStringLiteral("attachments/"));
 
                 if (noteContent != originalContent) {
                     if (destFile.open(QIODevice::WriteOnly | QIODevice::Text |
@@ -1556,23 +1628,51 @@ bool Note::exportToPath(const QString &destinationPath, bool withAttachedFiles) 
 
     if (withAttachedFiles) {
         const QStringList notePaths{fullNoteFileDirPath()};
-        QStringList exportedFiles;
+        // The files by their path in the export, ignoring case, and the links by their position
+        QHash<QString, QFileInfo> exportedFiles{{fileInfo.fileName().toCaseFolded(), fileInfo}};
+        const auto isFree = [&](const QString &path, const QFileInfo &resource) {
+            if (exportedFiles.contains(path.toCaseFolded())) {
+                return exportedFiles.value(path.toCaseFolded()) == resource;
+            }
+
+            // Files that are already there are kept. A file can't be used as a folder either.
+            for (int i = path.indexOf(QChar('/')); i > 0; i = path.indexOf(QChar('/'), i + 1)) {
+                if (QFileInfo(absolutePath + QChar('/') + path.left(i)).isFile()) {
+                    return false;
+                }
+            }
+            const QFileInfo target(absolutePath + QChar('/') + path);
+            return !target.exists() || !resource.exists() ||
+                   (target.isFile() && target.size() == resource.size() &&
+                    Utils::Misc::isSameFile(target.filePath(), resource.filePath()));
+        };
+        QMap<int, QPair<FileLink, QString>> newFolders;
         for (const QString &folderName : {QStringLiteral("media"), QStringLiteral("attachments")}) {
             const QString folderPath = NoteFolder::currentLocalPath() + QChar('/') + folderName;
-            const QVector<FileLink> links = findFileLinks(noteText, folderName, notePaths);
-            // Start with the last link to keep the positions of the others
-            for (auto link = links.crbegin(); link != links.crend(); ++link) {
-                // Attachments with the same name as a media file get their own folder
-                const QString newFolder =
-                    exportedFiles.contains(link->fileName, Qt::CaseInsensitive)
-                        ? folderName + QChar('/')
-                        : QString();
-                copyNoteResource(folderPath, absolutePath + QChar('/') + newFolder, link->fileName);
-                noteText.replace(link->start, link->folderLength, QStringLiteral("./") + newFolder);
+            for (const FileLink &link : findFileLinks(noteText, folderName, notePaths)) {
+                // "attachments/../media/map.png" is a file in "media"
+                if (!Utils::Misc::isSafeRelativePath(link.fileName)) {
+                    continue;
+                }
+                const QFileInfo resource(folderPath + QChar('/') + link.fileName);
+                // Files in subfolders keep their path. If the name of another file is taken, it
+                // goes to "media/" or "media-1/", too.
+                QString newFolder =
+                    link.fileName.contains(QChar('/')) ? folderName + QChar('/') : QString();
+                for (int i = 0; !isFree(newFolder + link.fileName, resource); ++i) {
+                    newFolder =
+                        folderName + (i > 0 ? QStringLiteral("-%1/").arg(i) : QStringLiteral("/"));
+                }
+                exportedFiles.insert((newFolder + link.fileName).toCaseFolded(), resource);
+                copyNoteResource(folderPath, absolutePath + QChar('/') + newFolder, link.fileName);
+                newFolders.insert(link.start, {link, QStringLiteral("./") + newFolder});
             }
-            for (const FileLink &link : links) {
-                exportedFiles.append(link.fileName);
-            }
+        }
+
+        // Start with the last link to keep the positions of the others
+        for (auto i = newFolders.constEnd(); i != newFolders.constBegin();) {
+            --i;
+            replaceLinkFolder(noteText, i.value().first, i.value().second);
         }
     }
 
@@ -1644,8 +1744,8 @@ bool Note::hasMediaFiles() { return !getMediaFileList().empty(); }
 
 bool Note::updateRelativeMediaFileLinks(const QString &oldNotePath) {
     QString newText = getNoteText();
-    replaceLinkFolder(newText, QStringLiteral("media"), {oldNotePath, fullNoteFileDirPath()},
-                      mediaUrlStringForFileName(QString()));
+    replaceLinkFolders(newText, QStringLiteral("media"), {oldNotePath, fullNoteFileDirPath()},
+                       mediaUrlStringForFileName(QString()));
     if (newText == getNoteText()) {
         return false;
     }
@@ -1686,8 +1786,8 @@ bool Note::hasAttachments() { return !getAttachmentsFileList().empty(); }
 
 bool Note::updateRelativeAttachmentFileLinks(const QString &oldNotePath) {
     QString newText = getNoteText();
-    replaceLinkFolder(newText, QStringLiteral("attachments"), {oldNotePath, fullNoteFileDirPath()},
-                      attachmentUrlStringForFileName(QString()));
+    replaceLinkFolders(newText, QStringLiteral("attachments"), {oldNotePath, fullNoteFileDirPath()},
+                       attachmentUrlStringForFileName(QString()));
     if (newText == getNoteText()) {
         return false;
     }
