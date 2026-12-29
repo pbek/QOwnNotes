@@ -465,9 +465,9 @@ class Note {
 
     Note fetchByRelativeFileName(const QString &fileName) const;
 
-    bool updateRelativeMediaFileLinks();
+    bool updateRelativeMediaFileLinks(const QString &oldNotePath);
 
-    bool updateRelativeAttachmentFileLinks();
+    bool updateRelativeAttachmentFileLinks(const QString &oldNotePath);
 
     static Utils::Misc::ExternalImageHash *externalImageHash();
 

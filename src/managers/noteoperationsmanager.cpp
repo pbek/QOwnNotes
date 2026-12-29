@@ -657,10 +657,12 @@ void NoteOperationsManager::moveNotesToNoteSubFolder(const NoteSubFolder &noteSu
                 }
 
                 // re-link images
-                const bool mediaFileLinksUpdated = note.updateRelativeMediaFileLinks();
+                const bool mediaFileLinksUpdated =
+                    note.updateRelativeMediaFileLinks(oldNote.fullNoteFileDirPath());
 
                 // re-link attachments
-                const bool attachmentFileLinksUpdated = note.updateRelativeAttachmentFileLinks();
+                const bool attachmentFileLinksUpdated =
+                    note.updateRelativeAttachmentFileLinks(oldNote.fullNoteFileDirPath());
 
                 if (mediaFileLinksUpdated || attachmentFileLinksUpdated) {
                     note.storeNoteTextFileToDisk();
@@ -736,6 +738,7 @@ void NoteOperationsManager::copyNotesToNoteSubFolder(const NoteSubFolder &noteSu
 
         int noteSubFolderCount = 0;
         QHash<QString, QVector<Tag>> copiedNoteTags;
+        QHash<QString, QString> oldNotePaths;
         for (const int noteId : copyableNoteIds) {
             Note note = Note::fetch(noteId);
 
@@ -754,6 +757,7 @@ void NoteOperationsManager::copyNotesToNoteSubFolder(const NoteSubFolder &noteSu
                 noteSubFolderCount++;
                 qDebug() << "Note was copied:" << note.getName();
                 copiedNoteTags.insert(copiedFilePath, tags);
+                oldNotePaths.insert(copiedFilePath, note.fullNoteFileDirPath());
             } else {
                 qWarning() << "Could not copy note:" << note.getName();
             }
@@ -772,8 +776,10 @@ void NoteOperationsManager::copyNotesToNoteSubFolder(const NoteSubFolder &noteSu
                 for (const auto &tag : it.value()) {
                     tag.linkToNote(copy);
                 }
-                const bool mediaUpdated = copy.updateRelativeMediaFileLinks();
-                const bool attachmentsUpdated = copy.updateRelativeAttachmentFileLinks();
+                const bool mediaUpdated =
+                    copy.updateRelativeMediaFileLinks(oldNotePaths.value(it.key()));
+                const bool attachmentsUpdated =
+                    copy.updateRelativeAttachmentFileLinks(oldNotePaths.value(it.key()));
                 if (mediaUpdated || attachmentsUpdated) {
                     copy.storeNoteTextFileToDisk();
                 }

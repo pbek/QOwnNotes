@@ -3156,7 +3156,7 @@ QByteArray Utils::Misc::generateFileSha1Signature(const QString &path) {
     QFile file(path);
 
     if (file.open(QIODevice::ReadOnly)) {
-        hash.addData(file.readAll());
+        hash.addData(&file);
     } else {
         return QByteArray();
     }

@@ -837,9 +837,11 @@ void NoteSubFolderTree::moveNoteSubFoldersToParent(QTreeWidget *treeWidget, int 
                     forceReload = true;
                 }
 
-                const bool mediaFileLinksUpdated = movedNote.updateRelativeMediaFileLinks();
+                const QString oldNotePath = QFileInfo(movedNoteInfo.oldFullNotePath).path();
+                const bool mediaFileLinksUpdated =
+                    movedNote.updateRelativeMediaFileLinks(oldNotePath);
                 const bool attachmentFileLinksUpdated =
-                    movedNote.updateRelativeAttachmentFileLinks();
+                    movedNote.updateRelativeAttachmentFileLinks(oldNotePath);
                 if (relativeAssetLinksUpdated || mediaFileLinksUpdated ||
                     attachmentFileLinksUpdated) {
                     movedNote.storeNoteTextFileToDisk();
