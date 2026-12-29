@@ -1,5 +1,13 @@
 # QOwnNotes Changelog
 
+## 26.12.12
+
+- Fixed a bug that could remove text between links on the same line when
+  moving or copying notes or exporting them as Markdown with attached files.
+  Markdown exports also keep images and attachments with the same filename
+  separate so each link opens the correct file
+  (for [#3915](https://github.com/pbek/QOwnNotes/issues/3915), thank you, @medricz).
+
 ## 26.12.11
 
 - Clipboard transfers now require a separate pairing token, shared between exactly
