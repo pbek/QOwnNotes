@@ -25,12 +25,12 @@ The application uses its **internal updater** to update itself. You can see the 
 
 ## Homebrew
 
-Van egy közösség által fenntartott QOwnNotes hordó a [Homebrew](https://formulae.brew.sh/cask/qownnotes) -nál.
+A Homebrew 2026. szeptember 1-jén letiltotta a [hivatalos QOwnNotes caskot](https://formulae.brew.sh/cask/qownnotes), mert az nem ment át a Gatekeeper ellenőrzésén. A közvetlen telepítéshez használja a fent hivatkozott GitHub-lemezképet.
 
-Telepítheti:
+A [külső Open Tap tároló](https://github.com/open-tap/homebrew-casks) olyan caskot kínál, amely letölti a lemezképet a GitHubról, és a telepítés során eltávolítja a macOS karanténjelölését:
 
 ```bash
-brew install qownnotes
+brew install --cask open-tap/casks/qownnotes
 ```
 
 ## Nix

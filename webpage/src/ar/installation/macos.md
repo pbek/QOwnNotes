@@ -25,12 +25,12 @@ The application uses its **internal updater** to update itself. You can see the 
 
 ## Homebrew
 
-يتعهد المجتمع حزمة مبنية (cask) لـ&nbsp;QOwnNotes في [Homebrew](https://formulae.brew.sh/cask/qownnotes).
+عطّل Homebrew [حزمة QOwnNotes الرسمية](https://formulae.brew.sh/cask/qownnotes) في 1 سبتمبر 2026 لأنها لم تجتز فحوصات Gatekeeper. للتثبيت المباشر، استخدم صورة القرص من GitHub المذكورة أعلاه.
 
-يمكنك تثبيته بالأمر:
+يوفّر [مستودع Open Tap التابع لجهة خارجية](https://github.com/open-tap/homebrew-casks) حزمةً تنزّل صورة القرص من GitHub وتزيل علامة العزل في macOS أثناء التثبيت:
 
 ```bash
-brew install qownnotes
+brew install --cask open-tap/casks/qownnotes
 ```
 
 ## Nix

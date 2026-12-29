@@ -25,12 +25,12 @@ xattr -r -d com.apple.quarantine /Applications/QOwnNotes.app
 
 ## Homebrew
 
-[Homebrew](https://formulae.brew.sh/cask/qownnotes)에는 커뮤니티에서 관리하는 QOwnNotes 통이 있습니다.
+Homebrew는 Gatekeeper 검사를 통과하지 못한 [공식 QOwnNotes 캐스크](https://formulae.brew.sh/cask/qownnotes)를 2026년 9월 1일에 비활성화했습니다. 직접 설치하려면 위에 안내된 GitHub 디스크 이미지를 사용하세요.
 
-다음과 함께 설치할 수 있습니다:
+[타사 저장소 Open Tap](https://github.com/open-tap/homebrew-casks)은 GitHub에서 디스크 이미지를 다운로드하고 설치 중에 macOS 격리 속성을 제거하는 캐스크를 제공합니다:
 
 ```bash
-brew install qownnotes
+brew install --cask open-tap/casks/qownnotes
 ```
 
 ## Nix

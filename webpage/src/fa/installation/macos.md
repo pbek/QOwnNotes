@@ -25,12 +25,12 @@ The application uses its **internal updater** to update itself. You can see the 
 
 ## هوم برو
 
-یک بسته نگهداری شده جمعی از QOwnNotes در [هوم برو](https://formulae.brew.sh/cask/qownnotes) موجود می باشد.
+هوم برو در ۱ سپتامبر ۲۰۲۶ [بستهٔ رسمی QOwnNotes](https://formulae.brew.sh/cask/qownnotes) را غیرفعال کرد، چون بررسی‌های Gatekeeper را با موفقیت پشت سر نگذاشت. برای نصب مستقیم، از تصویر دیسک گیت‌هاب که در بالا معرفی شده است استفاده کنید.
 
-می توانید آن را با عبارت زیر نصب کنید:
+[مخزن شخص ثالث Open Tap](https://github.com/open-tap/homebrew-casks) بسته‌ای ارائه می‌کند که تصویر دیسک را از گیت‌هاب بارگیری می‌کند و هنگام نصب علامت قرنطینهٔ macOS را برمی‌دارد:
 
 ```bash
-brew install qownnotes
+brew install --cask open-tap/casks/qownnotes
 ```
 
 ## Nix

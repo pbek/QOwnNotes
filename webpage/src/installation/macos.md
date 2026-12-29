@@ -30,12 +30,16 @@ You can see the latest version on the bottom right of the application.
 
 ## Homebrew
 
-There is a community maintained cask of QOwnNotes at [Homebrew](https://formulae.brew.sh/cask/qownnotes).
+Homebrew disabled its [official QOwnNotes cask](https://formulae.brew.sh/cask/qownnotes)
+on September 1, 2026, because it failed Gatekeeper checks. For a direct install,
+use the GitHub disk image above.
 
-You can install it with:
+The [third-party Open Tap repository](https://github.com/open-tap/homebrew-casks)
+offers a cask that downloads the GitHub disk image and removes macOS quarantine
+as part of installation:
 
 ```bash
-brew install qownnotes
+brew install --cask open-tap/casks/qownnotes
 ```
 
 ## Nix
