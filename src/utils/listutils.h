@@ -18,8 +18,15 @@
 
 namespace Utils {
 namespace ListUtils {
+enum class CheckboxState : char {
+    Unchecked = ' ',
+    Checked = 'x',
+    Disabled = '-',
+};
+
 QString normalizeSelectedText(QString text);
 QString toggleCheckboxes(const QString &text);
+QString setCheckboxState(const QString &text, CheckboxState state);
 QString createUnorderedList(const QString &text);
 QString createOrderedList(const QString &text);
 QString createAlphabeticalList(const QString &text);

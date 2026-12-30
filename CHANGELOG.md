@@ -7,6 +7,9 @@
   Markdown exports also keep images and attachments with the same filename
   separate so each link opens the correct file
   (for [#3915](https://github.com/pbek/QOwnNotes/issues/3915), thank you, @medricz).
+- The note editor’s **List operations** context menu now lets you check (`[x]`),
+  uncheck (`[ ]`), or disable (`[-]`) checkboxes on selected lines. You can also
+  right-click a single checkbox line without selecting it.
 
 ## 26.12.11
 

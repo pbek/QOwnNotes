@@ -96,10 +96,14 @@ static int checkboxStateRank(QChar state) {
     }
 }
 
-static bool checkboxStateForLine(const QString &line, QChar &state) {
+static QRegularExpressionMatch checkboxMatchForLine(const QString &line) {
     static const QRegularExpression checkboxRegex(
         QStringLiteral(R"(^\s*(?:[+\-*]|\d+[\.)]|[A-Za-z]+[\.)])\s\[( |x|X|-)\])"));
-    const auto match = checkboxRegex.match(line);
+    return checkboxRegex.match(line);
+}
+
+static bool checkboxStateForLine(const QString &line, QChar &state) {
+    const auto match = checkboxMatchForLine(line);
     if (!match.hasMatch()) {
         return false;
     }
@@ -188,6 +192,29 @@ QString Utils::ListUtils::toggleCheckboxes(const QString &text) {
         }
     }
 
+    return lines.join(QLatin1Char('\n'));
+}
+
+QString Utils::ListUtils::setCheckboxState(const QString &text, CheckboxState state) {
+    const QChar targetState = QLatin1Char(static_cast<char>(state));
+    QStringList lines = selectedTextLines(text);
+    for (QString &line : lines) {
+        const auto match = checkboxMatchForLine(line);
+        if (!match.hasMatch()) {
+            continue;
+        }
+
+        // A checkbox marker must end the line or be followed by whitespace.
+        const auto markerEnd = match.capturedEnd();
+        if (markerEnd < line.size() && !line.at(markerEnd).isSpace()) {
+            continue;
+        }
+
+        const auto statePosition = match.capturedStart(1);
+        if (line.at(statePosition).toLower() != targetState) {
+            line[statePosition] = targetState;
+        }
+    }
     return lines.join(QLatin1Char('\n'));
 }
 

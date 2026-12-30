@@ -2939,18 +2939,65 @@ void QOwnNotesMarkdownTextEdit::onContextMenu(QPoint pos) {
     connect(footnoteAction, &QAction::triggered, this, &QOwnNotesMarkdownTextEdit::insertFootnote);
     footnoteAction->setEnabled(isAllowNoteEditing);
 
-    if (isTextSelected) {
+    QTextCursor checkboxCursor = isTextSelected ? fullLineSelectionCursor() : cursorAtMouse;
+    if (!isTextSelected) {
+        checkboxCursor.movePosition(QTextCursor::StartOfBlock);
+        checkboxCursor.movePosition(QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+    }
+    const QString checkboxText =
+        Utils::ListUtils::normalizeSelectedText(checkboxCursor.selectedText());
+    using Utils::ListUtils::CheckboxState;
+    const auto canSetCheckboxState = [&](CheckboxState state) {
+        return Utils::ListUtils::setCheckboxState(checkboxText, state) != checkboxText;
+    };
+
+    if (isTextSelected || canSetCheckboxState(CheckboxState::Checked) ||
+        canSetCheckboxState(CheckboxState::Unchecked)) {
         QMenu *listOperationsMenu = menu->addMenu(tr("List operations"));
-        listOperationsMenu->setEnabled(isAllowNoteEditing);
+        listOperationsMenu->setEnabled(isAllowNoteEditing && !isReadOnly());
 
-        listOperationsMenu->addAction(MainWindow::instance()->toggleCheckboxesAction());
-        listOperationsMenu->addAction(MainWindow::instance()->createOrderedListAction());
-        listOperationsMenu->addAction(MainWindow::instance()->createAlphabeticalListAction());
-        listOperationsMenu->addAction(MainWindow::instance()->createUnorderedListAction());
-        listOperationsMenu->addAction(MainWindow::instance()->createCheckboxListAction());
-        listOperationsMenu->addAction(MainWindow::instance()->clearListFormattingAction());
-        listOperationsMenu->addAction(MainWindow::instance()->orderCheckboxesAction());
+        const auto addCheckboxAction = [&](const QString &label, CheckboxState state) {
+            auto *action =
+                listOperationsMenu->addAction(label, this, [this, checkboxCursor, state]() {
+                    if (isReadOnly() || !Utils::Misc::isNoteEditingAllowed()) {
+                        return;
+                    }
+                    auto cursor = checkboxCursor;
+                    const QString text =
+                        Utils::ListUtils::normalizeSelectedText(cursor.selectedText());
+                    const QString updatedText = Utils::ListUtils::setCheckboxState(text, state);
+                    if (text == updatedText) {
+                        return;
+                    }
 
+                    // The text length is unchanged, so the original selection remains valid.
+                    auto editorCursor = textCursor();
+                    const int anchor = editorCursor.anchor();
+                    const int position = editorCursor.position();
+                    cursor.insertText(updatedText);
+                    editorCursor.setPosition(anchor);
+                    editorCursor.setPosition(position, QTextCursor::KeepAnchor);
+                    setTextCursor(editorCursor);
+                });
+            action->setEnabled(canSetCheckboxState(state));
+        };
+        if (isTextSelected) {
+            listOperationsMenu->addAction(MainWindow::instance()->toggleCheckboxesAction());
+        }
+        addCheckboxAction(tr("Check checkboxes"), CheckboxState::Checked);
+        addCheckboxAction(tr("Uncheck checkboxes"), CheckboxState::Unchecked);
+        addCheckboxAction(tr("Disable checkboxes"), CheckboxState::Disabled);
+        if (isTextSelected) {
+            listOperationsMenu->addAction(MainWindow::instance()->createOrderedListAction());
+            listOperationsMenu->addAction(MainWindow::instance()->createAlphabeticalListAction());
+            listOperationsMenu->addAction(MainWindow::instance()->createUnorderedListAction());
+            listOperationsMenu->addAction(MainWindow::instance()->createCheckboxListAction());
+            listOperationsMenu->addAction(MainWindow::instance()->clearListFormattingAction());
+            listOperationsMenu->addAction(MainWindow::instance()->orderCheckboxesAction());
+        }
+    }
+
+    if (isTextSelected) {
         QMenu *markdownOperationsMenu = menu->addMenu(tr("Markdown operations"));
         markdownOperationsMenu->setEnabled(isAllowNoteEditing);
 

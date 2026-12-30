@@ -667,6 +667,28 @@ void TestUtilsMisc::testToggleCheckboxesDoesNotCreateCheckboxListItems() {
     QCOMPARE(Utils::ListUtils::toggleCheckboxes(input), expected);
 }
 
+void TestUtilsMisc::testSetCheckboxState() {
+    using Utils::ListUtils::CheckboxState;
+    using Utils::ListUtils::setCheckboxState;
+
+    const QString plainLines = QStringLiteral("\n- plain\n[x] text\n- [x](link)");
+    const QString input =
+        QStringLiteral("- [ ] todo\u2029\t* [X]   done\n12. [-] skipped\n+ [x]") + plainLines;
+    const QString checked =
+        QStringLiteral("- [x] todo\n\t* [X]   done\n12. [x] skipped\n+ [x]") + plainLines;
+    const QString unchecked =
+        QStringLiteral("- [ ] todo\n\t* [ ]   done\n12. [ ] skipped\n+ [ ]") + plainLines;
+    const QString disabled =
+        QStringLiteral("- [-] todo\n\t* [-]   done\n12. [-] skipped\n+ [-]") + plainLines;
+
+    QCOMPARE(setCheckboxState(input, CheckboxState::Checked), checked);
+    QCOMPARE(setCheckboxState(input, CheckboxState::Unchecked), unchecked);
+    QCOMPARE(setCheckboxState(input, CheckboxState::Disabled), disabled);
+    QCOMPARE(setCheckboxState(checked, CheckboxState::Checked), checked);
+    QCOMPARE(setCheckboxState(unchecked, CheckboxState::Unchecked), unchecked);
+    QCOMPARE(setCheckboxState(disabled, CheckboxState::Disabled), disabled);
+}
+
 void TestUtilsMisc::testUnescapeHtml() {
     QString html = "<h1>hello</h1>\n<p>hello</p>";
     QString result = unescapeHtml(html);

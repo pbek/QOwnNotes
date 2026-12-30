@@ -28,6 +28,7 @@ class TestUtilsMisc : public QObject {
     void testReplaceRemoteMarkdownImages();
     void testParseTaskList();
     void testToggleCheckboxesDoesNotCreateCheckboxListItems();
+    void testSetCheckboxState();
     void testUnescapeHtml();
     void testHtmlSpecialChars();
     void testToHumanReadableByteSize();
