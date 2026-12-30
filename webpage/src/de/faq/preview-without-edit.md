@@ -1,9 +1,9 @@
 # Wie kann ich nur das Vorschaufenster ohne Notizbearbeitungsfeld anzeigen?
 
-Open **Settings > Interface > Layouts**, select the layout, and choose **Note preview** as its **central widget**.
+Öffnen Sie **Einstellungen > Oberfläche > Layouts**, wählen Sie das Layout aus und legen Sie die **Notizvorschau** als **zentrales Widget** fest.
 
-You can create a new layout first with **Add from current**, or use **Add from preset...** and select the **Preview only** preset.
+Sie können zunächst über **Aus aktuellem Layout hinzufügen** ein neues Layout anlegen oder über **Aus Vorlage hinzufügen …** die Vorlage **Nur Vorschau** auswählen.
 
-Afterward, turn off the note edit panel in the **Window > Panels** menu. The preview will automatically use the available central area.
+Blenden Sie danach den Notizeditor im Menü **Fenster > Bedienfelder** aus. Die Vorschau nutzt automatisch den verfügbaren zentralen Bereich.
 
 Beachten Sie, dass Sie alle Bedienfelder beliebig bewegen können, indem Sie im Hauptmenü auf **Fenster / Bedienfelder entsperren** klicken. Sie können auch die Größe aller Bedienfelder an Ihre Bedürfnisse anpassen.

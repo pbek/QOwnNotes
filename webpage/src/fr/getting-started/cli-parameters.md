@@ -11,6 +11,7 @@ Les paramètres suivants peuvent être utilisés dans l'interface en ligne de co
 | `--dump-settings`                          | Affiche l'ensemble des préférences ainsi que d'autres informations à propos de l'application et de l'environnement en Markdown GitHub puis ferme l'application |
 | `--session <name>`                   | Exécute l’application dans un contexte différent pour les préférences et fichiers internes                                                                     |
 | `--allow-multiple-instances`               | Autorise le démarrage de plusieurs instances de QOwnNotes même si l'option est désactivée dans les préférences                                                 |
+| `--startup-timing`                         | Prints a startup timing summary to standard error when opening a new main window                                                                               |
 | `--action <name>`                    | Déclenche une action de menu après le démarrage de l'application (voir ci-dessous)                                                                             |
 | `--completion <shell>`               | Génère la complétion automatique dans la console. Supporte `fish`, `bash`.                                                                                     |
 | `--decrypt-note <file>`              | Affiche le texte déchiffré d’un fichier de note chiffré dans la ligne de commande puis quitte l’application                                                    |
@@ -51,6 +52,18 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting a slow launch. It contains phase durations and the total elapsed time from application entry until QOwnNotes shows its main window. It does not include note names, paths, or contents, and does not measure when the desktop first paints the window.
+
+`note-index` is the total time spent indexing. The `index-scan`, `index-file-read`, `index-db`, and `index-other` fields break that total down into directory enumeration, reading note contents, database work, and the remaining indexing work, respectively.
 
 ## Afficher le texte déchiffré d’une note chiffrée
 

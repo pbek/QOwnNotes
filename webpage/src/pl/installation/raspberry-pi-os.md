@@ -56,13 +56,13 @@ sudo apt-get install qownnotes
 
 ## Raspbian 9.0
 
-Run the following shell commands to trust the repository.
+Uruchom następujące polecenia powłoki, aby dodać repozytorium do zaufanych.
 
 ```bash
 wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Raspbian_9.0/Release.key -O - | sudo apt-key add -
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+Uruchom następujące polecenia powłoki, aby dodać repozytorium i zainstalować z niego QOwnNotes.
 
 ```bash
 sudo bash -c "echo 'deb http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Raspbian_9.0/ /' >> /etc/apt/sources.list.d/qownnotes.list"
@@ -70,22 +70,22 @@ sudo apt-get update
 sudo apt-get install qownnotes
 ```
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Raspbian_9.0)
+[Bezpośrednie pobieranie](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Raspbian_9.0)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Jeśli QOwnNotes zapisze w dzienniku komunikat `Could not write secret to keychain`, zainstaluj brakujące pakiety Secret Service i uruchom ponownie sesję graficzną.
 
-For GNOME and other Secret Service based desktops:
+Dla GNOME i innych środowisk graficznych korzystających z Secret Service:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Dla KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Jeśli pęk kluczy środowiska graficznego jest niedostępny, QOwnNotes użyje starszej metody szyfrowania.
 :::

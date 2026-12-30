@@ -10,6 +10,9 @@
 Elle interagit directement avec **Nextcloud Notes** et **QOwnNotesAPI** sur votre serveur Nextcloud,
 vous donnant accès à la synchronisation des notes, à l’historique distant de versions de notes et à la corbeille distante, le tout depuis votre téléphone.
 
+You can also use it **without Nextcloud**: open a [local note folder](#local-folder-setup)
+on your phone, for example one that Syncthing shares with QOwnNotes on your desktop.
+
 ## Fonctionnalités
 
 - **Orienté hors-ligne** : utilisation d’une base de données Room comme source locale de vérité,
@@ -17,6 +20,8 @@ vous donnant accès à la synchronisation des notes, à l’historique distant d
   est joignable
 - **API Nextcloud Notes 1.2+** avec poussages incrémentaux, ETags, et mises à jour sans conflits
 - Import de l’**authentification unique** (SSO) depuis l’application Android Nextcloud Files
+- **Local note folders** without Nextcloud, laid out like a QOwnNotes desktop
+  note folder, with conflict detection and a restorable trash
 - **Historique de versions de notes** et **exploration de la corbeille distante** via l’application
   Nextcloud optionnelle QOwnNotesAPI
 - **Favoris** avec possibilité de les garder hors-ligne et d’effectuer un tri avec les favoris en premier
@@ -54,6 +59,43 @@ Les identifiants/mots de passe restent dans l’intégration SSO de Nextcloud et
 la base de données de QOwnNotes.
 :::
 
+## Local folder setup
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin: 16px 0;">
+  <img src="/img/qownnotes-android-local-folder-setup.webp" alt="QOwnNotes for Android setup screen offering a Nextcloud account or a local folder" style="flex: 0 1 260px; min-width: 200px; max-width: 100%; margin: 0 auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);" />
+  <div style="flex: 1 1 280px;">
+
+1. Choose **Use a local folder** on the first screen, or **Add local folder** in
+   the account menu.
+2. Select a folder in Android's folder picker. QOwnNotes only gets access to
+   that folder and needs no storage permission.
+3. Keep the folder in sync with your computer using
+   [Syncthing](https://syncthing.net/) or any other file synchronizer, and
+   point QOwnNotes on the desktop at the same folder.
+
+  </div>
+</div>
+
+The folder is used like a QOwnNotes desktop note folder:
+
+- `.md` and `.txt` files are notes, subfolders are note subfolders, and new
+  notes are created as `.md` files
+- Images and attachments are read from and added to `media` and `attachments`
+- Tags work when the folder contains the `notes.sqlite` of QOwnNotes desktop
+
+Edits are written to the files without a network connection. Changes made by
+other programs appear when you refresh or reopen the app. If a file changed
+while a local edit was pending, the note becomes a conflict instead of being
+overwritten.
+
+Deleted notes move to the app's own trash, where you can restore them.
+Note versions, sharing, and Nextcloud Deck need a Nextcloud server and are not
+available for local folders.
+
+::: tip
+Removing a local folder from the app never deletes the note files in the folder.
+:::
+
 ## Différences principales avec l’application mobile Nextcloud Notes
 
 | Fonctionnalité                                            | QOwnNotes Android | Nextcloud Notes mobile |
@@ -62,6 +104,7 @@ la base de données de QOwnNotes.
 | Historique de versions de notes via QOwnNotesAPI          | Oui               | Non                    |
 | Corbeille distante et restauration                        | Oui               | Non                    |
 | Favoris avec option hors-ligne                            | Oui               | Non                    |
+| Local note folders without Nextcloud                      | Oui               | Non                    |
 | Liste de cases à cocher à trois états                     | Oui               | Non                    |
 | Liens-wiki et prise en charge des anciens liens `note://` | Oui               | Non                    |
 

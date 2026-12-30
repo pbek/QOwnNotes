@@ -5,6 +5,7 @@
 ### A főablakban
 
 - <kbd>Ctrl</kbd> + <kbd>N</kbd> új jegyzetet hoz létre az aktuális dátummal és idővel a névben
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> új jegyzetet hoz létre egy új lapon
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> lehetővé teszi a jegyzetek keresését (a jegyzet nevében és tartalmában)
 - <kbd>Alt</kbd> + <kbd>F</kbd> lehetővé teszi jegyzetek keresését (a jegyzet és tartalma nevében)
@@ -49,7 +50,7 @@
 ### A jegyzet keresősávban
 
 - <kbd>Down</kbd> or <kbd>Tab</kbd> a fókuszt a jegyzetlistára állítja
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- a <kbd>Return</kbd> új jegyzetet hoz létre, amelynek címsora a keresősáv szövege lesz
 
 ### A jegyzetlistában
 
@@ -61,7 +62,7 @@
 
 - <kbd>Ctrl</kbd> + <kbd>Click</kbd> linkre kattintva nyissa meg
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> lets you search in the current note
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - a <kbd>Up</kbd> és <kbd>Down</kbd>, vagy az <kbd>F3</kbd> és <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> billentyűkkel ugorhat az előző, illetve a következő találatra
   - Az <kbd>Esc</kbd> bezárja a keresősávot
 - <kbd>Ctrl</kbd> + <kbd>R</kbd> lehetővé teszi az aktuális jegyzet keresését és cseréjét
 - A <kbd>Ctrl</kbd> + <kbd>D</kbd> másolja az aktuális sort vagy a kijelölt szöveget
@@ -83,9 +84,9 @@
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> körbejárja a kiválasztott szöveg eseteit
 - <kbd>Tab</kbd> behúzza a kijelölt szöveget (több soron is működik)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> megszünteti a kijelölt szöveg behúzását
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- a <kbd>Tab</kbd> a számozatlan lista jele után növeli a listaelem behúzását
+  - a <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> a számozatlan lista jele után csökkenti a listaelem behúzását
+- a <kbd>Return</kbd> a listában új listaelemet hoz létre
 - <kbd>Alt</kbd> + <kbd>Left</kbd> visszaugrik a jegyzettörténetbe
   - előreugrik a jegyzettörténetben
 - <kbd>Shift</kbd> + <kbd>⇧</kbd> + <kbd>1..9</kbd> jegyzet könyvjelzőt állít be az 1..9 könyvjelző nyílásba
@@ -106,7 +107,7 @@
 ### A jegyzet előnézeti paneljén
 
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> lehetővé teszi az aktuális jegyzetben történő keresést
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - a <kbd>Up</kbd> és <kbd>Down</kbd>, vagy az <kbd>F3</kbd> és <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> billentyűkkel ugorhat az előző, illetve a következő találatra
   - Az <kbd>Esc</kbd> bezárja a keresősávot
 
 ### A Todo listában
@@ -120,6 +121,7 @@
 ### A főablakban
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> új jegyzetet hoz létre az aktuális dátummal és idővel a névben
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> új jegyzetet hoz létre egy új lapon
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> lehetővé teszi jegyzetek keresését (a jegyzet és tartalma nevében)
 - A <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> segítségével jegyzeteket kereshet az összes címkében/almappában
@@ -164,7 +166,7 @@
 ### A jegyzet keresősávban
 
 - <kbd>Down</kbd> or <kbd>Tab</kbd> a fókuszt a jegyzetlistára állítja
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- a <kbd>Return</kbd> új jegyzetet hoz létre, amelynek címsora a keresősáv szövege lesz
 
 ### A jegyzetlistában
 
@@ -176,7 +178,7 @@
 
 - <kbd>⌘ Cmd</kbd> + <kbd>Click</kbd> on a link to open it
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> lehetővé teszi a keresést az aktuális jegyzetben
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - a <kbd>Up</kbd> és <kbd>Down</kbd>, vagy az <kbd>F3</kbd> és <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> billentyűkkel ugorhat az előző, illetve a következő találatra
   - Az <kbd>Esc</kbd> bezárja a keresősávot
 - <kbd>⌘ Cmd</kbd> + <kbd>R</kbd> lehetővé teszi az aktuális jegyzet keresését és cseréjét
 - A <kbd>⌘ Cmd</kbd> + <kbd>D</kbd> másolja az aktuális sort vagy a kijelölt szöveget
@@ -198,9 +200,9 @@
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> körbejárja a kiválasztott szöveg eseteit
 - <kbd>Tab</kbd> behúzza a kijelölt szöveget (több soron is működik)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> megszünteti a kijelölt szöveg behúzását
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- a <kbd>Tab</kbd> a számozatlan lista jele után növeli a listaelem behúzását
+  - a <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> a számozatlan lista jele után csökkenti a listaelem behúzását
+- a <kbd>Return</kbd> a listában új listaelemet hoz létre
 - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Left</kbd> visszaugrik a hangjegytörténetben
   - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Right</kbd> előreugrik a hangjegytörténetben
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>1..9</kbd> jegyzetkönyvjelzőt állít be az 1. könyvjelzőnyílásba...9
@@ -221,7 +223,7 @@
 ### A jegyzet előnézeti paneljén
 
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> lehetővé teszi a keresést az aktuális jegyzetben
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - a <kbd>Up</kbd> és <kbd>Down</kbd>, vagy az <kbd>F3</kbd> és <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> billentyűkkel ugorhat az előző, illetve a következő találatra
   - Az <kbd>Esc</kbd> bezárja a keresősávot
 
 ### A Todo listában

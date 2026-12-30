@@ -5,7 +5,7 @@
 چطور می‌توانم به ترجمه QOwnNotes کمک کنم؟
 
 ::: warning
-Please don't attempt to edit the translation files in `src/languages` directly. They are all generated automatically via [Crowdin](https://crowdin.com/project/qownnotes).
+لطفاً فایل‌های ترجمه را در `src/languages` مستقیم ویرایش نکنید. همهٔ آن‌ها خودکار در [Crowdin](https://crowdin.com/project/qownnotes) تولید می‌شوند.
 :::
 
 ## برای ترجمه QOwnNotes در کراودین به ما بپیوندید
@@ -14,7 +14,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 ** کراودین ** یک پلتفرم مدیریت متمرکز سازی محبوب برای برنامه های تلفن همراه، وب، نرم‌افزار رومیزی و متعلقات آنها می باشد
 
-You can sign up at [Crowdin](https://crowdin.com/project/qownnotes) and **translate** **QOwnNotes** to your language with easy tools.
+می‌توانید در [Crowdin](https://crowdin.com/project/qownnotes) نام‌نویسی کنید و با ابزارهای ساده، **QOwnNotes** را به زبان خود **ترجمه کنید**.
 
 **[QOwnNotes در کراودین](https://crowdin.com/project/qownnotes)**
 

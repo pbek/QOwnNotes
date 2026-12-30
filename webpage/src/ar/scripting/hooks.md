@@ -210,6 +210,19 @@ function handleNewNoteHeadlineHook(headline);
 
 ربما تحب أن تلقي نظرة على المثال [custom-new-note-headline.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/custom-new-note-headline.qml).
 
+## onNewNote
+
+This hook is called when QOwnNotes drafts a new note through the normal note-creation workflow, after `handleNewNoteHeadlineHook` and before the first save. It does not run when the user opens a matching existing note. Scripts can change the draft's `noteText` or use the [note property methods](classes.md#note-front-matter). The draft is only valid during the call and does not have a saved note ID yet.
+
+```js
+function onNewNote(note) {
+  if (!note.noteProperty("status").key)
+    note.setNoteProperty("status", "text", "draft");
+}
+```
+
+This is a draft hook, not a notification for files added by a sync client or importer. Workflows that replace the initial Markdown may replace the draft's properties as well.
+
 ## preNoteToMarkdownHtmlHook (خطاف ما قبل تحويل الملاحظة من ماركداون إلى HTML)
 
 ### نداء الدالة ومُعامِلاتها
@@ -454,7 +467,7 @@ You may want to take a look at the example [layouts.qml](https://github.com/pbek
 
 You can use it to provide config for custom OpenAI backends, like your own OpenAI API compatible LLMs, for example ChatGPT, Claude or systems like Ollama.
 
-### Method call and parameters
+### نداء الدالة ومُعامِلاتها
 
 ```js
 /**
@@ -495,7 +508,7 @@ This hook is called for each text block in the editor during syntax highlighting
 This hook is called very frequently (for every visible text block on every keystroke), so keep your implementation fast. If you only need static regex-based highlighting, prefer using [`addHighlightingRule`](methods-and-objects.md#adding-a-highlighting-rule-for-the-editor) or [`addHighlightingRule` with custom colors](methods-and-objects.md#adding-a-highlighting-rule-with-custom-colors-and-styles) instead.
 :::
 
-### Method call and parameters
+### نداء الدالة ومُعامِلاتها
 
 ```js
 /**

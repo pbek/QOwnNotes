@@ -4,6 +4,8 @@
 
 Sie können QOwnNotes auch selbst aus dem Quellcode erstellen.
 
+Current sources require **Qt 5.13 or newer**, or **Qt 6.0 or newer**. Qt 5.13.2 is the oldest version covered by the build CI; qmake and CMake reject older Qt 5 versions.
+
 Checkout the code of the last release directly from the git repository:
 
 ```bash
@@ -21,10 +23,10 @@ If you know what you are doing, you can also build QOwnNotes directly in your te
 ```bash
 cd src
 
-# build binary translation files if you want another language than English
+# erstellt Binary-Überseztungsdateien, wenn Sie eine andere Sprache als Englisch möchten
 lrelease QOwnNotes.pro
 
-# prepare build process and build the application
+# bereite Build-Prozess vor und baue die Anwendung
 qmake
 make
 ```

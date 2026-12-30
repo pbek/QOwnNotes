@@ -39,7 +39,7 @@ Standaard wordt `fzf` gebruikt om te zoeken, maar u kunt `peco` gebruiken door d
 
 ![socket-server-token](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+Schakel voordat u de fragmentenbeheerder gebruikt de _WebSocket-server_ (2) in bij _Browserextensie / opdrachtfragmenten_ (1) in de QOwnNotes-instellingen.
 
 Dan moet je het security token (3) laten zien en kopiëren (4).
 

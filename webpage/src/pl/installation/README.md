@@ -2,7 +2,7 @@
 
 Możesz zainstalować **QOwnNotes** w wielu systemach operacyjnych lub [zbudować go samodzielnie](building.md).
 
-If not stated otherwise you can run QOwnNotes afterward by executing `QOwnNotes`.
+O ile nie podano inaczej, po instalacji możesz uruchomić aplikację za pomocą polecenia `QOwnNotes`.
 
 Jeśli masz problemy z pakietami lub repozytoriami, zgłoś je na [stronie problemów QOwnNotes](https://github.com/pbek/QOwnNotes/issues).
 

@@ -1,8 +1,6 @@
 # Tijdnotatie
 
-U kunt uw eigen tijdnotatie gebruiken wanneer u de huidige tijd in een notitie invoegt.
-
-U kunt deze pagina gebruiken om een persoonlijke standaard tijdnotatie aan te maken. U kunt de tekenreeks invoeren bij _Note_ > _Instellingen_ > _Editor_ > _Huidige tijd invoegen_.
+Gebruik de onderstaande uitdrukkingen om een datum- en tijdnotatie te maken voor de actie _Huidige datum en tijd invoegen_. Voer de notatie in bij _Notitie_ > _Instellingen_ > _Editor_ > _Huidige datum en tijd invoegen_. Als u de notatie leeg laat, voegt de actie alleen de datum in de korte notatie van uw systeem in.
 
 ## Uitdrukkingen voor de datum
 
@@ -47,10 +45,8 @@ U kunt deze pagina gebruiken om een persoonlijke standaard tijdnotatie aan te ma
 | `hh:mm:ss.zzz`     | 14:13:09.042     |
 | `h:m:s ap`         | 2:13:9 pm        |
 
+U kunt deze pagina gebruiken om een persoonlijke standaard tijdnotatie aan te maken. U kunt de tekenreeks invoeren bij _Note_ > _Instellingen_ > _Editor_ > _Huidige tijd invoegen_.
+
 ::: tip Info
 Bestudeer de [Qt-documentatie](http://doc.qt.io/qt-5/qdatetime.html#toString) voor meer informatie over tijdopmaak.
-:::
-
-::: tip
-Als u complexere bewerkingen moet uitvoeren om de huidige tijd uit te voeren overweeg dan een [aangepaste actie](../scripting/methods-and-objects.md#registering-a-custom-action) aan te maken.
 :::

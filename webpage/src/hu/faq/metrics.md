@@ -2,7 +2,7 @@
 
 ## Miért hasznosak a mutatók?
 
-QOwnNotes (as in the application itself) is **developed by mostly one person in his spare time**.
+A QOwnNotes alkalmazást **nagyrészt egyetlen ember fejleszti a szabadidejében**.
 
 A kiadások sok platformhoz és disztribúcióhoz készültek (gyakran ezek nagyon régi verziói). Fenntartásuk rengeteg munka.
 

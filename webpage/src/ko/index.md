@@ -22,6 +22,8 @@ features:
 footer: Patrizio Bekerle이 ❤️으로 제작했으며, 비너스걸이 한국어 번역을 했습니다.
 ---
 
+<ScreenshotCarousel featured />
+
 <RssBlock />
 
 <Poll />

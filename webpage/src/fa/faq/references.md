@@ -27,10 +27,9 @@
 - **[انجمن پرسش و پاسخ اوبونتو](https://youtu.be/St46dvUruSg?t=3m27s)**
 - [Софт для Linux: графические программы на основе библиотеки Qt - QOwnNotes](http://linsoft.info/soft/qownnotes.html)
 - [qOwnNotes - pumprock.net](https://pumprock.net/aperalesf/note/w18MhAa6SY6ffK93PAd_lQ)
-- [beOpen | QOwnNotes 16.07.2](https://web.archive.org/web/20160709140521/http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
+- [beOpen | QOwnNotes 16.07.2](http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
 - **[مقاله لینوکس مگزین در شماره 2016/09](http://www.linux-magazin.de/Ausgaben/2016/09/Tooltipps)**
 - [QOwnNotes یک برنامه یادداشت برداری و لیست انجام دادنی است که با اون کلود ادغام می شود ~ Web Upd8: Ubuntu / Linux blog](http://www.webupd8.org/2016/09/qownnotes-is-note-taking-and-todo-list.html)
-- [یادداشتهای خود را در اون کلود با QownNotes مدیریت کنید](https://felixhefner.de/manage-your-notes-in-your-owncloud-with-qownnotes/)
 - <http://www.hksilicon.com/articles/1127258?lang=cn>
 - <http://blog.csdn.net/qyvlik/article/details/51460736>
 - <http://jdev.tw/blog/4836/markdown-text-editor-qownnotes>
@@ -45,22 +44,21 @@
 - [QOwnNotes در sDown](https://www.sdown.eu/windows/qownnotes.html)
 - [QOwnNotes در Betanews](http://betanews.com/2016/12/12/qownnotes-is-a-versatile-notepad-and-to-do-list-manager/)
 - [QOwnNotes در Downloadcrew](http://www.downloadcrew.com/article/34723-qownnotes)
-- [QOwnNotes در PC Advisor](http://www.pcadvisor.co.uk/download/system-desktop-tools/qownnotes-1625-3331133/)
 - **[QOwnNotes – برنامه هفته – اون کلود](https://owncloud.org/news/qownnotes-app-week/)**
 - [10 برنامه ضروری لینوکس که باید استفاده کنید ](https://youtu.be/oSSyLNb8jA8?t=2m19s)
-- [QOwnNotes 17.01.3 portable - برنامه قابل حمل](http://portable.info.pl/qownnotes-portable/)
+- [QOwnNotes Portable - Programy portable](https://portable.info.pl/qownnotes-portable-android/)
 - [QOwnNotes در filecluster](http://www.filecluster.com/Business-Office/PIMS-Organizers/Download-QOwnNotes.html)
 - [QOwnNotes - ownCloudと連携も可能なMarkdownエディタ MOONGIFT](http://www.moongift.jp/2017/03/qownnotes-owncloud%E3%81%A8%E9%80%A3%E6%90%BA%E3%82%82%E5%8F%AF%E8%83%BD%E3%81%AAmarkdown%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF/)
 - [QOwnNotes در LinuxHints](https://www.linuxhint.com/install-qownnotes-linux/)
 - [QOwnNotes：一款记录笔记和待办事项的应用，集成 ownCloud 云服务-软件 ◆ 分享|Linux.中国-开源社区](https://linux.cn/article-7769-1.html)
 - [QOwnNotes در Chocolatey](https://chocolatey.org/packages/qownnotes)
-- [پس از اورنت چه چیزی می آید؟ مروزی بر QOwnNotes | JawFodder](http://www.jawfodder.com/what-comes-after-evernote-a-qownnotes-review/)
+- [پس از اورنت چه چیزی می آید؟ مروزی بر QOwnNotes  | JawFodder](http://www.jawfodder.com/what-comes-after-evernote-a-qownnotes-review/)
 - [یادداشت برداری با نکست کلود، QOwnNotes و Notebooks](https://lifemeetscode.com/blog/2017/05/03/taking-notes-nextcloud-qownnotes-notebooks/)
   - استفاده از [Notebooks](http://www.notebooksapp.com/) برای همگام سازی یادداشت ها از طریق WebDAV در iOS
 - [برنامه های یادداشت برداری مرتبه ای: لینوکس](https://www.reddit.com/r/linux/comments/5me4wv/hierarchical_note_taking_applications/)
 - [QownNotes - De la prise de notes chiffrées sur votre cloud personnel - Korben](https://korben.info/qownnotes.html)
 - [6 نمونه از بهترین برنامه های جایگزین نوت پد ویندوز](http://www.makeuseof.com/tag/best-windows-notepad-alternatives/)
-- [Synchronisation des notes (QOwnNotes) — Wiki de la mère Zaclys](<https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes)>)
+- [Synchronisation des notes (QOwnNotes) — Wiki de la mère Zaclys](https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes))
 - [QOwnNotes 17.06.06 z notatkami w chmurach | przystajnik](https://404.g-net.pl/2017/06/qownnotes-17-06-06-notatkami-chmurach/)
 - [نحوه نصب مدیر لیست انجام دادنی و یادداشت برداری QOwnNotes در اوبونتو | UbuntuHandbook](http://ubuntuhandbook.org/index.php/2017/06/install-qownnotes-ubuntu/)
 - [نحوه نصب QOwnNotes در اوبونتو | CONNECTwww.com](https://connectwww.com/how-to-install-qownnotes-on-ubuntu/5518/)
@@ -84,7 +82,7 @@
   - [The Scout Report - جلد 23، شماره 49 | Internet Scout](https://scout.wisc.edu/report/2017/1208)
 - [QOwnNotes – برنامه هفته - اون کلود](https://owncloud.org/news/qownnotes-app-week)
 - [اسنپ کرفت در توییتر: "مطابق میلتان یادداشت برداری کنید! 📝 QOwnNotes@ یک ویرایشگر متنی سریع و زیباست که از ذخیره گذاری محلی و ذخیره سازی در اون کلود شما پشتیبانی می کند. نصب… https://t.co/2yGYmPb7g2"](https://twitter.com/snapcraftio/status/951109910410027010)
-- [اوبونتو در توییتر: "مطابق میلتان یادداشت برداری کنید! 📝 QOwnNotes@ یک ویرایشگر متنی سریع و زیباست که از ذخیره گذاری محلی و ذخیره سازی در اون کلود شما پشتیبانی می کند. نصب… https://t.co/4W4o9OfdFo"](https://twitter.com/ubuntu/status/951472292495876096)
+- [اوبونتو در توییتر: "مطابق میلتان یادداشت برداری کنید! 📝 @QOwnNotes is a fast and beautiful text editor which supports local saving and storage in your own cloud. نصب… https://t.co/4W4o9OfdFo"](https://twitter.com/ubuntu/status/951472292495876096)
 - [Die Welt und ich - Notizverwaltung auf Nextcloud - QOwnNotes](https://www.kussaw.de/2017/02/qownnotes-notizen-auf-nextcloud/)
   - <https://www.kussaw.de/2017/04/qownnotes-und-android/>
 - [QOwnNotes / Приложение для ведения заметок, блокнот с поддержкой менеджера списка задач](http://zenway.ru/page/qownnotes)
@@ -256,11 +254,11 @@
 - [برنامه های یادداشت برداری](https://atarnotes.com/forum/index.php?topic=190238.0)
 - [آیا می خواهید برنامه های جدیدی در ecloud.global اضافه کنید؟ - ویژگی ها و برنامه ها - e/ community/](https://community.e.foundation/t/adding-new-apps-at-ecloud-global/12404/9)
 - [KDE Neon - PCGuia](https://www.pcguia.pt/2019/07/kde-neon/)
-- [یادداشت برداری - آیا ویرایشگر متنی لینوکس به همراه پشتیبانی از تصویرسازی ها، فولدینگ و فونت های متفاوت سراغ دارید؟ - توصیه های نرم افزاری Stack Exchange](https://softwarerecs.stackexchange.com/questions/72663/linux-text-editor-with-su)
+- [یادداشت برداری - آیا ویرایشگر متنی لینوکس به همراه پشتیبانی از تصویرسازی ها، فولدینگ و فونت های متفاوت سراغ دارید؟  - توصیه های نرم افزاری Stack Exchange](https://softwarerecs.stackexchange.com/questions/72663/linux-text-editor-with-su)
   - توضیح
 - [سرور من - AlternativeTo.net](https://alternativeto.net/list/8220/my-server)
 - [50 پروژه برتر متن باز یادداشت برداری](https://awesomeopensource.com/projects/note-taking)
-- [QOwnNotes - QOwnNotes mac برای مکینتاش (专业私有云笔记) V20.4.2免费版 - 未来Mac下载](https://mac.orsoon.com/Mac/164313.html)
+- [QOwnNotes  - QOwnNotes mac برای مکینتاش (专业私有云笔记) V20.4.2免费版 - 未来Mac下载](https://mac.orsoon.com/Mac/164313.html)
   - آنها از نصب کننده سیستم عامل مکینتاش خود برای QOwnNotes بهره مند هستند!
 - [در مورد دسکتاپ لینوکس با 7 برنامه ضروری مبتکر باشید | Snapcraft](https://snapcraft.io/blog/get-productive-on-the-linux-desktop-with-7-essential-apps)
   - Martin Wimpress
@@ -308,6 +306,6 @@
 
 ## QOwnNotes در سایر سیستم عامل ها
 
-- الپاین لینوکس: <https://pkgs.alpinelinux.org/packages?name=qownnotes&branch=edge>
+- الپاین لینوکس:  <https://pkgs.alpinelinux.org/packages?name=qownnotes&branch=edge>
 - nixos: <https://search.nixos.org/packages?query=qownnotes>
   - <https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/qo/qownnotes/package.nix>

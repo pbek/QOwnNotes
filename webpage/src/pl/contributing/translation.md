@@ -5,7 +5,7 @@ Dziękuję za pomoc!
 Jak mogę pomóc w tłumaczeniu QOwnNotes?
 
 ::: warning
-Please don't attempt to edit the translation files in `src/languages` directly. They are all generated automatically via [Crowdin](https://crowdin.com/project/qownnotes).
+Nie edytuj bezpośrednio plików tłumaczeń w katalogu `src/languages`. Wszystkie powstają automatycznie za pośrednictwem [Crowdin](https://crowdin.com/project/qownnotes).
 :::
 
 ## Dołącz do nas na platformie Crowdin, aby tłumaczyć QOwnNotes
@@ -14,7 +14,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 **Crowdin** to popularna platforma do zarządzania procesem lokalizacji takich zasobów, jak aplikacje mobilne, zasoby sieci Web, oprogramowanie komputerowe i tym podobne.
 
-You can sign up at [Crowdin](https://crowdin.com/project/qownnotes) and **translate** **QOwnNotes** to your language with easy tools.
+Zarejestruj się w serwisie [Crowdin](https://crowdin.com/project/qownnotes), gdzie za pomocą prostych narzędzi możesz **przetłumaczyć** **QOwnNotes** na swój język.
 
 **[QOwnNotes w Crowdin](https://crowdin.com/project/qownnotes)**
 

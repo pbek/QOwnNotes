@@ -30,9 +30,9 @@ The Qt5 PPA is no longer updated. Existing packages remain available for older U
 
 Install the final Qt5 package on **Ubuntu Linux** (minimum 20.04) using the PPA repository.
 
-Note that there are also packages for ARM in the repository, in case you want to use QOwnNotes on a **Raspberry Pi**.
+Vegye figyelembe, hogy az ARM számára is vannak csomagok az adattárban, arra az esetre, ha a QOwnNotes alkalmazást egy **Raspberry Pi** rendszeren szeretné használni.
 
-Open a terminal and enter the following lines to add the repository and install QOwnNotes.
+Nyissa meg a terminált, és írja be a következő sorokat az adattár hozzáadásához és a QOwnNotes telepítéséhez.
 
 ```bash
 sudo add-apt-repository ppa:pbek/qownnotes
@@ -40,7 +40,7 @@ sudo apt-get update
 sudo apt-get install qownnotes
 ```
 
-[Direct Download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
+[Közvetlen letöltés](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
 
 ## Older Ubuntu Linux distributions and derivatives
 
@@ -72,19 +72,19 @@ apt-get install qownnotes
 [Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Ha a QOwnNotes naplójában a `Could not write secret to keychain` üzenet jelenik meg, telepítse a hiányzó Secret Service-csomagokat, majd indítsa újra az asztali munkamenetet.
 
-For GNOME and other Secret Service based desktops:
+GNOME és a Secret Service-t használó más asztali környezetek esetén:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+KDE Plasma esetén:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ha az asztali környezet kulcstartója nem érhető el, a QOwnNotes a korábbi titkosítási módot használja.
 :::

@@ -9,15 +9,15 @@ kcp -i qownnotes
 ```
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Falls QOwnNotes `Could not write secret to keychain` protokolliert, installieren Sie die fehlenden Secret-Service-Pakete und starten Sie Ihre Desktop-Sitzung neu.
 
-For KDE Plasma:
+Für KDE Plasma:
 
 ```bash
 sudo pacman -S kwalletmanager kwallet
 ```
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse` from your configured repositories.
+Installieren Sie für GNOME und andere Desktopumgebungen mit Secret Service die Pakete `gnome-keyring`, `libsecret` und `seahorse` aus den eingerichteten Paketquellen.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ist der Schlüsselbund der Desktopumgebung nicht verfügbar, verwendet QOwnNotes das ältere Verschlüsselungsverfahren.
 :::

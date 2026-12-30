@@ -1,8 +1,6 @@
 # Időformátumok:
 
-Használhatja saját időformátumát, amikor az aktuális időt beszúrja egy jegyzetbe.
-
-You can use this page to build a personal default time format. You can enter that string at _Note_ > _Settings_ > _Editor_ > _Insert current time_.
+Az alábbi kifejezésekkel adhatja meg a dátum- és időformátumot az _Aktuális dátum és idő beszúrása_ művelethez. Adja meg itt: _Jegyzet_ > _Beállítások_ > _Szerkesztő_ > _Aktuális dátum és idő beszúrása_. Ha üresen hagyja a formátumot, a művelet csak a dátumot szúrja be a rendszer rövid formátumában.
 
 ## Kifejezések a dátumra
 
@@ -48,9 +46,9 @@ You can use this page to build a personal default time format. You can enter tha
 | `h:m:s ap`         | 2:13:9 pm        |
 
 ::: tip Info
-Take a look at the [Qt documentation](http://doc.qt.io/qt-5/qdatetime.html#toString) for more information about time formats.
+Tekintse meg a [Qt dokumentációt](http://doc.qt.io/qt-5/qdatetime.html#toString) az időformátumokról.
 :::
 
 ::: tip
-If you need to make more complex operations to output the current time please consider creating a [custom action](../scripting/methods-and-objects.md#registering-a-custom-action).
+Ha bonyolultabb műveleteket kell végrehajtania az aktuális idő kimenetéhez, fontolja meg egy [egyéni művelet](../scripting/methods-and-objects.md#registering-a-custom-action) létrehozását.
 :::

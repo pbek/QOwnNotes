@@ -34,6 +34,7 @@
 - Soporte para **etiquetado jerárquico de notas** y **subcarpetas de notas**
   - Incluye la posibilidad de mover y reorganizar subcarpetas con actualizaciones de enlaces y visibilidad selectiva de las mismas
 - Enlaces **opcionales al estilo de wiki** para notas, como `[[Note]]`. Completado automático, anclajes de encabezado, alias, enlaces entrantes y soporte para refactorización
+- Las [**incrustaciones de notas**](markdown.md#note-embeds), como `![[Note]]` y `![[Note#Heading]]`, muestran el contenido de origen en la vista previa de Markdown, independientemente de que estén habilitados los enlaces de estilo wiki. Coloca la incrustación en una línea aparte o usa **Insertar → Incrustar nota…** para elegir una nota o un encabezado. Sigue el enlace al origen para editar el contenido incrustado.
 - **Cifrado** opcional de notas, AES-256 está integrado, o puede utilizar métodos de cifrado personalizados como **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) o **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml))
 - La **carpeta de notas** se puede **elegir libremente** (se pueden utilizar múltiples carpetas de notas)
 - Es posible **buscar partes de palabras** en las notas. Los resultados de la búsqueda se resaltan en las notas
@@ -50,9 +51,9 @@
 
 - **Resaltado de Markdown** de notas y un **modo de vista previa de Markdown**
   - Incluye **vistas previas de imágenes en línea**, **plegado de encabezados de Markdown** y ocultación opcional de la sintaxis de formato Markdown
-- **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
+- Compatibilidad con **el tema oscuro** con cambio inmediato y **modos de color** personalizados con su propio **color de énfasis**.
 - **Soporte de temas** para el **resaltador de sintáxis de Markdown**
-- Todos los paneles **pueden colocarse donde desee**, incluso pueden **flotar** o **apilar** (totalmente acoplables)
+- Puedes reorganizar, desacoplar o apilar los [paneles](/panels/) para adaptar tu espacio de trabajo.
 - Soporte para **iconos de tema de escritorio gratuito**, puede usar QOwnNotes con sus **iconos de escritorio nativos** y con su **tema de escritorio oscuro favorito**
 - **Modo sin distracciones**, **Modo de pantalla completa** y **Modo de máquina de escribir**
 - **Números de línea**

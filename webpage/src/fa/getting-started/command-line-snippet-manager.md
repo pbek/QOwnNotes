@@ -39,7 +39,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ![توکن-سرور-سوکت](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+پیش از استفاده از مدیر قطعه‌فرمان‌ها، _سرور WebSocket_ (۲) را در تنظیمات _افزونهٔ مرورگر / قطعه‌فرمان‌ها_ (۱) در QOwnNotes فعال کنید.
 
 سپس باید توکن امنیتی را نشان داده (3) و از آن رونوشت برداری کنید (4).
 

@@ -2,9 +2,9 @@
 
 ## Slackware 15.0
 
-First install [Qt 6 from SlackBuilds.org](https://slackbuilds.org/repository/15.0/libraries/qt6/), including its required dependencies.
+ثبّت أولًا [Qt 6 من SlackBuilds.org](https://slackbuilds.org/repository/15.0/libraries/qt6/) مع التبعيات اللازمة.
 
-Then check out the QOwnNotes SlackBuilds repository and build the application.
+ثم اجلب مستودع SlackBuilds الخاص بـ QOwnNotes وابنِ التطبيق.
 
 ```bash
 cd /tmp
@@ -18,11 +18,11 @@ cd qownnotes-slackbuilds/15.0/qownnotes
 [QOwnNotes Slackbuild على GitHub](https://github.com/pbek/qownnotes-slackbuilds/)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install a Secret Service implementation and restart your desktop session.
+إذا سجّل QOwnNotes الرسالة `Could not write secret to keychain`، فثبّت أحد تطبيقات Secret Service ثم أعد تشغيل جلسة سطح المكتب.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse` from your Slackware repositories or SlackBuilds.
+في GNOME وبيئات سطح المكتب الأخرى التي تعتمد على Secret Service، ثبّت `gnome-keyring` و`libsecret` و`seahorse` من مستودعات Slackware أو من SlackBuilds.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+في KDE Plasma، ثبّت دعم KWallet، مثل `kwalletmanager`.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+يعود QOwnNotes إلى التشفير القديم إذا لم تتوفر سلسلة مفاتيح سطح المكتب.
 :::

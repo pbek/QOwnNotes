@@ -27,10 +27,9 @@ Co inni mówią o QOwnNotes:
 - **[Pytania i odpowiedzi społeczności Ubuntu](https://youtu.be/St46dvUruSg?t=3m27s)**
 - [Софт для Linux: графические программы на основе библиотеки Qt – QOwnNotes](http://linsoft.info/soft/qownnotes.html)
 - [qOwnNotes na stronie pumprock.net](https://pumprock.net/aperalesf/note/w18MhAa6SY6ffK93PAd_lQ)
-- [QOwnNotes 16.07.2 w witrynie beOpen](https://web.archive.org/web/20160709140521/http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
+- [QOwnNotes 16.07.2 w witrynie beOpen](http://beopen.bplaced.net/2016/07/qownnotes-16-07-2/)
 - **[Artykuł w Linux Magazin (wydanie z września 2016)](http://www.linux-magazin.de/Ausgaben/2016/09/Tooltipps)**
 - [Artykuł „QOwnNotes to aplikacja do tworzenia notatek i list zadań zintegrowana z ownCloud” na blogu Web Upd8 o Ubuntu i Linuksie](http://www.webupd8.org/2016/09/qownnotes-is-note-taking-and-todo-list.html)
-- [Zarządzaj notatkami w ownCloud dzięki QOwnNotes](https://felixhefner.de/manage-your-notes-in-your-owncloud-with-qownnotes/)
 - <http://www.hksilicon.com/articles/1127258?lang=cn>
 - <http://blog.csdn.net/qyvlik/article/details/51460736>
 - <http://jdev.tw/blog/4836/markdown-text-editor-qownnotes>
@@ -45,10 +44,9 @@ Co inni mówią o QOwnNotes:
 - [QOwnNotes w witrynie sDown](https://www.sdown.eu/windows/qownnotes.html)
 - [QOwnNotes w witrynie Betanews](http://betanews.com/2016/12/12/qownnotes-is-a-versatile-notepad-and-to-do-list-manager/)
 - [QOwnNotes w witrynie Downloadcrew](http://www.downloadcrew.com/article/34723-qownnotes)
-- [QOwnNotes w witrynie PC Advisor](http://www.pcadvisor.co.uk/download/system-desktop-tools/qownnotes-1625-3331133/)
 - **[QOwnNotes – aplikacja tygodnia w witrynie ownCloud](https://owncloud.org/news/qownnotes-app-week/)**
 - [10 aplikacji na Linuksa, które konieczne trzeba mieć](https://youtu.be/oSSyLNb8jA8?t=2m19s)
-- [QOwnNotes 17.01.3 portable w witrynie Portable info (w j. polskim)](http://portable.info.pl/qownnotes-portable/)
+- [QOwnNotes Portable - Programy portable](https://portable.info.pl/qownnotes-portable-android/)
 - [QOwnNotes w witrynie filecluster](http://www.filecluster.com/Business-Office/PIMS-Organizers/Download-QOwnNotes.html)
 - [QOwnNotes – ownCloudと連携も可能なMarkdownエディタ w witrynie MOONGIFT](http://www.moongift.jp/2017/03/qownnotes-owncloud%E3%81%A8%E9%80%A3%E6%90%BA%E3%82%82%E5%8F%AF%E8%83%BD%E3%81%AAmarkdown%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF/)
 - [QOwnNotes w witrynie LinuxHints](https://www.linuxhint.com/install-qownnotes-linux/)
@@ -60,7 +58,7 @@ Co inni mówią o QOwnNotes:
 - [Hierarchiczne aplikacje do tworzenia notatek w Linuksie](https://www.reddit.com/r/linux/comments/5me4wv/hierarchical_note_taking_applications/)
 - [Artykuł „QownNotes – De la prise de notes chiffrées sur votre cloud personnel” w witrynie Korben](https://korben.info/qownnotes.html)
 - [6 najlepszych alternatyw dla Windows Notepad](http://www.makeuseof.com/tag/best-windows-notepad-alternatives/)
-- [Synchronisation des notes (QOwnNotes) — Wiki de la Mère Zaclys](<https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes)>)
+- [Synchronisation des notes (QOwnNotes) — Wiki de la Mère Zaclys](https://wiki.zaclys.com/index.php/Synchronisation_des_notes_(QOwnNotes))
 - [Post „QOwnNotes 17.06.06 z notatkami w chmurach” na blogu przystajnik (w j. polskim)](https://404.g-net.pl/2017/06/qownnotes-17-06-06-notatkami-chmurach/)
 - [Artykuł „Jak zainstalować Menedżera do tworzenia notatek i list zadań QOwnNotes w Ubuntu” w witrynie UbuntuHandbook](http://ubuntuhandbook.org/index.php/2017/06/install-qownnotes-ubuntu/)
 - [Artykuł „Jak zainstalować QOwnNotes w Ubuntu” w witrynie CONNECTwww.com](https://connectwww.com/how-to-install-qownnotes-on-ubuntu/5518/)
@@ -84,7 +82,7 @@ Co inni mówią o QOwnNotes:
   - [The Scout Report – tom 23, numer 49 w witrynie Internet Scout](https://scout.wisc.edu/report/2017/1208)
 - [QOwnNotes – aplikacja tygodnia w witrynie ownCloud](https://owncloud.org/news/qownnotes-app-week)
 - [Snapcraft na Twitterze: „Uporządkuj swoje notatki! 📝 @QOwnNotes to szybki, świetny edytor tekstu, który pozwala na lokalny zapis i przechowywanie we własnej chmurze. Zainstaluj… https://t.co/2yGYmPb7g2”](https://twitter.com/snapcraftio/status/951109910410027010)
-- [Ubuntu na Twitterze: „Uporządkuj swoje notatki! 📝 @QOwnNotes to szybki, świetny edytor tekstu, który pozwala na lokalny zapis i przechowywanie we własnej chmurze. Zainstaluj… https://t.co/4W4o9OfdFo”](https://twitter.com/ubuntu/status/951472292495876096)
+- [Ubuntu na Twitterze: „Uporządkuj swoje notatki! 📝 @QOwnNotes is a fast and beautiful text editor which supports local saving and storage in your own cloud. Zainstaluj… https://t.co/4W4o9OfdFo”](https://twitter.com/ubuntu/status/951472292495876096)
 - [QOwnNotes – Notizverwaltung auf Nextcloud – Die Welt und ich](https://www.kussaw.de/2017/02/qownnotes-notizen-auf-nextcloud/)
   - <https://www.kussaw.de/2017/04/qownnotes-und-android/>
 - [QOwnNotes / Приложение для ведения заметок, блокнот с поддержкой менеджера списка задач](http://zenway.ru/page/qownnotes)

@@ -30,9 +30,9 @@ The Qt5 PPA is no longer updated. Existing packages remain available for older U
 
 Install the final Qt5 package on **Ubuntu Linux** (minimum 20.04) using the PPA repository.
 
-Note that there are also packages for ARM in the repository, in case you want to use QOwnNotes on a **Raspberry Pi**.
+Beachten Sie, dass das Repository auch Pakete für ARM enthält, falls Sie QOwnNotes auf einem **Raspberry Pi** verwenden möchten.
 
-Open a terminal and enter the following lines to add the repository and install QOwnNotes.
+Öffnen Sie ein Terminal und geben Sie die folgenden Zeilen ein, um das Repository hinzuzufügen und QOwnNotes zu installieren.
 
 ```bash
 sudo add-apt-repository ppa:pbek/qownnotes
@@ -40,7 +40,7 @@ sudo apt-get update
 sudo apt-get install qownnotes
 ```
 
-[Direct Download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
+[Direkter Download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
 
 ## Ältere Ubuntu Linux-Distributionen und -Derivate
 
@@ -60,7 +60,7 @@ Run the following shell command to trust the repository.
 wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04/Release.key -O - | sudo apt-key add -
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+Führen Sie die folgenden Shell-Befehle aus, um das Repository hinzuzufügen und QOwnNotes von dort aus zu installieren.
 
 ```bash
 sudo su -
@@ -72,19 +72,19 @@ apt-get install qownnotes
 [Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Falls QOwnNotes `Could not write secret to keychain` protokolliert, installieren Sie die fehlenden Secret-Service-Pakete und starten Sie Ihre Desktop-Sitzung neu.
 
-For GNOME and other Secret Service based desktops:
+Für GNOME und andere Desktopumgebungen, die Secret Service verwenden:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Für KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ist der Schlüsselbund der Desktopumgebung nicht verfügbar, verwendet QOwnNotes das ältere Verschlüsselungsverfahren.
 :::

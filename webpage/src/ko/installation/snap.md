@@ -15,13 +15,13 @@ snap install qownnotes
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages on the host system and restart your desktop session.
+QOwnNotes 로그에 `Could not write secret to keychain`가 나타나면 누락된 Secret Service 패키지를 호스트 시스템에 설치하고 데스크톱 세션을 다시 시작하세요.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse`.
+GNOME 및 Secret Service를 사용하는 다른 데스크톱 환경에서는 `gnome-keyring`, `libsecret`, `seahorse`를 설치하세요.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+KDE Plasma에서는 `kwalletmanager`와 같은 KWallet 지원 패키지를 설치하세요.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+데스크톱 키체인을 사용할 수 없으면 QOwnNotes는 기존 암호화 방식으로 돌아갑니다.
 :::
 
 ::: tip

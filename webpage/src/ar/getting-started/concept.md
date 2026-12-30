@@ -135,6 +135,20 @@ graph TB
 - تستطيع استخدام أي محرر نصوص تريده بجانب QOwnNotes لعرض أو تعديل ملفات ملاحظاتك
 - **زامن ملاحظاتك** مع الأجهزة الأخرى (الحاسوب والمحمول) باستخدام عميل مزامنة [Nextcloud](https://nextcloud.com/) أو [ownCloud](https://owncloud.org/) مع&nbsp;خادمك
 
+### Symlinks to external notes and folders
+
+By default, notes and subfolders linked to locations outside the note folder are hidden. Links whose targets stay inside the note folder continue to work.
+
+To edit external Markdown files through symlinks, select the note folder in **Settings → Note folders** and enable **Allow external symlinks (unsafe)**. For linked directories, also enable **Use note subfolders**. The permission applies only to that note folder and takes effect after closing settings.
+
+::: warning
+Enable this only for trusted note folders. Editing or renaming a note inside a linked
+directory modifies the external files. Links received through syncing or shared repositories
+can point to sensitive files. Other path security checks remain enabled.
+:::
+
+Deleting a symlinked subfolder removes only the link, not the target directory. Broken links and recursive directory links are not shown.
+
 ## إضافة متصفح QOwnNotes
 
 يمكنك استخدام QOwnNotes لإدارة **إشارات المتصفح المرجعية** أو كـ**مقص ويب**.
@@ -182,7 +196,7 @@ Please visit [Homepage suggestion API](homepage-suggestion-api.md) for more info
 برجاء زيارة [مدير قصاصات سطر أوامر QOwnNotes](command-line-snippet-manager.md) لمزيد من المعلومات.
 :::
 
-## QOwnNotes TUI
+## واجهة QOwnNotes النصية
 
 You can **browse and edit your notes in the terminal** with the keyboard-first [QOwnNotes TUI](https://github.com/qownnotes/qownnotes-tui). It works directly on your local Markdown note files and **uses the note folders configured in QOwnNotes**, following its note sorting settings.
 
@@ -238,7 +252,7 @@ Please visit [Harper](../editor/harper.md) for more information.
 بالطبع يمكن استخدام حلول أخرى، مثل **Dropbox** أو **Syncthing** أو **Seafile** أو BitTorrent Sync، لاستضافة ملاحظاتك والملفات الأخرى.
 :::
 
-## QOwnNotes Nextcloud App
+## تطبيق QOwnNotes لـ Nextcloud
 
 [**QOwnNotes for Nextcloud**](https://github.com/qownnotes/qownnotes-nextcloud) lets you **edit your notes in the web**, including **note subfolders** and **tags**, and provides the server APIs for QOwnNotes Desktop and QOwnNotes Android.
 
@@ -256,7 +270,7 @@ Please visit [QOwnNotes Nextcloud App](qownnotes-nextcloud.md) for more informat
 
 يمكنك استخدام QOwnNotes لإنشاء **بطاقات** في [**Nextcloud Deck**](https://github.com/nextcloud/deck) بسرعة.
 
-## QOwnNotes Android
+## QOwnNotes لأندرويد
 
 [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android) is the recommended app to access your Nextcloud / ownCloud notes from your **mobile device**.
 

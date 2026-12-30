@@ -26,7 +26,7 @@ SigLevel = Optional TrustAll
 Server = http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra/$arch
 ```
 
-Run the following shell commands to trust the repository:
+A csomagtároló megbízhatóként való felvételéhez futtassa a következő parancsokat:
 
 ```bash
 wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra/x86_64/home_pbek_QOwnNotes_Arch_Extra.key -O - | sudo pacman-key --add -
@@ -49,26 +49,26 @@ You can now synchronize your package database and install the package with `pacm
 sudo pacman -Syy qownnotes
 ```
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra)
+[Közvetlen letöltés](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra)
 
 ::: tip
 Of course you can also use this repository with other Arch Linux based distributions, like Manjaro.
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Ha a QOwnNotes naplójában a `Could not write secret to keychain` üzenet jelenik meg, telepítse a hiányzó Secret Service-csomagokat, majd indítsa újra az asztali munkamenetet.
 
-For GNOME and other Secret Service based desktops:
+GNOME és a Secret Service-t használó más asztali környezetek esetén:
 
 ```bash
 sudo pacman -S gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+KDE Plasma esetén:
 
 ```bash
 sudo pacman -S kwalletmanager kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ha az asztali környezet kulcstartója nem érhető el, a QOwnNotes a korábbi titkosítási módot használja.
 :::

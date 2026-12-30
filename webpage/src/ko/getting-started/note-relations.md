@@ -6,6 +6,8 @@ image: /screenshots/screenshot-note-relations.webp
 
 노트 관계 패널은 현재 노트와 연결된 노트\*\* 사이의 \*\*관계를 여러 단계 깊이로 보여줍니다.
 
+See the [Note relations panel guide](../panels/note-relations.md) for when to use the graph instead of backlinks.
+
 ![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - 노트 간의 관계는 **다른 노트**에 \*\*링크하여 만들 수 있습니다. 예를 들어 _노트 링크_ 대화 상자를 사용하여 만들 수 있습니다

@@ -9,18 +9,18 @@ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flat
 flatpak install flathub org.qownnotes.QOwnNotes
 ```
 
-Afterward you should be able to run QOwnNotes with the command `flatpak run org.qownnotes.QOwnNotes`.
+پس از آن می‌توانید QOwnNotes را با فرمان `flatpak run org.qownnotes.QOwnNotes` اجرا کنید.
 
-::: tip Info
-Please open issues with the Flatpak package on [QOwnNotes Flatpak Issues](https://github.com/flathub/org.qownnotes.QOwnNotes/issues).
+::: tip
+اطلاعات مشکلات بستهٔ Flatpak را در [بخش مسائل بستهٔ Flatpakِ QOwnNotes](https://github.com/flathub/org.qownnotes.QOwnNotes/issues) گزارش کنید.
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages on the host system and restart your desktop session.
+اگر QOwnNotes پیام `Could not write secret to keychain` را ثبت کرد، بسته‌های لازم Secret Service را روی سیستم میزبان نصب کنید و نشست دسکتاپ را دوباره راه‌اندازی کنید.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse`.
+برای GNOME و سایر محیط‌های دسکتاپ مبتنی بر Secret Service، بسته‌های `gnome-keyring`، `libsecret` و `seahorse` را نصب کنید.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+برای KDE Plasma، بستهٔ پشتیبانی از KWallet، مانند `kwalletmanager`، را نصب کنید.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+اگر دسته‌کلید محیط دسکتاپ در دسترس نباشد، QOwnNotes از روش قدیمی رمزگذاری استفاده می‌کند.
 :::

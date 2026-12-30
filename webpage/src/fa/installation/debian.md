@@ -2,7 +2,7 @@
 
 ## Debian Unstable
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+برای افزودن مخزن به فهرست منابع مورد اعتماد، فرمان‌های پوستهٔ زیر را اجرا کنید. ممکن است پس از انقضای کلید لازم باشد این مرحله را تکرار کنید.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -22,14 +22,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+این بسته با Qt6 ساخته شده است.
 :::
 
 [بارگیری مستقیم](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable)
 
 ## Debian 13.0
 
-فرمان های پوسته زیر را برای اطمینان از مخزن اجرا کنید. You might need to repeat this step when the key expires.
+فرمان های پوسته زیر را برای اطمینان از مخزن اجرا کنید. ممکن است پس از انقضای کلید لازم باشد این مرحله را تکرار کنید.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -49,14 +49,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+این بسته با Qt6 ساخته شده است.
 :::
 
 [بارگیری مستقیم](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13)
 
 ## Debian 12.0
 
-فرمان های پوسته زیر را برای اطمینان از مخزن اجرا کنید. You might need to repeat this step when the key expires.
+فرمان های پوسته زیر را برای اطمینان از مخزن اجرا کنید. ممکن است پس از انقضای کلید لازم باشد این مرحله را تکرار کنید.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -76,14 +76,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+این بسته با Qt6 ساخته شده است.
 :::
 
 [بارگیری مستقیم](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12)
 
 ## Debian 11.0
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+برای افزودن مخزن به فهرست منابع مورد اعتماد، فرمان‌های پوستهٔ زیر را اجرا کنید. ممکن است پس از انقضای کلید لازم باشد این مرحله را تکرار کنید.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -92,7 +92,7 @@ curl --fail --silent --show-error --location --proto-redir '=https' https://down
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+فرمان های پوسته زیر را برای افزودن مخزن اجرا کرده و QOwnNotes را از آنجا نصب کنید.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -103,26 +103,25 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-If you use this repository for other Debian Linux versions please make sure that you have **Qt** installed at least at **version 5.11**.
+اگر از این مخزن برای نسخه‌های دیگری از Debian Linux استفاده می‌کنید، مطمئن شوید که **Qt** با **نسخهٔ ۵٫۱۱ یا بالاتر** نصب شده است.
 :::
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
-
+[بارگیری مستقیم](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+اگر QOwnNotes پیام `Could not write secret to keychain` را ثبت کرد، بسته‌های لازم Secret Service را نصب کنید و نشست دسکتاپ را دوباره راه‌اندازی کنید.
 
-For GNOME and other Secret Service based desktops:
+برای GNOME و سایر محیط‌های دسکتاپ مبتنی بر Secret Service:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+برای KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+اگر دسته‌کلید محیط دسکتاپ در دسترس نباشد، QOwnNotes از روش قدیمی رمزگذاری استفاده می‌کند.
 :::

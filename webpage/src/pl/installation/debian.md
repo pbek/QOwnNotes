@@ -2,7 +2,7 @@
 
 ## Debian Unstable
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+Uruchom następujące polecenia powłoki, aby dodać repozytorium do zaufanych. Po wygaśnięciu klucza konieczne może być powtórzenie tego kroku.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -22,14 +22,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Ten pakiet został zbudowany z użyciem Qt6.
 :::
 
 [Pobierz bezpośrednio](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable)
 
 ## Debian 13.0
 
-Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. You might need to repeat this step when the key expires.
+Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. Po wygaśnięciu klucza konieczne może być powtórzenie tego kroku.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -49,14 +49,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Ten pakiet został zbudowany z użyciem Qt6.
 :::
 
 [Pobierz bezpośrednio](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13)
 
 ## Debian 12.0
 
-Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. You might need to repeat this step when the key expires.
+Uruchom poniższe komendy powłoki, aby dodać repozytorium jako zaufane. Po wygaśnięciu klucza konieczne może być powtórzenie tego kroku.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -76,14 +76,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Ten pakiet został zbudowany z użyciem Qt6.
 :::
 
 [Pobierz bezpośrednio](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12)
 
 ## Debian 11.0
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+Uruchom następujące polecenia powłoki, aby dodać repozytorium do zaufanych. Po wygaśnięciu klucza konieczne może być powtórzenie tego kroku.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -92,7 +92,7 @@ curl --fail --silent --show-error --location --proto-redir '=https' https://down
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+Uruchom następujące polecenia powłoki, aby dodać repozytorium i zainstalować z niego QOwnNotes.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -103,26 +103,25 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-If you use this repository for other Debian Linux versions please make sure that you have **Qt** installed at least at **version 5.11**.
+Jeśli używasz tego repozytorium w innych wydaniach Debiana, upewnij się, że masz zainstalowane **Qt** w **wersji co najmniej 5.11**.
 :::
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
-
+[Bezpośrednie pobieranie](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Jeśli QOwnNotes zapisze w dzienniku komunikat `Could not write secret to keychain`, zainstaluj brakujące pakiety Secret Service i uruchom ponownie sesję graficzną.
 
-For GNOME and other Secret Service based desktops:
+Dla GNOME i innych środowisk graficznych korzystających z Secret Service:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Dla KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Jeśli pęk kluczy środowiska graficznego jest niedostępny, QOwnNotes użyje starszej metody szyfrowania.
 :::

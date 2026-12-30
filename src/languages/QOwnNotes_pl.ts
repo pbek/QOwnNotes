@@ -54,6 +54,18 @@
 <translation>Klucze API</translation>
 </message>
 <message>
+<source>OpenRouter API key:</source>
+<translation>Klucz API OpenRouter:</translation>
+</message>
+<message>
+<source>Create OpenRouter API key</source>
+<translation>Utwórz klucz API OpenRouter</translation>
+</message>
+<message>
+<source>OpenRouter includes a free-only model router and free models for working with notes. Free model availability and rate limits may change. Notes sent to AI are shared with OpenRouter and the selected model provider.</source>
+<translation>OpenRouter udostępnia mechanizm wyboru wyłącznie bezpłatnych modeli oraz bezpłatne modele do pracy z notatkami. Dostępność bezpłatnych modeli i limity zapytań mogą się zmieniać. Notatki wysyłane do AI są udostępniane OpenRouter i dostawcy wybranego modelu.</translation>
+</message>
+<message>
 <source>OpenAI API key:</source>
 <translation>Klucz API OpenAI:</translation>
 </message>
@@ -233,8 +245,66 @@
 <context>
 <name>BacklinkWidget</name>
 <message>
+<source>Link this mention</source>
+<translation>Dodaj link do tej wzmianki</translation>
+</message>
+<message>
 <source>Open note and find &lt;code&gt;%1&lt;/code&gt;</source>
 <translation>Otwórz notatkę i znajdź &lt;code&gt;%1&lt;/code&gt;</translation>
+</message>
+<message>
+<source>Unlinked mentions: %1</source>
+<translation>Wzmianki bez linków: %1</translation>
+</message>
+<message>
+<source>No unlinked mentions</source>
+<translation>Brak wzmianek bez linków</translation>
+</message>
+<message>
+<source>Searching…</source>
+<translation>Wyszukiwanie…</translation>
+</message>
+</context>
+<context>
+<name>CalloutDialog</name>
+<message>
+<source>Insert callout</source>
+<translation>Wstaw blok wyróżnienia</translation>
+</message>
+<message>
+<source>T&amp;ype:</source>
+<translation>T&amp;yp:</translation>
+</message>
+<message>
+<source>&amp;Title:</source>
+<translation>&amp;Tytuł:</translation>
+</message>
+<message>
+<source>Optional</source>
+<translation>Opcjonalne</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>Uwaga</translation>
+</message>
+<message>
+<source>Tip</source>
+<translation>Wskazówka</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>Ostrzeżenie</translation>
+</message>
+</context>
+<context>
+<name>ClockDialWidget</name>
+<message>
+<source>Clock face</source>
+<translation>Tarcza zegara</translation>
+</message>
+<message>
+<source>Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</source>
+<translation>Kliknij lub przeciągnij, aby wybrać wartość. Użyj kółka myszy lub klawiszy strzałek, aby ją doprecyzować, a klawisza Tab, aby przełączać się między godzinami a minutami</translation>
 </message>
 </context>
 <context>
@@ -294,6 +364,14 @@
 <message>
 <source>Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</source>
 <translation>Wersja %1 starszej aplikacji QOwnNotesAPI jest zbyt stara i może powodować problemy w QOwnNotes. W Nextcloud przejdź na aplikację QOwnNotes dla Nextcloud. W ownCloud wymagana jest zgodna wersja QOwnNotesAPI.</translation>
+</message>
+<message>
+<source>QOwnNotesAPI is deprecated on Nextcloud</source>
+<translation>QOwnNotesAPI dla Nextcloud jest przestarzałe</translation>
+</message>
+<message>
+<source>This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href="%1"&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</source>
+<translation>To połączenie z Nextcloud korzysta z przestarzałej aplikacji QOwnNotesAPI. Na razie można nadal jej używać, ale zalecamy przejście na QOwnNotes for Nextcloud, jeśli serwer je obsługuje.&lt;br /&gt;&lt;br /&gt;Przed usunięciem QOwnNotesAPI przeczytaj &lt;a href="%1"&gt;przewodnik migracji&lt;/a&gt;.</translation>
 </message>
 <message>
 <source>Nextcloud / ownCloud server connection error</source>
@@ -1407,6 +1485,18 @@ Komunikat o błędzie połączenia: </translation>
 <source>Reset code font</source>
 <translation>Zresetuj czcionkę kodu</translation>
 </message>
+<message>
+<source>Enable standard and contextual ligatures in editor text and code. Requires a font with ligature support, such as Fira Code. When unchecked, the font's default behavior is used. Restart required.</source>
+<translation>Włącza ligatury standardowe i kontekstowe w tekście i kodzie w edytorze. Wymaga czcionki obsługującej ligatury, takiej jak Fira Code. Po odznaczeniu obowiązuje domyślne zachowanie czcionki. Wymagane jest ponowne uruchomienie.</translation>
+</message>
+<message>
+<source>Enable font ligatures</source>
+<translation>Włącz ligatury czcionki</translation>
+</message>
+<message>
+<source>Font ligature control requires Qt 6.7 or newer.</source>
+<translation>Sterowanie ligaturami czcionki wymaga Qt 6.7 lub nowszej wersji.</translation>
+</message>
 </context>
 <context>
 <name>EditorSettingsWidget</name>
@@ -1511,6 +1601,14 @@ Komunikat o błędzie połączenia: </translation>
 <translation>Pokaż małe obrazy podglądu Markdown w edytorze, jeśli po obrazie nie ma tekstu</translation>
 </message>
 <message>
+<source>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</source>
+<translation>Przytrzymaj Ctrl (Command w macOS) i najedź kursorem na link do obrazu w Markdown, aby wyświetlić jego podgląd</translation>
+</message>
+<message>
+<source>Show Markdown image previews on hover</source>
+<translation>Pokazuj podgląd obrazów Markdown po najechaniu kursorem</translation>
+</message>
+<message>
 <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
 <translation>Pokazuje przyciski zwijania dla nagłówków Markdown i umożliwia zwijanie ich zawartości</translation>
 </message>
@@ -1537,6 +1635,10 @@ Komunikat o błędzie połączenia: </translation>
 <message>
 <source>Show note filename selection when [[ is typed</source>
 <translation>Pokazuj wybór nazwy pliku notatki po wpisaniu [[</translation>
+</message>
+<message>
+<source>Enable note embeds ![[note name]] in the preview</source>
+<translation>Włącz osadzanie notatek ![[note name]] w podglądzie</translation>
 </message>
 <message>
 <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
@@ -1571,16 +1673,16 @@ Komunikat o błędzie połączenia: </translation>
 <translation>Włącz wcięcie wiszące dla list Markdown</translation>
 </message>
 <message>
-<source>Here you can set your own time format for inserting the current time into a note.</source>
-<translation>Tutaj możesz ustawić własny format czasu do wstawiania bieżącego czasu do notatki.</translation>
+<source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</source>
+<translation>Ustaw format wstawiania bieżącej daty i godziny do notatki. Pozostaw pole puste, aby wstawiać tylko datę w krótkim formacie systemowym.</translation>
 </message>
 <message>
-<source>Insert current time</source>
-<translation>Wstaw bieżący czas</translation>
+<source>Insert current date and time</source>
+<translation>Wstaw bieżącą datę i godzinę</translation>
 </message>
 <message>
-<source>Time format:</source>
-<translation>Format czasu:</translation>
+<source>Date and time format:</source>
+<translation>Format daty i godziny:</translation>
 </message>
 <message>
 <source>Enter your custom time format, like "dd.MM.yyyy hh:mm"</source>
@@ -2436,6 +2538,18 @@ Komunikat o błędzie połączenia: </translation>
 <translation>Cytat blokowy</translation>
 </message>
 <message>
+<source>Callout (note)</source>
+<translation>Blok wyróżnienia (uwaga)</translation>
+</message>
+<message>
+<source>Callout (tip)</source>
+<translation>Blok wyróżnienia (wskazówka)</translation>
+</message>
+<message>
+<source>Callout (warning)</source>
+<translation>Blok wyróżnienia (ostrzeżenie)</translation>
+</message>
+<message>
 <source>Table</source>
 <translation>Tabela</translation>
 </message>
@@ -2573,6 +2687,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Ignore all external modifications of the current note</source>
 <translation>Ignoruj wszystkie zewnętrzne modyfikacje bieżącej notatki</translation>
+</message>
+<message>
+<source>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</source>
+<translation>Konwertuje nowo wklejone lub zaimportowane obrazy kopiowane do folderu notatek. Obrazy animowane i wektorowe zachowują oryginalny format.</translation>
+</message>
+<message>
+<source>Save inserted images as WebP</source>
+<translation>Zapisuj wstawione obrazy jako WebP</translation>
 </message>
 <message>
 <source>Use legacy way to link to notes, images and attachments</source>
@@ -2778,6 +2900,10 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</source>
 <translation>Uwaga: ponowna inicjalizacja bazy danych spowoduje również usunięcie buforowanych zadań oraz skonfigurowanych folderów notatek i skryptów!</translation>
+</message>
+<message>
+<source>WebP encoding is unavailable in this installation.</source>
+<translation>Kodowanie WebP jest niedostępne w tej instalacji.</translation>
 </message>
 <message>
 <source>Do you really want to clear the local database? This will also remove your configured note folders and your cached todo items!</source>
@@ -3249,6 +3375,26 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Title (optional)</source>
 <translation>Tytuł (opcjonalny)</translation>
+</message>
+<message>
+<source>Preview width:</source>
+<translation>Szerokość w podglądzie:</translation>
+</message>
+<message>
+<source>Set the width in the note preview. Auto leaves it unspecified.</source>
+<translation>Ustaw szerokość w podglądzie notatki. Opcja „Automatycznie” nie narzuca szerokości.</translation>
+</message>
+<message>
+<source>Auto</source>
+<translation>Automatycznie</translation>
+</message>
+<message>
+<source>Preview height:</source>
+<translation>Wysokość w podglądzie:</translation>
+</message>
+<message>
+<source>Set the height in the note preview. Auto leaves it unspecified.</source>
+<translation>Ustaw wysokość w podglądzie notatki. Opcja „Automatycznie” nie narzuca wysokości.</translation>
 </message>
 <message>
 <source>Scaling width:</source>
@@ -4133,9 +4279,9 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Domyślnie włączona jest tylko lista notatek po lewej i panel edycji notatek po prawej.</translation>
 </message>
 <message>
-<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the preview panel on the right are enabled by default.</source>
+<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the document overview and preview panels on the right are enabled by default.</source>
 <comment>Layout preset description</comment>
-<translation>Większość paneli, takich jak lista notatek po lewej, panele tagowania, panel edycji notatek w centrum i panel podglądu po prawej, jest domyślnie włączona.</translation>
+<translation>Większość paneli jest domyślnie włączona: lista notatek po lewej, panele tagów, panel edycji notatki pośrodku oraz panele przeglądu dokumentu i podglądu po prawej.</translation>
 </message>
 <message>
 <source>Most of the panels, like the note list on the left, the tagging panels, and only the preview panel on the right are enabled by default. You will need another layout to actually edit notes!</source>
@@ -4279,6 +4425,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Wybierz lokalny plik lub katalog do połączenia</translation>
 </message>
 <message>
+<source>Stop fetching the title of the webpage</source>
+<translation>Przerwij pobieranie tytułu strony internetowej</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Anuluj</translation>
+</message>
+<message>
 <source>Clear link name and fetch title of webpage again</source>
 <translation>Wyczyść nazwę linku i ponownie pobierz tytuł strony internetowej</translation>
 </message>
@@ -4342,6 +4496,22 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <source>&amp;Insert link</source>
 <translation>&amp;Wstaw link</translation>
 </message>
+<message>
+<source>Search for a note to embed</source>
+<translation>Wyszukaj notatkę do osadzenia</translation>
+</message>
+<message>
+<source>Search for a heading to embed</source>
+<translation>Wyszukaj nagłówek do osadzenia</translation>
+</message>
+<message>
+<source>&amp;Insert embed</source>
+<translation>&amp;Wstaw osadzoną treść</translation>
+</message>
+<message>
+<source>Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</source>
+<translation>Wybierz całą notatkę lub nagłówek. Treść pojawi się w podglądzie, a edytować ją można w notatce źródłowej.</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s)</source>
 <translation>
@@ -4359,6 +4529,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>%1 z %n notatek</numerusform>
 <numerusform>%1 z %n notatki</numerusform>
 </translation>
+</message>
+<message>
+<source>Could not fetch the title: %1</source>
+<translation>Nie udało się pobrać tytułu: %1</translation>
+</message>
+<message>
+<source>The webpage has no title</source>
+<translation>Strona internetowa nie ma tytułu</translation>
 </message>
 <message>
 <source>Select file to link to</source>
@@ -4383,6 +4561,22 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Select directory to link to (absolute)</source>
 <translation>Wybierz katalog, do którego chcesz utworzyć link (bezwzględne)</translation>
+</message>
+<message>
+<source>Entire note</source>
+<translation>Cała notatka</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>Zaszyfrowanych notatek nie można osadzać.</translation>
+</message>
+<message>
+<source>This note cannot be addressed by a wiki-style link.</source>
+<translation>Do tej notatki nie można odwołać się za pomocą linku w stylu wiki.</translation>
+</message>
+<message>
+<source>Fetching the title from %1…</source>
+<translation>Pobieranie tytułu z %1…</translation>
 </message>
 </context>
 <context>
@@ -4423,6 +4617,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Przeniesione do kosza</translation>
 </message>
 <message>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>Zaznacz lub odznacz wszystkie notatki z kosza na liście</translation>
+</message>
+<message>
+<source>Select all</source>
+<translation>Zaznacz wszystko</translation>
+</message>
+<message>
 <source>Select a trashed note to see its text</source>
 <translation>Wybierz notatkę z kosza, aby zobaczyć jej treść</translation>
 </message>
@@ -4447,6 +4649,22 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Plik zostanie przywrócony do: %1</translation>
 </message>
 <message>
+<source>&amp;Restore</source>
+<translation>&amp;Przywróć</translation>
+</message>
+<message>
+<source>Re&amp;move</source>
+<translation>&amp;Usuń</translation>
+</message>
+<message>
+<source>Permanently remove selected notes</source>
+<translation>Trwale usuń zaznaczone notatki</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>Wyczyść zaznaczenie</translation>
+</message>
+<message>
 <source>File &lt;strong&gt;%1&lt;/strong&gt; isn't readable and can't be restored!</source>
 <translation>Pliku &lt;strong&gt;%1&lt;/strong&gt; nie można odczytać ani przywrócić.</translation>
 </message>
@@ -4458,6 +4676,18 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>Przywrócić &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych notatek?</numerusform>
 <numerusform>Przywrócić &lt;strong&gt;%n&lt;/strong&gt; zaznaczonej notatki?</numerusform>
 </translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Anuluj</translation>
+</message>
+<message>
+<source>Restoring notes</source>
+<translation>Przywracanie notatek</translation>
+</message>
+<message>
+<source>Restoring %1…</source>
+<translation>Przywracanie %1…</translation>
 </message>
 <message>
 <source>Notes restored</source>
@@ -4472,6 +4702,19 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>Przywrócono &lt;strong&gt;%n&lt;/strong&gt; notatki</numerusform>
 </translation>
 </message>
+<message>
+<source>Not all notes were restored</source>
+<translation>Nie wszystkie notatki zostały przywrócone</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</source>
+<translation>
+<numerusform>Nie udało się przywrócić &lt;strong&gt;%n&lt;/strong&gt; notatki:</numerusform>
+<numerusform>Nie udało się przywrócić &lt;strong&gt;%n&lt;/strong&gt; notatek:</numerusform>
+<numerusform>Nie udało się przywrócić &lt;strong&gt;%n&lt;/strong&gt; notatek:</numerusform>
+<numerusform>Nie udało się przywrócić &lt;strong&gt;%n&lt;/strong&gt; notatki:</numerusform>
+</translation>
+</message>
 <message numerus="yes">
 <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?</source>
 <translation>
@@ -4480,6 +4723,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych notatek?</numerusform>
 <numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczonej notatki?</numerusform>
 </translation>
+</message>
+<message>
+<source>Removing notes</source>
+<translation>Usuwanie notatek</translation>
+</message>
+<message>
+<source>Removing %1…</source>
+<translation>Usuwanie %1…</translation>
 </message>
 <message>
 <source>Notes removed</source>
@@ -4492,6 +4743,28 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>Usunięto &lt;strong&gt;%n&lt;/strong&gt; notatki</numerusform>
 <numerusform>Usunięto &lt;strong&gt;%n&lt;/strong&gt; notatek</numerusform>
 <numerusform>Usunięto &lt;strong&gt;%n&lt;/strong&gt; notatki</numerusform>
+</translation>
+</message>
+<message>
+<source>Not all notes were removed</source>
+<translation>Nie wszystkie notatki zostały usunięte</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</source>
+<translation>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatki:</numerusform>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatek:</numerusform>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatek:</numerusform>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatki:</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -4510,6 +4783,51 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <numerusform>%1 z %n notatek w koszu</numerusform>
 <numerusform>%1 z %n notatek w koszu</numerusform>
 <numerusform>%1 z %n notatki w koszu</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Re&amp;move %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes</source>
+<translation>
+<numerusform>Przywróć %n notatkę</numerusform>
+<numerusform>Przywróć %n notatki</numerusform>
+<numerusform>Przywróć %n notatek</numerusform>
+<numerusform>Przywróć %n notatki</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Remove %n notes</source>
+<translation>
+<numerusform>Usuń %n notatkę</numerusform>
+<numerusform>Usuń %n notatki</numerusform>
+<numerusform>Usuń %n notatek</numerusform>
+<numerusform>Usuń %n notatki</numerusform>
 </translation>
 </message>
 <message>
@@ -4621,10 +4939,6 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <context>
 <name>MainWindow</name>
 <message>
-<source>Add tag</source>
-<translation>Dodaj tag</translation>
-</message>
-<message>
 <source>Navigation</source>
 <translation>Nawigacja</translation>
 </message>
@@ -4643,10 +4957,6 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Backlinks</source>
 <translation>Linki zwrotne</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>Dodaj tag do bieżącej notatki</translation>
 </message>
 <message>
 <source>&amp;Note</source>
@@ -4717,10 +5027,6 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Sortuj po dacie</translation>
 </message>
 <message>
-<source>Show note &amp;versions</source>
-<translation>Pokaż wersję notatki</translation>
-</message>
-<message>
 <source>Show note versions on server</source>
 <translation>Pokaż wersję notatki na serwerze</translation>
 </message>
@@ -4767,10 +5073,6 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Search or create note</source>
 <translation>Szukaj bądź utwórz notatkę</translation>
-</message>
-<message>
-<source>New tag</source>
-<translation>Nowy tag</translation>
 </message>
 <message>
 <source>Export</source>
@@ -4837,6 +5139,10 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Operacje na listach</translation>
 </message>
 <message>
+<source>Switch to note tab</source>
+<translation>Przełącz na kartę notatki</translation>
+</message>
+<message>
 <source>Markdown operations</source>
 <translation>Operacje Markdown</translation>
 </message>
@@ -4882,8 +5188,24 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>O &amp;QOwnNotes…</translation>
 </message>
 <message>
+<source>Quick &amp;Open Note…</source>
+<translation>Szybko &amp;otwórz notatkę…</translation>
+</message>
+<message>
+<source>Open Reference Note…</source>
+<translation>Otwórz notatkę referencyjną…</translation>
+</message>
+<message>
+<source>View a read-only note beside the editor</source>
+<translation>Wyświetl notatkę tylko do odczytu obok edytora</translation>
+</message>
+<message>
 <source>Post questions, feature requests or problems with the help of the issue assistant</source>
 <translation>Zadaj pytanie, zaproponuj ulepszenie lub zgłoś błąd z pomocą kreatora zgłaszania problemów</translation>
+</message>
+<message>
+<source>Show cloud note &amp;versions</source>
+<translation>Pokaż &amp;wersje notatki w chmurze</translation>
 </message>
 <message>
 <source>Show remote trash</source>
@@ -4946,8 +5268,8 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Baza wiedzy</translation>
 </message>
 <message>
-<source>Insert current &amp;time</source>
-<translation>Ws&amp;taw bieżącą datę</translation>
+<source>Insert current date and &amp;time</source>
+<translation>Wstaw bieżącą datę i &amp;godzinę</translation>
 </message>
 <message>
 <source>Show &amp;Todo List</source>
@@ -5311,6 +5633,46 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <translation>Następna karta notatki</translation>
 </message>
 <message>
+<source>Open note tabs…</source>
+<translation>Otwarte karty notatek…</translation>
+</message>
+<message>
+<source>Tab 1</source>
+<translation>Karta 1</translation>
+</message>
+<message>
+<source>Tab 2</source>
+<translation>Karta 2</translation>
+</message>
+<message>
+<source>Tab 3</source>
+<translation>Karta 3</translation>
+</message>
+<message>
+<source>Tab 4</source>
+<translation>Karta 4</translation>
+</message>
+<message>
+<source>Tab 5</source>
+<translation>Karta 5</translation>
+</message>
+<message>
+<source>Tab 6</source>
+<translation>Karta 6</translation>
+</message>
+<message>
+<source>Tab 7</source>
+<translation>Karta 7</translation>
+</message>
+<message>
+<source>Tab 8</source>
+<translation>Karta 8</translation>
+</message>
+<message>
+<source>Last tab</source>
+<translation>Ostatnia karta</translation>
+</message>
+<message>
 <source>Close current note tab</source>
 <translation>Zamknij bieżącą kartę notatki</translation>
 </message>
@@ -5414,6 +5776,14 @@ Sprawdź, czy występują konflikty synchronizacji, i w takim przypadku ustaw wi
 <message>
 <source>Ctrl+Shift+L</source>
 <translation>Ctrl+Shift+L</translation>
+</message>
+<message>
+<source>Insert note &amp;embed…</source>
+<translation>&amp;Osadź notatkę…</translation>
+</message>
+<message>
+<source>Insert call&amp;out…</source>
+<translation>Wstaw blok &amp;wyróżnienia…</translation>
 </message>
 <message>
 <source>Import notes from Joplin</source>
@@ -5687,43 +6057,43 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>
 <numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczoną notatkę?
 
-Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamtąd przywrócić notatkę.</numerusform>
+Jeśli kosz jest włączony na serwerze ownCloud, powinno dać się ją stamtąd przywrócić.</numerusform>
 <numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczone notatki?
 
-Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamtąd przywrócić notatki.</numerusform>
+Jeśli kosz jest włączony na serwerze ownCloud, powinno dać się je stamtąd przywrócić.</numerusform>
 <numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych notatek?
 
-Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamtąd przywrócić notatki.</numerusform>
-<numerusform>Usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczonej notatki?
+Jeśli kosz jest włączony na serwerze ownCloud, powinno dać się je stamtąd przywrócić.</numerusform>
+<numerusform>Usunąć zaznaczone notatki (&lt;strong&gt;%n&lt;/strong&gt;)?
 
-Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamtąd przywrócić notatkę.</numerusform>
+Jeśli kosz jest włączony na serwerze ownCloud, powinno dać się je stamtąd przywrócić.</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>Przenieść %n zaznaczoną notatkę do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Przenieść %n zaznaczone notatki do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Przenieść %n zaznaczonych notatek do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Przenieść %n zaznaczonej notatki do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Przenieść %n zaznaczoną notatkę do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Przenieść %n zaznaczone notatki do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Przenieść %n zaznaczonych notatek do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Przenieść zaznaczone notatki (%n) do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>Skopiować %n zaznaczoną notatkę do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Skopiować %n zaznaczone notatki do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Skopiować %n zaznaczonych notatek do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Skopiować %n zaznaczonej notatki do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Skopiować %n zaznaczoną notatkę do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Skopiować %n zaznaczone notatki do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Skopiować %n zaznaczonych notatek do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Skopiować zaznaczone notatki (%n) do &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</source>
 <translation>
-<numerusform>%n notatka została skopiowana do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
-<numerusform>%n notatki zostały skopiowane do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
-<numerusform>%n notatek zostało skopiowanych do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
-<numerusform>%n notatki zostało skopiowane do lokalizacji &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>Skopiowano %n notatkę do &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>Skopiowano %n notatki do &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>%n notatek zostało skopiowanych do &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>Skopiowano notatki (%n) do &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
 </translation>
 </message>
 <message>
@@ -5835,6 +6205,34 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Folder notatki &lt;b&gt;%1&lt;/b&gt; ze ścieżką &lt;b&gt;%2&lt;/b&gt; już nie istnieje!</translation>
 </message>
 <message>
+<source>Reference · Read-only</source>
+<translation>Notatka referencyjna · Tylko do odczytu</translation>
+</message>
+<message>
+<source>Change…</source>
+<translation>Zmień…</translation>
+</message>
+<message>
+<source>Choose a different reference note</source>
+<translation>Wybierz inną notatkę referencyjną</translation>
+</message>
+<message>
+<source>Close reference note</source>
+<translation>Zamknij notatkę referencyjną</translation>
+</message>
+<message>
+<source>Reference note (read-only)</source>
+<translation>Notatka referencyjna (tylko do odczytu)</translation>
+</message>
+<message>
+<source>This reference note is no longer available.</source>
+<translation>Ta notatka referencyjna nie jest już dostępna.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be displayed in the reference pane.</source>
+<translation>Zaszyfrowanych notatek nie można wyświetlać w panelu referencyjnym.</translation>
+</message>
+<message>
 <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
 <translation>Obsługa Git nie jest włączona dla bieżącego folderu notatek, czy chcesz ją włączyć w ustawieniach?</translation>
 </message>
@@ -5876,16 +6274,8 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Nazwa pliku notatki '%1' została skopiowana do schowka</translation>
 </message>
 <message>
-<source>Clipboard sent successfully</source>
-<translation>Schowek wysłany pomyślnie</translation>
-</message>
-<message>
 <source>Failed to send clipboard</source>
 <translation>Nie udało się wysłać schowka</translation>
-</message>
-<message>
-<source>Clipboard text sent successfully</source>
-<translation>Tekst ze schowka został wysłany pomyślnie</translation>
 </message>
 <message>
 <source>Failed to send clipboard text</source>
@@ -6105,6 +6495,22 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Przegląd dokumentu</translation>
 </message>
 <message>
+<source>Note properties</source>
+<translation>Właściwości notatki</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>Zapisane widoki właściwości</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>Ta notatka ma niezapisane zmiany. Zapisz ją przed edycją jej właściwości w tym miejscu.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Ta notatka jest tylko do odczytu.</translation>
+</message>
+<message>
 <source>Log</source>
 <translation>Dziennik zdarzeń</translation>
 </message>
@@ -6233,6 +6639,10 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Trwa wczytywanie notatek z kosza na serwerze Nextcloud / ownCloud</translation>
 </message>
 <message>
+<source>Insert note embed</source>
+<translation>Osadź notatkę</translation>
+</message>
+<message>
 <source>Insert note file</source>
 <translation>Wstaw plik notatki</translation>
 </message>
@@ -6261,8 +6671,139 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Pobieranie obrazów zakończone</translation>
 </message>
 <message>
+<source>No paired clipboard desktop is connected</source>
+<translation>Brak połączenia z komputerem sparowanym do przesyłania schowka</translation>
+</message>
+<message>
+<source>Clipboard sent to paired desktop</source>
+<translation>Zawartość schowka wysłana na sparowany komputer</translation>
+</message>
+<message>
+<source>Clipboard text sent to paired desktop</source>
+<translation>Tekst ze schowka wysłany na sparowany komputer</translation>
+</message>
+<message>
 <source>Open &amp;settings</source>
 <translation>Otwórz u&amp;stawienia</translation>
+</message>
+</context>
+<context>
+<name>MarkdownFormatToolbar</name>
+<message>
+<source>Markdown formatting</source>
+<translation>Formatowanie Markdown</translation>
+</message>
+<message>
+<source>Bold</source>
+<translation>Pogrubienie</translation>
+</message>
+<message>
+<source>Format the selected text as bold</source>
+<translation>Pogrub zaznaczony tekst</translation>
+</message>
+<message>
+<source>Italic</source>
+<translation>Kursywa</translation>
+</message>
+<message>
+<source>Format the selected text as italic</source>
+<translation>Zastosuj kursywę do zaznaczonego tekstu</translation>
+</message>
+<message>
+<source>Strike out</source>
+<translation>Przekreślenie</translation>
+</message>
+<message>
+<source>Strike out the selected text</source>
+<translation>Przekreśl zaznaczony tekst</translation>
+</message>
+<message>
+<source>Inline code</source>
+<translation>Kod śródtekstowy</translation>
+</message>
+<message>
+<source>Format the selected text as inline code</source>
+<translation>Sformatuj zaznaczony tekst jako kod śródtekstowy</translation>
+</message>
+<message>
+<source>Code block</source>
+<translation>Blok kodu</translation>
+</message>
+<message>
+<source>Insert a code block or put the selected lines into one</source>
+<translation>Wstaw blok kodu lub umieść w nim zaznaczone wiersze</translation>
+</message>
+<message>
+<source>Quote</source>
+<translation>Cytat</translation>
+</message>
+<message>
+<source>Insert a block quote or quote the selected lines</source>
+<translation>Wstaw blok cytatu lub zacytuj zaznaczone wiersze</translation>
+</message>
+<message>
+<source>Bullet list</source>
+<translation>Lista punktowana</translation>
+</message>
+<message>
+<source>Insert a bullet list or turn the selected lines into one</source>
+<translation>Wstaw listę punktowaną lub przekształć w nią zaznaczone wiersze</translation>
+</message>
+<message>
+<source>Numbered list</source>
+<translation>Lista numerowana</translation>
+</message>
+<message>
+<source>Insert a numbered list or turn the selected lines into one</source>
+<translation>Wstaw listę numerowaną lub przekształć w nią zaznaczone wiersze</translation>
+</message>
+<message>
+<source>Checklist</source>
+<translation>Lista kontrolna</translation>
+</message>
+<message>
+<source>Insert a checklist or turn the selected lines into one</source>
+<translation>Wstaw listę kontrolną lub przekształć w nią zaznaczone wiersze</translation>
+</message>
+<message>
+<source>Link</source>
+<translation>Link</translation>
+</message>
+<message>
+<source>Insert a link or link the selected text</source>
+<translation>Wstaw link lub dodaj go do zaznaczonego tekstu</translation>
+</message>
+<message>
+<source>Markdown help</source>
+<translation>Pomoc dotycząca Markdown</translation>
+</message>
+<message>
+<source>Open the Markdown cheat sheet</source>
+<translation>Otwórz skróconą ściągę Markdown</translation>
+</message>
+<message>
+<source>Format</source>
+<translation>Formatuj</translation>
+</message>
+<message>
+<source>Insert link</source>
+<translation>Wstaw link</translation>
+</message>
+<message>
+<source>URL:</source>
+<translation>URL:</translation>
+</message>
+<message>
+<source>URL for "%1":</source>
+<translation>URL dla „%1”:</translation>
+</message>
+<message>
+<source>Insert</source>
+<translation>Wstaw</translation>
+</message>
+<message>
+<source>link text</source>
+<translation>tekst linku</translation>
 </message>
 </context>
 <context>
@@ -6652,6 +7193,14 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <context>
 <name>NavigationManager</name>
 <message>
+<source>Backlinks</source>
+<translation>Linki zwrotne</translation>
+</message>
+<message>
+<source>This mention changed. Please select it again.</source>
+<translation>Ta wzmianka się zmieniła. Wybierz ją ponownie.</translation>
+</message>
+<message>
 <source>Update backlinks</source>
 <translation>Aktualizuj wsteczne łącza</translation>
 </message>
@@ -6870,8 +7419,32 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Tytuł:</translation>
 </message>
 <message>
+<source>Mark the card as done in Nextcloud Deck</source>
+<translation>Oznacz kartę jako ukończoną w Nextcloud Deck</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>Ukończone</translation>
+</message>
+<message>
 <source>Set a due date for the card</source>
 <translation>Ustaw termin dla karty</translation>
+</message>
+<message>
+<source>Due date of the card</source>
+<translation>Termin karty</translation>
+</message>
+<message>
+<source>Due time of the card</source>
+<translation>Godzina terminu karty</translation>
+</message>
+<message>
+<source>Move the due date earlier or later</source>
+<translation>Przesuń termin na wcześniejszą lub późniejszą datę</translation>
+</message>
+<message>
+<source>Shift:</source>
+<translation>Przesuń o:</translation>
 </message>
 <message>
 <source>Move the due date one day earlier</source>
@@ -6898,8 +7471,52 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Opóźnij termin o jeden dzień</translation>
 </message>
 <message>
+<source>Set the due date to a common day, the time is kept</source>
+<translation>Ustaw jedną z typowych dat terminu bez zmiany godziny.</translation>
+</message>
+<message>
+<source>Set to:</source>
+<translation>Ustaw na:</translation>
+</message>
+<message>
+<source>Set the due date to today, the time is kept</source>
+<translation>Ustaw termin na dziś bez zmiany godziny.</translation>
+</message>
+<message>
+<source>Today</source>
+<translation>Dzisiaj</translation>
+</message>
+<message>
+<source>Set the due date to tomorrow, the time is kept</source>
+<translation>Ustaw termin na jutro bez zmiany godziny.</translation>
+</message>
+<message>
+<source>Tomorrow</source>
+<translation>Jutro</translation>
+</message>
+<message>
+<source>Set the due date to the first day of next week, the time is kept</source>
+<translation>Ustaw termin na pierwszy dzień następnego tygodnia bez zmiany godziny.</translation>
+</message>
+<message>
+<source>Next week</source>
+<translation>Następny tydzień</translation>
+</message>
+<message>
+<source>Tags of the card, they are shared with all cards of the board</source>
+<translation>Tagi karty są dostępne dla wszystkich kart na tablicy.</translation>
+</message>
+<message>
+<source>Tags:</source>
+<translation>Tagi:</translation>
+</message>
+<message>
 <source>Add a description using Markdown</source>
 <translation>Dodaj opis w formacie Markdown</translation>
+</message>
+<message>
+<source>Mark as done</source>
+<translation>Oznacz jako ukończoną</translation>
 </message>
 <message>
 <source>Move card to another board or stack</source>
@@ -6936,6 +7553,18 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>Create and insert link</source>
 <translation>Utwórz i wstaw link</translation>
+</message>
+<message>
+<source>Col&amp;umns</source>
+<translation>&amp;Kolumny</translation>
+</message>
+<message>
+<source>Show or hide optional card columns</source>
+<translation>Pokaż lub ukryj opcjonalne kolumny kart</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Tagi</translation>
 </message>
 <message>
 <source>Show archived cards</source>
@@ -7004,6 +7633,42 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>Insert links</source>
 <translation>Wstaw linki</translation>
+</message>
+<message>
+<source>Card ID</source>
+<translation>Identyfikator karty</translation>
+</message>
+<message>
+<source>Start date</source>
+<translation>Data rozpoczęcia</translation>
+</message>
+<message>
+<source>Attachments</source>
+<translation>Załączniki</translation>
+</message>
+<message>
+<source>Dependencies</source>
+<translation>Zależności</translation>
+</message>
+<message>
+<source>Assignees</source>
+<translation>Osoby przypisane</translation>
+</message>
+<message>
+<source>Last modified</source>
+<translation>Ostatnia modyfikacja</translation>
+</message>
+<message>
+<source>Card color</source>
+<translation>Kolor karty</translation>
+</message>
+<message>
+<source>Add or remove tags of the card, or create new tags</source>
+<translation>Dodaj lub usuń tagi karty albo utwórz nowe</translation>
+</message>
+<message>
+<source>New tags are created right away, the tags of the card are stored when the card is saved.</source>
+<translation>Nowe tagi są tworzone od razu. Tagi karty zostaną zapisane podczas zapisywania karty.</translation>
 </message>
 <message>
 <source>Save and insert into note</source>
@@ -7082,6 +7747,18 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <source>No due date</source>
 <translation>Nie dwie daty</translation>
 </message>
+<message>
+<source>Tags: %1</source>
+<translation>Tagi: %1</translation>
+</message>
+<message>
+<source>Nextcloud Deck doesn't provide this for archived cards</source>
+<translation>Nextcloud Deck nie obsługuje tej operacji w przypadku zarchiwizowanych kart</translation>
+</message>
+<message>
+<source>Your Nextcloud Deck version doesn't provide this</source>
+<translation>Twoja wersja Nextcloud Deck nie udostępnia tej funkcji</translation>
+</message>
 <message numerus="yes">
 <source>%n card(s)</source>
 <translation>
@@ -7125,12 +7802,28 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Utwórz kartę i pozostaw okno otwarte</translation>
 </message>
 <message>
+<source>Your version of Nextcloud Deck doesn't support marking cards as done</source>
+<translation>Twoja wersja Nextcloud Deck nie obsługuje oznaczania kart jako ukończonych</translation>
+</message>
+<message>
+<source>Cards can be marked as done after they were created</source>
+<translation>Karty można oznaczyć jako ukończone po ich utworzeniu</translation>
+</message>
+<message>
+<source>Mark the current card as done without saving other edits</source>
+<translation>Oznacz bieżącą kartę jako ukończoną bez zapisywania innych zmian</translation>
+</message>
+<message>
 <source>Do you want to delete the current Nextcloud Deck card?</source>
 <translation>Czy chcesz usunąć bieżącą kartę Nextcloud Deck?</translation>
 </message>
 <message>
 <source>Do you want to archive the current Nextcloud Deck card?</source>
 <translation>Czy chcesz zarchiwizować aktualną kartę Nextcloud Deck?</translation>
+</message>
+<message>
+<source>%1 (#%2)</source>
+<translation>%1 (#%2)</translation>
 </message>
 <message>
 <source>&amp;Open card in browser</source>
@@ -7143,6 +7836,28 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>&amp;Search for card link in notes</source>
 <translation>&amp;Wyszukaj link do karty w notatkach</translation>
+</message>
+<message>
+<source>Open dependency in browser</source>
+<translation>Otwórz zależność w przeglądarce</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as not done</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as done</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
 </message>
 <message numerus="yes">
 <source>&amp;Move %n card(s)…</source>
@@ -7161,6 +7876,44 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <numerusform/>
 <numerusform/>
 </translation>
+</message>
+<message>
+<source>Mark card(s) as done</source>
+<translation>Oznacz karty jako ukończone</translation>
+</message>
+<message>
+<source>Mark card(s) as not done</source>
+<translation>Oznacz karty jako nieukończone</translation>
+</message>
+<message>
+<source>The current card has unsaved changes. Discard them?</source>
+<translation>Bieżąca karta ma niezapisane zmiany. Odrzucić je?</translation>
+</message>
+<message>
+<source>Card(s) moved</source>
+<translation>Przeniesiono karty</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack of the board.</source>
+<translation>
+<numerusform>Nextcloud Deck przeniósł %n kartę do kolumny ukończonych kart na tablicy.</numerusform>
+<numerusform>Nextcloud Deck przeniósł %n karty do kolumny ukończonych kart na tablicy.</numerusform>
+<numerusform>Nextcloud Deck przeniósł %n kart do kolumny ukończonych kart na tablicy.</numerusform>
+<numerusform>Nextcloud Deck przeniósł karty (%n) do kolumny ukończonych kart na tablicy.</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack "%1".</source>
+<translation>
+<numerusform>Nextcloud Deck przeniósł %n kartę do kolumny ukończonych kart „%1”.</numerusform>
+<numerusform>Nextcloud Deck przeniósł %n karty do kolumny ukończonych kart „%1”.</numerusform>
+<numerusform>Nextcloud Deck przeniósł %n kart do kolumny ukończonych kart „%1”.</numerusform>
+<numerusform>Nextcloud Deck przeniósł karty (%n) do kolumny ukończonych kart „%1”.</numerusform>
+</translation>
+</message>
+<message>
+<source>Marked as done on %1</source>
+<translation>Oznaczono jako ukończoną: %1</translation>
 </message>
 </context>
 <context>
@@ -7210,6 +7963,14 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Nie udało się przenieść karty. Kod stanu: %1, komunikat: %2</translation>
 </message>
 <message>
+<source>The card could not be marked as done. %1</source>
+<translation>Nie udało się oznaczyć karty jako ukończonej. %1</translation>
+</message>
+<message>
+<source>The card could not be marked as not done. %1</source>
+<translation>Nie udało się oznaczyć karty jako nieukończonej. %1</translation>
+</message>
+<message>
 <source>Deleting the card failed with status code %1 and message: %2</source>
 <translation>Usunięcie karty nie powiodło się z kodem stanu %1 i komunikatem: %2</translation>
 </message>
@@ -7236,6 +7997,42 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>Loading the archived cards failed with status code %1 and message: %2</source>
 <translation>Ładowanie zarchiwizowanych kart nie powiodło się z kodem stanu %1 i komunikatem: %2</translation>
+</message>
+<message>
+<source>The request to your Nextcloud server timed out.</source>
+<translation>Upłynął limit czasu żądania do serwera Nextcloud.</translation>
+</message>
+<message>
+<source>The request failed with status code %1 and message: %2</source>
+<translation>Żądanie nie powiodło się. Kod stanu: %1, komunikat: %2</translation>
+</message>
+<message>
+<source>unknown error</source>
+<translation>nieznany błąd</translation>
+</message>
+<message>
+<source>Error while creating tag</source>
+<translation>Błąd podczas tworzenia tagu</translation>
+</message>
+<message>
+<source>The tag "%1" could not be created. %2</source>
+<translation>Nie udało się utworzyć tagu „%1”. %2</translation>
+</message>
+<message>
+<source>Error while adding tag</source>
+<translation>Błąd podczas dodawania tagu</translation>
+</message>
+<message>
+<source>The tag could not be added to the card. %1</source>
+<translation>Nie udało się dodać tagu do karty. %1</translation>
+</message>
+<message>
+<source>Error while removing tag</source>
+<translation>Błąd podczas usuwania tagu</translation>
+</message>
+<message>
+<source>The tag could not be removed from the card. %1</source>
+<translation>Nie udało się usunąć tagu z karty. %1</translation>
 </message>
 </context>
 <context>
@@ -7390,6 +8187,37 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>Ignore the external changes and overwrite the note on disk with the current text</source>
 <translation>Zignoruj zmiany zewnętrzne i zastąp notatkę na dysku bieżącym tekstem</translation>
+</message>
+</context>
+<context>
+<name>NoteDragTreeWidget</name>
+<message>
+<source>Collapse all folders</source>
+<translation>Zwiń wszystkie foldery</translation>
+</message>
+<message>
+<source>Expand all folders</source>
+<translation>Rozwiń wszystkie foldery</translation>
+</message>
+<message>
+<source>Collapse this branch</source>
+<translation>Zwiń tę gałąź</translation>
+</message>
+<message>
+<source>Expand this branch</source>
+<translation>Rozwiń tę gałąź</translation>
+</message>
+<message>
+<source>Copy</source>
+<translation>Kopiuj</translation>
+</message>
+<message>
+<source>Move</source>
+<translation>Przenieś</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Anuluj</translation>
 </message>
 </context>
 <context>
@@ -7598,6 +8426,14 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <translation>Ścieżka "Notes" na Twoim serwerze</translation>
 </message>
 <message>
+<source>Show and edit notes and subfolders linked to locations outside this note folder. Enable only for trusted folders: saving or renaming notes can modify external files. External links are hidden when disabled.</source>
+<translation>Wyświetlaj i edytuj notatki i podfoldery wskazujące na lokalizacje poza tym folderem notatek. Włączaj tylko dla zaufanych folderów: zapisanie notatki lub zmiana jej nazwy może zmienić pliki zewnętrzne. Po wyłączeniu dowiązania zewnętrzne są ukrywane.</translation>
+</message>
+<message>
+<source>Allow external symlinks (unsafe)</source>
+<translation>Zezwól na zewnętrzne dowiązania symboliczne (niebezpieczne)</translation>
+</message>
+<message>
 <source>This also allows note files to be renamed</source>
 <translation>Umożliwia to również zmianę nazw plików notatek</translation>
 </message>
@@ -7667,6 +8503,10 @@ Jeżeli funkcja kosza jest włączona na Twoim serwerze ownCloud, możesz stamt�
 <message>
 <source>Could not remove merged conflicted database: %1</source>
 <translation>Nie można usunąć scalonej skonfliktowanej bazy danych: %1</translation>
+</message>
+<message>
+<source>Kept conflicted database copy to avoid losing saved property views: %1</source>
+<translation>Zachowano kopię bazy danych powodującą konflikt, aby nie utracić zapisanych widoków właściwości: %1</translation>
 </message>
 <message>
 <source>Delete conflicted database copies</source>
@@ -7752,6 +8592,13 @@ Przywrócić bieżącą notatkę?</translation>
 <numerusform>Zapisano %n notatek na dysk</numerusform>
 <numerusform>Zapisano %n notatek na dysk</numerusform>
 </translation>
+</message>
+</context>
+<context>
+<name>NoteLinkPreview</name>
+<message>
+<source>%1 × %2 px · %3</source>
+<translation>%1 × %2 px · %3</translation>
 </message>
 </context>
 <context>
@@ -7925,6 +8772,10 @@ Jeśli kosz jest włączony na serwerze Nextcloud / ownCloud, powinno być możl
 <numerusform>Przenieść %n wybranych notatek do podfolderu notatek &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
+<message>
+<source>note folder</source>
+<translation>folder notatek</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s) were moved to note subfolder "%2"</source>
 <translation>
@@ -8049,6 +8900,248 @@ Do you want to delete those files as well?</source>
 </message>
 </context>
 <context>
+<name>NotePropertiesWidget</name>
+<message>
+<source>Text</source>
+<translation>Tekst</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>Liczba</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>Wartość logiczna</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>Data</translation>
+</message>
+<message>
+<source>List</source>
+<translation>Lista</translation>
+</message>
+<message>
+<source>&amp;Add…</source>
+<translation>&amp;Dodaj…</translation>
+</message>
+<message>
+<source>&amp;Edit…</source>
+<translation>&amp;Edytuj…</translation>
+</message>
+<message>
+<source>&amp;Remove</source>
+<translation>&amp;Usuń</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>Właściwość</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>Typ</translation>
+</message>
+<message>
+<source>Value</source>
+<translation>Wartość</translation>
+</message>
+<message>
+<source>Note properties</source>
+<translation>Właściwości notatki</translation>
+</message>
+<message>
+<source>No note selected.</source>
+<translation>Nie wybrano notatki.</translation>
+</message>
+<message>
+<source>Properties are unavailable for encrypted notes.</source>
+<translation>Właściwości zaszyfrowanych notatek są niedostępne.</translation>
+</message>
+<message>
+<source>This YAML front matter cannot be edited here. Edit it in the note source instead.</source>
+<translation>Tego nagłówka YAML nie można tutaj edytować. Zmień go w kodzie źródłowym notatki.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Ta notatka jest tylko do odczytu.</translation>
+</message>
+<message>
+<source>This note has no properties.</source>
+<translation>Ta notatka nie ma właściwości.</translation>
+</message>
+<message>
+<source>The note or its editing state changed. No property was saved.</source>
+<translation>Notatka lub stan jej edycji uległy zmianie. Nie zapisano właściwości.</translation>
+</message>
+<message>
+<source>Add note property</source>
+<translation>Dodaj właściwość notatki</translation>
+</message>
+<message>
+<source>Edit note property</source>
+<translation>Edytuj właściwość notatki</translation>
+</message>
+<message>
+<source>Editing “%1” in %2</source>
+<translation>Edycja „%1” w %2</translation>
+</message>
+<message>
+<source>Properties are stored in the note’s Markdown.</source>
+<translation>Właściwości są przechowywane w treści Markdown notatki.</translation>
+</message>
+<message>
+<source>Choose a name used in this folder, or enter a new one.</source>
+<translation>Wybierz nazwę używaną w tym folderze lub wpisz nową.</translation>
+</message>
+<message>
+<source>e.g. status</source>
+<translation>np. status</translation>
+</message>
+<message>
+<source>False</source>
+<translation>Fałsz</translation>
+</message>
+<message>
+<source>True</source>
+<translation>Prawda</translation>
+</message>
+<message>
+<source>&amp;Value:</source>
+<translation>&amp;Wartość:</translation>
+</message>
+<message>
+<source>&amp;Name:</source>
+<translation>&amp;Nazwa:</translation>
+</message>
+<message>
+<source>&amp;Type:</source>
+<translation>&amp;Typ:</translation>
+</message>
+<message>
+<source>e.g. unread</source>
+<translation>np. unread</translation>
+</message>
+<message>
+<source>Text stays text, even if it looks like a number or a date.</source>
+<translation>Tekst pozostaje tekstem, nawet jeśli wygląda jak liczba lub data.</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>np. 3.5</translation>
+</message>
+<message>
+<source>Use a decimal point for fractions.</source>
+<translation>Używaj kropki jako separatora dziesiętnego.</translation>
+</message>
+<message>
+<source>Use for properties that are either true or false.</source>
+<translation>Używaj dla właściwości o wartości prawda albo fałsz.</translation>
+</message>
+<message>
+<source>Type a date or choose one from the calendar.</source>
+<translation>Wpisz datę lub wybierz ją z kalendarza.</translation>
+</message>
+<message>
+<source>Enter a date as YYYY-MM-DD.</source>
+<translation>Wpisz datę w formacie YYYY-MM-DD.</translation>
+</message>
+<message>
+<source>&amp;Add property</source>
+<translation>&amp;Dodaj właściwość</translation>
+</message>
+<message>
+<source>&amp;Save changes</source>
+<translation>&amp;Zapisz zmiany</translation>
+</message>
+<message>
+<source>Enter a property name.</source>
+<translation>Wpisz nazwę właściwości.</translation>
+</message>
+<message>
+<source>A property with this name already exists.</source>
+<translation>Właściwość o tej nazwie już istnieje.</translation>
+</message>
+<message>
+<source>Check the value of list item %1 for its selected type.</source>
+<translation>Sprawdź, czy wartość elementu listy %1 odpowiada wybranemu typowi.</translation>
+</message>
+<message>
+<source>Enter a valid %1 value.</source>
+<translation>Wpisz prawidłową wartość typu %1.</translation>
+</message>
+<message>
+<source>Check the property name and value for the selected type.</source>
+<translation>Sprawdź nazwę i wartość właściwości dla wybranego typu.</translation>
+</message>
+</context>
+<context>
+<name>NotePropertyListEditor</name>
+<message>
+<source>&amp;List items</source>
+<translation>&amp;Elementy listy</translation>
+</message>
+<message>
+<source>List items</source>
+<translation>Elementy listy</translation>
+</message>
+<message>
+<source>Item</source>
+<translation>Element</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>Typ</translation>
+</message>
+<message>
+<source>No items yet. Choose Add item to start.</source>
+<translation>Brak elementów. Wybierz „Dodaj element”, aby rozpocząć.</translation>
+</message>
+<message>
+<source>Add item</source>
+<translation>Dodaj element</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Usuń</translation>
+</message>
+<message>
+<source>Remove selected item</source>
+<translation>Usuń zaznaczony element</translation>
+</message>
+<message>
+<source>Move item up</source>
+<translation>Przenieś element w górę</translation>
+</message>
+<message>
+<source>Move item down</source>
+<translation>Przenieś element w dół</translation>
+</message>
+<message>
+<source>Item type:</source>
+<translation>Typ elementu:</translation>
+</message>
+<message>
+<source>Item value:</source>
+<translation>Wartość elementu:</translation>
+</message>
+<message>
+<source>Enter text</source>
+<translation>Wpisz tekst</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>np. 3.5</translation>
+</message>
+<message>
+<source>true or false</source>
+<translation>prawda lub fałsz</translation>
+</message>
+<message>
+<source>(empty)</source>
+<translation>(puste)</translation>
+</message>
+</context>
+<context>
 <name>NoteSubFolderTree</name>
 <message>
 <source>All notes</source>
@@ -8145,6 +9238,36 @@ Do you want to delete those files as well?</source>
 <numerusform>Przeniesiono &lt;strong&gt;%n&lt;/strong&gt; podfolderów notatek do &lt;strong&gt;%1&lt;/strong&gt;</numerusform>
 </translation>
 </message>
+<message>
+<source>Copy selected folders</source>
+<translation>Kopiuj zaznaczone foldery</translation>
+</message>
+<message numerus="yes">
+<source>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</source>
+<translation>
+<numerusform>Skopiować &lt;strong&gt;%n&lt;/strong&gt; zaznaczony folder do &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Istniejące foldery nie zostaną zastąpione. W razie potrzeby kopia otrzyma nową nazwę. Linki względne do plików poza skopiowanym folderem mogą wymagać zmian.</numerusform>
+<numerusform>Skopiować &lt;strong&gt;%n&lt;/strong&gt; zaznaczone foldery do &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Istniejące foldery nie zostaną zastąpione. W razie potrzeby kopie otrzymają nowe nazwy. Linki względne do plików poza skopiowanymi folderami mogą wymagać zmian.</numerusform>
+<numerusform>Skopiować &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych folderów do &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Istniejące foldery nie zostaną zastąpione. W razie potrzeby kopie otrzymają nowe nazwy. Linki względne do plików poza skopiowanymi folderami mogą wymagać zmian.</numerusform>
+<numerusform>Skopiować zaznaczone foldery (&lt;strong&gt;%n&lt;/strong&gt;) do &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Istniejące foldery nie zostaną zastąpione. W razie potrzeby kopie otrzymają nowe nazwy. Linki względne do plików poza skopiowanymi folderami mogą wymagać zmian.</numerusform>
+</translation>
+</message>
+<message>
+<source>%1 (copy %2)</source>
+<translation>%1 (kopia %2)</translation>
+</message>
+<message numerus="yes">
+<source>Copied %n note subfolder(s) to %1</source>
+<translation>
+<numerusform>Skopiowano %n podfolder notatek do %1</numerusform>
+<numerusform>Skopiowano %n podfoldery notatek do %1</numerusform>
+<numerusform>Skopiowano %n podfolderów notatek do %1</numerusform>
+<numerusform>Skopiowano podfoldery notatek (%n) do %1</numerusform>
+</translation>
+</message>
+<message>
+<source>Could not copy folders</source>
+<translation>Nie udało się skopiować folderów</translation>
+</message>
 </context>
 <context>
 <name>NoteTabManager</name>
@@ -8159,6 +9282,30 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Close note tab</source>
 <translation>Zamknij kartę notatki</translation>
+</message>
+<message>
+<source>Open note tabs</source>
+<translation>Otwarte karty notatek</translation>
+</message>
+<message>
+<source>Filter open note tabs…</source>
+<translation>Filtruj otwarte karty notatek…</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Note folder</source>
+<translation>Folder notatek</translation>
+</message>
+<message>
+<source>No open note tabs</source>
+<translation>Brak otwartych kart notatek</translation>
+</message>
+<message>
+<source>No matching note tabs</source>
+<translation>Brak pasujących kart notatek</translation>
 </message>
 </context>
 <context>
@@ -8248,6 +9395,10 @@ Do you want to delete those files as well?</source>
 <translation>Otwórz notatkę w innym oknie</translation>
 </message>
 <message>
+<source>Open as Reference</source>
+<translation>Otwórz jako notatkę referencyjną</translation>
+</message>
+<message>
 <source>Open note in Nextcloud Files</source>
 <translation>Otwórz notatkę w Nextcloud Files</translation>
 </message>
@@ -8332,8 +9483,8 @@ Do you want to delete those files as well?</source>
 <translation>Panel wyszukiwania notatek</translation>
 </message>
 <message>
-<source>Disable auto-completion of previous searches</source>
-<translation>Wyłącz autouzupełnianie poprzednich wyszukiwań</translation>
+<source>Enable auto-completion of previous searches</source>
+<translation>Włącz autouzupełnianie poprzednich wyszukiwań</translation>
 </message>
 <message>
 <source>Show the number of matches in each note</source>
@@ -8444,6 +9595,18 @@ Do you want to delete those files as well?</source>
 <translation>Ukryj przycisk zamykania karty</translation>
 </message>
 <message>
+<source>Show tag colors on note tabs</source>
+<translation>Pokazuj kolory tagów na kartach notatek</translation>
+</message>
+<message>
+<source>Highlight matching notes and tabs on hover</source>
+<translation>Wyróżniaj odpowiadające sobie notatki i karty po najechaniu kursorem</translation>
+</message>
+<message>
+<source>Customize tab menu…</source>
+<translation>Dostosuj menu karty…</translation>
+</message>
+<message>
 <source>Note subfolders panel</source>
 <translation>Panel podfolderów notatek</translation>
 </message>
@@ -8506,6 +9669,26 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Auto-select items in navigation panel when changing cursor position</source>
 <translation>Automatycznie zaznaczaj elementy w panelu nawigacji przy zmianie pozycji kursora</translation>
+</message>
+<message>
+<source>Customize tab menu</source>
+<translation>Dostosuj menu karty</translation>
+</message>
+<message>
+<source>Choose which actions appear in the note tab context menu.</source>
+<translation>Wybierz działania wyświetlane w menu kontekstowym karty notatki.</translation>
+</message>
+<message>
+<source>Note tab menu actions</source>
+<translation>Działania w menu karty notatki</translation>
+</message>
+<message>
+<source>Move up</source>
+<translation>Przenieś w górę</translation>
+</message>
+<message>
+<source>Move down</source>
+<translation>Przenieś w dół</translation>
 </message>
 </context>
 <context>
@@ -8595,6 +9778,18 @@ Do you want to delete those files as well?</source>
 <translation>Renderowanie</translation>
 </message>
 <message>
+<source>Show note link previews</source>
+<translation>Pokazuj podgląd linków do notatek</translation>
+</message>
+<message>
+<source>Render LaTeX math in the preview</source>
+<translation>Renderuj wzory LaTeX w podglądzie</translation>
+</message>
+<message>
+<source>Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</source>
+<translation>Renderuj wzory ograniczone przez $…$ lub $$…$$ bez skryptu ani połączenia z Internetem</translation>
+</message>
+<message>
 <source>Time to wait before refreshing the preview after typing:</source>
 <translation>Czas oczekiwania przed odświeżeniem podglądu po wpisaniu:</translation>
 </message>
@@ -8609,6 +9804,14 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Use editor highlighting styles also for the preview</source>
 <translation>Używaj stylów podświetlania edytora również dla podglądu</translation>
+</message>
+<message>
+<source>Render Markdown callouts</source>
+<translation>Renderuj bloki wyróżnienia Markdown</translation>
+</message>
+<message>
+<source>Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</source>
+<translation>W podglądzie i plikach eksportowanych do HTML i PDF pokazuj cytaty blokowe zaczynające się od [!NOTE], [!TIP] lub [!WARNING] jako bloki wyróżnienia</translation>
 </message>
 <message>
 <source>Enable underline rendering</source>
@@ -9040,6 +10243,38 @@ Kliknij 'Anuluj', aby odrzucić zmiany i zachować wersję zewnętrzną.</transl
 <translation>Notatka</translation>
 </message>
 <message>
+<source>Tip</source>
+<translation>Wskazówka</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>Ostrzeżenie</translation>
+</message>
+<message>
+<source>Note embed preview limit reached.</source>
+<translation>Osiągnięto limit podglądu osadzonych notatek.</translation>
+</message>
+<message>
+<source>Embedded note not found.</source>
+<translation>Nie znaleziono osadzonej notatki.</translation>
+</message>
+<message>
+<source>Circular note embed.</source>
+<translation>Cykliczne osadzenie notatki.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>Zaszyfrowanych notatek nie można osadzać.</translation>
+</message>
+<message>
+<source>Embedded heading not found.</source>
+<translation>Nie znaleziono osadzonego nagłówka.</translation>
+</message>
+<message>
+<source>Open source note</source>
+<translation>Otwórz notatkę źródłową</translation>
+</message>
+<message>
 <source>Could not read image file: %1</source>
 <translation>Nie można odczytać pliku obrazu: %1</translation>
 </message>
@@ -9166,6 +10401,22 @@ Aktualizacja interfejsu zajmie chwilę.</translation>
 <message>
 <source>Double-click to pin note to tab</source>
 <translation>Kliknij dwukrotnie, aby przypiąć notatkę do karty</translation>
+</message>
+<message>
+<source>Subfolder: %1</source>
+<translation>Podfolder: %1</translation>
+</message>
+<message>
+<source>Tags: %1</source>
+<translation>Tagi: %1</translation>
+</message>
+<message>
+<source>Created: %1</source>
+<translation>Utworzono: %1</translation>
+</message>
+<message>
+<source>Last modified: %1</source>
+<translation>Ostatnia modyfikacja: %1</translation>
 </message>
 <message>
 <source>Your Linux system seems to use the dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
@@ -9397,6 +10648,34 @@ System może teraz poprosić o odblokowanie pęku kluczy, nawet kilka razy. To n
 <source>error 0x%1: %2</source>
 <translation>błąd 0x%1: %2</translation>
 </message>
+<message>
+<source>Cannot read directory: %1</source>
+<translation>Nie można odczytać katalogu: %1</translation>
+</message>
+<message>
+<source>Cannot copy symbolic links or special files: %1</source>
+<translation>Nie można skopiować dowiązań symbolicznych ani plików specjalnych: %1</translation>
+</message>
+<message>
+<source>Cannot create directory: %1</source>
+<translation>Nie można utworzyć katalogu: %1</translation>
+</message>
+<message>
+<source>Cannot copy file: %1</source>
+<translation>Nie można skopiować pliku: %1</translation>
+</message>
+<message>
+<source>Cannot copy folder to an existing or invalid destination: %1</source>
+<translation>Nie można skopiować folderu do istniejącego lub nieprawidłowego miejsca docelowego: %1</translation>
+</message>
+<message>
+<source>Cannot create temporary directory in: %1</source>
+<translation>Nie można utworzyć katalogu tymczasowego w: %1</translation>
+</message>
+<message>
+<source>Cannot create copied folder: %1</source>
+<translation>Nie można utworzyć kopii folderu: %1</translation>
+</message>
 </context>
 <context>
 <name>QOwnNotesMarkdownTextEdit</name>
@@ -9444,6 +10723,18 @@ System może teraz poprosić o odblokowanie pęku kluczy, nawet kilka razy. To n
 <message>
 <source>List operations</source>
 <translation>Operacje na listach</translation>
+</message>
+<message>
+<source>Check checkboxes</source>
+<translation>Zaznacz pola wyboru</translation>
+</message>
+<message>
+<source>Uncheck checkboxes</source>
+<translation>Odznacz pola wyboru</translation>
+</message>
+<message>
+<source>Disable checkboxes</source>
+<translation>Wyłącz pola wyboru</translation>
 </message>
 <message>
 <source>Markdown operations</source>
@@ -9773,6 +11064,497 @@ Czy folder i plik są zapisywalne?</translation>
 </message>
 </context>
 <context>
+<name>QuickOpenNoteDialog</name>
+<message>
+<source>Choose Reference Note</source>
+<translation>Wybierz notatkę referencyjną</translation>
+</message>
+<message>
+<source>Quick Open Note</source>
+<translation>Szybkie otwieranie notatki</translation>
+</message>
+<message>
+<source>Search by title or filename…</source>
+<translation>Szukaj według tytułu lub nazwy pliku…</translation>
+</message>
+<message>
+<source>Search by title or filename, or create a note…</source>
+<translation>Szukaj według tytułu lub nazwy pliku albo utwórz notatkę…</translation>
+</message>
+<message>
+<source>Search notes</source>
+<translation>Szukaj notatek</translation>
+</message>
+<message>
+<source>Quick Open results</source>
+<translation>Wyniki szybkiego otwierania</translation>
+</message>
+<message>
+<source>Type a title to create a note.</source>
+<translation>Wpisz tytuł, aby utworzyć notatkę.</translation>
+</message>
+<message>
+<source>In %1</source>
+<translation>W %1</translation>
+</message>
+<message>
+<source>In the note folder</source>
+<translation>W folderze notatek</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Recently modified</source>
+<translation>Ostatnio zmodyfikowane</translation>
+</message>
+<message>
+<source>Recently opened</source>
+<translation>Ostatnio otwarte</translation>
+</message>
+<message>
+<source>No matching notes</source>
+<translation>Brak pasujących notatek</translation>
+</message>
+<message>
+<source>Top %1 of %2 results</source>
+<translation>Pierwsze %1 z %2 wyników</translation>
+</message>
+<message>
+<source>Search results</source>
+<translation>Wyniki wyszukiwania</translation>
+</message>
+<message>
+<source>Create note “%1”</source>
+<translation>Utwórz notatkę „%1”</translation>
+</message>
+<message>
+<source>No notes in this folder</source>
+<translation>Brak notatek w tym folderze</translation>
+</message>
+<message>
+<source>Esc  Close</source>
+<translation>Esc  Zamknij</translation>
+</message>
+<message>
+<source>Enter  Create     ·     Esc  Close</source>
+<translation>Enter  Utwórz     ·     Esc  Zamknij</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</source>
+<translation>↑ ↓  Nawiguj     ·     Enter  Utwórz     ·     Esc  Zamknij</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</source>
+<translation>↑ ↓  Nawiguj     ·     Enter  Wybierz     ·     Esc  Zamknij</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</source>
+<translation>↑ ↓  Nawiguj     ·     Enter  Otwórz     ·     Esc  Zamknij</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewDialog</name>
+<message>
+<source>New property view</source>
+<translation>Nowy widok właściwości</translation>
+</message>
+<message>
+<source>Edit property view</source>
+<translation>Edytuj widok właściwości</translation>
+</message>
+<message>
+<source>Name:</source>
+<translation>Nazwa:</translation>
+</message>
+<message>
+<source>Property columns</source>
+<translation>Kolumny właściwości</translation>
+</message>
+<message>
+<source>Columns (drag to reorder):</source>
+<translation>Kolumny (przeciągnij, aby zmienić kolejność):</translation>
+</message>
+<message>
+<source>Note name</source>
+<translation>Nazwa notatki</translation>
+</message>
+<message>
+<source>Descending</source>
+<translation>Malejąco</translation>
+</message>
+<message>
+<source>Sort by:</source>
+<translation>Sortuj według:</translation>
+</message>
+<message>
+<source>Filters (all must match):</source>
+<translation>Filtry (wszystkie muszą pasować):</translation>
+</message>
+<message>
+<source>Add filter</source>
+<translation>Dodaj filtr</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>Właściwość</translation>
+</message>
+<message>
+<source>Operator</source>
+<translation>Operator</translation>
+</message>
+<message>
+<source>Exists</source>
+<translation>Istnieje</translation>
+</message>
+<message>
+<source>Equals</source>
+<translation>Równa się</translation>
+</message>
+<message>
+<source>Contains</source>
+<translation>Zawiera</translation>
+</message>
+<message>
+<source>Less than / before</source>
+<translation>Mniej niż / przed</translation>
+</message>
+<message>
+<source>Greater than / after</source>
+<translation>Więcej niż / po</translation>
+</message>
+<message>
+<source>Value type</source>
+<translation>Typ wartości</translation>
+</message>
+<message>
+<source>Text</source>
+<translation>Tekst</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>Liczba</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>Wartość logiczna</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>Data</translation>
+</message>
+<message>
+<source>Filter value</source>
+<translation>Wartość filtra</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Usuń</translation>
+</message>
+<message>
+<source>Enter a name for the view.</source>
+<translation>Wpisz nazwę widoku.</translation>
+</message>
+<message>
+<source>Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</source>
+<translation>Sprawdź filtr dla „%1”. Do porównań używaj liczb lub dat w formacie ISO (YYYY-MM-DD), a dla wartości logicznych używaj true lub false.</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewsWidget</name>
+<message>
+<source>Saved view</source>
+<translation>Zapisany widok</translation>
+</message>
+<message>
+<source>New</source>
+<translation>Nowy</translation>
+</message>
+<message>
+<source>Edit</source>
+<translation>Edytuj</translation>
+</message>
+<message>
+<source>Delete</source>
+<translation>Usuń</translation>
+</message>
+<message>
+<source>Create a saved property view</source>
+<translation>Utwórz zapisany widok właściwości</translation>
+</message>
+<message>
+<source>Edit the selected view</source>
+<translation>Edytuj wybrany widok</translation>
+</message>
+<message>
+<source>Delete the selected view</source>
+<translation>Usuń wybrany widok</translation>
+</message>
+<message>
+<source>Matching notes</source>
+<translation>Pasujące notatki</translation>
+</message>
+<message>
+<source>Edit property</source>
+<translation>Edytuj właściwość</translation>
+</message>
+<message>
+<source>Edit the selected property value (F2)</source>
+<translation>Edytuj wartość wybranej właściwości (F2)</translation>
+</message>
+<message>
+<source>Open note</source>
+<translation>Otwórz notatkę</translation>
+</message>
+<message>
+<source>Could not load saved views for this note folder.</source>
+<translation>Nie udało się wczytać zapisanych widoków dla tego folderu notatek.</translation>
+</message>
+<message>
+<source>Create a view to organize notes by their properties.</source>
+<translation>Utwórz widok, aby porządkować notatki według ich właściwości.</translation>
+</message>
+<message>
+<source>This saved view uses an unsupported definition.</source>
+<translation>Ten zapisany widok używa nieobsługiwanej definicji.</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>Notatka</translation>
+</message>
+<message>
+<source>%1 — Unsupported front matter</source>
+<translation>%1 — Nieobsługiwany nagłówek YAML</translation>
+</message>
+<message>
+<source>Unavailable</source>
+<translation>Niedostępne</translation>
+</message>
+<message numerus="yes">
+<source>%n matching note(s)</source>
+<translation>
+<numerusform>%n pasująca notatka</numerusform>
+<numerusform>%n pasujące notatki</numerusform>
+<numerusform>%n pasujących notatek</numerusform>
+<numerusform>Pasujące notatki: %n</numerusform>
+</translation>
+</message>
+<message>
+<source>This note is no longer available for property editing.</source>
+<translation>Ta notatka nie jest już dostępna do edycji właściwości.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Ta notatka jest tylko do odczytu.</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>Ta notatka ma niezapisane zmiany. Zapisz ją przed edycją jej właściwości w tym miejscu.</translation>
+</message>
+<message>
+<source>The property changed on disk or can no longer be edited here.</source>
+<translation>Właściwość zmieniła się na dysku lub nie można już jej tutaj edytować.</translation>
+</message>
+<message>
+<source>The note folder changed. No property was saved.</source>
+<translation>Folder notatek się zmienił. Nie zapisano właściwości.</translation>
+</message>
+<message>
+<source>The note changed while you were editing. No property was saved.</source>
+<translation>Notatka zmieniła się podczas edycji. Nie zapisano właściwości.</translation>
+</message>
+<message>
+<source>Could not save this property. The note was not changed.</source>
+<translation>Nie udało się zapisać tej właściwości. Notatka nie została zmieniona.</translation>
+</message>
+<message>
+<source>The property was saved to the note, but the view could not be updated.</source>
+<translation>Właściwość zapisano w notatce, ale nie udało się zaktualizować widoku.</translation>
+</message>
+<message>
+<source>Property saved.</source>
+<translation>Zapisano właściwość.</translation>
+</message>
+<message>
+<source>Property saved. The note no longer matches this view.</source>
+<translation>Zapisano właściwość. Notatka nie pasuje już do tego widoku.</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>Zapisane widoki właściwości</translation>
+</message>
+<message>
+<source>Could not save the view. The folder or view may have changed.</source>
+<translation>Nie udało się zapisać widoku. Folder lub widok mógł ulec zmianie.</translation>
+</message>
+<message>
+<source>Delete property view</source>
+<translation>Usuń widok właściwości</translation>
+</message>
+<message>
+<source>Delete the view “%1”? No notes will be deleted.</source>
+<translation>Usunąć widok „%1”? Żadne notatki nie zostaną usunięte.</translation>
+</message>
+<message>
+<source>Could not delete the view. The folder or view may have changed.</source>
+<translation>Nie udało się usunąć widoku. Folder lub widok mógł ulec zmianie.</translation>
+</message>
+</context>
+<context>
+<name>ScriptEditorDialog</name>
+<message>
+<source>A minimal QML script to build on.</source>
+<translation>Minimalny skrypt QML jako punkt wyjścia.</translation>
+</message>
+<message>
+<source>Give new notes a default status and creation date.</source>
+<translation>Nadaje nowym notatkom domyślny stan i datę utworzenia.</translation>
+</message>
+<message>
+<source>Prefix new note headings with the current date.</source>
+<translation>Dodaje bieżącą datę przed nagłówkami nowych notatek.</translation>
+</message>
+<message>
+<source>Create a local script</source>
+<translation>Utwórz skrypt lokalny</translation>
+</message>
+<message>
+<source>Edit local script</source>
+<translation>Edytuj skrypt lokalny</translation>
+</message>
+<message>
+<source>Start with a template or write your own QML script.</source>
+<translation>Zacznij od szablonu lub napisz własny skrypt QML.</translation>
+</message>
+<message>
+<source>Save to: %1</source>
+<translation>Zapisz w: %1</translation>
+</message>
+<message>
+<source>Blank script</source>
+<translation>Pusty skrypt</translation>
+</message>
+<message>
+<source>Add properties to new notes</source>
+<translation>Dodaj właściwości do nowych notatek</translation>
+</message>
+<message>
+<source>Change the name of new notes</source>
+<translation>Zmień nazwę nowych notatek</translation>
+</message>
+<message>
+<source>&amp;Template:</source>
+<translation>&amp;Szablon:</translation>
+</message>
+<message>
+<source>The .qml extension is added automatically.</source>
+<translation>Rozszerzenie .qml jest dodawane automatycznie.</translation>
+</message>
+<message>
+<source>&amp;File name:</source>
+<translation>&amp;Nazwa pliku:</translation>
+</message>
+<message>
+<source>QML source</source>
+<translation>Kod źródłowy QML</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; · &lt;a href="%2"&gt;Report an issue&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;Dokumentacja skryptów&lt;/a&gt; · &lt;a href="%2"&gt;Zgłoś problem&lt;/a&gt;</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;Dokumentacja skryptów&lt;/a&gt;</translation>
+</message>
+<message>
+<source>Check syntax</source>
+<translation>Sprawdź składnię</translation>
+</message>
+<message>
+<source>Create script</source>
+<translation>Utwórz skrypt</translation>
+</message>
+<message>
+<source>Save changes</source>
+<translation>Zapisz zmiany</translation>
+</message>
+<message>
+<source>Create the script without enabling it.</source>
+<translation>Utwórz skrypt bez włączania go.</translation>
+</message>
+<message>
+<source>Save the script to its original file.</source>
+<translation>Zapisz skrypt w jego pierwotnym pliku.</translation>
+</message>
+<message>
+<source>Enter a file name using letters, numbers, spaces, hyphens or underscores.</source>
+<translation>Wpisz nazwę pliku złożoną z liter, cyfr, spacji, łączników lub podkreśleń.</translation>
+</message>
+<message>
+<source>Could not read the script file.</source>
+<translation>Nie udało się odczytać pliku skryptu.</translation>
+</message>
+<message>
+<source>The script could not be read as UTF-8 text.</source>
+<translation>Nie udało się odczytać skryptu jako tekstu UTF-8.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>Nie znaleziono błędów składni. Skrypt nie został uruchomiony.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>Sprawdzanie QML nie powiodło się:
+%1</translation>
+</message>
+<message>
+<source>Could not create the local scripts folder.</source>
+<translation>Nie udało się utworzyć folderu skryptów lokalnych.</translation>
+</message>
+<message>
+<source>Could not create %1: %2</source>
+<translation>Nie udało się utworzyć %1: %2</translation>
+</message>
+<message>
+<source>Could not write the script: %1</source>
+<translation>Nie udało się zapisać skryptu do pliku: %1</translation>
+</message>
+<message>
+<source>The script changed on disk. Copy your edits and reopen the editor before trying again.</source>
+<translation>Skrypt zmienił się na dysku. Skopiuj swoje zmiany i otwórz edytor ponownie, zanim spróbujesz jeszcze raz.</translation>
+</message>
+<message>
+<source>Could not save the script: %1</source>
+<translation>Nie udało się zapisać skryptu: %1</translation>
+</message>
+<message>
+<source>Change template</source>
+<translation>Zmień szablon</translation>
+</message>
+<message>
+<source>Replace your current edits with the selected template?</source>
+<translation>Zastąpić bieżące zmiany wybranym szablonem?</translation>
+</message>
+<message>
+<source>The selected script template could not be opened.</source>
+<translation>Nie udało się otworzyć wybranego szablonu skryptu.</translation>
+</message>
+<message>
+<source>QML  ·  Ln %1, Col %2</source>
+<translation>QML  ·  W. %1, kol. %2</translation>
+</message>
+<message>
+<source>Discard changes</source>
+<translation>Odrzuć zmiany</translation>
+</message>
+<message>
+<source>Discard your unsaved script edits?</source>
+<translation>Odrzucić niezapisane zmiany skryptu?</translation>
+</message>
+</context>
+<context>
 <name>ScriptRepositoryDialog</name>
 <message>
 <source>Script repository</source>
@@ -9993,8 +11775,8 @@ Do you want to install it anyway?</source>
 <context>
 <name>ScriptingService</name>
 <message>
-<source>file doesn't exist</source>
-<translation>plik nie istnieje</translation>
+<source>Script imports are still loading.</source>
+<translation>Importy skryptu są nadal ładowane.</translation>
 </message>
 </context>
 <context>
@@ -10014,6 +11796,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Search scripts</source>
 <translation>Szukaj skryptów</translation>
+</message>
+<message>
+<source>Shortcuts…</source>
+<translation>Skróty klawiszowe…</translation>
 </message>
 <message>
 <source>Description:</source>
@@ -10044,6 +11830,10 @@ Do you want to install it anyway?</source>
 <translation>Ścieżka skryptu:</translation>
 </message>
 <message>
+<source>Edit source…</source>
+<translation>Edytuj kod źródłowy…</translation>
+</message>
+<message>
 <source>Validate script</source>
 <translation>Waliduj skrypt</translation>
 </message>
@@ -10068,16 +11858,12 @@ Do you want to install it anyway?</source>
 <translation>Nazwa</translation>
 </message>
 <message>
+<source>New script…</source>
+<translation>Nowy skrypt…</translation>
+</message>
+<message>
 <source>New script</source>
 <translation>Nowy skrypt</translation>
-</message>
-<message>
-<source>Take a look at the &lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; to get started fast.</source>
-<translation>Zapoznaj się z &lt;a href="%1"&gt;dokumentacją skryptów&lt;/a&gt;, aby szybko zacząć.</translation>
-</message>
-<message>
-<source>If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href="%1"&gt; QOwnNotes issue page&lt;/a&gt;.</source>
-<translation>Jeśli potrzebujesz dostępu do określonej funkcjonalności w QOwnNotes, otwórz zgłoszenie na &lt;a href="%1"&gt;stronie zgłoszeń QOwnNotes&lt;/a&gt;.</translation>
 </message>
 <message>
 <source>Search script repository</source>
@@ -10092,12 +11878,60 @@ Do you want to install it anyway?</source>
 <translation>Sprawdź aktualizacje skryptów</translation>
 </message>
 <message>
-<source>Add local script</source>
-<translation>Dodaj lokalny skrypt</translation>
+<source>Add existing local script…</source>
+<translation>Dodaj istniejący skrypt lokalny…</translation>
 </message>
 <message>
-<source>Add an existing, local script</source>
-<translation>Dodaj istniejący, lokalny skrypt</translation>
+<source>Open local scripts folder</source>
+<translation>Otwórz folder skryptów lokalnych</translation>
+</message>
+<message>
+<source>Local scripts</source>
+<translation>Skrypty lokalne</translation>
+</message>
+<message>
+<source>Could not open the scripts folder.</source>
+<translation>Nie udało się otworzyć folderu skryptów.</translation>
+</message>
+<message>
+<source>Configure script shortcuts…</source>
+<translation>Skonfiguruj skróty skryptów…</translation>
+</message>
+<message>
+<source>No loaded scripts have registered custom actions.</source>
+<translation>Żaden z załadowanych skryptów nie zarejestrował niestandardowych działań.</translation>
+</message>
+<message>
+<source>No scripts yet</source>
+<translation>Nie ma jeszcze skryptów</translation>
+</message>
+<message>
+<source>No matching scripts</source>
+<translation>Brak pasujących skryptów</translation>
+</message>
+<message>
+<source>Create a script from an example, add a local file, or explore the script repository from the Add script menu.</source>
+<translation>Utwórz skrypt na podstawie przykładu, dodaj plik lokalny lub przejrzyj repozytorium skryptów z menu „Dodaj skrypt”.</translation>
+</message>
+<message>
+<source>Try a different search or clear the filter to see all scripts.</source>
+<translation>Spróbuj innego wyszukiwania lub wyczyść filtr, aby zobaczyć wszystkie skrypty.</translation>
+</message>
+<message>
+<source>Could not add %1 to your scripts. The file was not removed.</source>
+<translation>Nie udało się dodać %1 do skryptów. Plik nie został usunięty.</translation>
+</message>
+<message>
+<source>Script created. Check its box in the list when you are ready to enable it.</source>
+<translation>Utworzono skrypt. Zaznacz jego pole na liście, gdy zechcesz go włączyć.</translation>
+</message>
+<message>
+<source>Script saved and reloaded.</source>
+<translation>Skrypt został zapisany i ponownie załadowany.</translation>
+</message>
+<message>
+<source>Script saved. It remains disabled.</source>
+<translation>Skrypt został zapisany i pozostaje wyłączony.</translation>
 </message>
 <message>
 <source>Remove script</source>
@@ -10116,22 +11950,50 @@ Do you want to install it anyway?</source>
 <translation>Wybierz plik QML</translation>
 </message>
 <message>
+<source>Select an existing QML file to edit this script.</source>
+<translation>Wybierz istniejący plik QML, aby edytować ten skrypt.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>Nie znaleziono błędów składni. Skrypt nie został uruchomiony.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>Sprawdzanie QML nie powiodło się:
+%1</translation>
+</message>
+<message>
 <source>Open repository</source>
 <translation>Otwórz repozytorium</translation>
-</message>
-<message>
-<source>Your script seems to be valid</source>
-<translation>Twój skrypt wydaje się być prawidłowy</translation>
-</message>
-<message>
-<source>There were script errors:
-%1</source>
-<translation>Wystąpiły błędy skryptu:
-%1</translation>
 </message>
 </context>
 <context>
 <name>SearchFilterManager</name>
+<message>
+<source>Search text</source>
+<translation>Tekst wyszukiwania</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Tagi</translation>
+</message>
+<message>
+<source>Subfolders</source>
+<translation>Podfoldery</translation>
+</message>
+<message>
+<source>Any text</source>
+<translation>Dowolny tekst</translation>
+</message>
+<message>
+<source>Any tag</source>
+<translation>Dowolny tag</translation>
+</message>
+<message>
+<source>All subfolders</source>
+<translation>Wszystkie podfoldery</translation>
+</message>
 <message numerus="yes">
 <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of &lt;strong&gt;%1&lt;/strong&gt;</source>
 <translation>
@@ -10157,6 +12019,198 @@ Do you want to install it anyway?</source>
 <message>
 <source>Current note could not be stored to disk</source>
 <translation>Nie można zapisać bieżącej notatki na dysk</translation>
+</message>
+<message>
+<source>Saved searches</source>
+<translation>Zapisane wyszukiwania</translation>
+</message>
+<message>
+<source>Save current search…</source>
+<translation>Zapisz bieżące wyszukiwanie…</translation>
+</message>
+<message>
+<source>Untagged notes</source>
+<translation>Notatki bez tagów</translation>
+</message>
+<message>
+<source>Saved search “%1”</source>
+<translation>Zapisane wyszukiwanie „%1”</translation>
+</message>
+<message>
+<source>Save the search text, tags and subfolders that are active now</source>
+<translation>Zapisz bieżący tekst wyszukiwania oraz wybrane tagi i podfoldery</translation>
+</message>
+<message>
+<source>Enter search text or select a tag or subfolder first</source>
+<translation>Najpierw wpisz tekst wyszukiwania albo wybierz tag lub podfolder</translation>
+</message>
+<message>
+<source>No saved searches yet</source>
+<translation>Nie ma jeszcze zapisanych wyszukiwań</translation>
+</message>
+<message>
+<source>Manage saved searches…</source>
+<translation>Zarządzaj zapisanymi wyszukiwaniami…</translation>
+</message>
+<message>
+<source>Note folder root</source>
+<translation>Katalog główny folderu notatek</translation>
+</message>
+<message>
+<source>Search text: %1
+Tags: %2
+Subfolders: %3</source>
+<translation>Tekst wyszukiwania: %1
+Tagi: %2
+Podfoldery: %3</translation>
+</message>
+<message>
+<source>Rename saved search</source>
+<translation>Zmień nazwę zapisanego wyszukiwania</translation>
+</message>
+<message>
+<source>Save search</source>
+<translation>Zapisz wyszukiwanie</translation>
+</message>
+<message>
+<source>Save current search</source>
+<translation>Zapisz bieżące wyszukiwanie</translation>
+</message>
+<message>
+<source>Only the name changes. The search text and filters stay the same.</source>
+<translation>Zmieni się tylko nazwa. Tekst wyszukiwania i filtry pozostaną bez zmian.</translation>
+</message>
+<message>
+<source>Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</source>
+<translation>Nadaj nazwę temu wyszukiwaniu, aby ponownie uruchomić je z menu „Zapisane wyszukiwania”. Zawsze przeszukuje ono aktualne notatki w „%1”.</translation>
+</message>
+<message>
+<source>&amp;Name</source>
+<translation>&amp;Nazwa</translation>
+</message>
+<message>
+<source>For example, Project meetings</source>
+<translation>Na przykład: spotkania projektowe</translation>
+</message>
+<message>
+<source>A saved search with this name already exists in this note folder.</source>
+<translation>W tym folderze notatek istnieje już zapisane wyszukiwanie o tej nazwie.</translation>
+</message>
+<message>
+<source>Saved search</source>
+<translation>Zapisane wyszukiwanie</translation>
+</message>
+<message>
+<source>What will be saved</source>
+<translation>Co zostanie zapisane</translation>
+</message>
+<message>
+<source>Rename</source>
+<translation>Zmień nazwę</translation>
+</message>
+<message>
+<source>Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</source>
+<translation>Wyszukiwania zapisane dla „%1”. Kliknij dwukrotnie wyszukiwanie, aby je uruchomić, lub przeciągnij je, aby zmienić kolejność w menu.</translation>
+</message>
+<message>
+<source>&amp;Open</source>
+<translation>&amp;Otwórz</translation>
+</message>
+<message>
+<source>Run this search and close the dialog</source>
+<translation>Uruchom to wyszukiwanie i zamknij okno</translation>
+</message>
+<message>
+<source>Re&amp;name…</source>
+<translation>Zmień &amp;nazwę…</translation>
+</message>
+<message>
+<source>Change the name of this saved search</source>
+<translation>Zmień nazwę tego zapisanego wyszukiwania</translation>
+</message>
+<message>
+<source>&amp;Update to current search…</source>
+<translation>&amp;Zaktualizuj według bieżącego wyszukiwania…</translation>
+</message>
+<message>
+<source>No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</source>
+<translation>W tym folderze notatek nie ma już zapisanych wyszukiwań.
+
+Aby dodać wyszukiwanie, wybierz „Zapisz bieżące wyszukiwanie…” z menu „Zapisane wyszukiwania”.</translation>
+</message>
+<message>
+<source>&amp;Remove…</source>
+<translation>&amp;Usuń…</translation>
+</message>
+<message>
+<source>Remove the selected saved search. No notes are deleted.</source>
+<translation>Usuń wybrane zapisane wyszukiwanie. Notatki nie zostaną usunięte.</translation>
+</message>
+<message>
+<source>Keep the name, but use the search text and filters that are active now</source>
+<translation>Zachowaj nazwę, ale użyj bieżącego tekstu wyszukiwania i aktywnych filtrów</translation>
+</message>
+<message>
+<source>There is no active search to use. Enter search text or select a tag or subfolder first.</source>
+<translation>Brak aktywnego wyszukiwania. Najpierw wpisz tekst wyszukiwania albo wybierz tag lub podfolder.</translation>
+</message>
+<message>
+<source>Update saved search</source>
+<translation>Zaktualizuj zapisane wyszukiwanie</translation>
+</message>
+<message>
+<source>Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</source>
+<translation>Zaktualizować „%1” według bieżącego wyszukiwania?
+
+Obecnie zapisane:
+%2
+
+Po zmianie:
+%3</translation>
+</message>
+<message>
+<source>Update</source>
+<translation>Aktualizuj</translation>
+</message>
+<message>
+<source>Remove saved search</source>
+<translation>Usuń zapisane wyszukiwanie</translation>
+</message>
+<message>
+<source>Remove “%1” from saved searches?
+
+No notes will be deleted.</source>
+<translation>Usunąć „%1” z zapisanych wyszukiwań?
+
+Żadne notatki nie zostaną usunięte.</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Usuń</translation>
+</message>
+<message>
+<source>Cannot open saved search</source>
+<translation>Nie można otworzyć zapisanego wyszukiwania</translation>
+</message>
+<message>
+<source>This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</source>
+<translation>To zapisane wyszukiwanie używa filtrów podfolderów, ale panel „Podfoldery” nie jest używany w bieżącym widoku folderu notatek.</translation>
+</message>
+<message>
+<source>The saved subfolder “%1” is no longer available.</source>
+<translation>Zapisany podfolder „%1” nie jest już dostępny.</translation>
+</message>
+<message>
+<source>The saved tag “%1” is no longer available.</source>
+<translation>Zapisany tag „%1” nie jest już dostępny.</translation>
 </message>
 </context>
 <context>
@@ -10411,16 +12465,16 @@ Do you want to install it anyway?</source>
 <translation>W trybie przenośnym:</translation>
 </message>
 <message>
-<source>the internal sqlite database and the settings will be stored inside a &lt;code&gt;Data&lt;/code&gt; folder at the binary's location</source>
-<translation>ustawienia i wewnętrzna baza danych SQLite będą przechowywane w folderze &lt;code&gt;Dane (Data)&lt;/code&gt; w lokalizacji danych binarnych</translation>
+<source>The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</source>
+<translation>Wewnętrzna baza danych SQLite i ustawienia są przechowywane w folderze &lt;code&gt;Data&lt;/code&gt; obok pliku wykonywalnego.</translation>
 </message>
 <message>
-<source>the settings will be stored in an ini file</source>
-<translation>ustawienia będą przechowywane w pliku INI</translation>
+<source>The settings are stored in an INI file.</source>
+<translation>Ustawienia są przechowywane w pliku INI.</translation>
 </message>
 <message>
-<source>the note folders, script paths and path to an external editor will be automatically stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so that the correct note folders, scripts and external editor will be loaded regardless where your QOwnNotes installation is currently located</source>
-<translation>Foldery notatek, ścieżki skryptów i ścieżka do zewnętrznego edytora będą automatycznie tworzone jako podfoldery folderu &lt;code&gt;Data&lt;/code&gt; aby zapewnić poprawne ich ładowanie niezależnie od tego skąd uruchamiasz QOwnNotes.</translation>
+<source>Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</source>
+<translation>Ścieżki do folderów notatek, skryptów i zewnętrznego edytora są zapisywane względem folderu &lt;code&gt;Data&lt;/code&gt;, więc działają również po przeniesieniu instalacji QOwnNotes.</translation>
 </message>
 <message>
 <source>It will be activated if you run QOwnNotes with the parameter &lt;code&gt;--portable&lt;/code&gt;.</source>
@@ -11009,6 +13063,10 @@ Do you want to install it anyway?</source>
 <translation>Ostatnie zadania</translation>
 </message>
 <message>
+<source>Recent Deck cards</source>
+<translation>Ostatnie karty Deck</translation>
+</message>
+<message>
 <source>Quit</source>
 <translation>Zakończ</translation>
 </message>
@@ -11128,6 +13186,49 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TagChipsWidget</name>
+<message>
+<source>Add or remove tags, or create new tags</source>
+<translation>Dodaj, usuń lub utwórz tagi</translation>
+</message>
+<message>
+<source>Remove tag "%1"</source>
+<translation>Usuń tag „%1”</translation>
+</message>
+<message>
+<source>Add tag</source>
+<translation>Dodaj tag</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Tagi</translation>
+</message>
+<message>
+<source>Search or create tag…</source>
+<translation>Wyszukaj lub utwórz tag…</translation>
+</message>
+<message>
+<source>Color:</source>
+<translation>Kolor:</translation>
+</message>
+<message>
+<source>Use the color #%1 for the new tag</source>
+<translation>Użyj koloru #%1 dla nowego tagu</translation>
+</message>
+<message>
+<source>Create tag "%1"</source>
+<translation>Utwórz tag „%1”</translation>
+</message>
+<message>
+<source>There are no tags yet. Type a name to create one.</source>
+<translation>Nie ma jeszcze tagów. Wpisz nazwę, aby utworzyć tag.</translation>
+</message>
+<message>
+<source>No matching tags</source>
+<translation>Brak pasujących tagów</translation>
+</message>
+</context>
+<context>
 <name>TagManager</name>
 <message>
 <source>Show all notes (%1)</source>
@@ -11148,14 +13249,6 @@ Do you want to install it anyway?</source>
 <message>
 <source>Show all notes tagged with '%1' (%2)</source>
 <translation>Pokaż wszystkie notatki z tagiem '%1' (%2)</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>Dodaj tag do bieżącej notatki</translation>
-</message>
-<message>
-<source>Add a tag to the selected notes</source>
-<translation>Dodaj tag do wybranych notatek</translation>
 </message>
 <message>
 <source>%1 and %2</source>
@@ -11189,12 +13282,33 @@ Do you want to install it anyway?</source>
 </translation>
 </message>
 <message>
-<source>Remove tag '%1' from the current note</source>
-<translation>Usuń tag '%1' z bieżącej notatki</translation>
+<source>Click to show all notes tagged with "%1"</source>
+<translation>Kliknij, aby wyświetlić wszystkie notatki z tagiem „%1”</translation>
 </message>
 <message>
-<source>Remove tag '%1' from the selected notes</source>
-<translation>Usuń tag '%1' z wybranych notatek</translation>
+<source>Remove tag "%1"</source>
+<translation>Usuń tag „%1”</translation>
+</message>
+<message>
+<source>Only some of the selected notes have this tag</source>
+<translation>Tylko część zaznaczonych notatek ma ten tag</translation>
+</message>
+<message>
+<source>Add or remove tags of the current note</source>
+<translation>Dodaj lub usuń tagi bieżącej notatki</translation>
+</message>
+<message>
+<source>Add or remove tags of the selected notes</source>
+<translation>Dodaj lub usuń tagi zaznaczonych notatek</translation>
+</message>
+<message numerus="yes">
+<source>%n item(s):</source>
+<translation>
+<numerusform>%n element:</numerusform>
+<numerusform>%n elementy:</numerusform>
+<numerusform>%n elementów:</numerusform>
+<numerusform>Elementy (%n):</numerusform>
+</translation>
 </message>
 <message>
 <source>&amp;Add tag</source>
@@ -11331,6 +13445,60 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TimePickerButton</name>
+<message>
+<source>Pick a time</source>
+<translation>Wybierz godzinę</translation>
+</message>
+</context>
+<context>
+<name>TimePickerPopup</name>
+<message>
+<source>Pick the hour</source>
+<translation>Wybierz godzinę</translation>
+</message>
+<message>
+<source>Pick the minute</source>
+<translation>Wybierz minuty</translation>
+</message>
+<message>
+<source>Morning</source>
+<translation>Rano</translation>
+</message>
+<message>
+<source>Noon</source>
+<translation>Południe</translation>
+</message>
+<message>
+<source>Afternoon</source>
+<translation>Popołudnie</translation>
+</message>
+<message>
+<source>Evening</source>
+<translation>Wieczór</translation>
+</message>
+<message>
+<source>%1: set the time to %2</source>
+<translation>%1: ustaw godzinę na %2</translation>
+</message>
+<message>
+<source>Now</source>
+<translation>Teraz</translation>
+</message>
+<message>
+<source>Set the current time</source>
+<translation>Ustaw bieżącą godzinę</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>Gotowe</translation>
+</message>
+<message>
+<source>Use the selected time (Enter), Escape restores the previous time</source>
+<translation>Użyj wybranej godziny (Enter); Esc przywraca poprzednią godzinę</translation>
+</message>
+</context>
+<context>
 <name>TodoDialog</name>
 <message>
 <source>Todo</source>
@@ -11355,6 +13523,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Summary</source>
 <translation>Podsumowanie</translation>
+</message>
+<message>
+<source>Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</source>
+<translation>Karty Nextcloud Deck są tu tylko do odczytu. Aby je zmienić, użyj opcji „Zarządzaj kartami Nextcloud Deck”.</translation>
 </message>
 <message>
 <source>Reminder:</source>
@@ -11481,6 +13653,10 @@ Do you want to install it anyway?</source>
 <translation>Wyczyść pamięć podręczną kalendarza i wczytaj ponownie zadania z serwera</translation>
 </message>
 <message>
+<source>Search todo items</source>
+<translation>Szukaj zadań</translation>
+</message>
+<message>
 <source>The due date is in the past</source>
 <translation>Termin już minął</translation>
 </message>
@@ -11535,6 +13711,10 @@ Nie można tego cofnąć!</translation>
 <numerusform>%1 z %n zadań</numerusform>
 <numerusform>%1 z %n zadania</numerusform>
 </translation>
+</message>
+<message>
+<source>View Deck item</source>
+<translation>Wyświetl kartę Deck</translation>
 </message>
 <message>
 <source>Edit completed todo item</source>
@@ -11806,36 +13986,60 @@ Nie można tego cofnąć!</translation>
 <translation>Szukaj według nazwy lub treści notatki</translation>
 </message>
 <message>
-<source>&amp;Restore selected note on server</source>
-<translation>&amp;Przywróć zaznaczone notatki na serwerze</translation>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>Zaznacz lub odznacz wszystkie notatki z kosza na liście</translation>
 </message>
 <message>
-<source>&amp;Download selected note</source>
-<translation>Ściągnij wybrane notatki</translation>
-</message>
-<message>
-<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The note will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until it is synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;Wolniej, ale z wersjami notatki&lt;/h3&gt;&lt;p&gt;Notatka zostanie przywrócona na serwerze Nextcloud / ownCloud ze wszystkimi wersjami.&lt;/p&gt;&lt;p&gt;Trzeba poczekać na synchronizację z QOwnNotes przez klienta Nextcloud / ownCloud.&lt;/p&gt;</translation>
+<source>Select all</source>
+<translation>Zaznacz wszystko</translation>
 </message>
 <message>
 <source>Select a trashed note to see its text</source>
 <translation>Wybierz notatkę z kosza, aby zobaczyć jej treść</translation>
 </message>
 <message>
-<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The note will be created with the text from the preview.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the note will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the note and its versions later.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;Szybciej, ale bez wersji&lt;/h3&gt;&lt;p&gt;Notatka zostanie utworzona z tekstu podglądu.&lt;/p&gt;&lt;p&gt;Wersje na serwerze Nextcloud / ownCloud nie zostaną przywrócone, a notatka pozostanie w koszu.&lt;/p&gt;&lt;p&gt;Notatkę i jej wersje można zawsze przywrócić później.&lt;/p&gt;</translation>
-</message>
-<message>
 <source>&amp;Delete</source>
 <translation>&amp;Usuń</translation>
 </message>
 <message>
-<source>Delete selected note on server</source>
-<translation>Usuń zaznaczoną notatkę na serwerze</translation>
+<source>&amp;Restore on server</source>
+<translation>&amp;Przywróć na serwerze</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The selected notes will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until they are synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;Wolniej, ale z wersjami notatek&lt;/h3&gt;&lt;p&gt;Zaznaczone notatki zostaną przywrócone na serwerze Nextcloud / ownCloud wraz ze wszystkimi wersjami.&lt;/p&gt;&lt;p&gt;Zaczekaj, aż Nextcloud / ownCloud zsynchronizuje je z QOwnNotes.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>&amp;Download</source>
+<translation>&amp;Pobierz</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The selected notes will be created with the text from the trash.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the notes will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the notes and their versions later.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;Szybciej, ale bez wersji&lt;/h3&gt;&lt;p&gt;Zaznaczone notatki zostaną odtworzone z tekstu w koszu.&lt;/p&gt;&lt;p&gt;Wersje notatek na serwerze Nextcloud / ownCloud nie zostaną przywrócone, a notatki pozostaną w koszu.&lt;/p&gt;&lt;p&gt;Notatki wraz z wersjami można przywrócić później.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>Permanently delete selected notes on server</source>
+<translation>Trwale usuń zaznaczone notatki na serwerze</translation>
 </message>
 <message>
 <source>&amp;Cancel</source>
 <translation>Anuluj</translation>
+</message>
+<message>
+<source>Restore on server</source>
+<translation>Przywróć na serwerze</translation>
+</message>
+<message>
+<source>Download</source>
+<translation>Pobierz</translation>
+</message>
+<message>
+<source>Delete on server</source>
+<translation>Usuń na serwerze</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>Wyczyść zaznaczenie</translation>
 </message>
 <message numerus="yes">
 <source>%n trashed note(s)</source>
@@ -11855,6 +14059,69 @@ Nie można tego cofnąć!</translation>
 <numerusform>%1 z %n notatki w koszu</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+<numerusform>%1 · zaznaczono %n</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes on server</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Download %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Delete %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes on server</source>
+<translation>
+<numerusform>Przywróć %n notatkę na serwerze</numerusform>
+<numerusform>Przywróć %n notatki na serwerze</numerusform>
+<numerusform>Przywróć %n notatek na serwerze</numerusform>
+<numerusform>Przywróć notatki (%n) na serwerze</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Download %n notes</source>
+<translation>
+<numerusform>Pobierz %n notatkę</numerusform>
+<numerusform>Pobierz %n notatki</numerusform>
+<numerusform>Pobierz %n notatek</numerusform>
+<numerusform>Pobierz notatki (%n)</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Delete %n notes on server</source>
+<translation>
+<numerusform>Usuń %n notatkę na serwerze</numerusform>
+<numerusform>Usuń %n notatki na serwerze</numerusform>
+<numerusform>Usuń %n notatek na serwerze</numerusform>
+<numerusform>Usuń notatki (%n) na serwerze</numerusform>
+</translation>
+</message>
 <message>
 <source>Trashed: %1</source>
 <translation>Przeniesiono do kosza: %1</translation>
@@ -11872,20 +14139,81 @@ Nie można tego cofnąć!</translation>
 <translation>Nie wybrano notatki z kosza</translation>
 </message>
 <message>
-<source>Delete note on server</source>
-<translation>Usuń notatkę na serwerze</translation>
+<source>Restore notes on server</source>
+<translation>Przywróć notatki na serwerze</translation>
+</message>
+<message numerus="yes">
+<source>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</source>
+<translation>
+<numerusform>Przywrócić &lt;strong&gt;%n&lt;/strong&gt; zaznaczoną notatkę na serwerze?</numerusform>
+<numerusform>Przywrócić &lt;strong&gt;%n&lt;/strong&gt; zaznaczone notatki na serwerze?</numerusform>
+<numerusform>Przywrócić &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych notatek na serwerze?</numerusform>
+<numerusform>Przywrócić zaznaczone notatki (&lt;strong&gt;%n&lt;/strong&gt;) na serwerze?</numerusform>
+</translation>
 </message>
 <message>
-<source>Delete selected trashed note on server?</source>
-<translation>Usunąć zaznaczoną notatkę w koszu na serwerze?</translation>
+<source>Download notes</source>
+<translation>Pobierz notatki</translation>
+</message>
+<message numerus="yes">
+<source>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</source>
+<translation>
+<numerusform>Utworzyć &lt;strong&gt;%n&lt;/strong&gt; nową notatkę z zaznaczonej notatki w koszu?</numerusform>
+<numerusform>Utworzyć &lt;strong&gt;%n&lt;/strong&gt; nowe notatki z zaznaczonych notatek w koszu?</numerusform>
+<numerusform>Utworzyć &lt;strong&gt;%n&lt;/strong&gt; nowych notatek z zaznaczonych notatek w koszu?</numerusform>
+<numerusform>Utworzyć nowe notatki (&lt;strong&gt;%n&lt;/strong&gt;) z zaznaczonych notatek w koszu?</numerusform>
+</translation>
 </message>
 <message>
-<source>Error while deleting note</source>
-<translation>Błąd podczas usuwania notatki</translation>
+<source>Delete notes on server</source>
+<translation>Usuń notatki na serwerze</translation>
+</message>
+<message numerus="yes">
+<source>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</source>
+<translation>
+<numerusform>Trwale usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczoną notatkę z kosza na serwerze?</numerusform>
+<numerusform>Trwale usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczone notatki z kosza na serwerze?</numerusform>
+<numerusform>Trwale usunąć &lt;strong&gt;%n&lt;/strong&gt; zaznaczonych notatek z kosza na serwerze?</numerusform>
+<numerusform>Trwale usunąć zaznaczone notatki (&lt;strong&gt;%n&lt;/strong&gt;) z kosza na serwerze?</numerusform>
+</translation>
 </message>
 <message>
-<source>Deleting trashed note failed with status code: %1</source>
-<translation>Usuwanie notatki przeniesionej do kosza nie powiodło się z kodem stanu: %1</translation>
+<source>Cancel</source>
+<translation>Anuluj</translation>
+</message>
+<message>
+<source>Deleting notes on server</source>
+<translation>Usuwanie notatek na serwerze</translation>
+</message>
+<message>
+<source>Deleting %1…</source>
+<translation>Usuwanie %1…</translation>
+</message>
+<message>
+<source>%1 (status code: %2)</source>
+<translation>%1 (kod stanu: %2)</translation>
+</message>
+<message>
+<source>Error while deleting notes</source>
+<translation>Błąd podczas usuwania notatek</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</source>
+<translation>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatki z kosza:</numerusform>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatek z kosza:</numerusform>
+<numerusform>Nie udało się usunąć &lt;strong&gt;%n&lt;/strong&gt; notatek z kosza:</numerusform>
+<numerusform>Nie udało się usunąć notatek z kosza (&lt;strong&gt;%n&lt;/strong&gt;):</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
+<numerusform>…i jeszcze %n</numerusform>
+</translation>
 </message>
 </context>
 <context>
@@ -12151,6 +14479,24 @@ Nie można tego cofnąć!</translation>
 <translation>Anuluj</translation>
 </message>
 <message>
+<source>Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</source>
+<translation>Tekst w lokalnym edytorze (wraz z niezapisanymi zmianami) → Wybrana wersja z serwera
+Przekreślony tekst występuje tylko lokalnie. Wyróżnione dodatki znajdują się w wersji z serwera.</translation>
+</message>
+<message>
+<source>Select a server version to compare</source>
+<translation>Wybierz wersję z serwera do porównania</translation>
+</message>
+<message>
+<source>Compare with local note</source>
+<translation>Porównaj z lokalną notatką</translation>
+</message>
+<message>
+<source>Current note</source>
+<translation>Bieżąca notatka</translation>
+</message>
+<message>
 <source>Version from %1</source>
 <translation>Wersja z %1</translation>
 </message>
@@ -12166,6 +14512,18 @@ Nie można tego cofnąć!</translation>
 <source>No version selected</source>
 <translation>Nie wybrano wersji</translation>
 </message>
+<message>
+<source>Historical versions are compared with this snapshot.</source>
+<translation>Poprzednie wersje są porównywane z tą migawką.</translation>
+</message>
+<message>
+<source>The selected server version could not be decrypted for comparison.</source>
+<translation>Nie udało się odszyfrować wybranej wersji z serwera w celu porównania.</translation>
+</message>
+<message>
+<source>No differences from the local editor text.</source>
+<translation>Brak różnic względem tekstu w lokalnym edytorze.</translation>
+</message>
 <message numerus="yes">
 <source>%n version(s)</source>
 <translation>
@@ -12173,6 +14531,15 @@ Nie można tego cofnąć!</translation>
 <numerusform>%n wersje</numerusform>
 <numerusform>%n wersji</numerusform>
 <numerusform>%n wersji</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%n historical version(s)</source>
+<translation>
+<numerusform>%n poprzednia wersja</numerusform>
+<numerusform>%n poprzednie wersje</numerusform>
+<numerusform>%n poprzednich wersji</numerusform>
+<numerusform>Poprzednie wersje: %n</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -12184,24 +14551,41 @@ Nie można tego cofnąć!</translation>
 <numerusform>%1 z %n wersji</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 of %n historical version(s)</source>
+<translation>
+<numerusform>%1 z %n poprzedniej wersji</numerusform>
+<numerusform>%1 z %n poprzednich wersji</numerusform>
+<numerusform>%1 z %n poprzednich wersji</numerusform>
+<numerusform>%1 z %n poprzednich wersji</numerusform>
+</translation>
+</message>
 </context>
 <context>
 <name>WebAppClientService</name>
-<message>
-<source>QOwnNotes is now connected via websocket to %1</source>
-<translation>QOwnNotes jest teraz połączony przez websocket z %1</translation>
-</message>
-<message>
-<source>QOwnNotes is now disconnected from websocket to %1</source>
-<translation>QOwnNotes jest teraz odłączony od sieci Web do %1</translation>
-</message>
 <message>
 <source>Image received</source>
 <translation>Obraz otrzymany</translation>
 </message>
 <message>
-<source>Insert image received from QOwnNotes web application?</source>
-<translation>Wstawić obraz otrzymany z aplikacji internetowej QOwnNotes?</translation>
+<source>QOwnNotes is now connected to the web application relay</source>
+<translation>QOwnNotes jest teraz połączony z przekaźnikiem aplikacji internetowej</translation>
+</message>
+<message>
+<source>QOwnNotes is now disconnected from the web application relay</source>
+<translation>QOwnNotes został rozłączony z przekaźnikiem aplikacji internetowej</translation>
+</message>
+<message>
+<source>Insert an image from a device connected to the web application relay?</source>
+<translation>Wstawić obraz z urządzenia połączonego z przekaźnikiem aplikacji internetowej?</translation>
+</message>
+<message>
+<source>Clipboard content received</source>
+<translation>Odebrano zawartość schowka</translation>
+</message>
+<message>
+<source>Replace your clipboard with content from the paired desktop?</source>
+<translation>Zastąpić zawartość schowka zawartością ze sparowanego komputera?</translation>
 </message>
 <message>
 <source>Text received from web app and copied to clipboard</source>
@@ -12279,6 +14663,26 @@ Nie można tego cofnąć!</translation>
 <translation>Odśwież</translation>
 </message>
 <message>
+<source>Clipboard pairing</source>
+<translation>Parowanie schowka</translation>
+</message>
+<message>
+<source>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</source>
+<translation>Wygeneruj token parowania i skopiuj go do dokładnie jednej innej instalacji QOwnNotes korzystającej z tego przekaźnika. Pozostaw pole puste, aby wyłączyć przesyłanie schowka. Nie używaj tokenu zdjęć.</translation>
+</message>
+<message>
+<source>Clipboard pairing token</source>
+<translation>Token parowania schowka</translation>
+</message>
+<message>
+<source>Show</source>
+<translation>Pokaż</translation>
+</message>
+<message>
+<source>Generate token</source>
+<translation>Wygeneruj token</translation>
+</message>
+<message>
 <source>Server URL:</source>
 <translation>Adres URL serwera:</translation>
 </message>
@@ -12297,6 +14701,10 @@ Nie można tego cofnąć!</translation>
 <message>
 <source>Show QR code</source>
 <translation>Pokaż kod QR</translation>
+</message>
+<message>
+<source>Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</source>
+<translation>Nie udało się zapisać tokenu parowania schowka. Wygeneruj token lub wklej pełny 32-znakowy token z drugiego komputera. Użyj tokenu innego niż token zdjęć.</translation>
 </message>
 <message>
 <source>Connection test</source>
@@ -12558,6 +14966,10 @@ Nie można tego cofnąć!</translation>
 <translation>Folder notatek</translation>
 </message>
 <message>
+<source>If you already use QOwnNotes or Nextcloud Notes on another device or on the web, select the folder that contains these notes in your locally synchronized Nextcloud folder. Depending on your language, it may be named "Notes", "Notizen" or something else.</source>
+<translation>Jeśli używasz już QOwnNotes lub Nextcloud Notes na innym urządzeniu albo w przeglądarce, wybierz folder zawierający te notatki w lokalnie synchronizowanym folderze Nextcloud. Zależnie od języka może on nosić nazwę „Notes”, „Notizen” lub inną.</translation>
+</message>
+<message>
 <source>Create note folder if not existing</source>
 <translation>Utwórz folder notatek jeżeli nie istnieje</translation>
 </message>
@@ -12568,6 +14980,14 @@ Nie można tego cofnąć!</translation>
 <message>
 <source>Select folder</source>
 <translation>Wybierz folder</translation>
+</message>
+<message>
+<source>Existing note folders found</source>
+<translation>Znaleziono istniejące foldery notatek</translation>
+</message>
+<message>
+<source>These folders already seem to contain notes. Click one to use it, so your notes are not split between different folders.</source>
+<translation>Wygląda na to, że te foldery już zawierają notatki. Kliknij jeden z nich, aby go użyć i nie rozdzielać notatek między różne foldery.</translation>
 </message>
 <message>
 <source>If you want to be able to access your note versions and your trashed notes on your Nextcloud / ownCloud server, you can configure QOwnNotes for it now. You can also do it at a later time.</source>
@@ -12637,6 +15057,51 @@ Nie można tego cofnąć!</translation>
 <source>Keep in mind that the note folder will be stored relative to the directory where QOwnNotes resides in portable mode! So you need to stay on the same drive.</source>
 <translation>Należy pamiętać, że w trybie przenośnym folder notatek będzie przechowywany w lokalizacji odpowiadającej katalogowi, w którym znajduje się QOwnNotes. Trzeba go zatem zachować na tym samym dysku.</translation>
 </message>
+<message>
+<source>%1+ notes</source>
+<translation>%1+ notatek</translation>
+</message>
+<message>
+<source>1 note</source>
+<translation>1 notatka</translation>
+</message>
+<message numerus="yes">
+<source>%n notes</source>
+<translation>
+<numerusform>%n notatka</numerusform>
+<numerusform>%n notatki</numerusform>
+<numerusform>%n notatek</numerusform>
+<numerusform>Notatki: %n</numerusform>
+</translation>
+</message>
+<message>
+<source>with subfolders</source>
+<translation>z podfolderami</translation>
+</message>
+<message>
+<source>used by QOwnNotes</source>
+<translation>używany przez QOwnNotes</translation>
+</message>
+<message>
+<source>The folder &lt;strong&gt;%1&lt;/strong&gt; on your computer already seems to contain notes.</source>
+<translation>Wygląda na to, że folder &lt;strong&gt;%1&lt;/strong&gt; na twoim komputerze już zawiera notatki.</translation>
+</message>
+<message>
+<source>Some folders on your computer already seem to contain notes, for example &lt;strong&gt;%1&lt;/strong&gt;.</source>
+<translation>Wygląda na to, że niektóre foldery na twoim komputerze już zawierają notatki, na przykład &lt;strong&gt;%1&lt;/strong&gt;.</translation>
+</message>
+<message>
+<source>Creating the new note folder &lt;strong&gt;%1&lt;/strong&gt; will keep your notes separate. If you already use QOwnNotes or Nextcloud Notes on another device or on the web, you probably want to use the existing folder instead.</source>
+<translation>Utworzenie nowego folderu notatek &lt;strong&gt;%1&lt;/strong&gt; rozdzieli twoje notatki. Jeśli używasz już QOwnNotes lub Nextcloud Notes na innym urządzeniu albo w przeglądarce, prawdopodobnie lepiej użyć istniejącego folderu.</translation>
+</message>
+<message>
+<source>Use existing folder</source>
+<translation>Użyj istniejącego folderu</translation>
+</message>
+<message>
+<source>Create new folder</source>
+<translation>Utwórz nowy folder</translation>
+</message>
 </context>
 <context>
 <name>main</name>
@@ -12659,6 +15124,10 @@ Nie można tego cofnąć!</translation>
 <message>
 <source>Allows multiple instances of QOwnNotes to be started even if disallowed in the settings.</source>
 <translation>Pozwala na uruchomienie wielu wystąpień QOwnNotes, nawet jeżeli zostało to zabronione w ustawieniach.</translation>
+</message>
+<message>
+<source>Prints startup phase timings to standard error.</source>
+<translation>Wypisuje czasy etapów uruchamiania na standardowym wyjściu błędów.</translation>
 </message>
 <message>
 <source>Clears the settings and runs the application.</source>

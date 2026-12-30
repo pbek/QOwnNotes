@@ -6,7 +6,9 @@ image: /screenshots/screenshot-note-relations.webp
 
 Het paneel Notitierelaties toont de **relaties tussen de huidige notitie en gekoppelde notities**, op verschillende niveaus.
 
-![notiterelaties](/screenshots/screenshot-note-relations.webp)
+See the [Note relations panel guide](../panels/note-relations.md) for when to use the graph instead of backlinks.
+
+![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - Relations between notes can be created by **linking to another note**, for example with the _Note link_ dialog
 - De syntaxis voor een notitielink is bijvoorbeeld `[Mijn notitie](pad/naar/Mijn%20notitie.md)`

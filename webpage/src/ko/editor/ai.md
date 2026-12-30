@@ -1,8 +1,9 @@
 # AI 지원
 
 좋아하는 AI 모델 (LLM)을 사용하여 노트 작성을 도와드릴 수 있습니다.
-**[Groq](https://groq.com/)** (무료 API 키를 받을 수 있기 때문에) 및 **[OpenAI](https://openai.com/)** 에 대한 기본 지원이 있습니다
-하지만 내부 API는 스크립트를 사용하는 다른 AI 모델로 쉽게 확장할 수 있도록 설계되었습니다.
+There is built-in support for **[OpenRouter](https://openrouter.ai/)**,
+**[Groq](https://groq.com/)** (because you can get free API keys) and **[OpenAI](https://openai.com/)**,
+but the internal API is designed to be easily extendable to other AI models with scripts.
 스크립트 저장소에는 시작할 수 있도록 여러 AI 백엔드 통합 스크립트가 있습니다.
 
 ::: tip
@@ -11,7 +12,7 @@
 :::
 
 - **AI 도구 모음**과 **편집 기본 메뉴**에 서비스를 켤 수 있는 섹션이 있으며, AI 백엔드와 모델을 선택할 수 있습니다
-- 새로운 **AI 설정**에서 [OpenAI](https://openai.com/) 및 [Groq](https://groq.com/) API 키를 추가할 수 있습니다
+- You can add an [OpenRouter](https://openrouter.ai/settings/keys), [Groq](https://groq.com/) or [OpenAI](https://openai.com/) API key in **AI settings**
   - 스크립트 저장소에서 _Ollama_ 및 _llama.cpp_와 같은 **AI 백엔드 통합**을 더 찾아보세요
 - 새로운 `script.aiComplete(prompt)` 스크립팅 명령을 자신의 상상력에 맞게 사용하세요
   - 자세한 내용은 다음을 참조하시기 바랍니다
@@ -24,6 +25,28 @@
   예를 들어 요약하거나 번역하거나 오타와 문법 오류를 수정하는 것입니다
 
 ![ai-settings](/img/editor/ai-settings.webp)
+
+## OpenRouter free models
+
+OpenRouter is listed first in AI settings. Create an API key, enter it there, and use
+the connection test. Then select **OpenRouter** in the AI toolbar and enable AI.
+API keys are stored encrypted, like the other built-in providers.
+
+The default OpenRouter model, `openrouter/free`, routes requests only to available
+free models. It is the best option if you do not want to depend on a particular
+free model remaining available. You can also select:
+
+- `google/gemma-4-26b-a4b-it:free` — an efficient instruction-following model for note editing
+- `google/gemma-4-31b-it:free` — a larger model for summarizing, rewriting and organizing notes
+- `liquid/lfm-2.5-2.6b:free` — a compact model for extracting information from notes
+
+These models have zero input and output token prices when added, but perpetual free
+hosting cannot be guaranteed. Free variants can be retired or rate-limited. QOwnNotes
+does not configure a fallback to paid models. See OpenRouter's
+[free model documentation](https://openrouter.ai/docs/guides/routing/model-variants/free).
+
+Note text submitted to AI is sent to OpenRouter and the selected model provider.
+Review their privacy and data policies before sending sensitive notes.
 
 ## MCP 서버
 

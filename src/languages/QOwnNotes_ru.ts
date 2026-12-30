@@ -54,6 +54,18 @@
 <translation>Ключи API</translation>
 </message>
 <message>
+<source>OpenRouter API key:</source>
+<translation>Ключ API OpenRouter:</translation>
+</message>
+<message>
+<source>Create OpenRouter API key</source>
+<translation>Создать ключ API OpenRouter</translation>
+</message>
+<message>
+<source>OpenRouter includes a free-only model router and free models for working with notes. Free model availability and rate limits may change. Notes sent to AI are shared with OpenRouter and the selected model provider.</source>
+<translation>OpenRouter предлагает маршрутизатор, который выбирает только бесплатные модели, и бесплатные модели для работы с заметками. Доступность бесплатных моделей и лимиты запросов могут измениться. Заметки, отправленные ИИ, передаются OpenRouter и поставщику выбранной модели.</translation>
+</message>
+<message>
 <source>OpenAI API key:</source>
 <translation>Ключ API OpenAI:</translation>
 </message>
@@ -233,8 +245,66 @@
 <context>
 <name>BacklinkWidget</name>
 <message>
+<source>Link this mention</source>
+<translation>Добавить ссылку к этому упоминанию</translation>
+</message>
+<message>
 <source>Open note and find &lt;code&gt;%1&lt;/code&gt;</source>
 <translation>Открыть заметку и найти &lt;code&gt;%1&lt;/code&gt;</translation>
+</message>
+<message>
+<source>Unlinked mentions: %1</source>
+<translation>Упоминания без ссылок: %1</translation>
+</message>
+<message>
+<source>No unlinked mentions</source>
+<translation>Нет упоминаний без ссылок</translation>
+</message>
+<message>
+<source>Searching…</source>
+<translation>Поиск…</translation>
+</message>
+</context>
+<context>
+<name>CalloutDialog</name>
+<message>
+<source>Insert callout</source>
+<translation>Вставить блок-выноску</translation>
+</message>
+<message>
+<source>T&amp;ype:</source>
+<translation>Т&amp;ип:</translation>
+</message>
+<message>
+<source>&amp;Title:</source>
+<translation>&amp;Заголовок:</translation>
+</message>
+<message>
+<source>Optional</source>
+<translation>Необязательно</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>Примечание</translation>
+</message>
+<message>
+<source>Tip</source>
+<translation>Совет</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>Предупреждение</translation>
+</message>
+</context>
+<context>
+<name>ClockDialWidget</name>
+<message>
+<source>Clock face</source>
+<translation>Циферблат</translation>
+</message>
+<message>
+<source>Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</source>
+<translation>Нажмите или перетащите, чтобы выбрать значение. Для точной настройки используйте колёсико мыши или клавиши со стрелками, а для переключения между часами и минутами — Tab</translation>
 </message>
 </context>
 <context>
@@ -294,6 +364,14 @@
 <message>
 <source>Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</source>
 <translation>Версия %1 устаревшего приложения QOwnNotesAPI слишком старая и может вызвать проблемы в QOwnNotes. В Nextcloud перейдите на приложение QOwnNotes для Nextcloud. Для ownCloud требуется совместимая версия QOwnNotesAPI.</translation>
+</message>
+<message>
+<source>QOwnNotesAPI is deprecated on Nextcloud</source>
+<translation>QOwnNotesAPI для Nextcloud устарело</translation>
+</message>
+<message>
+<source>This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href="%1"&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</source>
+<translation>Это подключение к Nextcloud использует устаревшее приложение QOwnNotesAPI. Пока его можно использовать, но мы рекомендуем перейти на QOwnNotes for Nextcloud, если ваш сервер его поддерживает.&lt;br /&gt;&lt;br /&gt;Перед удалением QOwnNotesAPI прочитайте &lt;a href="%1"&gt;руководство по переходу&lt;/a&gt;.</translation>
 </message>
 <message>
 <source>Nextcloud / ownCloud server connection error</source>
@@ -1407,6 +1485,18 @@ Connection error message: </source>
 <source>Reset code font</source>
 <translation>Сбросить шрифт кода</translation>
 </message>
+<message>
+<source>Enable standard and contextual ligatures in editor text and code. Requires a font with ligature support, such as Fira Code. When unchecked, the font's default behavior is used. Restart required.</source>
+<translation>Включает стандартные и контекстные лигатуры для текста и кода в редакторе. Требуется шрифт с поддержкой лигатур, например Fira Code. Если флажок снят, используются настройки шрифта по умолчанию. Требуется перезапуск.</translation>
+</message>
+<message>
+<source>Enable font ligatures</source>
+<translation>Включить лигатуры шрифта</translation>
+</message>
+<message>
+<source>Font ligature control requires Qt 6.7 or newer.</source>
+<translation>Для управления лигатурами шрифта необходим Qt 6.7 или новее.</translation>
+</message>
 </context>
 <context>
 <name>EditorSettingsWidget</name>
@@ -1511,6 +1601,14 @@ Connection error message: </source>
 <translation>Показывать небольшие изображения предварительного просмотра Markdown в редакторе, если после изображения нет текста</translation>
 </message>
 <message>
+<source>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</source>
+<translation>Удерживайте Ctrl (Command в macOS) и наведите указатель на ссылку на изображение в Markdown для предварительного просмотра</translation>
+</message>
+<message>
+<source>Show Markdown image previews on hover</source>
+<translation>Показывать предпросмотр изображений Markdown при наведении</translation>
+</message>
+<message>
 <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
 <translation>Показывает кнопки сворачивания для заголовков Markdown и позволяет сворачивать их содержимое</translation>
 </message>
@@ -1537,6 +1635,10 @@ Connection error message: </source>
 <message>
 <source>Show note filename selection when [[ is typed</source>
 <translation>Показывать выбор имени файла заметки при вводе [[</translation>
+</message>
+<message>
+<source>Enable note embeds ![[note name]] in the preview</source>
+<translation>Включить встраивание заметок ![[note name]] в предпросмотре</translation>
 </message>
 <message>
 <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
@@ -1571,16 +1673,16 @@ Connection error message: </source>
 <translation>Включить висячий отступ для списков Markdown</translation>
 </message>
 <message>
-<source>Here you can set your own time format for inserting the current time into a note.</source>
-<translation>Здесь вы можете задать собственный формат времени для вставки текущего времени в заметку.</translation>
+<source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</source>
+<translation>Задайте формат вставки текущей даты и времени в заметку. Оставьте поле пустым, чтобы вставлять только дату в системном кратком формате.</translation>
 </message>
 <message>
-<source>Insert current time</source>
-<translation>Вставить текущее время</translation>
+<source>Insert current date and time</source>
+<translation>Вставить текущую дату и время</translation>
 </message>
 <message>
-<source>Time format:</source>
-<translation>Формат времени:</translation>
+<source>Date and time format:</source>
+<translation>Формат даты и времени:</translation>
 </message>
 <message>
 <source>Enter your custom time format, like "dd.MM.yyyy hh:mm"</source>
@@ -2436,6 +2538,18 @@ Connection error message: </source>
 <translation>Блок цитаты</translation>
 </message>
 <message>
+<source>Callout (note)</source>
+<translation>Выноска (примечание)</translation>
+</message>
+<message>
+<source>Callout (tip)</source>
+<translation>Выноска (совет)</translation>
+</message>
+<message>
+<source>Callout (warning)</source>
+<translation>Выноска (предупреждение)</translation>
+</message>
+<message>
 <source>Table</source>
 <translation>Таблица</translation>
 </message>
@@ -2573,6 +2687,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Ignore all external modifications of the current note</source>
 <translation>Игнорировать все внешние изменения текущей заметки</translation>
+</message>
+<message>
+<source>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</source>
+<translation>Преобразовывать новые вставленные или импортированные изображения, копируемые в папку заметок. Анимированные и векторные изображения сохраняют исходный формат.</translation>
+</message>
+<message>
+<source>Save inserted images as WebP</source>
+<translation>Сохранять вставленные изображения в формате WebP</translation>
 </message>
 <message>
 <source>Use legacy way to link to notes, images and attachments</source>
@@ -2778,6 +2900,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</source>
 <translation>Обратите внимание, что повторная инициализация базы данных также удалит кэшированные элементы задач, настроенные папки заметок и скрипты!</translation>
+</message>
+<message>
+<source>WebP encoding is unavailable in this installation.</source>
+<translation>В этой установке кодирование в WebP недоступно.</translation>
 </message>
 <message>
 <source>Do you really want to clear the local database? This will also remove your configured note folders and your cached todo items!</source>
@@ -3249,6 +3375,26 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Title (optional)</source>
 <translation>Заголовок (необязательно)</translation>
+</message>
+<message>
+<source>Preview width:</source>
+<translation>Ширина в предпросмотре:</translation>
+</message>
+<message>
+<source>Set the width in the note preview. Auto leaves it unspecified.</source>
+<translation>Задайте ширину в предпросмотре заметки. В режиме «Авто» ширина не задаётся.</translation>
+</message>
+<message>
+<source>Auto</source>
+<translation>Авто</translation>
+</message>
+<message>
+<source>Preview height:</source>
+<translation>Высота в предпросмотре:</translation>
+</message>
+<message>
+<source>Set the height in the note preview. Auto leaves it unspecified.</source>
+<translation>Задайте высоту в предпросмотре заметки. В режиме «Авто» высота не задаётся.</translation>
 </message>
 <message>
 <source>Scaling width:</source>
@@ -4133,9 +4279,9 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>По умолчанию включены только список заметок слева и панель редактирования заметок справа.</translation>
 </message>
 <message>
-<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the preview panel on the right are enabled by default.</source>
+<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the document overview and preview panels on the right are enabled by default.</source>
 <comment>Layout preset description</comment>
-<translation>По умолчанию большинство панелей включено: список заметок слева, панели тегов, панель редактирования заметок в центре и панель предварительного просмотра справа.</translation>
+<translation>По умолчанию включено большинство панелей: список заметок слева, панели тегов, редактор заметок в центре, а также обзор документа и предпросмотр справа.</translation>
 </message>
 <message>
 <source>Most of the panels, like the note list on the left, the tagging panels, and only the preview panel on the right are enabled by default. You will need another layout to actually edit notes!</source>
@@ -4279,6 +4425,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Выберите локальный файл или каталог для ссылки</translation>
 </message>
 <message>
+<source>Stop fetching the title of the webpage</source>
+<translation>Прекратить получение заголовка веб-страницы</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Отмена</translation>
+</message>
+<message>
 <source>Clear link name and fetch title of webpage again</source>
 <translation>Очистить название ссылки и снова получить заголовок веб-страницы</translation>
 </message>
@@ -4342,6 +4496,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <source>&amp;Insert link</source>
 <translation>&amp;Вставить ссылку</translation>
 </message>
+<message>
+<source>Search for a note to embed</source>
+<translation>Найти заметку для встраивания</translation>
+</message>
+<message>
+<source>Search for a heading to embed</source>
+<translation>Найти заголовок для встраивания</translation>
+</message>
+<message>
+<source>&amp;Insert embed</source>
+<translation>&amp;Вставить встроенный фрагмент</translation>
+</message>
+<message>
+<source>Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</source>
+<translation>Выберите всю заметку или заголовок. Содержимое показывается в предпросмотре, а редактируется в исходной заметке.</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s)</source>
 <translation>
@@ -4359,6 +4529,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>%1 из %n заметок</numerusform>
 <numerusform>%1 из %n заметки</numerusform>
 </translation>
+</message>
+<message>
+<source>Could not fetch the title: %1</source>
+<translation>Не удалось получить заголовок: %1</translation>
+</message>
+<message>
+<source>The webpage has no title</source>
+<translation>У веб-страницы нет заголовка</translation>
 </message>
 <message>
 <source>Select file to link to</source>
@@ -4383,6 +4561,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Select directory to link to (absolute)</source>
 <translation>Выбрать каталог для ссылки (абсолютный путь)</translation>
+</message>
+<message>
+<source>Entire note</source>
+<translation>Вся заметка</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>Зашифрованные заметки нельзя встраивать.</translation>
+</message>
+<message>
+<source>This note cannot be addressed by a wiki-style link.</source>
+<translation>На эту заметку нельзя сослаться вики-ссылкой.</translation>
+</message>
+<message>
+<source>Fetching the title from %1…</source>
+<translation>Получение заголовка с %1…</translation>
 </message>
 </context>
 <context>
@@ -4423,6 +4617,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Дата удаления</translation>
 </message>
 <message>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>Выбрать все заметки в корзине или снять выделение</translation>
+</message>
+<message>
+<source>Select all</source>
+<translation>Выбрать все</translation>
+</message>
+<message>
 <source>Select a trashed note to see its text</source>
 <translation>Выберите заметку в корзине, чтобы просмотреть её текст</translation>
 </message>
@@ -4447,6 +4649,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Файл будет восстановлен в: %1</translation>
 </message>
 <message>
+<source>&amp;Restore</source>
+<translation>&amp;Восстановить</translation>
+</message>
+<message>
+<source>Re&amp;move</source>
+<translation>&amp;Удалить</translation>
+</message>
+<message>
+<source>Permanently remove selected notes</source>
+<translation>Удалить выбранные заметки навсегда</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>Снять выделение</translation>
+</message>
+<message>
 <source>File &lt;strong&gt;%1&lt;/strong&gt; isn't readable and can't be restored!</source>
 <translation>Файл &lt;strong&gt;%1&lt;/strong&gt; не читается и не может быть восстановлен!</translation>
 </message>
@@ -4458,6 +4676,18 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>Восстановить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?</numerusform>
 <numerusform>Восстановить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?</numerusform>
 </translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Отмена</translation>
+</message>
+<message>
+<source>Restoring notes</source>
+<translation>Восстановление заметок</translation>
+</message>
+<message>
+<source>Restoring %1…</source>
+<translation>Восстановление %1…</translation>
 </message>
 <message>
 <source>Notes restored</source>
@@ -4472,6 +4702,19 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>&lt;strong&gt;%n&lt;/strong&gt; заметок было восстановлено</numerusform>
 </translation>
 </message>
+<message>
+<source>Not all notes were restored</source>
+<translation>Восстановлены не все заметки</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</source>
+<translation>
+<numerusform>Не удалось восстановить &lt;strong&gt;%n&lt;/strong&gt; заметку:</numerusform>
+<numerusform>Не удалось восстановить &lt;strong&gt;%n&lt;/strong&gt; заметки:</numerusform>
+<numerusform>Не удалось восстановить &lt;strong&gt;%n&lt;/strong&gt; заметок:</numerusform>
+<numerusform>Не удалось восстановить &lt;strong&gt;%n&lt;/strong&gt; заметки:</numerusform>
+</translation>
+</message>
 <message numerus="yes">
 <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?</source>
 <translation>
@@ -4480,6 +4723,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?</numerusform>
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?</numerusform>
 </translation>
+</message>
+<message>
+<source>Removing notes</source>
+<translation>Удаление заметок</translation>
+</message>
+<message>
+<source>Removing %1…</source>
+<translation>Удаление %1…</translation>
 </message>
 <message>
 <source>Notes removed</source>
@@ -4492,6 +4743,28 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>&lt;strong&gt;%n&lt;/strong&gt; заметки были удалены</numerusform>
 <numerusform>&lt;strong&gt;%n&lt;/strong&gt; заметок было удалено</numerusform>
 <numerusform>&lt;strong&gt;%n&lt;/strong&gt; заметок было удалено</numerusform>
+</translation>
+</message>
+<message>
+<source>Not all notes were removed</source>
+<translation>Удалены не все заметки</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</source>
+<translation>
+<numerusform>Не удалось удалить &lt;strong&gt;%n&lt;/strong&gt; заметку:</numerusform>
+<numerusform>Не удалось удалить &lt;strong&gt;%n&lt;/strong&gt; заметки:</numerusform>
+<numerusform>Не удалось удалить &lt;strong&gt;%n&lt;/strong&gt; заметок:</numerusform>
+<numerusform>Не удалось удалить &lt;strong&gt;%n&lt;/strong&gt; заметки:</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -4510,6 +4783,51 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>%1 из %n заметок в корзине</numerusform>
 <numerusform>%1 из %n заметок в корзине</numerusform>
 <numerusform>%1 из %n заметки в корзине</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · выбрана %n заметка</numerusform>
+<numerusform>%1 · выбраны %n заметки</numerusform>
+<numerusform>%1 · выбрано %n заметок</numerusform>
+<numerusform>%1 · выбрано %n заметки</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Re&amp;move %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes</source>
+<translation>
+<numerusform>Восстановить %n заметку</numerusform>
+<numerusform>Восстановить %n заметки</numerusform>
+<numerusform>Восстановить %n заметок</numerusform>
+<numerusform>Восстановить %n заметки</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Remove %n notes</source>
+<translation>
+<numerusform>Удалить %n заметку</numerusform>
+<numerusform>Удалить %n заметки</numerusform>
+<numerusform>Удалить %n заметок</numerusform>
+<numerusform>Удалить %n заметки</numerusform>
 </translation>
 </message>
 <message>
@@ -4621,10 +4939,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <context>
 <name>MainWindow</name>
 <message>
-<source>Add tag</source>
-<translation>Добавить тег</translation>
-</message>
-<message>
 <source>Navigation</source>
 <translation>Навигация</translation>
 </message>
@@ -4643,10 +4957,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Backlinks</source>
 <translation>Обратные ссылки</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>Добавить тег к текущей заметке</translation>
 </message>
 <message>
 <source>&amp;Note</source>
@@ -4717,10 +5027,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Сортировка по дате</translation>
 </message>
 <message>
-<source>Show note &amp;versions</source>
-<translation>Показать &amp;версии заметки</translation>
-</message>
-<message>
 <source>Show note versions on server</source>
 <translation>Показать версии заметки на сервере</translation>
 </message>
@@ -4767,10 +5073,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Search or create note</source>
 <translation>Найти или создать заметку</translation>
-</message>
-<message>
-<source>New tag</source>
-<translation>Новый тег</translation>
 </message>
 <message>
 <source>Export</source>
@@ -4837,6 +5139,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Операции со списками</translation>
 </message>
 <message>
+<source>Switch to note tab</source>
+<translation>Переключиться на вкладку заметки</translation>
+</message>
+<message>
 <source>Markdown operations</source>
 <translation>Операции Markdown</translation>
 </message>
@@ -4882,8 +5188,24 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>O &amp;QOwnNotes…</translation>
 </message>
 <message>
+<source>Quick &amp;Open Note…</source>
+<translation>Быстро &amp;открыть заметку…</translation>
+</message>
+<message>
+<source>Open Reference Note…</source>
+<translation>Открыть справочную заметку…</translation>
+</message>
+<message>
+<source>View a read-only note beside the editor</source>
+<translation>Показать заметку только для чтения рядом с редактором</translation>
+</message>
+<message>
 <source>Post questions, feature requests or problems with the help of the issue assistant</source>
 <translation>Задать вопрос, отправить пожелание или сообщить о проблеме через помощника по проблемам</translation>
+</message>
+<message>
+<source>Show cloud note &amp;versions</source>
+<translation>Показать &amp;версии заметки в облаке</translation>
 </message>
 <message>
 <source>Show remote trash</source>
@@ -4946,8 +5268,8 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>&amp;База знаний</translation>
 </message>
 <message>
-<source>Insert current &amp;time</source>
-<translation>Вставить &amp;текущее время</translation>
+<source>Insert current date and &amp;time</source>
+<translation>Вставить текущую дату и &amp;время</translation>
 </message>
 <message>
 <source>Show &amp;Todo List</source>
@@ -5311,6 +5633,46 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>Следующая вкладка</translation>
 </message>
 <message>
+<source>Open note tabs…</source>
+<translation>Открытые вкладки заметок…</translation>
+</message>
+<message>
+<source>Tab 1</source>
+<translation>Вкладка 1</translation>
+</message>
+<message>
+<source>Tab 2</source>
+<translation>Вкладка 2</translation>
+</message>
+<message>
+<source>Tab 3</source>
+<translation>Вкладка 3</translation>
+</message>
+<message>
+<source>Tab 4</source>
+<translation>Вкладка 4</translation>
+</message>
+<message>
+<source>Tab 5</source>
+<translation>Вкладка 5</translation>
+</message>
+<message>
+<source>Tab 6</source>
+<translation>Вкладка 6</translation>
+</message>
+<message>
+<source>Tab 7</source>
+<translation>Вкладка 7</translation>
+</message>
+<message>
+<source>Tab 8</source>
+<translation>Вкладка 8</translation>
+</message>
+<message>
+<source>Last tab</source>
+<translation>Последняя вкладка</translation>
+</message>
+<message>
 <source>Close current note tab</source>
 <translation>Закрыть текущую вкладку заметки</translation>
 </message>
@@ -5413,6 +5775,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Ctrl+Shift+L</source>
 <translation>Ctrl+Shift+L</translation>
+</message>
+<message>
+<source>Insert note &amp;embed…</source>
+<translation>Вставить &amp;встроенную заметку…</translation>
+</message>
+<message>
+<source>Insert call&amp;out…</source>
+<translation>Вставить блок-&amp;выноску…</translation>
 </message>
 <message>
 <source>Import notes from Joplin</source>
@@ -5684,45 +6054,45 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 
 If the trash is enabled on your ownCloud server you should be able to restore them from there.</source>
 <translation>
-<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выделенных заметок?
+<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выделенную заметку?
 
 Если на сервере ownCloud включена корзина, то заметку можно будет восстановить из неё.</numerusform>
 <numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранные заметки?
 
-Если на сервере ownCloud/NextCloud включена корзина, то заметки можно будет восстановить из неё.</numerusform>
-<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выделенных заметок?
+Если на вашем сервере ownCloud включена корзина, заметки можно будет восстановить оттуда.</numerusform>
+<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок?
 
-Если на сервере ownCloud/NextCloud включена корзина, то заметки можно будет восстановить из неё.</numerusform>
-<numerusform>Удалить &lt;strong&gt;%n&lt;/strong&gt; выделенных заметок?
+Если на вашем сервере ownCloud включена корзина, заметки можно будет восстановить оттуда.</numerusform>
+<numerusform>Удалить выбранные заметки (&lt;strong&gt;%n&lt;/strong&gt;)?
 
-Если на сервере ownCloud/NextCloud включена корзина, то заметки можно будет восстановить из неё.</numerusform>
+Если на вашем сервере ownCloud включена корзина, заметки можно будет восстановить оттуда.</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>Переместить выбранную заметку в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Переместить %n выбранную заметку в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 <numerusform>Переместить %n выбранные заметки в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 <numerusform>Переместить %n выбранных заметок в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Переместить %n выбранных заметок в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Переместить выбранные заметки (%n) в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>Копировать выбранную заметку в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Копировать %n выбранные заметки в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Копировать %n выбранных заметок в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Копировать %n выбранных заметок в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Скопировать %n выбранную заметку в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Скопировать %n выбранные заметки в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Скопировать %n выбранных заметок в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Скопировать выбранные заметки (%n) в &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</source>
 <translation>
-<numerusform>Заметка скопирована в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>%n заметка скопирована в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
 <numerusform>%n заметки скопированы в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
 <numerusform>%n заметок скопировано в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
-<numerusform>%n заметок скопировано в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>Заметки (%n) скопированы в &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
 </translation>
 </message>
 <message>
@@ -5834,6 +6204,34 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Папка с заметками &lt;b&gt;%1&lt;/b&gt; с путём &lt;b&gt;%2&lt;/b&gt; больше не сушествует!</translation>
 </message>
 <message>
+<source>Reference · Read-only</source>
+<translation>Справочная заметка · Только чтение</translation>
+</message>
+<message>
+<source>Change…</source>
+<translation>Изменить…</translation>
+</message>
+<message>
+<source>Choose a different reference note</source>
+<translation>Выбрать другую справочную заметку</translation>
+</message>
+<message>
+<source>Close reference note</source>
+<translation>Закрыть справочную заметку</translation>
+</message>
+<message>
+<source>Reference note (read-only)</source>
+<translation>Справочная заметка (только чтение)</translation>
+</message>
+<message>
+<source>This reference note is no longer available.</source>
+<translation>Эта справочная заметка больше недоступна.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be displayed in the reference pane.</source>
+<translation>Зашифрованные заметки нельзя отображать в справочной панели.</translation>
+</message>
+<message>
 <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
 <translation>Поддержка Git не включена для текущей папки заметок, хотите включить ее в настройках?</translation>
 </message>
@@ -5875,16 +6273,8 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Имя файла заметки «%1» скопировано в буфер обмена</translation>
 </message>
 <message>
-<source>Clipboard sent successfully</source>
-<translation>Буфер обмена успешно отправлен</translation>
-</message>
-<message>
 <source>Failed to send clipboard</source>
 <translation>Не удалось отправить буфер обмена</translation>
-</message>
-<message>
-<source>Clipboard text sent successfully</source>
-<translation>Текст буфера обмена успешно отправлен</translation>
 </message>
 <message>
 <source>Failed to send clipboard text</source>
@@ -6103,6 +6493,22 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Обзор документа</translation>
 </message>
 <message>
+<source>Note properties</source>
+<translation>Свойства заметки</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>Сохранённые представления свойств</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>В этой заметке есть несохранённые изменения. Сохраните её, прежде чем редактировать её свойство здесь.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Эта заметка доступна только для чтения.</translation>
+</message>
+<message>
 <source>Log</source>
 <translation>Журнал</translation>
 </message>
@@ -6231,6 +6637,10 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Заметки из корзины загружаются с сервера Nextcloud / ownCloud</translation>
 </message>
 <message>
+<source>Insert note embed</source>
+<translation>Вставить встроенную заметку</translation>
+</message>
+<message>
 <source>Insert note file</source>
 <translation>Вставить файл заметки</translation>
 </message>
@@ -6259,8 +6669,139 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Загрузка изображений завершена</translation>
 </message>
 <message>
+<source>No paired clipboard desktop is connected</source>
+<translation>Нет подключения к компьютеру, сопряжённому для передачи буфера обмена</translation>
+</message>
+<message>
+<source>Clipboard sent to paired desktop</source>
+<translation>Содержимое буфера обмена отправлено на сопряжённый компьютер</translation>
+</message>
+<message>
+<source>Clipboard text sent to paired desktop</source>
+<translation>Текст из буфера обмена отправлен на сопряжённый компьютер</translation>
+</message>
+<message>
 <source>Open &amp;settings</source>
 <translation>Открыть &amp;настройки</translation>
+</message>
+</context>
+<context>
+<name>MarkdownFormatToolbar</name>
+<message>
+<source>Markdown formatting</source>
+<translation>Форматирование Markdown</translation>
+</message>
+<message>
+<source>Bold</source>
+<translation>Полужирный</translation>
+</message>
+<message>
+<source>Format the selected text as bold</source>
+<translation>Сделать выделенный текст полужирным</translation>
+</message>
+<message>
+<source>Italic</source>
+<translation>Курсив</translation>
+</message>
+<message>
+<source>Format the selected text as italic</source>
+<translation>Выделить выбранный текст курсивом</translation>
+</message>
+<message>
+<source>Strike out</source>
+<translation>Зачёркивание</translation>
+</message>
+<message>
+<source>Strike out the selected text</source>
+<translation>Зачеркнуть выделенный текст</translation>
+</message>
+<message>
+<source>Inline code</source>
+<translation>Встроенный код</translation>
+</message>
+<message>
+<source>Format the selected text as inline code</source>
+<translation>Оформить выделенный текст как встроенный код</translation>
+</message>
+<message>
+<source>Code block</source>
+<translation>Блок кода</translation>
+</message>
+<message>
+<source>Insert a code block or put the selected lines into one</source>
+<translation>Вставить блок кода или поместить в него выделенные строки</translation>
+</message>
+<message>
+<source>Quote</source>
+<translation>Цитата</translation>
+</message>
+<message>
+<source>Insert a block quote or quote the selected lines</source>
+<translation>Вставить блок цитаты или процитировать выделенные строки</translation>
+</message>
+<message>
+<source>Bullet list</source>
+<translation>Маркированный список</translation>
+</message>
+<message>
+<source>Insert a bullet list or turn the selected lines into one</source>
+<translation>Вставить маркированный список или преобразовать в него выделенные строки</translation>
+</message>
+<message>
+<source>Numbered list</source>
+<translation>Нумерованный список</translation>
+</message>
+<message>
+<source>Insert a numbered list or turn the selected lines into one</source>
+<translation>Вставить нумерованный список или преобразовать в него выделенные строки</translation>
+</message>
+<message>
+<source>Checklist</source>
+<translation>Список задач</translation>
+</message>
+<message>
+<source>Insert a checklist or turn the selected lines into one</source>
+<translation>Вставить список задач или преобразовать в него выделенные строки</translation>
+</message>
+<message>
+<source>Link</source>
+<translation>Ссылка</translation>
+</message>
+<message>
+<source>Insert a link or link the selected text</source>
+<translation>Вставить ссылку или сделать выделенный текст ссылкой</translation>
+</message>
+<message>
+<source>Markdown help</source>
+<translation>Справка по Markdown</translation>
+</message>
+<message>
+<source>Open the Markdown cheat sheet</source>
+<translation>Открыть краткую памятку по Markdown</translation>
+</message>
+<message>
+<source>Format</source>
+<translation>Форматирование</translation>
+</message>
+<message>
+<source>Insert link</source>
+<translation>Вставить ссылку</translation>
+</message>
+<message>
+<source>URL:</source>
+<translation>URL:</translation>
+</message>
+<message>
+<source>URL for "%1":</source>
+<translation>URL для «%1»:</translation>
+</message>
+<message>
+<source>Insert</source>
+<translation>Вставить</translation>
+</message>
+<message>
+<source>link text</source>
+<translation>текст ссылки</translation>
 </message>
 </context>
 <context>
@@ -6650,6 +7191,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
 <name>NavigationManager</name>
 <message>
+<source>Backlinks</source>
+<translation>Обратные ссылки</translation>
+</message>
+<message>
+<source>This mention changed. Please select it again.</source>
+<translation>Это упоминание изменилось. Выберите его заново.</translation>
+</message>
+<message>
 <source>Update backlinks</source>
 <translation>Обновить обратные ссылки</translation>
 </message>
@@ -6868,8 +7417,32 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Заголовок:</translation>
 </message>
 <message>
+<source>Mark the card as done in Nextcloud Deck</source>
+<translation>Отметить карточку как выполненную в Nextcloud Deck</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>Выполнено</translation>
+</message>
+<message>
 <source>Set a due date for the card</source>
 <translation>Задать срок для карточки</translation>
+</message>
+<message>
+<source>Due date of the card</source>
+<translation>Дата выполнения карточки</translation>
+</message>
+<message>
+<source>Due time of the card</source>
+<translation>Время выполнения карточки</translation>
+</message>
+<message>
+<source>Move the due date earlier or later</source>
+<translation>Перенести срок на более раннюю или позднюю дату</translation>
+</message>
+<message>
+<source>Shift:</source>
+<translation>Сдвиг:</translation>
 </message>
 <message>
 <source>Move the due date one day earlier</source>
@@ -6896,8 +7469,52 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Перенести срок на день позже</translation>
 </message>
 <message>
+<source>Set the due date to a common day, the time is kept</source>
+<translation>Выбрать один из типовых сроков, сохранив время.</translation>
+</message>
+<message>
+<source>Set to:</source>
+<translation>Установить на:</translation>
+</message>
+<message>
+<source>Set the due date to today, the time is kept</source>
+<translation>Установить срок на сегодня, сохранив время.</translation>
+</message>
+<message>
+<source>Today</source>
+<translation>Сегодня</translation>
+</message>
+<message>
+<source>Set the due date to tomorrow, the time is kept</source>
+<translation>Установить срок на завтра, сохранив время.</translation>
+</message>
+<message>
+<source>Tomorrow</source>
+<translation>Завтра</translation>
+</message>
+<message>
+<source>Set the due date to the first day of next week, the time is kept</source>
+<translation>Установить срок на первый день следующей недели, сохранив время.</translation>
+</message>
+<message>
+<source>Next week</source>
+<translation>Следующая неделя</translation>
+</message>
+<message>
+<source>Tags of the card, they are shared with all cards of the board</source>
+<translation>Теги карточки доступны всем карточкам этой доски.</translation>
+</message>
+<message>
+<source>Tags:</source>
+<translation>Теги:</translation>
+</message>
+<message>
 <source>Add a description using Markdown</source>
 <translation>Добавить описание в формате Markdown</translation>
+</message>
+<message>
+<source>Mark as done</source>
+<translation>Отметить как выполненную</translation>
 </message>
 <message>
 <source>Move card to another board or stack</source>
@@ -6934,6 +7551,18 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Create and insert link</source>
 <translation>Создать и вставить ссылку</translation>
+</message>
+<message>
+<source>Col&amp;umns</source>
+<translation>Стол&amp;бцы</translation>
+</message>
+<message>
+<source>Show or hide optional card columns</source>
+<translation>Показать или скрыть дополнительные столбцы карточек</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Теги</translation>
 </message>
 <message>
 <source>Show archived cards</source>
@@ -7002,6 +7631,42 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Insert links</source>
 <translation>Вставить ссылки</translation>
+</message>
+<message>
+<source>Card ID</source>
+<translation>ID карточки</translation>
+</message>
+<message>
+<source>Start date</source>
+<translation>Дата начала</translation>
+</message>
+<message>
+<source>Attachments</source>
+<translation>Вложения</translation>
+</message>
+<message>
+<source>Dependencies</source>
+<translation>Зависимости</translation>
+</message>
+<message>
+<source>Assignees</source>
+<translation>Исполнители</translation>
+</message>
+<message>
+<source>Last modified</source>
+<translation>Последнее изменение</translation>
+</message>
+<message>
+<source>Card color</source>
+<translation>Цвет карточки</translation>
+</message>
+<message>
+<source>Add or remove tags of the card, or create new tags</source>
+<translation>Добавить или удалить теги карточки либо создать новые</translation>
+</message>
+<message>
+<source>New tags are created right away, the tags of the card are stored when the card is saved.</source>
+<translation>Новые теги создаются сразу, а теги карточки сохраняются при сохранении карточки.</translation>
 </message>
 <message>
 <source>Save and insert into note</source>
@@ -7080,6 +7745,18 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <source>No due date</source>
 <translation>Нет срока выполнения</translation>
 </message>
+<message>
+<source>Tags: %1</source>
+<translation>Теги: %1</translation>
+</message>
+<message>
+<source>Nextcloud Deck doesn't provide this for archived cards</source>
+<translation>Nextcloud Deck не поддерживает эту возможность для архивных карточек</translation>
+</message>
+<message>
+<source>Your Nextcloud Deck version doesn't provide this</source>
+<translation>Ваша версия Nextcloud Deck не поддерживает эту возможность</translation>
+</message>
 <message numerus="yes">
 <source>%n card(s)</source>
 <translation>
@@ -7123,12 +7800,28 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Создать карточку и оставить диалог открытым</translation>
 </message>
 <message>
+<source>Your version of Nextcloud Deck doesn't support marking cards as done</source>
+<translation>Ваша версия Nextcloud Deck не поддерживает отметку о выполнении карточек</translation>
+</message>
+<message>
+<source>Cards can be marked as done after they were created</source>
+<translation>Карточки можно отметить как выполненные после создания</translation>
+</message>
+<message>
+<source>Mark the current card as done without saving other edits</source>
+<translation>Отметить текущую карточку как выполненную, не сохраняя другие изменения</translation>
+</message>
+<message>
 <source>Do you want to delete the current Nextcloud Deck card?</source>
 <translation>Вы хотите удалить текущую карточку Nextcloud Deck?</translation>
 </message>
 <message>
 <source>Do you want to archive the current Nextcloud Deck card?</source>
 <translation>Вы хотите архивировать текущую карточку Nextcloud Deck?</translation>
+</message>
+<message>
+<source>%1 (#%2)</source>
+<translation>%1 (#%2)</translation>
 </message>
 <message>
 <source>&amp;Open card in browser</source>
@@ -7141,6 +7834,28 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>&amp;Search for card link in notes</source>
 <translation>&amp;Искать ссылку на карточку в заметках</translation>
+</message>
+<message>
+<source>Open dependency in browser</source>
+<translation>Открыть зависимость в браузере</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as not done</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as done</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
 </message>
 <message numerus="yes">
 <source>&amp;Move %n card(s)…</source>
@@ -7159,6 +7874,44 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <numerusform/>
 <numerusform/>
 </translation>
+</message>
+<message>
+<source>Mark card(s) as done</source>
+<translation>Отметить карточки как выполненные</translation>
+</message>
+<message>
+<source>Mark card(s) as not done</source>
+<translation>Отметить карточки как невыполненные</translation>
+</message>
+<message>
+<source>The current card has unsaved changes. Discard them?</source>
+<translation>В текущей карточке есть несохранённые изменения. Отменить их?</translation>
+</message>
+<message>
+<source>Card(s) moved</source>
+<translation>Карточки перемещены</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack of the board.</source>
+<translation>
+<numerusform>Nextcloud Deck переместил %n карточку в колонку выполненных на доске.</numerusform>
+<numerusform>Nextcloud Deck переместил %n карточки в колонку выполненных на доске.</numerusform>
+<numerusform>Nextcloud Deck переместил %n карточек в колонку выполненных на доске.</numerusform>
+<numerusform>Nextcloud Deck переместил карточки (%n) в колонку выполненных на доске.</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack "%1".</source>
+<translation>
+<numerusform>Nextcloud Deck переместил %n карточку в колонку выполненных «%1».</numerusform>
+<numerusform>Nextcloud Deck переместил %n карточки в колонку выполненных «%1».</numerusform>
+<numerusform>Nextcloud Deck переместил %n карточек в колонку выполненных «%1».</numerusform>
+<numerusform>Nextcloud Deck переместил карточки (%n) в колонку выполненных «%1».</numerusform>
+</translation>
+</message>
+<message>
+<source>Marked as done on %1</source>
+<translation>Отмечено как выполненное %1</translation>
 </message>
 </context>
 <context>
@@ -7208,6 +7961,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Не удалось переместить карточку. Код состояния: %1, сообщение: %2</translation>
 </message>
 <message>
+<source>The card could not be marked as done. %1</source>
+<translation>Не удалось отметить карточку как выполненную. %1</translation>
+</message>
+<message>
+<source>The card could not be marked as not done. %1</source>
+<translation>Не удалось отметить карточку как невыполненную. %1</translation>
+</message>
+<message>
 <source>Deleting the card failed with status code %1 and message: %2</source>
 <translation>Удаление карточки не удалось с кодом состояния %1 и сообщением: %2</translation>
 </message>
@@ -7234,6 +7995,42 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Loading the archived cards failed with status code %1 and message: %2</source>
 <translation>Загрузка архивных карточек не удалась с кодом статуса %1 и сообщением: %2</translation>
+</message>
+<message>
+<source>The request to your Nextcloud server timed out.</source>
+<translation>Истекло время ожидания запроса к вашему серверу Nextcloud.</translation>
+</message>
+<message>
+<source>The request failed with status code %1 and message: %2</source>
+<translation>Запрос завершился ошибкой с кодом состояния %1 и сообщением: %2</translation>
+</message>
+<message>
+<source>unknown error</source>
+<translation>неизвестная ошибка</translation>
+</message>
+<message>
+<source>Error while creating tag</source>
+<translation>Ошибка создания тега</translation>
+</message>
+<message>
+<source>The tag "%1" could not be created. %2</source>
+<translation>Не удалось создать тег «%1». %2</translation>
+</message>
+<message>
+<source>Error while adding tag</source>
+<translation>Ошибка добавления тега</translation>
+</message>
+<message>
+<source>The tag could not be added to the card. %1</source>
+<translation>Не удалось добавить тег к карточке. %1</translation>
+</message>
+<message>
+<source>Error while removing tag</source>
+<translation>Ошибка удаления тега</translation>
+</message>
+<message>
+<source>The tag could not be removed from the card. %1</source>
+<translation>Не удалось удалить тег с карточки. %1</translation>
 </message>
 </context>
 <context>
@@ -7388,6 +8185,37 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Ignore the external changes and overwrite the note on disk with the current text</source>
 <translation>Игнорировать внешние изменения и перезаписать заметку на диске текущим текстом</translation>
+</message>
+</context>
+<context>
+<name>NoteDragTreeWidget</name>
+<message>
+<source>Collapse all folders</source>
+<translation>Свернуть все папки</translation>
+</message>
+<message>
+<source>Expand all folders</source>
+<translation>Развернуть все папки</translation>
+</message>
+<message>
+<source>Collapse this branch</source>
+<translation>Свернуть эту ветвь</translation>
+</message>
+<message>
+<source>Expand this branch</source>
+<translation>Развернуть эту ветвь</translation>
+</message>
+<message>
+<source>Copy</source>
+<translation>Копировать</translation>
+</message>
+<message>
+<source>Move</source>
+<translation>Переместить</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>Отмена</translation>
 </message>
 </context>
 <context>
@@ -7596,6 +8424,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>Путь «Notes» на вашем сервере</translation>
 </message>
 <message>
+<source>Show and edit notes and subfolders linked to locations outside this note folder. Enable only for trusted folders: saving or renaming notes can modify external files. External links are hidden when disabled.</source>
+<translation>Показывать и редактировать заметки и подпапки, ссылающиеся на объекты за пределами этой папки заметок. Включайте только для доверенных папок: сохранение или переименование заметок может изменить внешние файлы. Если параметр выключен, внешние ссылки скрыты.</translation>
+</message>
+<message>
+<source>Allow external symlinks (unsafe)</source>
+<translation>Разрешить внешние символические ссылки (небезопасно)</translation>
+</message>
+<message>
 <source>This also allows note files to be renamed</source>
 <translation>Это также позволяет переименовывать файлы заметок</translation>
 </message>
@@ -7665,6 +8501,10 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Could not remove merged conflicted database: %1</source>
 <translation>Не удалось удалить объединённую конфликтную базу данных: %1</translation>
+</message>
+<message>
+<source>Kept conflicted database copy to avoid losing saved property views: %1</source>
+<translation>Конфликтующая копия базы данных сохранена, чтобы не потерять сохранённые представления свойств: %1</translation>
 </message>
 <message>
 <source>Delete conflicted database copies</source>
@@ -7750,6 +8590,13 @@ Restore current note?</source>
 <numerusform>Сохранено %n заметок на диск</numerusform>
 <numerusform>Сохранено %n заметок на диск</numerusform>
 </translation>
+</message>
+</context>
+<context>
+<name>NoteLinkPreview</name>
+<message>
+<source>%1 × %2 px · %3</source>
+<translation>%1 × %2 пикс. · %3</translation>
 </message>
 </context>
 <context>
@@ -7923,6 +8770,10 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
 <numerusform>Переместить %n выбранных заметок в подпапку заметок &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
+<message>
+<source>note folder</source>
+<translation>папка заметок</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s) were moved to note subfolder "%2"</source>
 <translation>
@@ -8063,6 +8914,248 @@ Do you want to delete those files as well?</source>
 </message>
 </context>
 <context>
+<name>NotePropertiesWidget</name>
+<message>
+<source>Text</source>
+<translation>Текст</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>Число</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>Логический</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>Дата</translation>
+</message>
+<message>
+<source>List</source>
+<translation>Список</translation>
+</message>
+<message>
+<source>&amp;Add…</source>
+<translation>&amp;Добавить…</translation>
+</message>
+<message>
+<source>&amp;Edit…</source>
+<translation>&amp;Изменить…</translation>
+</message>
+<message>
+<source>&amp;Remove</source>
+<translation>&amp;Удалить</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>Свойство</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>Тип</translation>
+</message>
+<message>
+<source>Value</source>
+<translation>Значение</translation>
+</message>
+<message>
+<source>Note properties</source>
+<translation>Свойства заметки</translation>
+</message>
+<message>
+<source>No note selected.</source>
+<translation>Заметка не выбрана.</translation>
+</message>
+<message>
+<source>Properties are unavailable for encrypted notes.</source>
+<translation>Свойства зашифрованных заметок недоступны.</translation>
+</message>
+<message>
+<source>This YAML front matter cannot be edited here. Edit it in the note source instead.</source>
+<translation>Этот заголовок YAML нельзя редактировать здесь. Измените его в исходном тексте заметки.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Эта заметка доступна только для чтения.</translation>
+</message>
+<message>
+<source>This note has no properties.</source>
+<translation>У этой заметки нет свойств.</translation>
+</message>
+<message>
+<source>The note or its editing state changed. No property was saved.</source>
+<translation>Заметка или её состояние редактирования изменились. Свойство не сохранено.</translation>
+</message>
+<message>
+<source>Add note property</source>
+<translation>Добавить свойство заметки</translation>
+</message>
+<message>
+<source>Edit note property</source>
+<translation>Изменить свойство заметки</translation>
+</message>
+<message>
+<source>Editing “%1” in %2</source>
+<translation>Редактирование «%1» в %2</translation>
+</message>
+<message>
+<source>Properties are stored in the note’s Markdown.</source>
+<translation>Свойства хранятся в тексте заметки в формате Markdown.</translation>
+</message>
+<message>
+<source>Choose a name used in this folder, or enter a new one.</source>
+<translation>Выберите имя, используемое в этой папке, или введите новое.</translation>
+</message>
+<message>
+<source>e.g. status</source>
+<translation>например, status</translation>
+</message>
+<message>
+<source>False</source>
+<translation>Ложь</translation>
+</message>
+<message>
+<source>True</source>
+<translation>Истина</translation>
+</message>
+<message>
+<source>&amp;Value:</source>
+<translation>&amp;Значение:</translation>
+</message>
+<message>
+<source>&amp;Name:</source>
+<translation>&amp;Имя:</translation>
+</message>
+<message>
+<source>&amp;Type:</source>
+<translation>&amp;Тип:</translation>
+</message>
+<message>
+<source>e.g. unread</source>
+<translation>например, unread</translation>
+</message>
+<message>
+<source>Text stays text, even if it looks like a number or a date.</source>
+<translation>Текст остаётся текстом, даже если выглядит как число или дата.</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>например, 3.5</translation>
+</message>
+<message>
+<source>Use a decimal point for fractions.</source>
+<translation>Отделяйте дробную часть десятичной точкой.</translation>
+</message>
+<message>
+<source>Use for properties that are either true or false.</source>
+<translation>Используйте для свойств со значением «истина» или «ложь».</translation>
+</message>
+<message>
+<source>Type a date or choose one from the calendar.</source>
+<translation>Введите дату или выберите её в календаре.</translation>
+</message>
+<message>
+<source>Enter a date as YYYY-MM-DD.</source>
+<translation>Введите дату в формате YYYY-MM-DD.</translation>
+</message>
+<message>
+<source>&amp;Add property</source>
+<translation>&amp;Добавить свойство</translation>
+</message>
+<message>
+<source>&amp;Save changes</source>
+<translation>&amp;Сохранить изменения</translation>
+</message>
+<message>
+<source>Enter a property name.</source>
+<translation>Введите имя свойства.</translation>
+</message>
+<message>
+<source>A property with this name already exists.</source>
+<translation>Свойство с таким именем уже существует.</translation>
+</message>
+<message>
+<source>Check the value of list item %1 for its selected type.</source>
+<translation>Проверьте, соответствует ли значение элемента списка %1 выбранному типу.</translation>
+</message>
+<message>
+<source>Enter a valid %1 value.</source>
+<translation>Введите допустимое значение типа %1.</translation>
+</message>
+<message>
+<source>Check the property name and value for the selected type.</source>
+<translation>Проверьте, соответствуют ли имя и значение свойства выбранному типу.</translation>
+</message>
+</context>
+<context>
+<name>NotePropertyListEditor</name>
+<message>
+<source>&amp;List items</source>
+<translation>&amp;Элементы списка</translation>
+</message>
+<message>
+<source>List items</source>
+<translation>Элементы списка</translation>
+</message>
+<message>
+<source>Item</source>
+<translation>Элемент</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>Тип</translation>
+</message>
+<message>
+<source>No items yet. Choose Add item to start.</source>
+<translation>Пока нет элементов. Нажмите «Добавить элемент», чтобы начать.</translation>
+</message>
+<message>
+<source>Add item</source>
+<translation>Добавить элемент</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Удалить</translation>
+</message>
+<message>
+<source>Remove selected item</source>
+<translation>Удалить выбранный элемент</translation>
+</message>
+<message>
+<source>Move item up</source>
+<translation>Переместить элемент вверх</translation>
+</message>
+<message>
+<source>Move item down</source>
+<translation>Переместить элемент вниз</translation>
+</message>
+<message>
+<source>Item type:</source>
+<translation>Тип элемента:</translation>
+</message>
+<message>
+<source>Item value:</source>
+<translation>Значение элемента:</translation>
+</message>
+<message>
+<source>Enter text</source>
+<translation>Введите текст</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>например, 3.5</translation>
+</message>
+<message>
+<source>true or false</source>
+<translation>истина или ложь</translation>
+</message>
+<message>
+<source>(empty)</source>
+<translation>(пусто)</translation>
+</message>
+</context>
+<context>
 <name>NoteSubFolderTree</name>
 <message>
 <source>All notes</source>
@@ -8159,6 +9252,36 @@ Do you want to delete those files as well?</source>
 <numerusform>Перемещено &lt;strong&gt;%n&lt;/strong&gt; подпапок заметок в &lt;strong&gt;%1&lt;/strong&gt;</numerusform>
 </translation>
 </message>
+<message>
+<source>Copy selected folders</source>
+<translation>Скопировать выбранные папки</translation>
+</message>
+<message numerus="yes">
+<source>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</source>
+<translation>
+<numerusform>Скопировать &lt;strong&gt;%n&lt;/strong&gt; выбранную папку в &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Существующие папки не будут перезаписаны; при необходимости копия получит новое имя. Может потребоваться обновить относительные ссылки на файлы за пределами скопированной папки.</numerusform>
+<numerusform>Скопировать &lt;strong&gt;%n&lt;/strong&gt; выбранные папки в &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Существующие папки не будут перезаписаны; при необходимости копии получат новые имена. Может потребоваться обновить относительные ссылки на файлы за пределами скопированных папок.</numerusform>
+<numerusform>Скопировать &lt;strong&gt;%n&lt;/strong&gt; выбранных папок в &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Существующие папки не будут перезаписаны; при необходимости копии получат новые имена. Может потребоваться обновить относительные ссылки на файлы за пределами скопированных папок.</numerusform>
+<numerusform>Скопировать выбранные папки (&lt;strong&gt;%n&lt;/strong&gt;) в &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Существующие папки не будут перезаписаны; при необходимости копии получат новые имена. Может потребоваться обновить относительные ссылки на файлы за пределами скопированных папок.</numerusform>
+</translation>
+</message>
+<message>
+<source>%1 (copy %2)</source>
+<translation>%1 (копия %2)</translation>
+</message>
+<message numerus="yes">
+<source>Copied %n note subfolder(s) to %1</source>
+<translation>
+<numerusform>%n подпапка заметок скопирована в %1</numerusform>
+<numerusform>%n подпапки заметок скопированы в %1</numerusform>
+<numerusform>%n подпапок заметок скопировано в %1</numerusform>
+<numerusform>Подпапки заметок (%n) скопированы в %1</numerusform>
+</translation>
+</message>
+<message>
+<source>Could not copy folders</source>
+<translation>Не удалось скопировать папки</translation>
+</message>
 </context>
 <context>
 <name>NoteTabManager</name>
@@ -8173,6 +9296,30 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Close note tab</source>
 <translation>Закрыть вкладку заметки</translation>
+</message>
+<message>
+<source>Open note tabs</source>
+<translation>Открытые вкладки заметок</translation>
+</message>
+<message>
+<source>Filter open note tabs…</source>
+<translation>Фильтровать открытые вкладки заметок…</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Note folder</source>
+<translation>Папка заметок</translation>
+</message>
+<message>
+<source>No open note tabs</source>
+<translation>Нет открытых вкладок заметок</translation>
+</message>
+<message>
+<source>No matching note tabs</source>
+<translation>Нет подходящих вкладок заметок</translation>
 </message>
 </context>
 <context>
@@ -8262,6 +9409,10 @@ Do you want to delete those files as well?</source>
 <translation>Открыть заметку в другом окне</translation>
 </message>
 <message>
+<source>Open as Reference</source>
+<translation>Открыть как справочную заметку</translation>
+</message>
+<message>
 <source>Open note in Nextcloud Files</source>
 <translation>Открыть заметку в Nextcloud Files</translation>
 </message>
@@ -8346,8 +9497,8 @@ Do you want to delete those files as well?</source>
 <translation>Панель поиска заметок</translation>
 </message>
 <message>
-<source>Disable auto-completion of previous searches</source>
-<translation>Отключить автодополнение предыдущих поисков</translation>
+<source>Enable auto-completion of previous searches</source>
+<translation>Включить автодополнение по предыдущим запросам</translation>
 </message>
 <message>
 <source>Show the number of matches in each note</source>
@@ -8458,6 +9609,18 @@ Do you want to delete those files as well?</source>
 <translation>Скрыть кнопку закрытия вкладки</translation>
 </message>
 <message>
+<source>Show tag colors on note tabs</source>
+<translation>Показывать цвета тегов на вкладках заметок</translation>
+</message>
+<message>
+<source>Highlight matching notes and tabs on hover</source>
+<translation>Подсвечивать соответствующие заметки и вкладки при наведении</translation>
+</message>
+<message>
+<source>Customize tab menu…</source>
+<translation>Настроить меню вкладки…</translation>
+</message>
+<message>
 <source>Note subfolders panel</source>
 <translation>Панель подпапок заметок</translation>
 </message>
@@ -8520,6 +9683,26 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Auto-select items in navigation panel when changing cursor position</source>
 <translation>Автоматически выбирать элементы в панели навигации при изменении положения курсора</translation>
+</message>
+<message>
+<source>Customize tab menu</source>
+<translation>Настроить меню вкладки</translation>
+</message>
+<message>
+<source>Choose which actions appear in the note tab context menu.</source>
+<translation>Выберите действия для контекстного меню вкладок заметок.</translation>
+</message>
+<message>
+<source>Note tab menu actions</source>
+<translation>Действия меню вкладок заметок</translation>
+</message>
+<message>
+<source>Move up</source>
+<translation>Переместить вверх</translation>
+</message>
+<message>
+<source>Move down</source>
+<translation>Переместить вниз</translation>
 </message>
 </context>
 <context>
@@ -8609,6 +9792,18 @@ Do you want to delete those files as well?</source>
 <translation>Отрисовка</translation>
 </message>
 <message>
+<source>Show note link previews</source>
+<translation>Показывать предпросмотр ссылок на заметки</translation>
+</message>
+<message>
+<source>Render LaTeX math in the preview</source>
+<translation>Отображать формулы LaTeX в предпросмотре</translation>
+</message>
+<message>
+<source>Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</source>
+<translation>Отображать формулы между $…$ или $$…$$ без скрипта и подключения к Интернету</translation>
+</message>
+<message>
 <source>Time to wait before refreshing the preview after typing:</source>
 <translation>Время ожидания перед обновлением предварительного просмотра после ввода:</translation>
 </message>
@@ -8623,6 +9818,14 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Use editor highlighting styles also for the preview</source>
 <translation>Использовать стили выделения редактора также для предварительного просмотра</translation>
+</message>
+<message>
+<source>Render Markdown callouts</source>
+<translation>Отображать выноски Markdown</translation>
+</message>
+<message>
+<source>Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</source>
+<translation>Показывать блоки цитат, начинающиеся с [!NOTE], [!TIP] или [!WARNING], как выноски в предпросмотре и при экспорте в HTML и PDF</translation>
 </message>
 <message>
 <source>Enable underline rendering</source>
@@ -9054,6 +10257,38 @@ Click 'Cancel' to discard your changes and keep the external version.</source>
 <translation>Заметка</translation>
 </message>
 <message>
+<source>Tip</source>
+<translation>Совет</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>Предупреждение</translation>
+</message>
+<message>
+<source>Note embed preview limit reached.</source>
+<translation>Достигнут предел предпросмотра встроенных заметок.</translation>
+</message>
+<message>
+<source>Embedded note not found.</source>
+<translation>Встроенная заметка не найдена.</translation>
+</message>
+<message>
+<source>Circular note embed.</source>
+<translation>Циклическое встраивание заметки.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>Зашифрованные заметки нельзя встраивать.</translation>
+</message>
+<message>
+<source>Embedded heading not found.</source>
+<translation>Встроенный заголовок не найден.</translation>
+</message>
+<message>
+<source>Open source note</source>
+<translation>Открыть исходную заметку</translation>
+</message>
+<message>
 <source>Could not read image file: %1</source>
 <translation>Не удалось прочитать файл изображения: %1</translation>
 </message>
@@ -9180,6 +10415,22 @@ Updating the interface takes a short while.</source>
 <message>
 <source>Double-click to pin note to tab</source>
 <translation>Двойной щелчок для закрепления заметки на вкладке</translation>
+</message>
+<message>
+<source>Subfolder: %1</source>
+<translation>Подпапка: %1</translation>
+</message>
+<message>
+<source>Tags: %1</source>
+<translation>Теги: %1</translation>
+</message>
+<message>
+<source>Created: %1</source>
+<translation>Создано: %1</translation>
+</message>
+<message>
+<source>Last modified: %1</source>
+<translation>Последнее изменение: %1</translation>
 </message>
 <message>
 <source>Your Linux system seems to use the dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
@@ -9411,6 +10662,34 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <source>error 0x%1: %2</source>
 <translation>ошибка 0x%1: %2</translation>
 </message>
+<message>
+<source>Cannot read directory: %1</source>
+<translation>Не удалось прочитать каталог: %1</translation>
+</message>
+<message>
+<source>Cannot copy symbolic links or special files: %1</source>
+<translation>Нельзя копировать символические ссылки или специальные файлы: %1</translation>
+</message>
+<message>
+<source>Cannot create directory: %1</source>
+<translation>Не удалось создать каталог: %1</translation>
+</message>
+<message>
+<source>Cannot copy file: %1</source>
+<translation>Не удалось скопировать файл: %1</translation>
+</message>
+<message>
+<source>Cannot copy folder to an existing or invalid destination: %1</source>
+<translation>Нельзя скопировать папку по существующему или недопустимому пути: %1</translation>
+</message>
+<message>
+<source>Cannot create temporary directory in: %1</source>
+<translation>Не удалось создать временный каталог в: %1</translation>
+</message>
+<message>
+<source>Cannot create copied folder: %1</source>
+<translation>Не удалось создать копию папки: %1</translation>
+</message>
 </context>
 <context>
 <name>QOwnNotesMarkdownTextEdit</name>
@@ -9458,6 +10737,18 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <message>
 <source>List operations</source>
 <translation>Операции со списками</translation>
+</message>
+<message>
+<source>Check checkboxes</source>
+<translation>Установить флажки</translation>
+</message>
+<message>
+<source>Uncheck checkboxes</source>
+<translation>Снять флажки</translation>
+</message>
+<message>
+<source>Disable checkboxes</source>
+<translation>Отключить флажки</translation>
 </message>
 <message>
 <source>Markdown operations</source>
@@ -9787,6 +11078,497 @@ Are the folder and the file writable?</source>
 </message>
 </context>
 <context>
+<name>QuickOpenNoteDialog</name>
+<message>
+<source>Choose Reference Note</source>
+<translation>Выбрать справочную заметку</translation>
+</message>
+<message>
+<source>Quick Open Note</source>
+<translation>Быстрое открытие заметки</translation>
+</message>
+<message>
+<source>Search by title or filename…</source>
+<translation>Поиск по заголовку или имени файла…</translation>
+</message>
+<message>
+<source>Search by title or filename, or create a note…</source>
+<translation>Поиск по заголовку или имени файла либо создание заметки…</translation>
+</message>
+<message>
+<source>Search notes</source>
+<translation>Поиск заметок</translation>
+</message>
+<message>
+<source>Quick Open results</source>
+<translation>Результаты быстрого открытия</translation>
+</message>
+<message>
+<source>Type a title to create a note.</source>
+<translation>Введите заголовок, чтобы создать заметку.</translation>
+</message>
+<message>
+<source>In %1</source>
+<translation>В %1</translation>
+</message>
+<message>
+<source>In the note folder</source>
+<translation>В папке заметок</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Recently modified</source>
+<translation>Недавно изменённые</translation>
+</message>
+<message>
+<source>Recently opened</source>
+<translation>Недавно открытые</translation>
+</message>
+<message>
+<source>No matching notes</source>
+<translation>Нет подходящих заметок</translation>
+</message>
+<message>
+<source>Top %1 of %2 results</source>
+<translation>Первые %1 из %2 результатов</translation>
+</message>
+<message>
+<source>Search results</source>
+<translation>Результаты поиска</translation>
+</message>
+<message>
+<source>Create note “%1”</source>
+<translation>Создать заметку «%1»</translation>
+</message>
+<message>
+<source>No notes in this folder</source>
+<translation>В этой папке нет заметок</translation>
+</message>
+<message>
+<source>Esc  Close</source>
+<translation>Esc  Закрыть</translation>
+</message>
+<message>
+<source>Enter  Create     ·     Esc  Close</source>
+<translation>Enter  Создать     ·     Esc  Закрыть</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</source>
+<translation>↑ ↓  Навигация     ·     Enter  Создать     ·     Esc  Закрыть</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</source>
+<translation>↑ ↓  Навигация     ·     Enter  Выбрать     ·     Esc  Закрыть</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</source>
+<translation>↑ ↓  Навигация     ·     Enter  Открыть     ·     Esc  Закрыть</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewDialog</name>
+<message>
+<source>New property view</source>
+<translation>Новое представление свойств</translation>
+</message>
+<message>
+<source>Edit property view</source>
+<translation>Изменить представление свойств</translation>
+</message>
+<message>
+<source>Name:</source>
+<translation>Имя:</translation>
+</message>
+<message>
+<source>Property columns</source>
+<translation>Столбцы свойств</translation>
+</message>
+<message>
+<source>Columns (drag to reorder):</source>
+<translation>Столбцы (порядок меняется перетаскиванием):</translation>
+</message>
+<message>
+<source>Note name</source>
+<translation>Имя заметки</translation>
+</message>
+<message>
+<source>Descending</source>
+<translation>По убыванию</translation>
+</message>
+<message>
+<source>Sort by:</source>
+<translation>Сортировать по:</translation>
+</message>
+<message>
+<source>Filters (all must match):</source>
+<translation>Фильтры (должны выполняться все условия):</translation>
+</message>
+<message>
+<source>Add filter</source>
+<translation>Добавить фильтр</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>Свойство</translation>
+</message>
+<message>
+<source>Operator</source>
+<translation>Оператор</translation>
+</message>
+<message>
+<source>Exists</source>
+<translation>Существует</translation>
+</message>
+<message>
+<source>Equals</source>
+<translation>Равно</translation>
+</message>
+<message>
+<source>Contains</source>
+<translation>Содержит</translation>
+</message>
+<message>
+<source>Less than / before</source>
+<translation>Меньше / раньше</translation>
+</message>
+<message>
+<source>Greater than / after</source>
+<translation>Больше / позже</translation>
+</message>
+<message>
+<source>Value type</source>
+<translation>Тип значения</translation>
+</message>
+<message>
+<source>Text</source>
+<translation>Текст</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>Число</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>Логический</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>Дата</translation>
+</message>
+<message>
+<source>Filter value</source>
+<translation>Значение фильтра</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Удалить</translation>
+</message>
+<message>
+<source>Enter a name for the view.</source>
+<translation>Введите имя представления.</translation>
+</message>
+<message>
+<source>Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</source>
+<translation>Проверьте фильтр для «%1». Используйте для сравнения числа или даты ISO (YYYY-MM-DD), а для логических значений — true или false.</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewsWidget</name>
+<message>
+<source>Saved view</source>
+<translation>Сохранённое представление</translation>
+</message>
+<message>
+<source>New</source>
+<translation>Создать</translation>
+</message>
+<message>
+<source>Edit</source>
+<translation>Изменить</translation>
+</message>
+<message>
+<source>Delete</source>
+<translation>Удалить</translation>
+</message>
+<message>
+<source>Create a saved property view</source>
+<translation>Создать сохранённое представление свойств</translation>
+</message>
+<message>
+<source>Edit the selected view</source>
+<translation>Изменить выбранное представление</translation>
+</message>
+<message>
+<source>Delete the selected view</source>
+<translation>Удалить выбранное представление</translation>
+</message>
+<message>
+<source>Matching notes</source>
+<translation>Подходящие заметки</translation>
+</message>
+<message>
+<source>Edit property</source>
+<translation>Изменить свойство</translation>
+</message>
+<message>
+<source>Edit the selected property value (F2)</source>
+<translation>Изменить значение выбранного свойства (F2)</translation>
+</message>
+<message>
+<source>Open note</source>
+<translation>Открыть заметку</translation>
+</message>
+<message>
+<source>Could not load saved views for this note folder.</source>
+<translation>Не удалось загрузить сохранённые представления для этой папки заметок.</translation>
+</message>
+<message>
+<source>Create a view to organize notes by their properties.</source>
+<translation>Создайте представление, чтобы упорядочить заметки по их свойствам.</translation>
+</message>
+<message>
+<source>This saved view uses an unsupported definition.</source>
+<translation>Это сохранённое представление использует неподдерживаемое определение.</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>Заметка</translation>
+</message>
+<message>
+<source>%1 — Unsupported front matter</source>
+<translation>%1 — Неподдерживаемый заголовок YAML</translation>
+</message>
+<message>
+<source>Unavailable</source>
+<translation>Недоступно</translation>
+</message>
+<message numerus="yes">
+<source>%n matching note(s)</source>
+<translation>
+<numerusform>%n подходящая заметка</numerusform>
+<numerusform>%n подходящие заметки</numerusform>
+<numerusform>%n подходящих заметок</numerusform>
+<numerusform>Подходящие заметки: %n</numerusform>
+</translation>
+</message>
+<message>
+<source>This note is no longer available for property editing.</source>
+<translation>Эта заметка больше недоступна для редактирования свойств.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>Эта заметка доступна только для чтения.</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>В этой заметке есть несохранённые изменения. Сохраните её, прежде чем редактировать её свойство здесь.</translation>
+</message>
+<message>
+<source>The property changed on disk or can no longer be edited here.</source>
+<translation>Свойство изменилось на диске или его больше нельзя редактировать здесь.</translation>
+</message>
+<message>
+<source>The note folder changed. No property was saved.</source>
+<translation>Папка заметок изменилась. Свойство не сохранено.</translation>
+</message>
+<message>
+<source>The note changed while you were editing. No property was saved.</source>
+<translation>Заметка изменилась во время редактирования. Свойство не сохранено.</translation>
+</message>
+<message>
+<source>Could not save this property. The note was not changed.</source>
+<translation>Не удалось сохранить это свойство. Заметка не изменена.</translation>
+</message>
+<message>
+<source>The property was saved to the note, but the view could not be updated.</source>
+<translation>Свойство сохранено в заметке, но обновить представление не удалось.</translation>
+</message>
+<message>
+<source>Property saved.</source>
+<translation>Свойство сохранено.</translation>
+</message>
+<message>
+<source>Property saved. The note no longer matches this view.</source>
+<translation>Свойство сохранено. Заметка больше не соответствует этому представлению.</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>Сохранённые представления свойств</translation>
+</message>
+<message>
+<source>Could not save the view. The folder or view may have changed.</source>
+<translation>Не удалось сохранить представление. Возможно, папка или представление изменились.</translation>
+</message>
+<message>
+<source>Delete property view</source>
+<translation>Удалить представление свойств</translation>
+</message>
+<message>
+<source>Delete the view “%1”? No notes will be deleted.</source>
+<translation>Удалить представление «%1»? Заметки не будут удалены.</translation>
+</message>
+<message>
+<source>Could not delete the view. The folder or view may have changed.</source>
+<translation>Не удалось удалить представление. Возможно, папка или представление изменились.</translation>
+</message>
+</context>
+<context>
+<name>ScriptEditorDialog</name>
+<message>
+<source>A minimal QML script to build on.</source>
+<translation>Минимальный скрипт QML в качестве основы.</translation>
+</message>
+<message>
+<source>Give new notes a default status and creation date.</source>
+<translation>Задаёт новым заметкам статус по умолчанию и дату создания.</translation>
+</message>
+<message>
+<source>Prefix new note headings with the current date.</source>
+<translation>Добавляет текущую дату перед заголовками новых заметок.</translation>
+</message>
+<message>
+<source>Create a local script</source>
+<translation>Создать локальный скрипт</translation>
+</message>
+<message>
+<source>Edit local script</source>
+<translation>Изменить локальный скрипт</translation>
+</message>
+<message>
+<source>Start with a template or write your own QML script.</source>
+<translation>Начните с шаблона или напишите свой скрипт QML.</translation>
+</message>
+<message>
+<source>Save to: %1</source>
+<translation>Сохранить в: %1</translation>
+</message>
+<message>
+<source>Blank script</source>
+<translation>Пустой скрипт</translation>
+</message>
+<message>
+<source>Add properties to new notes</source>
+<translation>Добавить свойства к новым заметкам</translation>
+</message>
+<message>
+<source>Change the name of new notes</source>
+<translation>Изменить имя новых заметок</translation>
+</message>
+<message>
+<source>&amp;Template:</source>
+<translation>&amp;Шаблон:</translation>
+</message>
+<message>
+<source>The .qml extension is added automatically.</source>
+<translation>Расширение .qml добавляется автоматически.</translation>
+</message>
+<message>
+<source>&amp;File name:</source>
+<translation>&amp;Имя файла:</translation>
+</message>
+<message>
+<source>QML source</source>
+<translation>Исходный код QML</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; · &lt;a href="%2"&gt;Report an issue&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;Документация по скриптам&lt;/a&gt; · &lt;a href="%2"&gt;Сообщить о проблеме&lt;/a&gt;</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;Документация по скриптам&lt;/a&gt;</translation>
+</message>
+<message>
+<source>Check syntax</source>
+<translation>Проверить синтаксис</translation>
+</message>
+<message>
+<source>Create script</source>
+<translation>Создать скрипт</translation>
+</message>
+<message>
+<source>Save changes</source>
+<translation>Сохранить изменения</translation>
+</message>
+<message>
+<source>Create the script without enabling it.</source>
+<translation>Создать скрипт без включения.</translation>
+</message>
+<message>
+<source>Save the script to its original file.</source>
+<translation>Сохранить скрипт в исходный файл.</translation>
+</message>
+<message>
+<source>Enter a file name using letters, numbers, spaces, hyphens or underscores.</source>
+<translation>Введите имя файла из букв, цифр, пробелов, дефисов или знаков подчёркивания.</translation>
+</message>
+<message>
+<source>Could not read the script file.</source>
+<translation>Не удалось прочитать файл скрипта.</translation>
+</message>
+<message>
+<source>The script could not be read as UTF-8 text.</source>
+<translation>Не удалось прочитать скрипт как текст в UTF-8.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>Синтаксических ошибок не найдено. Скрипт не запускался.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>Ошибка проверки QML:
+%1</translation>
+</message>
+<message>
+<source>Could not create the local scripts folder.</source>
+<translation>Не удалось создать папку локальных скриптов.</translation>
+</message>
+<message>
+<source>Could not create %1: %2</source>
+<translation>Не удалось создать %1: %2</translation>
+</message>
+<message>
+<source>Could not write the script: %1</source>
+<translation>Не удалось записать скрипт: %1</translation>
+</message>
+<message>
+<source>The script changed on disk. Copy your edits and reopen the editor before trying again.</source>
+<translation>Скрипт изменился на диске. Скопируйте свои правки и заново откройте редактор перед повторной попыткой.</translation>
+</message>
+<message>
+<source>Could not save the script: %1</source>
+<translation>Не удалось сохранить скрипт: %1</translation>
+</message>
+<message>
+<source>Change template</source>
+<translation>Сменить шаблон</translation>
+</message>
+<message>
+<source>Replace your current edits with the selected template?</source>
+<translation>Заменить текущие правки выбранным шаблоном?</translation>
+</message>
+<message>
+<source>The selected script template could not be opened.</source>
+<translation>Не удалось открыть выбранный шаблон скрипта.</translation>
+</message>
+<message>
+<source>QML  ·  Ln %1, Col %2</source>
+<translation>QML  ·  Стр. %1, стлб. %2</translation>
+</message>
+<message>
+<source>Discard changes</source>
+<translation>Отменить изменения</translation>
+</message>
+<message>
+<source>Discard your unsaved script edits?</source>
+<translation>Отменить несохранённые изменения скрипта?</translation>
+</message>
+</context>
+<context>
 <name>ScriptRepositoryDialog</name>
 <message>
 <source>Script repository</source>
@@ -10008,8 +11790,8 @@ Do you want to install it anyway?</source>
 <context>
 <name>ScriptingService</name>
 <message>
-<source>file doesn't exist</source>
-<translation>файл не существует</translation>
+<source>Script imports are still loading.</source>
+<translation>Импорты скрипта ещё загружаются.</translation>
 </message>
 </context>
 <context>
@@ -10029,6 +11811,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Search scripts</source>
 <translation>Поиск скриптов</translation>
+</message>
+<message>
+<source>Shortcuts…</source>
+<translation>Сочетания клавиш…</translation>
 </message>
 <message>
 <source>Description:</source>
@@ -10059,6 +11845,10 @@ Do you want to install it anyway?</source>
 <translation>Путь к скрипту:</translation>
 </message>
 <message>
+<source>Edit source…</source>
+<translation>Изменить исходный код…</translation>
+</message>
+<message>
 <source>Validate script</source>
 <translation>Проверить скрипт</translation>
 </message>
@@ -10083,16 +11873,12 @@ Do you want to install it anyway?</source>
 <translation>Имя</translation>
 </message>
 <message>
+<source>New script…</source>
+<translation>Новый скрипт…</translation>
+</message>
+<message>
 <source>New script</source>
 <translation>Новый скрипт</translation>
-</message>
-<message>
-<source>Take a look at the &lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; to get started fast.</source>
-<translation>Ознакомьтесь с &lt;a href="%1"&gt;документацией по скриптингу&lt;/a&gt; для быстрого старта.</translation>
-</message>
-<message>
-<source>If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href="%1"&gt; QOwnNotes issue page&lt;/a&gt;.</source>
-<translation>Если вам нужен доступ к определённой функциональности QOwnNotes, откройте задачу на &lt;a href="%1"&gt; странице задач QOwnNotes&lt;/a&gt;.</translation>
 </message>
 <message>
 <source>Search script repository</source>
@@ -10107,12 +11893,60 @@ Do you want to install it anyway?</source>
 <translation>Проверить обновления скриптов</translation>
 </message>
 <message>
-<source>Add local script</source>
-<translation>Добавить локальный скрипт</translation>
+<source>Add existing local script…</source>
+<translation>Добавить существующий локальный скрипт…</translation>
 </message>
 <message>
-<source>Add an existing, local script</source>
-<translation>Добавить существующий локальный скрипт</translation>
+<source>Open local scripts folder</source>
+<translation>Открыть папку локальных скриптов</translation>
+</message>
+<message>
+<source>Local scripts</source>
+<translation>Локальные скрипты</translation>
+</message>
+<message>
+<source>Could not open the scripts folder.</source>
+<translation>Не удалось открыть папку скриптов.</translation>
+</message>
+<message>
+<source>Configure script shortcuts…</source>
+<translation>Настроить сочетания клавиш для скриптов…</translation>
+</message>
+<message>
+<source>No loaded scripts have registered custom actions.</source>
+<translation>Ни один загруженный скрипт не зарегистрировал пользовательских действий.</translation>
+</message>
+<message>
+<source>No scripts yet</source>
+<translation>Скриптов пока нет</translation>
+</message>
+<message>
+<source>No matching scripts</source>
+<translation>Нет подходящих скриптов</translation>
+</message>
+<message>
+<source>Create a script from an example, add a local file, or explore the script repository from the Add script menu.</source>
+<translation>Создайте скрипт из примера, добавьте локальный файл или откройте репозиторий скриптов из меню «Добавить скрипт».</translation>
+</message>
+<message>
+<source>Try a different search or clear the filter to see all scripts.</source>
+<translation>Попробуйте изменить запрос или очистить фильтр, чтобы увидеть все скрипты.</translation>
+</message>
+<message>
+<source>Could not add %1 to your scripts. The file was not removed.</source>
+<translation>Не удалось добавить %1 в список скриптов. Файл не был удалён.</translation>
+</message>
+<message>
+<source>Script created. Check its box in the list when you are ready to enable it.</source>
+<translation>Скрипт создан. Установите флажок в списке, когда будете готовы его включить.</translation>
+</message>
+<message>
+<source>Script saved and reloaded.</source>
+<translation>Скрипт сохранён и перезагружен.</translation>
+</message>
+<message>
+<source>Script saved. It remains disabled.</source>
+<translation>Скрипт сохранён. Он остаётся выключенным.</translation>
 </message>
 <message>
 <source>Remove script</source>
@@ -10131,22 +11965,50 @@ Do you want to install it anyway?</source>
 <translation>Выберите ваш QML-файл</translation>
 </message>
 <message>
+<source>Select an existing QML file to edit this script.</source>
+<translation>Выберите существующий файл QML для редактирования этого скрипта.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>Синтаксических ошибок не найдено. Скрипт не запускался.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>Ошибка проверки QML:
+%1</translation>
+</message>
+<message>
 <source>Open repository</source>
 <translation>Открыть репозиторий</translation>
-</message>
-<message>
-<source>Your script seems to be valid</source>
-<translation>Ваш скрипт, похоже, корректен</translation>
-</message>
-<message>
-<source>There were script errors:
-%1</source>
-<translation>Обнаружены ошибки скрипта:
-%1</translation>
 </message>
 </context>
 <context>
 <name>SearchFilterManager</name>
+<message>
+<source>Search text</source>
+<translation>Текст поиска</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Теги</translation>
+</message>
+<message>
+<source>Subfolders</source>
+<translation>Подпапки</translation>
+</message>
+<message>
+<source>Any text</source>
+<translation>Любой текст</translation>
+</message>
+<message>
+<source>Any tag</source>
+<translation>Любой тег</translation>
+</message>
+<message>
+<source>All subfolders</source>
+<translation>Все подпапки</translation>
+</message>
 <message numerus="yes">
 <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of &lt;strong&gt;%1&lt;/strong&gt;</source>
 <translation>
@@ -10172,6 +12034,198 @@ Do you want to install it anyway?</source>
 <message>
 <source>Current note could not be stored to disk</source>
 <translation>Не удалось сохранить текущую заметку на диск</translation>
+</message>
+<message>
+<source>Saved searches</source>
+<translation>Сохранённые поиски</translation>
+</message>
+<message>
+<source>Save current search…</source>
+<translation>Сохранить текущий поиск…</translation>
+</message>
+<message>
+<source>Untagged notes</source>
+<translation>Заметки без тегов</translation>
+</message>
+<message>
+<source>Saved search “%1”</source>
+<translation>Сохранённый поиск «%1»</translation>
+</message>
+<message>
+<source>Save the search text, tags and subfolders that are active now</source>
+<translation>Сохранить текущий текст поиска, выбранные теги и подпапки</translation>
+</message>
+<message>
+<source>Enter search text or select a tag or subfolder first</source>
+<translation>Сначала введите текст поиска либо выберите тег или подпапку</translation>
+</message>
+<message>
+<source>No saved searches yet</source>
+<translation>Сохранённых поисков пока нет</translation>
+</message>
+<message>
+<source>Manage saved searches…</source>
+<translation>Управление сохранёнными поисками…</translation>
+</message>
+<message>
+<source>Note folder root</source>
+<translation>Корень папки заметок</translation>
+</message>
+<message>
+<source>Search text: %1
+Tags: %2
+Subfolders: %3</source>
+<translation>Текст поиска: %1
+Теги: %2
+Подпапки: %3</translation>
+</message>
+<message>
+<source>Rename saved search</source>
+<translation>Переименовать сохранённый поиск</translation>
+</message>
+<message>
+<source>Save search</source>
+<translation>Сохранить поиск</translation>
+</message>
+<message>
+<source>Save current search</source>
+<translation>Сохранить текущий поиск</translation>
+</message>
+<message>
+<source>Only the name changes. The search text and filters stay the same.</source>
+<translation>Изменится только имя. Текст поиска и фильтры останутся прежними.</translation>
+</message>
+<message>
+<source>Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</source>
+<translation>Дайте поиску имя, чтобы повторять его из меню «Сохранённые поиски». Поиск всегда выполняется по текущим заметкам в «%1».</translation>
+</message>
+<message>
+<source>&amp;Name</source>
+<translation>&amp;Имя</translation>
+</message>
+<message>
+<source>For example, Project meetings</source>
+<translation>Например, совещания по проекту</translation>
+</message>
+<message>
+<source>A saved search with this name already exists in this note folder.</source>
+<translation>В этой папке заметок уже есть сохранённый поиск с таким именем.</translation>
+</message>
+<message>
+<source>Saved search</source>
+<translation>Сохранённый поиск</translation>
+</message>
+<message>
+<source>What will be saved</source>
+<translation>Что будет сохранено</translation>
+</message>
+<message>
+<source>Rename</source>
+<translation>Переименовать</translation>
+</message>
+<message>
+<source>Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</source>
+<translation>Поиски, сохранённые для «%1». Дважды щёлкните по поиску, чтобы запустить его, или перетащите, чтобы изменить порядок в меню.</translation>
+</message>
+<message>
+<source>&amp;Open</source>
+<translation>&amp;Открыть</translation>
+</message>
+<message>
+<source>Run this search and close the dialog</source>
+<translation>Выполнить этот поиск и закрыть диалог</translation>
+</message>
+<message>
+<source>Re&amp;name…</source>
+<translation>Пере&amp;именовать…</translation>
+</message>
+<message>
+<source>Change the name of this saved search</source>
+<translation>Изменить имя этого сохранённого поиска</translation>
+</message>
+<message>
+<source>&amp;Update to current search…</source>
+<translation>&amp;Обновить по текущему поиску…</translation>
+</message>
+<message>
+<source>No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</source>
+<translation>В этой папке заметок больше нет сохранённых поисков.
+
+Чтобы добавить поиск, выберите «Сохранить текущий поиск…» в меню «Сохранённые поиски».</translation>
+</message>
+<message>
+<source>&amp;Remove…</source>
+<translation>&amp;Удалить…</translation>
+</message>
+<message>
+<source>Remove the selected saved search. No notes are deleted.</source>
+<translation>Удалить выбранный сохранённый поиск. Заметки не удаляются.</translation>
+</message>
+<message>
+<source>Keep the name, but use the search text and filters that are active now</source>
+<translation>Сохранить имя, но использовать текущий текст поиска и активные фильтры</translation>
+</message>
+<message>
+<source>There is no active search to use. Enter search text or select a tag or subfolder first.</source>
+<translation>Нет активного поиска. Сначала введите текст поиска либо выберите тег или подпапку.</translation>
+</message>
+<message>
+<source>Update saved search</source>
+<translation>Обновить сохранённый поиск</translation>
+</message>
+<message>
+<source>Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</source>
+<translation>Обновить «%1» по текущему поиску?
+
+Сейчас сохранено:
+%2
+
+Будет сохранено:
+%3</translation>
+</message>
+<message>
+<source>Update</source>
+<translation>Обновить</translation>
+</message>
+<message>
+<source>Remove saved search</source>
+<translation>Удалить сохранённый поиск</translation>
+</message>
+<message>
+<source>Remove “%1” from saved searches?
+
+No notes will be deleted.</source>
+<translation>Удалить «%1» из сохранённых поисков?
+
+Заметки не будут удалены.</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>Удалить</translation>
+</message>
+<message>
+<source>Cannot open saved search</source>
+<translation>Не удалось открыть сохранённый поиск</translation>
+</message>
+<message>
+<source>This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</source>
+<translation>Этот сохранённый поиск использует фильтры подпапок, но панель «Подпапки» не используется в текущем представлении папки заметок.</translation>
+</message>
+<message>
+<source>The saved subfolder “%1” is no longer available.</source>
+<translation>Сохранённая подпапка «%1» больше недоступна.</translation>
+</message>
+<message>
+<source>The saved tag “%1” is no longer available.</source>
+<translation>Сохранённый тег «%1» больше недоступен.</translation>
 </message>
 </context>
 <context>
@@ -10426,16 +12480,16 @@ Do you want to install it anyway?</source>
 <translation>В портативном режиме</translation>
 </message>
 <message>
-<source>the internal sqlite database and the settings will be stored inside a &lt;code&gt;Data&lt;/code&gt; folder at the binary's location</source>
-<translation>внутренняя база данных sqlite и параметры будут храниться в папке &lt;code&gt;Data&lt;/code&gt;</translation>
+<source>The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</source>
+<translation>Внутренняя база данных SQLite и настройки хранятся в папке &lt;code&gt;Data&lt;/code&gt; рядом с исполняемым файлом.</translation>
 </message>
 <message>
-<source>the settings will be stored in an ini file</source>
-<translation>параметры будут сохранены в ini-файле</translation>
+<source>The settings are stored in an INI file.</source>
+<translation>Настройки хранятся в файле INI.</translation>
 </message>
 <message>
-<source>the note folders, script paths and path to an external editor will be automatically stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so that the correct note folders, scripts and external editor will be loaded regardless where your QOwnNotes installation is currently located</source>
-<translation>папки заметок, пути до скриптов и до внешнего редактора будут автоматически сохранены по отношению к папке &lt;code&gt;Data&lt;/code&gt; таким образом, чтобы правильно загружаться независимо от места установки QOwnNotes</translation>
+<source>Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</source>
+<translation>Пути к папкам заметок, скриптам и внешнему редактору хранятся относительно папки &lt;code&gt;Data&lt;/code&gt; и остаются рабочими после переноса QOwnNotes.</translation>
 </message>
 <message>
 <source>It will be activated if you run QOwnNotes with the parameter &lt;code&gt;--portable&lt;/code&gt;.</source>
@@ -11024,6 +13078,10 @@ Do you want to install it anyway?</source>
 <translation>Последние задачи</translation>
 </message>
 <message>
+<source>Recent Deck cards</source>
+<translation>Недавние карточки Deck</translation>
+</message>
+<message>
 <source>Quit</source>
 <translation>Выход</translation>
 </message>
@@ -11143,6 +13201,49 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TagChipsWidget</name>
+<message>
+<source>Add or remove tags, or create new tags</source>
+<translation>Добавить, удалить или создать теги</translation>
+</message>
+<message>
+<source>Remove tag "%1"</source>
+<translation>Удалить тег «%1»</translation>
+</message>
+<message>
+<source>Add tag</source>
+<translation>Добавить тег</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>Теги</translation>
+</message>
+<message>
+<source>Search or create tag…</source>
+<translation>Найти или создать тег…</translation>
+</message>
+<message>
+<source>Color:</source>
+<translation>Цвет:</translation>
+</message>
+<message>
+<source>Use the color #%1 for the new tag</source>
+<translation>Использовать цвет #%1 для нового тега</translation>
+</message>
+<message>
+<source>Create tag "%1"</source>
+<translation>Создать тег «%1»</translation>
+</message>
+<message>
+<source>There are no tags yet. Type a name to create one.</source>
+<translation>Тегов пока нет. Введите имя, чтобы создать тег.</translation>
+</message>
+<message>
+<source>No matching tags</source>
+<translation>Нет подходящих тегов</translation>
+</message>
+</context>
+<context>
 <name>TagManager</name>
 <message>
 <source>Show all notes (%1)</source>
@@ -11163,14 +13264,6 @@ Do you want to install it anyway?</source>
 <message>
 <source>Show all notes tagged with '%1' (%2)</source>
 <translation>Показать все заметки с тегом «%1» (%2)</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>Добавить тег к текущей заметке</translation>
-</message>
-<message>
-<source>Add a tag to the selected notes</source>
-<translation>Добавить тег к выбранным заметкам</translation>
 </message>
 <message>
 <source>%1 and %2</source>
@@ -11204,12 +13297,33 @@ Do you want to install it anyway?</source>
 </translation>
 </message>
 <message>
-<source>Remove tag '%1' from the current note</source>
-<translation>Убрать тег «%1» с текущей заметки</translation>
+<source>Click to show all notes tagged with "%1"</source>
+<translation>Нажмите, чтобы показать все заметки с тегом «%1»</translation>
 </message>
 <message>
-<source>Remove tag '%1' from the selected notes</source>
-<translation>Убрать тег «%1» с выбранных заметок</translation>
+<source>Remove tag "%1"</source>
+<translation>Удалить тег «%1»</translation>
+</message>
+<message>
+<source>Only some of the selected notes have this tag</source>
+<translation>Этот тег есть только у некоторых выбранных заметок</translation>
+</message>
+<message>
+<source>Add or remove tags of the current note</source>
+<translation>Добавить или удалить теги текущей заметки</translation>
+</message>
+<message>
+<source>Add or remove tags of the selected notes</source>
+<translation>Добавить или удалить теги выбранных заметок</translation>
+</message>
+<message numerus="yes">
+<source>%n item(s):</source>
+<translation>
+<numerusform>%n элемент:</numerusform>
+<numerusform>%n элемента:</numerusform>
+<numerusform>%n элементов:</numerusform>
+<numerusform>Элементы (%n):</numerusform>
+</translation>
 </message>
 <message>
 <source>&amp;Add tag</source>
@@ -11346,6 +13460,60 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TimePickerButton</name>
+<message>
+<source>Pick a time</source>
+<translation>Выбрать время</translation>
+</message>
+</context>
+<context>
+<name>TimePickerPopup</name>
+<message>
+<source>Pick the hour</source>
+<translation>Выбрать часы</translation>
+</message>
+<message>
+<source>Pick the minute</source>
+<translation>Выбрать минуты</translation>
+</message>
+<message>
+<source>Morning</source>
+<translation>Утро</translation>
+</message>
+<message>
+<source>Noon</source>
+<translation>Полдень</translation>
+</message>
+<message>
+<source>Afternoon</source>
+<translation>День</translation>
+</message>
+<message>
+<source>Evening</source>
+<translation>Вечер</translation>
+</message>
+<message>
+<source>%1: set the time to %2</source>
+<translation>%1: установить время на %2</translation>
+</message>
+<message>
+<source>Now</source>
+<translation>Сейчас</translation>
+</message>
+<message>
+<source>Set the current time</source>
+<translation>Установить текущее время</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>Готово</translation>
+</message>
+<message>
+<source>Use the selected time (Enter), Escape restores the previous time</source>
+<translation>Применить выбранное время (Enter); Esc возвращает предыдущее время</translation>
+</message>
+</context>
+<context>
 <name>TodoDialog</name>
 <message>
 <source>Todo</source>
@@ -11370,6 +13538,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Summary</source>
 <translation>Резюме</translation>
+</message>
+<message>
+<source>Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</source>
+<translation>Здесь карточки Nextcloud Deck доступны только для чтения. Для изменений используйте «Управление карточками Nextcloud Deck».</translation>
 </message>
 <message>
 <source>Reminder:</source>
@@ -11496,6 +13668,10 @@ Do you want to install it anyway?</source>
 <translation>Очистить кэш календаря и перезагрузить задачи с сервера</translation>
 </message>
 <message>
+<source>Search todo items</source>
+<translation>Искать задачи</translation>
+</message>
+<message>
 <source>The due date is in the past</source>
 <translation>Срок уже истёк</translation>
 </message>
@@ -11550,6 +13726,10 @@ This cannot be undone!</source>
 <numerusform>%1 из %n задач</numerusform>
 <numerusform>%1 из %n задачи</numerusform>
 </translation>
+</message>
+<message>
+<source>View Deck item</source>
+<translation>Просмотреть карточку Deck</translation>
 </message>
 <message>
 <source>Edit completed todo item</source>
@@ -11821,36 +14001,60 @@ This cannot be undone!</source>
 <translation>Поиск по имени или тексту заметки</translation>
 </message>
 <message>
-<source>&amp;Restore selected note on server</source>
-<translation>&amp;Восстановить текущую заметку на сервере</translation>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>Выбрать все заметки в корзине или снять выделение</translation>
 </message>
 <message>
-<source>&amp;Download selected note</source>
-<translation>&amp;Загрузить выделенную заметку</translation>
-</message>
-<message>
-<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The note will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until it is synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;Медленнее, но с версиями заметки&lt;/h3&gt;&lt;p&gt;Заметка будет восстановлена на сервере Nextcloud / ownCloud со всеми версиями.&lt;/p&gt;&lt;p&gt;Нужно дождаться её синхронизации с QOwnNotes через клиент Nextcloud / ownCloud.&lt;/p&gt;</translation>
+<source>Select all</source>
+<translation>Выбрать все</translation>
 </message>
 <message>
 <source>Select a trashed note to see its text</source>
 <translation>Выберите заметку в корзине, чтобы просмотреть её текст</translation>
 </message>
 <message>
-<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The note will be created with the text from the preview.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the note will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the note and its versions later.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;Быстрее, но без версий&lt;/h3&gt;&lt;p&gt;Заметка будет создана из текста предпросмотра.&lt;/p&gt;&lt;p&gt;Версии на сервере Nextcloud / ownCloud не будут восстановлены, а заметка останется в корзине.&lt;/p&gt;&lt;p&gt;Заметку и её версии всегда можно восстановить позже.&lt;/p&gt;</translation>
-</message>
-<message>
 <source>&amp;Delete</source>
 <translation>&amp;Удалить</translation>
 </message>
 <message>
-<source>Delete selected note on server</source>
-<translation>Удалить выбранную заметку на сервере</translation>
+<source>&amp;Restore on server</source>
+<translation>&amp;Восстановить на сервере</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The selected notes will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until they are synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;Медленнее, но с версиями заметок&lt;/h3&gt;&lt;p&gt;Выбранные заметки будут восстановлены на сервере Nextcloud / ownCloud со всеми версиями.&lt;/p&gt;&lt;p&gt;Дождитесь, пока Nextcloud / ownCloud синхронизирует их с QOwnNotes.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>&amp;Download</source>
+<translation>&amp;Скачать</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The selected notes will be created with the text from the trash.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the notes will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the notes and their versions later.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;Быстрее, но без версий&lt;/h3&gt;&lt;p&gt;Выбранные заметки будут созданы заново с текстом из корзины.&lt;/p&gt;&lt;p&gt;Версии на сервере Nextcloud / ownCloud восстановлены не будут, а заметки останутся в корзине.&lt;/p&gt;&lt;p&gt;Вы всегда сможете восстановить заметки вместе с версиями позже.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>Permanently delete selected notes on server</source>
+<translation>Окончательно удалить выбранные заметки на сервере</translation>
 </message>
 <message>
 <source>&amp;Cancel</source>
 <translation>&amp;Отмена</translation>
+</message>
+<message>
+<source>Restore on server</source>
+<translation>Восстановить на сервере</translation>
+</message>
+<message>
+<source>Download</source>
+<translation>Скачать</translation>
+</message>
+<message>
+<source>Delete on server</source>
+<translation>Удалить на сервере</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>Снять выделение</translation>
 </message>
 <message numerus="yes">
 <source>%n trashed note(s)</source>
@@ -11870,6 +14074,69 @@ This cannot be undone!</source>
 <numerusform>%1 из %n заметки в корзине</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · выбрана %n заметка</numerusform>
+<numerusform>%1 · выбраны %n заметки</numerusform>
+<numerusform>%1 · выбрано %n заметок</numerusform>
+<numerusform>%1 · выбрано %n заметки</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes on server</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Download %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Delete %n notes</source>
+<translation>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes on server</source>
+<translation>
+<numerusform>Восстановить %n заметку на сервере</numerusform>
+<numerusform>Восстановить %n заметки на сервере</numerusform>
+<numerusform>Восстановить %n заметок на сервере</numerusform>
+<numerusform>Восстановить заметки (%n) на сервере</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Download %n notes</source>
+<translation>
+<numerusform>Скачать %n заметку</numerusform>
+<numerusform>Скачать %n заметки</numerusform>
+<numerusform>Скачать %n заметок</numerusform>
+<numerusform>Скачать заметки (%n)</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Delete %n notes on server</source>
+<translation>
+<numerusform>Удалить %n заметку на сервере</numerusform>
+<numerusform>Удалить %n заметки на сервере</numerusform>
+<numerusform>Удалить %n заметок на сервере</numerusform>
+<numerusform>Удалить заметки (%n) на сервере</numerusform>
+</translation>
+</message>
 <message>
 <source>Trashed: %1</source>
 <translation>Перемещена в корзину: %1</translation>
@@ -11887,20 +14154,81 @@ This cannot be undone!</source>
 <translation>Заметка в корзине не выбрана</translation>
 </message>
 <message>
-<source>Delete note on server</source>
-<translation>Удалить заметку на сервере</translation>
+<source>Restore notes on server</source>
+<translation>Восстановить заметки на сервере</translation>
+</message>
+<message numerus="yes">
+<source>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</source>
+<translation>
+<numerusform>Восстановить &lt;strong&gt;%n&lt;/strong&gt; выбранную заметку на сервере?</numerusform>
+<numerusform>Восстановить &lt;strong&gt;%n&lt;/strong&gt; выбранные заметки на сервере?</numerusform>
+<numerusform>Восстановить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок на сервере?</numerusform>
+<numerusform>Восстановить выбранные заметки (&lt;strong&gt;%n&lt;/strong&gt;) на сервере?</numerusform>
+</translation>
 </message>
 <message>
-<source>Delete selected trashed note on server?</source>
-<translation>Удалить выбранную записку на сервере?</translation>
+<source>Download notes</source>
+<translation>Скачать заметки</translation>
+</message>
+<message numerus="yes">
+<source>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</source>
+<translation>
+<numerusform>Создать &lt;strong&gt;%n&lt;/strong&gt; новую заметку из выбранной заметки в корзине?</numerusform>
+<numerusform>Создать &lt;strong&gt;%n&lt;/strong&gt; новые заметки из выбранных заметок в корзине?</numerusform>
+<numerusform>Создать &lt;strong&gt;%n&lt;/strong&gt; новых заметок из выбранных заметок в корзине?</numerusform>
+<numerusform>Создать новые заметки (&lt;strong&gt;%n&lt;/strong&gt;) из выбранных заметок в корзине?</numerusform>
+</translation>
 </message>
 <message>
-<source>Error while deleting note</source>
-<translation>Ошибка при удалении заметки</translation>
+<source>Delete notes on server</source>
+<translation>Удалить заметки на сервере</translation>
+</message>
+<message numerus="yes">
+<source>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</source>
+<translation>
+<numerusform>Навсегда удалить &lt;strong&gt;%n&lt;/strong&gt; выбранную заметку из корзины на сервере?</numerusform>
+<numerusform>Навсегда удалить &lt;strong&gt;%n&lt;/strong&gt; выбранные заметки из корзины на сервере?</numerusform>
+<numerusform>Навсегда удалить &lt;strong&gt;%n&lt;/strong&gt; выбранных заметок из корзины на сервере?</numerusform>
+<numerusform>Навсегда удалить выбранные заметки (&lt;strong&gt;%n&lt;/strong&gt;) из корзины на сервере?</numerusform>
+</translation>
 </message>
 <message>
-<source>Deleting trashed note failed with status code: %1</source>
-<translation>Ошибка удаления записки с кодом состояния: %1</translation>
+<source>Cancel</source>
+<translation>Отмена</translation>
+</message>
+<message>
+<source>Deleting notes on server</source>
+<translation>Удаление заметок на сервере</translation>
+</message>
+<message>
+<source>Deleting %1…</source>
+<translation>Удаление %1…</translation>
+</message>
+<message>
+<source>%1 (status code: %2)</source>
+<translation>%1 (код состояния: %2)</translation>
+</message>
+<message>
+<source>Error while deleting notes</source>
+<translation>Ошибка удаления заметок</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</source>
+<translation>
+<numerusform>Не удалось удалить из корзины &lt;strong&gt;%n&lt;/strong&gt; заметку:</numerusform>
+<numerusform>Не удалось удалить из корзины &lt;strong&gt;%n&lt;/strong&gt; заметки:</numerusform>
+<numerusform>Не удалось удалить из корзины &lt;strong&gt;%n&lt;/strong&gt; заметок:</numerusform>
+<numerusform>Не удалось удалить из корзины заметки (&lt;strong&gt;%n&lt;/strong&gt;):</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
+<numerusform>…и ещё %n</numerusform>
+</translation>
 </message>
 </context>
 <context>
@@ -12167,6 +14495,24 @@ This cannot be undone!</source>
 <translation>&amp;Отмена</translation>
 </message>
 <message>
+<source>Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</source>
+<translation>Локальный текст в редакторе (включая несохранённые правки) → Выбранная версия на сервере
+Зачёркнутый текст есть только локально, а выделенные добавления — в версии на сервере.</translation>
+</message>
+<message>
+<source>Select a server version to compare</source>
+<translation>Выбрать версию на сервере для сравнения</translation>
+</message>
+<message>
+<source>Compare with local note</source>
+<translation>Сравнить с локальной заметкой</translation>
+</message>
+<message>
+<source>Current note</source>
+<translation>Текущая заметка</translation>
+</message>
+<message>
 <source>Version from %1</source>
 <translation>Версия от %1</translation>
 </message>
@@ -12182,6 +14528,18 @@ This cannot be undone!</source>
 <source>No version selected</source>
 <translation>Версия не выбрана</translation>
 </message>
+<message>
+<source>Historical versions are compared with this snapshot.</source>
+<translation>Предыдущие версии сравниваются с этим снимком.</translation>
+</message>
+<message>
+<source>The selected server version could not be decrypted for comparison.</source>
+<translation>Не удалось расшифровать выбранную версию на сервере для сравнения.</translation>
+</message>
+<message>
+<source>No differences from the local editor text.</source>
+<translation>Отличий от локального текста в редакторе нет.</translation>
+</message>
 <message numerus="yes">
 <source>%n version(s)</source>
 <translation>
@@ -12189,6 +14547,15 @@ This cannot be undone!</source>
 <numerusform>%n версии</numerusform>
 <numerusform>%n версий</numerusform>
 <numerusform>%n версии</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%n historical version(s)</source>
+<translation>
+<numerusform>%n предыдущая версия</numerusform>
+<numerusform>%n предыдущие версии</numerusform>
+<numerusform>%n предыдущих версий</numerusform>
+<numerusform>Предыдущие версии: %n</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -12200,24 +14567,41 @@ This cannot be undone!</source>
 <numerusform>%1 из %n версии</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 of %n historical version(s)</source>
+<translation>
+<numerusform>%1 из %n предыдущей версии</numerusform>
+<numerusform>%1 из %n предыдущих версий</numerusform>
+<numerusform>%1 из %n предыдущих версий</numerusform>
+<numerusform>%1 из %n предыдущих версий</numerusform>
+</translation>
+</message>
 </context>
 <context>
 <name>WebAppClientService</name>
-<message>
-<source>QOwnNotes is now connected via websocket to %1</source>
-<translation>QOwnNotes теперь подключен через веб-сокет к %1</translation>
-</message>
-<message>
-<source>QOwnNotes is now disconnected from websocket to %1</source>
-<translation>QOwnNotes теперь отключен от веб-сокета на %1</translation>
-</message>
 <message>
 <source>Image received</source>
 <translation>Изображение получено</translation>
 </message>
 <message>
-<source>Insert image received from QOwnNotes web application?</source>
-<translation>Вставить изображение, полученное из веб-приложения QOwnNotes?</translation>
+<source>QOwnNotes is now connected to the web application relay</source>
+<translation>Теперь QOwnNotes подключён к ретранслятору веб-приложения</translation>
+</message>
+<message>
+<source>QOwnNotes is now disconnected from the web application relay</source>
+<translation>QOwnNotes отключён от ретранслятора веб-приложения</translation>
+</message>
+<message>
+<source>Insert an image from a device connected to the web application relay?</source>
+<translation>Вставить изображение с устройства, подключённого к ретранслятору веб-приложения?</translation>
+</message>
+<message>
+<source>Clipboard content received</source>
+<translation>Получено содержимое буфера обмена</translation>
+</message>
+<message>
+<source>Replace your clipboard with content from the paired desktop?</source>
+<translation>Заменить содержимое вашего буфера обмена данными с сопряжённого компьютера?</translation>
 </message>
 <message>
 <source>Text received from web app and copied to clipboard</source>
@@ -12295,6 +14679,26 @@ This cannot be undone!</source>
 <translation>Обновить</translation>
 </message>
 <message>
+<source>Clipboard pairing</source>
+<translation>Сопряжение буфера обмена</translation>
+</message>
+<message>
+<source>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</source>
+<translation>Создайте токен сопряжения и скопируйте его ровно в одну другую настольную копию QOwnNotes, использующую этот ретранслятор. Оставьте поле пустым, чтобы отключить передачу буфера обмена. Не используйте токен для фотографий.</translation>
+</message>
+<message>
+<source>Clipboard pairing token</source>
+<translation>Токен сопряжения для буфера обмена</translation>
+</message>
+<message>
+<source>Show</source>
+<translation>Показать</translation>
+</message>
+<message>
+<source>Generate token</source>
+<translation>Создать токен</translation>
+</message>
+<message>
 <source>Server URL:</source>
 <translation>URL сервера:</translation>
 </message>
@@ -12313,6 +14717,10 @@ This cannot be undone!</source>
 <message>
 <source>Show QR code</source>
 <translation>Показать QR-код</translation>
+</message>
+<message>
+<source>Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</source>
+<translation>Не удалось сохранить токен сопряжения для буфера обмена. Создайте токен или вставьте полный 32-символьный токен с другого компьютера. Не используйте тот же токен, что и для фотографий.</translation>
 </message>
 <message>
 <source>Connection test</source>
@@ -12574,6 +14982,10 @@ This cannot be undone!</source>
 <translation>Папка заметок</translation>
 </message>
 <message>
+<source>If you already use QOwnNotes or Nextcloud Notes on another device or on the web, select the folder that contains these notes in your locally synchronized Nextcloud folder. Depending on your language, it may be named "Notes", "Notizen" or something else.</source>
+<translation>Если вы уже пользуетесь QOwnNotes или Nextcloud Notes на другом устройстве или в браузере, выберите папку с этими заметками в локально синхронизируемой папке Nextcloud. В зависимости от языка она может называться «Notes», «Notizen» или иначе.</translation>
+</message>
+<message>
 <source>Create note folder if not existing</source>
 <translation>Создать папку заметок, если ее не существует</translation>
 </message>
@@ -12584,6 +14996,14 @@ This cannot be undone!</source>
 <message>
 <source>Select folder</source>
 <translation>Выберите папку</translation>
+</message>
+<message>
+<source>Existing note folders found</source>
+<translation>Найдены существующие папки заметок</translation>
+</message>
+<message>
+<source>These folders already seem to contain notes. Click one to use it, so your notes are not split between different folders.</source>
+<translation>Похоже, в этих папках уже есть заметки. Нажмите на одну из них, чтобы заметки не оказались в разных папках.</translation>
 </message>
 <message>
 <source>If you want to be able to access your note versions and your trashed notes on your Nextcloud / ownCloud server, you can configure QOwnNotes for it now. You can also do it at a later time.</source>
@@ -12653,6 +15073,51 @@ This cannot be undone!</source>
 <source>Keep in mind that the note folder will be stored relative to the directory where QOwnNotes resides in portable mode! So you need to stay on the same drive.</source>
 <translation>Имейте в виду, что папка заметок будет храниться относительно директории портативного QOwnNotes! Так что вам нужно оставаться на одном диске.</translation>
 </message>
+<message>
+<source>%1+ notes</source>
+<translation>%1+ заметок</translation>
+</message>
+<message>
+<source>1 note</source>
+<translation>1 заметка</translation>
+</message>
+<message numerus="yes">
+<source>%n notes</source>
+<translation>
+<numerusform>%n заметка</numerusform>
+<numerusform>%n заметки</numerusform>
+<numerusform>%n заметок</numerusform>
+<numerusform>Заметки: %n</numerusform>
+</translation>
+</message>
+<message>
+<source>with subfolders</source>
+<translation>с подпапками</translation>
+</message>
+<message>
+<source>used by QOwnNotes</source>
+<translation>используется QOwnNotes</translation>
+</message>
+<message>
+<source>The folder &lt;strong&gt;%1&lt;/strong&gt; on your computer already seems to contain notes.</source>
+<translation>Похоже, в папке &lt;strong&gt;%1&lt;/strong&gt; на вашем компьютере уже есть заметки.</translation>
+</message>
+<message>
+<source>Some folders on your computer already seem to contain notes, for example &lt;strong&gt;%1&lt;/strong&gt;.</source>
+<translation>Похоже, в некоторых папках на вашем компьютере уже есть заметки, например в &lt;strong&gt;%1&lt;/strong&gt;.</translation>
+</message>
+<message>
+<source>Creating the new note folder &lt;strong&gt;%1&lt;/strong&gt; will keep your notes separate. If you already use QOwnNotes or Nextcloud Notes on another device or on the web, you probably want to use the existing folder instead.</source>
+<translation>Если создать новую папку заметок &lt;strong&gt;%1&lt;/strong&gt;, заметки будут храниться отдельно. Если вы уже используете QOwnNotes или Nextcloud Notes на другом устройстве или в браузере, лучше выбрать существующую папку.</translation>
+</message>
+<message>
+<source>Use existing folder</source>
+<translation>Использовать существующую папку</translation>
+</message>
+<message>
+<source>Create new folder</source>
+<translation>Создать новую папку</translation>
+</message>
 </context>
 <context>
 <name>main</name>
@@ -12675,6 +15140,10 @@ This cannot be undone!</source>
 <message>
 <source>Allows multiple instances of QOwnNotes to be started even if disallowed in the settings.</source>
 <translation>Позволяет запускать несколько экземпляров QOwnNotes, даже если запрещено в настройках.</translation>
+</message>
+<message>
+<source>Prints startup phase timings to standard error.</source>
+<translation>Выводит время каждого этапа запуска в стандартный поток ошибок.</translation>
 </message>
 <message>
 <source>Clears the settings and runs the application.</source>

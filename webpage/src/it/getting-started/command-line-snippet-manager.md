@@ -39,7 +39,7 @@ Per impostazione predefinita viene utilizzato `fzf` per la ricerca, ma puoi util
 
 ![socket-server-token](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+Prima di usare il gestore dei frammenti di comandi, attiva il _server WebSocket_ (2) nelle impostazioni _Estensione del browser / Frammenti di comandi_ (1) di QOwnNotes.
 
 Quindi devi mostrare il token di sicurezza (3) e copiarlo (4).
 

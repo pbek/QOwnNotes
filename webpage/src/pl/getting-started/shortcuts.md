@@ -5,6 +5,7 @@
 ### W głównym oknie
 
 - <kbd>Ctrl</kbd> + <kbd>N</kbd> tworzy nową notatkę z bieżącą datą i godziną w nazwie KONTEKST
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> tworzy nową notatkę w nowej karcie
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie notatek (w nazwie notatki i jej treści)
 - <kbd>Alt</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie notatek we wszystkich tagach / podfolderach
@@ -49,7 +50,7 @@
 ### W pasku wyszukiwania notatek
 
 - <kbd>Down</kbd> lub <kbd>Tab</kbd> ustawia fokus na listę notatek
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> tworzy nową notatkę z nagłówkiem zaczerpniętym z tekstu w pasku wyszukiwania
 
 ### Na liście notatek
 
@@ -61,7 +62,7 @@
 
 - <kbd>Ctrl</kbd> + <kbd>klik</kbd> na linku aby go otworzyć
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie w bieżącej notatce
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - użyj klawiszy <kbd>Up</kbd> i <kbd>Down</kbd> lub skrótów <kbd>F3</kbd> i <kbd>⇧ Shift</kbd> + <kbd>F3</kbd>, aby przejść do poprzedniego i następnego wyniku
   - <kbd>Esc</kbd> zamyka pasek wyszukiwania
 - <kbd>Ctrl</kbd> + <kbd>R</kbd> pozwala wyszukiwać i zamieniać w bieżącej notatce
 - <kbd>Ctrl</kbd> + <kbd>D</kbd> duplikuje bieżącą linię lub wybrany tekst
@@ -83,9 +84,9 @@
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> przełącza wielkości liter wybranego tekstu
 - <kbd>Tab</kbd> wcina zaznaczony tekst (działa również na wielu liniach)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> usuwa wcięcie zaznaczonego tekstu
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> po znaku wypunktowania zwiększa wcięcie pozycji listy
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> po znaku wypunktowania zmniejsza wcięcie pozycji listy
+- <kbd>Return</kbd> na liście tworzy nową pozycję
 - <kbd>Alt</kbd> + <kbd>Ctrl</kbd> + <kbd>W lewo</kbd> przeskakuje z powrotem w historii notatek
   - <kbd>Alt</kbd> + <kbd>W prawo</kbd> przeskakuje do przodu w historii notatek
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>1..9</kbd> ustawia zakładkę notatki w gnieździe zakładek 1..9
@@ -106,7 +107,7 @@
 ### W panelu podglądu notatek
 
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie w bieżącej notatce
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - użyj klawiszy <kbd>Up</kbd> i <kbd>Down</kbd> lub skrótów <kbd>F3</kbd> i <kbd>⇧ Shift</kbd> + <kbd>F3</kbd>, aby przejść do poprzedniego i następnego wyniku
   - <kbd>Esc</kbd> zamyka pasek wyszukiwania
 
 ### Na liście rzeczy do zrobienia
@@ -120,6 +121,7 @@
 ### W głównym oknie
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> tworzy nową notatkę z bieżącą datą i godziną w nazwie
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> tworzy nową notatkę w nowej karcie
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie notatek (w nazwie notatki i jej treści)
 - <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie notatek we wszystkich tagach / podfolderach
@@ -164,7 +166,7 @@
 ### Na pasku wyszukiwania notatek
 
 - <kbd>W dół</kbd> lub <kbd>Tab</kbd> ustawia fokus na liście notatek
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> tworzy nową notatkę z nagłówkiem zaczerpniętym z tekstu w pasku wyszukiwania
 
 ### Na liście notatek
 
@@ -176,7 +178,7 @@
 
 - <kbd>⌘ Cmd</kbd> + <kbd>Kliknij</kbd> link, aby go otworzyć
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie w bieżącej notatce
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - użyj klawiszy <kbd>Up</kbd> i <kbd>Down</kbd> lub skrótów <kbd>F3</kbd> i <kbd>⇧ Shift</kbd> + <kbd>F3</kbd>, aby przejść do poprzedniego i następnego wyniku
   - <kbd>Esc</kbd> zamyka pasek wyszukiwania
 - <kbd>⌘ Cmd</kbd> + <kbd>R</kbd> umożliwia wyszukiwanie i zamienianie w bieżącej notatce
 - <kbd>⌘ Cmd</kbd> + <kbd>D</kbd> duplikuje bieżącą linię lub zaznaczony tekst
@@ -198,9 +200,9 @@
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> przełącza wielkości liter w wybranym tekście
 - <kbd>Tab</kbd> wcina zaznaczony tekst (działa również na wielu liniach)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> usuwa wcięcie zaznaczonego tekstu
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> po znaku wypunktowania zwiększa wcięcie pozycji listy
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> po znaku wypunktowania zmniejsza wcięcie pozycji listy
+- <kbd>Return</kbd> na liście tworzy nową pozycję
 - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>W lewo</kbd> przeskakuje z powrotem w historii notatek
   - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>W prawo</kbd> przeskakuje do przodu w historii notatek
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>1..9</kbd> ustawia zakładkę notatki w gnieździe zakładek 1..9
@@ -221,7 +223,7 @@
 ### W panelu podglądu notatek
 
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> umożliwia wyszukiwanie w bieżącej notatce
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - użyj klawiszy <kbd>Up</kbd> i <kbd>Down</kbd> lub skrótów <kbd>F3</kbd> i <kbd>⇧ Shift</kbd> + <kbd>F3</kbd>, aby przejść do poprzedniego i następnego wyniku
   - <kbd>Esc</kbd> zamyka pasek wyszukiwania
 
 ### Na liście rzeczy do zrobienia

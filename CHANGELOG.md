@@ -10,6 +10,9 @@
 - The note editor’s **List operations** context menu now lets you check (`[x]`),
   uncheck (`[ ]`), or disable (`[-]`) checkboxes on selected lines. You can also
   right-click a single checkbox line without selecting it.
+- Added more Swedish, French, Russian, German, Dutch, Italian, Chinese Simplified,
+  Spanish, Hungarian, Chinese Traditional, Korean, Croatian translation (thank you,
+  yeagersthlm, jd-develop, pbek, VenusGirl, milotype)
 
 ## 26.12.11
 

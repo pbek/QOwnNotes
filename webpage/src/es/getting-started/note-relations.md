@@ -6,6 +6,8 @@ image: /screenshots/screenshot-note-relations.webp
 
 El panel de relaciones de notas muestra las **relaciones entre la nota actual y las notas enlazadas** en varios niveles de profundidad.
 
+See the [Note relations panel guide](../panels/note-relations.md) for when to use the graph instead of backlinks.
+
 ![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - Las relaciones entre notas se pueden crear **enlazándolas a otra nota**, por ejemplo con el cuadro de diálogo _Enlazar nota_

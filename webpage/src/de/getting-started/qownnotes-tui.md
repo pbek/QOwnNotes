@@ -34,7 +34,7 @@ nix run github:qownnotes/qownnotes-tui -- --notes-dir ~/Notes
 The Nix package installs shell completions for Bash, Fish, and Zsh automatically.
 :::
 
-## Usage
+## Verwendung
 
 Open a note folder from the command line:
 
@@ -47,7 +47,7 @@ QOwnNotes and initially opens the current folder.
 
 Some of the most important keys:
 
-| Key             | Action                                |
+| Key             | Aktion                                |
 | --------------- | ------------------------------------- |
 | `j`, `k`        | Move selection or scroll the viewer   |
 | `h`, `l`, `Tab` | Switch panes                          |

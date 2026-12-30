@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: تطبيق حر ومفتوح المصدر لتدوين الملاحظات كملفات نصية مجردة بصيغة ماركداون ويتكامل مع Nextcloud و ownCloud
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: البدء السريع ←
+    link: /ar/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: قابل للتخصيص والبرمجة لدرجة كبيرة؛ يمكنك ضبط كيف تحب العمل مع ملاحظاتك.
 footer: صنعه Patrizio Bekerle بكل حب ❤️
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 

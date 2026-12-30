@@ -114,19 +114,19 @@ zypper install qownnotes
 [Download diretto](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/openSUSE_Tumbleweed)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Se QOwnNotes registra `Could not write secret to keychain`, installa i pacchetti Secret Service mancanti e riavvia la sessione desktop.
 
-For GNOME and other Secret Service based desktops:
+Per GNOME e gli altri ambienti desktop basati su Secret Service:
 
 ```bash
 sudo zypper install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Per KDE Plasma:
 
 ```bash
 sudo zypper install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Se il portachiavi del desktop non è disponibile, QOwnNotes usa il metodo di cifratura precedente.
 :::

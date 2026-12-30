@@ -15,6 +15,6 @@ So kannst du bei QOwnNotes mitmachen:
 - Teile dein Farbschema für den Editor in den [**GitHub-Issues**](https://github.com/pbek/QOwnNotes/issues).
 - Teile deine Skripte im [**QOwnNotes-Skript-Repository** auf GitHub](https://github.com/qownnotes/scripts).
 
-::: tip Wichtig
-Lies den [Verhaltenskodex](./code-of-conduct.md), bevor du mitmachst!
+::: tip
+Wichtig Lies den [Verhaltenskodex](./code-of-conduct.md), bevor du mitmachst!
 :::

@@ -54,6 +54,18 @@
 <translation type="unfinished">API keys</translation>
 </message>
 <message>
+<source>OpenRouter API key:</source>
+<translation type="unfinished">OpenRouter API key:</translation>
+</message>
+<message>
+<source>Create OpenRouter API key</source>
+<translation type="unfinished">Create OpenRouter API key</translation>
+</message>
+<message>
+<source>OpenRouter includes a free-only model router and free models for working with notes. Free model availability and rate limits may change. Notes sent to AI are shared with OpenRouter and the selected model provider.</source>
+<translation type="unfinished">OpenRouter includes a free-only model router and free models for working with notes. Free model availability and rate limits may change. Notes sent to AI are shared with OpenRouter and the selected model provider.</translation>
+</message>
+<message>
 <source>OpenAI API key:</source>
 <translation type="unfinished">OpenAI API key:</translation>
 </message>
@@ -233,8 +245,66 @@
 <context>
 <name>BacklinkWidget</name>
 <message>
+<source>Link this mention</source>
+<translation type="unfinished">Link this mention</translation>
+</message>
+<message>
 <source>Open note and find &lt;code&gt;%1&lt;/code&gt;</source>
 <translation>Abrir nota e encontrar &lt;code&gt;%1&lt;/code&gt;</translation>
+</message>
+<message>
+<source>Unlinked mentions: %1</source>
+<translation type="unfinished">Unlinked mentions: %1</translation>
+</message>
+<message>
+<source>No unlinked mentions</source>
+<translation type="unfinished">No unlinked mentions</translation>
+</message>
+<message>
+<source>Searching…</source>
+<translation type="unfinished">Searching…</translation>
+</message>
+</context>
+<context>
+<name>CalloutDialog</name>
+<message>
+<source>Insert callout</source>
+<translation type="unfinished">Insert callout</translation>
+</message>
+<message>
+<source>T&amp;ype:</source>
+<translation type="unfinished">T&amp;ype:</translation>
+</message>
+<message>
+<source>&amp;Title:</source>
+<translation type="unfinished">&amp;Title:</translation>
+</message>
+<message>
+<source>Optional</source>
+<translation type="unfinished">Optional</translation>
+</message>
+<message>
+<source>Note</source>
+<translation type="unfinished">Note</translation>
+</message>
+<message>
+<source>Tip</source>
+<translation type="unfinished">Tip</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation type="unfinished">Warning</translation>
+</message>
+</context>
+<context>
+<name>ClockDialWidget</name>
+<message>
+<source>Clock face</source>
+<translation type="unfinished">Clock face</translation>
+</message>
+<message>
+<source>Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</source>
+<translation type="unfinished">Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</translation>
 </message>
 </context>
 <context>
@@ -294,6 +364,14 @@
 <message>
 <source>Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</source>
 <translation type="unfinished">Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</translation>
+</message>
+<message>
+<source>QOwnNotesAPI is deprecated on Nextcloud</source>
+<translation type="unfinished">QOwnNotesAPI is deprecated on Nextcloud</translation>
+</message>
+<message>
+<source>This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href="%1"&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</source>
+<translation type="unfinished">This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href="%1"&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</translation>
 </message>
 <message>
 <source>Nextcloud / ownCloud server connection error</source>
@@ -1405,6 +1483,18 @@ Connection error message: </translation>
 <source>Reset code font</source>
 <translation type="unfinished">Reset code font</translation>
 </message>
+<message>
+<source>Enable standard and contextual ligatures in editor text and code. Requires a font with ligature support, such as Fira Code. When unchecked, the font's default behavior is used. Restart required.</source>
+<translation type="unfinished">Enable standard and contextual ligatures in editor text and code. Requires a font with ligature support, such as Fira Code. When unchecked, the font's default behavior is used. Restart required.</translation>
+</message>
+<message>
+<source>Enable font ligatures</source>
+<translation type="unfinished">Enable font ligatures</translation>
+</message>
+<message>
+<source>Font ligature control requires Qt 6.7 or newer.</source>
+<translation type="unfinished">Font ligature control requires Qt 6.7 or newer.</translation>
+</message>
 </context>
 <context>
 <name>EditorSettingsWidget</name>
@@ -1509,6 +1599,14 @@ Connection error message: </translation>
 <translation type="unfinished">Show small Markdown preview images in the editor, if there is no text after the image</translation>
 </message>
 <message>
+<source>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</source>
+<translation type="unfinished">Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</translation>
+</message>
+<message>
+<source>Show Markdown image previews on hover</source>
+<translation type="unfinished">Show Markdown image previews on hover</translation>
+</message>
+<message>
 <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
 <translation type="unfinished">Shows fold buttons for Markdown headings and allows collapsing their contents</translation>
 </message>
@@ -1535,6 +1633,10 @@ Connection error message: </translation>
 <message>
 <source>Show note filename selection when [[ is typed</source>
 <translation type="unfinished">Show note filename selection when [[ is typed</translation>
+</message>
+<message>
+<source>Enable note embeds ![[note name]] in the preview</source>
+<translation type="unfinished">Enable note embeds ![[note name]] in the preview</translation>
 </message>
 <message>
 <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
@@ -1569,16 +1671,16 @@ Connection error message: </translation>
 <translation type="unfinished">Enable hanging indentation for Markdown lists</translation>
 </message>
 <message>
-<source>Here you can set your own time format for inserting the current time into a note.</source>
-<translation type="unfinished">Here you can set your own time format for inserting the current time into a note.</translation>
+<source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</source>
+<translation type="unfinished">Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</translation>
 </message>
 <message>
-<source>Insert current time</source>
-<translation type="unfinished">Insert current time</translation>
+<source>Insert current date and time</source>
+<translation type="unfinished">Insert current date and time</translation>
 </message>
 <message>
-<source>Time format:</source>
-<translation type="unfinished">Time format:</translation>
+<source>Date and time format:</source>
+<translation type="unfinished">Date and time format:</translation>
 </message>
 <message>
 <source>Enter your custom time format, like "dd.MM.yyyy hh:mm"</source>
@@ -2412,6 +2514,18 @@ Connection error message: </translation>
 <translation>Bloco de citação</translation>
 </message>
 <message>
+<source>Callout (note)</source>
+<translation type="unfinished">Callout (note)</translation>
+</message>
+<message>
+<source>Callout (tip)</source>
+<translation type="unfinished">Callout (tip)</translation>
+</message>
+<message>
+<source>Callout (warning)</source>
+<translation type="unfinished">Callout (warning)</translation>
+</message>
+<message>
 <source>Table</source>
 <translation>Tabela</translation>
 </message>
@@ -2549,6 +2663,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Ignore all external modifications of the current note</source>
 <translation type="unfinished">Ignore all external modifications of the current note</translation>
+</message>
+<message>
+<source>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</source>
+<translation type="unfinished">Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</translation>
+</message>
+<message>
+<source>Save inserted images as WebP</source>
+<translation type="unfinished">Save inserted images as WebP</translation>
 </message>
 <message>
 <source>Use legacy way to link to notes, images and attachments</source>
@@ -2754,6 +2876,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</source>
 <translation type="unfinished">Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</translation>
+</message>
+<message>
+<source>WebP encoding is unavailable in this installation.</source>
+<translation type="unfinished">WebP encoding is unavailable in this installation.</translation>
 </message>
 <message>
 <source>Do you really want to clear the local database? This will also remove your configured note folders and your cached todo items!</source>
@@ -3221,6 +3347,26 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Title (optional)</source>
 <translation type="unfinished">Title (optional)</translation>
+</message>
+<message>
+<source>Preview width:</source>
+<translation type="unfinished">Preview width:</translation>
+</message>
+<message>
+<source>Set the width in the note preview. Auto leaves it unspecified.</source>
+<translation type="unfinished">Set the width in the note preview. Auto leaves it unspecified.</translation>
+</message>
+<message>
+<source>Auto</source>
+<translation type="unfinished">Auto</translation>
+</message>
+<message>
+<source>Preview height:</source>
+<translation type="unfinished">Preview height:</translation>
+</message>
+<message>
+<source>Set the height in the note preview. Auto leaves it unspecified.</source>
+<translation type="unfinished">Set the height in the note preview. Auto leaves it unspecified.</translation>
 </message>
 <message>
 <source>Scaling width:</source>
@@ -4099,9 +4245,9 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation type="unfinished">Just the note list on the left and the note edit panel on the right are enabled by default.</translation>
 </message>
 <message>
-<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the preview panel on the right are enabled by default.</source>
+<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the document overview and preview panels on the right are enabled by default.</source>
 <comment>Layout preset description</comment>
-<translation type="unfinished">Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the preview panel on the right are enabled by default.</translation>
+<translation type="unfinished">Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the document overview and preview panels on the right are enabled by default.</translation>
 </message>
 <message>
 <source>Most of the panels, like the note list on the left, the tagging panels, and only the preview panel on the right are enabled by default. You will need another layout to actually edit notes!</source>
@@ -4245,6 +4391,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Selecione um ficheiro ou diretório local ao qual vincular</translation>
 </message>
 <message>
+<source>Stop fetching the title of the webpage</source>
+<translation type="unfinished">Stop fetching the title of the webpage</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation type="unfinished">Cancel</translation>
+</message>
+<message>
 <source>Clear link name and fetch title of webpage again</source>
 <translation>Limpar nome da ligação e obter título da página web novamente</translation>
 </message>
@@ -4308,6 +4462,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <source>&amp;Insert link</source>
 <translation type="unfinished">&amp;Insert link</translation>
 </message>
+<message>
+<source>Search for a note to embed</source>
+<translation type="unfinished">Search for a note to embed</translation>
+</message>
+<message>
+<source>Search for a heading to embed</source>
+<translation type="unfinished">Search for a heading to embed</translation>
+</message>
+<message>
+<source>&amp;Insert embed</source>
+<translation type="unfinished">&amp;Insert embed</translation>
+</message>
+<message>
+<source>Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</source>
+<translation type="unfinished">Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s)</source>
 <translation type="unfinished">
@@ -4321,6 +4491,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <numerusform>%1 of %n note(s)</numerusform>
 <numerusform>%1 of %n note(s)</numerusform>
 </translation>
+</message>
+<message>
+<source>Could not fetch the title: %1</source>
+<translation type="unfinished">Could not fetch the title: %1</translation>
+</message>
+<message>
+<source>The webpage has no title</source>
+<translation type="unfinished">The webpage has no title</translation>
 </message>
 <message>
 <source>Select file to link to</source>
@@ -4345,6 +4523,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Select directory to link to (absolute)</source>
 <translation>Selecionar diretório ao qual vincular (absoluto)</translation>
+</message>
+<message>
+<source>Entire note</source>
+<translation type="unfinished">Entire note</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation type="unfinished">Encrypted notes cannot be embedded.</translation>
+</message>
+<message>
+<source>This note cannot be addressed by a wiki-style link.</source>
+<translation type="unfinished">This note cannot be addressed by a wiki-style link.</translation>
+</message>
+<message>
+<source>Fetching the title from %1…</source>
+<translation type="unfinished">Fetching the title from %1…</translation>
 </message>
 </context>
 <context>
@@ -4385,6 +4579,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Destruído</translation>
 </message>
 <message>
+<source>Select or deselect all trashed notes in the list</source>
+<translation type="unfinished">Select or deselect all trashed notes in the list</translation>
+</message>
+<message>
+<source>Select all</source>
+<translation type="unfinished">Select all</translation>
+</message>
+<message>
 <source>Select a trashed note to see its text</source>
 <translation type="unfinished">Select a trashed note to see its text</translation>
 </message>
@@ -4409,6 +4611,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Ficheiro será restaurado para: %1</translation>
 </message>
 <message>
+<source>&amp;Restore</source>
+<translation type="unfinished">&amp;Restore</translation>
+</message>
+<message>
+<source>Re&amp;move</source>
+<translation type="unfinished">Re&amp;move</translation>
+</message>
+<message>
+<source>Permanently remove selected notes</source>
+<translation type="unfinished">Permanently remove selected notes</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation type="unfinished">Clear selection</translation>
+</message>
+<message>
 <source>File &lt;strong&gt;%1&lt;/strong&gt; isn't readable and can't be restored!</source>
 <translation>O ficheiro &lt;strong&gt;%1&lt;/strong&gt; não é legível e não pode ser restaurado!</translation>
 </message>
@@ -4418,6 +4636,18 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <numerusform>Restaurar &lt;strong&gt;%n&lt;/strong&gt; nota selecionada?</numerusform>
 <numerusform>Restaurar &lt;strong&gt;%n&lt;/strong&gt; notas selecionadas?</numerusform>
 </translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation type="unfinished">Cancel</translation>
+</message>
+<message>
+<source>Restoring notes</source>
+<translation type="unfinished">Restoring notes</translation>
+</message>
+<message>
+<source>Restoring %1…</source>
+<translation type="unfinished">Restoring %1…</translation>
 </message>
 <message>
 <source>Notes restored</source>
@@ -4430,12 +4660,31 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <numerusform>Foram restauradas &lt;strong&gt;%n&lt;/strong&gt; notas</numerusform>
 </translation>
 </message>
+<message>
+<source>Not all notes were restored</source>
+<translation type="unfinished">Not all notes were restored</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</source>
+<translation type="unfinished">
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</numerusform>
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</numerusform>
+</translation>
+</message>
 <message numerus="yes">
 <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?</source>
 <translation>
 <numerusform>Remover &lt;strong&gt;%n&lt;/strong&gt; nota selecionada?</numerusform>
 <numerusform>Remover &lt;strong&gt;%n&lt;/strong&gt; notas selecionadas?</numerusform>
 </translation>
+</message>
+<message>
+<source>Removing notes</source>
+<translation type="unfinished">Removing notes</translation>
+</message>
+<message>
+<source>Removing %1…</source>
+<translation type="unfinished">Removing %1…</translation>
 </message>
 <message>
 <source>Notes removed</source>
@@ -4446,6 +4695,24 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>
 <numerusform>Foi removida &lt;strong&gt;%n&lt;/strong&gt; nota</numerusform>
 <numerusform>Foram removidas &lt;strong&gt;%n&lt;/strong&gt; notas</numerusform>
+</translation>
+</message>
+<message>
+<source>Not all notes were removed</source>
+<translation type="unfinished">Not all notes were removed</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</source>
+<translation type="unfinished">
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</numerusform>
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation type="unfinished">
+<numerusform>…and %n more</numerusform>
+<numerusform>…and %n more</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -4460,6 +4727,41 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation type="unfinished">
 <numerusform>%1 of %n trashed note(s)</numerusform>
 <numerusform>%1 of %n trashed note(s)</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation type="unfinished">
+<numerusform>%1 · %n selected</numerusform>
+<numerusform>%1 · %n selected</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Re&amp;move %n notes</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes</source>
+<translation type="unfinished">
+<numerusform>Restore %n notes</numerusform>
+<numerusform>Restore %n notes</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Remove %n notes</source>
+<translation type="unfinished">
+<numerusform>Remove %n notes</numerusform>
+<numerusform>Remove %n notes</numerusform>
 </translation>
 </message>
 <message>
@@ -4571,10 +4873,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <context>
 <name>MainWindow</name>
 <message>
-<source>Add tag</source>
-<translation>Adicionar etiqueta</translation>
-</message>
-<message>
 <source>Navigation</source>
 <translation>Navegação</translation>
 </message>
@@ -4593,10 +4891,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Backlinks</source>
 <translation>Retroligações</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>Adicionar uma etiqueta à nota atual</translation>
 </message>
 <message>
 <source>&amp;Note</source>
@@ -4667,10 +4961,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Ordenar por data</translation>
 </message>
 <message>
-<source>Show note &amp;versions</source>
-<translation>Mostrar &amp;versões da nota</translation>
-</message>
-<message>
 <source>Show note versions on server</source>
 <translation>Mostrar versões da nota no servidor</translation>
 </message>
@@ -4717,10 +5007,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Search or create note</source>
 <translation>Procurar ou criar nota</translation>
-</message>
-<message>
-<source>New tag</source>
-<translation>Nova etiqueta</translation>
 </message>
 <message>
 <source>Export</source>
@@ -4787,6 +5073,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation type="unfinished">List operations</translation>
 </message>
 <message>
+<source>Switch to note tab</source>
+<translation type="unfinished">Switch to note tab</translation>
+</message>
+<message>
 <source>Markdown operations</source>
 <translation type="unfinished">Markdown operations</translation>
 </message>
@@ -4832,8 +5122,24 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Sobre &amp;QOwnNotes…</translation>
 </message>
 <message>
+<source>Quick &amp;Open Note…</source>
+<translation type="unfinished">Quick &amp;Open Note…</translation>
+</message>
+<message>
+<source>Open Reference Note…</source>
+<translation type="unfinished">Open Reference Note…</translation>
+</message>
+<message>
+<source>View a read-only note beside the editor</source>
+<translation type="unfinished">View a read-only note beside the editor</translation>
+</message>
+<message>
 <source>Post questions, feature requests or problems with the help of the issue assistant</source>
 <translation>Publique questões, requisite funcionalidades ou reporte problemas com a ajuda do assistente de problemas</translation>
+</message>
+<message>
+<source>Show cloud note &amp;versions</source>
+<translation type="unfinished">Show cloud note &amp;versions</translation>
 </message>
 <message>
 <source>Show remote trash</source>
@@ -4896,8 +5202,8 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <translation>Base de &amp;conhecimentos</translation>
 </message>
 <message>
-<source>Insert current &amp;time</source>
-<translation>&amp;Inserir data/hora atual</translation>
+<source>Insert current date and &amp;time</source>
+<translation type="unfinished">Insert current date and &amp;time</translation>
 </message>
 <message>
 <source>Show &amp;Todo List</source>
@@ -5263,6 +5569,46 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 </translation>
 </message>
 <message>
+<source>Open note tabs…</source>
+<translation type="unfinished">Open note tabs…</translation>
+</message>
+<message>
+<source>Tab 1</source>
+<translation type="unfinished">Tab 1</translation>
+</message>
+<message>
+<source>Tab 2</source>
+<translation type="unfinished">Tab 2</translation>
+</message>
+<message>
+<source>Tab 3</source>
+<translation type="unfinished">Tab 3</translation>
+</message>
+<message>
+<source>Tab 4</source>
+<translation type="unfinished">Tab 4</translation>
+</message>
+<message>
+<source>Tab 5</source>
+<translation type="unfinished">Tab 5</translation>
+</message>
+<message>
+<source>Tab 6</source>
+<translation type="unfinished">Tab 6</translation>
+</message>
+<message>
+<source>Tab 7</source>
+<translation type="unfinished">Tab 7</translation>
+</message>
+<message>
+<source>Tab 8</source>
+<translation type="unfinished">Tab 8</translation>
+</message>
+<message>
+<source>Last tab</source>
+<translation type="unfinished">Last tab</translation>
+</message>
+<message>
 <source>Close current note tab</source>
 <translation>Fechar a guia de anotação atual
 </translation>
@@ -5367,6 +5713,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <message>
 <source>Ctrl+Shift+L</source>
 <translation>Ctrl+Shift+L</translation>
+</message>
+<message>
+<source>Insert note &amp;embed…</source>
+<translation type="unfinished">Insert note &amp;embed…</translation>
+</message>
+<message>
+<source>Insert call&amp;out…</source>
+<translation type="unfinished">Insert call&amp;out…</translation>
 </message>
 <message>
 <source>Import notes from Joplin</source>
@@ -5635,34 +5989,34 @@ Just test yourself if you get sync conflicts and set a higher value if so.</tran
 <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?
 
 If the trash is enabled on your ownCloud server you should be able to restore them from there.</source>
-<translation>
-<numerusform>Remover &lt;strong&gt;%n&lt;/strong&gt; notas selecionadas? 
+<translation type="unfinished">
+<numerusform>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?
 
-Se a reciclagem não estiver ativada no servidor de ownCloud não será possível restaurar as mesmas a partir do servidor.</numerusform>
-<numerusform>Remover &lt;strong&gt;%n&lt;/strong&gt; notas selecionadas? 
+If the trash is enabled on your ownCloud server you should be able to restore them from there.</numerusform>
+<numerusform>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?
 
-Se a reciclagem não estiver ativada no servidor de ownCloud não será possível restaurar as mesmas a partir do servidor.</numerusform>
+If the trash is enabled on your ownCloud server you should be able to restore them from there.</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
-<translation>
-<numerusform>Mover %n nota selecionada para &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Mover %n nota selecionada para &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<translation type="unfinished">
+<numerusform>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
-<translation>
-<numerusform>Copiar %n nota selecionada para &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
-<numerusform>Copiar %n notas selecionadas para &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<translation type="unfinished">
+<numerusform>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
+<numerusform>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</source>
-<translation>
-<numerusform>%n nota foi copiada para &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
-<numerusform>%n notas foram copiadas para&lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<translation type="unfinished">
+<numerusform>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
+<numerusform>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</numerusform>
 </translation>
 </message>
 <message>
@@ -5768,6 +6122,34 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation>A pasta de notas &lt;b&gt;%1&lt;/b&gt; com caminho &lt;b&gt;%2&lt;/b&gt; já não existe!</translation>
 </message>
 <message>
+<source>Reference · Read-only</source>
+<translation type="unfinished">Reference · Read-only</translation>
+</message>
+<message>
+<source>Change…</source>
+<translation type="unfinished">Change…</translation>
+</message>
+<message>
+<source>Choose a different reference note</source>
+<translation type="unfinished">Choose a different reference note</translation>
+</message>
+<message>
+<source>Close reference note</source>
+<translation type="unfinished">Close reference note</translation>
+</message>
+<message>
+<source>Reference note (read-only)</source>
+<translation type="unfinished">Reference note (read-only)</translation>
+</message>
+<message>
+<source>This reference note is no longer available.</source>
+<translation type="unfinished">This reference note is no longer available.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be displayed in the reference pane.</source>
+<translation type="unfinished">Encrypted notes cannot be displayed in the reference pane.</translation>
+</message>
+<message>
 <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
 <translation>O suporte Git não está ativado para a pasta de notas atual. Deseja ativá-lo nas configurações?</translation>
 </message>
@@ -5807,16 +6189,8 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Note filename '%1' was copied to the clipboard</translation>
 </message>
 <message>
-<source>Clipboard sent successfully</source>
-<translation>Área de transferência enviada com sucesso</translation>
-</message>
-<message>
 <source>Failed to send clipboard</source>
 <translation>Falha ao enviar área de transferência</translation>
-</message>
-<message>
-<source>Clipboard text sent successfully</source>
-<translation>Texto da área de transferência enviado com sucesso</translation>
 </message>
 <message>
 <source>Failed to send clipboard text</source>
@@ -6033,6 +6407,22 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Document overview</translation>
 </message>
 <message>
+<source>Note properties</source>
+<translation type="unfinished">Note properties</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation type="unfinished">Saved property views</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation type="unfinished">This note has unsaved changes. Save it before editing its property here.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation type="unfinished">This note is read-only.</translation>
+</message>
+<message>
 <source>Log</source>
 <translation>Registo</translation>
 </message>
@@ -6161,6 +6551,10 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Trashed notes are currently loaded from your Nextcloud / ownCloud server</translation>
 </message>
 <message>
+<source>Insert note embed</source>
+<translation type="unfinished">Insert note embed</translation>
+</message>
+<message>
 <source>Insert note file</source>
 <translation type="unfinished">Insert note file</translation>
 </message>
@@ -6189,8 +6583,139 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation>Descarregamento das imagens terminadas</translation>
 </message>
 <message>
+<source>No paired clipboard desktop is connected</source>
+<translation type="unfinished">No paired clipboard desktop is connected</translation>
+</message>
+<message>
+<source>Clipboard sent to paired desktop</source>
+<translation type="unfinished">Clipboard sent to paired desktop</translation>
+</message>
+<message>
+<source>Clipboard text sent to paired desktop</source>
+<translation type="unfinished">Clipboard text sent to paired desktop</translation>
+</message>
+<message>
 <source>Open &amp;settings</source>
 <translation>Abrir &amp;configurações</translation>
+</message>
+</context>
+<context>
+<name>MarkdownFormatToolbar</name>
+<message>
+<source>Markdown formatting</source>
+<translation type="unfinished">Markdown formatting</translation>
+</message>
+<message>
+<source>Bold</source>
+<translation type="unfinished">Bold</translation>
+</message>
+<message>
+<source>Format the selected text as bold</source>
+<translation type="unfinished">Format the selected text as bold</translation>
+</message>
+<message>
+<source>Italic</source>
+<translation type="unfinished">Italic</translation>
+</message>
+<message>
+<source>Format the selected text as italic</source>
+<translation type="unfinished">Format the selected text as italic</translation>
+</message>
+<message>
+<source>Strike out</source>
+<translation type="unfinished">Strike out</translation>
+</message>
+<message>
+<source>Strike out the selected text</source>
+<translation type="unfinished">Strike out the selected text</translation>
+</message>
+<message>
+<source>Inline code</source>
+<translation type="unfinished">Inline code</translation>
+</message>
+<message>
+<source>Format the selected text as inline code</source>
+<translation type="unfinished">Format the selected text as inline code</translation>
+</message>
+<message>
+<source>Code block</source>
+<translation type="unfinished">Code block</translation>
+</message>
+<message>
+<source>Insert a code block or put the selected lines into one</source>
+<translation type="unfinished">Insert a code block or put the selected lines into one</translation>
+</message>
+<message>
+<source>Quote</source>
+<translation type="unfinished">Quote</translation>
+</message>
+<message>
+<source>Insert a block quote or quote the selected lines</source>
+<translation type="unfinished">Insert a block quote or quote the selected lines</translation>
+</message>
+<message>
+<source>Bullet list</source>
+<translation type="unfinished">Bullet list</translation>
+</message>
+<message>
+<source>Insert a bullet list or turn the selected lines into one</source>
+<translation type="unfinished">Insert a bullet list or turn the selected lines into one</translation>
+</message>
+<message>
+<source>Numbered list</source>
+<translation type="unfinished">Numbered list</translation>
+</message>
+<message>
+<source>Insert a numbered list or turn the selected lines into one</source>
+<translation type="unfinished">Insert a numbered list or turn the selected lines into one</translation>
+</message>
+<message>
+<source>Checklist</source>
+<translation type="unfinished">Checklist</translation>
+</message>
+<message>
+<source>Insert a checklist or turn the selected lines into one</source>
+<translation type="unfinished">Insert a checklist or turn the selected lines into one</translation>
+</message>
+<message>
+<source>Link</source>
+<translation type="unfinished">Link</translation>
+</message>
+<message>
+<source>Insert a link or link the selected text</source>
+<translation type="unfinished">Insert a link or link the selected text</translation>
+</message>
+<message>
+<source>Markdown help</source>
+<translation type="unfinished">Markdown help</translation>
+</message>
+<message>
+<source>Open the Markdown cheat sheet</source>
+<translation type="unfinished">Open the Markdown cheat sheet</translation>
+</message>
+<message>
+<source>Format</source>
+<translation type="unfinished">Format</translation>
+</message>
+<message>
+<source>Insert link</source>
+<translation type="unfinished">Insert link</translation>
+</message>
+<message>
+<source>URL:</source>
+<translation type="unfinished">URL:</translation>
+</message>
+<message>
+<source>URL for "%1":</source>
+<translation type="unfinished">URL for "%1":</translation>
+</message>
+<message>
+<source>Insert</source>
+<translation type="unfinished">Insert</translation>
+</message>
+<message>
+<source>link text</source>
+<translation type="unfinished">link text</translation>
 </message>
 </context>
 <context>
@@ -6570,6 +7095,14 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <context>
 <name>NavigationManager</name>
 <message>
+<source>Backlinks</source>
+<translation type="unfinished">Backlinks</translation>
+</message>
+<message>
+<source>This mention changed. Please select it again.</source>
+<translation type="unfinished">This mention changed. Please select it again.</translation>
+</message>
+<message>
 <source>Update backlinks</source>
 <translation type="unfinished">Update backlinks</translation>
 </message>
@@ -6782,8 +7315,32 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Title:</translation>
 </message>
 <message>
+<source>Mark the card as done in Nextcloud Deck</source>
+<translation type="unfinished">Mark the card as done in Nextcloud Deck</translation>
+</message>
+<message>
+<source>Done</source>
+<translation type="unfinished">Done</translation>
+</message>
+<message>
 <source>Set a due date for the card</source>
 <translation type="unfinished">Set a due date for the card</translation>
+</message>
+<message>
+<source>Due date of the card</source>
+<translation type="unfinished">Due date of the card</translation>
+</message>
+<message>
+<source>Due time of the card</source>
+<translation type="unfinished">Due time of the card</translation>
+</message>
+<message>
+<source>Move the due date earlier or later</source>
+<translation type="unfinished">Move the due date earlier or later</translation>
+</message>
+<message>
+<source>Shift:</source>
+<translation type="unfinished">Shift:</translation>
 </message>
 <message>
 <source>Move the due date one day earlier</source>
@@ -6810,8 +7367,52 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Move the due date one day later</translation>
 </message>
 <message>
+<source>Set the due date to a common day, the time is kept</source>
+<translation type="unfinished">Set the due date to a common day, the time is kept</translation>
+</message>
+<message>
+<source>Set to:</source>
+<translation type="unfinished">Set to:</translation>
+</message>
+<message>
+<source>Set the due date to today, the time is kept</source>
+<translation type="unfinished">Set the due date to today, the time is kept</translation>
+</message>
+<message>
+<source>Today</source>
+<translation type="unfinished">Today</translation>
+</message>
+<message>
+<source>Set the due date to tomorrow, the time is kept</source>
+<translation type="unfinished">Set the due date to tomorrow, the time is kept</translation>
+</message>
+<message>
+<source>Tomorrow</source>
+<translation type="unfinished">Tomorrow</translation>
+</message>
+<message>
+<source>Set the due date to the first day of next week, the time is kept</source>
+<translation type="unfinished">Set the due date to the first day of next week, the time is kept</translation>
+</message>
+<message>
+<source>Next week</source>
+<translation type="unfinished">Next week</translation>
+</message>
+<message>
+<source>Tags of the card, they are shared with all cards of the board</source>
+<translation type="unfinished">Tags of the card, they are shared with all cards of the board</translation>
+</message>
+<message>
+<source>Tags:</source>
+<translation type="unfinished">Tags:</translation>
+</message>
+<message>
 <source>Add a description using Markdown</source>
 <translation type="unfinished">Add a description using Markdown</translation>
+</message>
+<message>
+<source>Mark as done</source>
+<translation type="unfinished">Mark as done</translation>
 </message>
 <message>
 <source>Move card to another board or stack</source>
@@ -6848,6 +7449,18 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>Create and insert link</source>
 <translation type="unfinished">Create and insert link</translation>
+</message>
+<message>
+<source>Col&amp;umns</source>
+<translation type="unfinished">Col&amp;umns</translation>
+</message>
+<message>
+<source>Show or hide optional card columns</source>
+<translation type="unfinished">Show or hide optional card columns</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation type="unfinished">Tags</translation>
 </message>
 <message>
 <source>Show archived cards</source>
@@ -6916,6 +7529,42 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>Insert links</source>
 <translation type="unfinished">Insert links</translation>
+</message>
+<message>
+<source>Card ID</source>
+<translation type="unfinished">Card ID</translation>
+</message>
+<message>
+<source>Start date</source>
+<translation type="unfinished">Start date</translation>
+</message>
+<message>
+<source>Attachments</source>
+<translation type="unfinished">Attachments</translation>
+</message>
+<message>
+<source>Dependencies</source>
+<translation type="unfinished">Dependencies</translation>
+</message>
+<message>
+<source>Assignees</source>
+<translation type="unfinished">Assignees</translation>
+</message>
+<message>
+<source>Last modified</source>
+<translation type="unfinished">Last modified</translation>
+</message>
+<message>
+<source>Card color</source>
+<translation type="unfinished">Card color</translation>
+</message>
+<message>
+<source>Add or remove tags of the card, or create new tags</source>
+<translation type="unfinished">Add or remove tags of the card, or create new tags</translation>
+</message>
+<message>
+<source>New tags are created right away, the tags of the card are stored when the card is saved.</source>
+<translation type="unfinished">New tags are created right away, the tags of the card are stored when the card is saved.</translation>
 </message>
 <message>
 <source>Save and insert into note</source>
@@ -6992,6 +7641,18 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <source>No due date</source>
 <translation>Sem data de vencimento</translation>
 </message>
+<message>
+<source>Tags: %1</source>
+<translation type="unfinished">Tags: %1</translation>
+</message>
+<message>
+<source>Nextcloud Deck doesn't provide this for archived cards</source>
+<translation type="unfinished">Nextcloud Deck doesn't provide this for archived cards</translation>
+</message>
+<message>
+<source>Your Nextcloud Deck version doesn't provide this</source>
+<translation type="unfinished">Your Nextcloud Deck version doesn't provide this</translation>
+</message>
 <message numerus="yes">
 <source>%n card(s)</source>
 <translation type="unfinished">
@@ -7031,12 +7692,28 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Create card and keep the dialog open</translation>
 </message>
 <message>
+<source>Your version of Nextcloud Deck doesn't support marking cards as done</source>
+<translation type="unfinished">Your version of Nextcloud Deck doesn't support marking cards as done</translation>
+</message>
+<message>
+<source>Cards can be marked as done after they were created</source>
+<translation type="unfinished">Cards can be marked as done after they were created</translation>
+</message>
+<message>
+<source>Mark the current card as done without saving other edits</source>
+<translation type="unfinished">Mark the current card as done without saving other edits</translation>
+</message>
+<message>
 <source>Do you want to delete the current Nextcloud Deck card?</source>
 <translation>Deseja eliminar o cartão Nextcloud Deck atual?</translation>
 </message>
 <message>
 <source>Do you want to archive the current Nextcloud Deck card?</source>
 <translation>Deseja arquivar o cartão Nextcloud Deck atual?</translation>
+</message>
+<message>
+<source>%1 (#%2)</source>
+<translation type="unfinished">%1 (#%2)</translation>
 </message>
 <message>
 <source>&amp;Open card in browser</source>
@@ -7049,6 +7726,24 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>&amp;Search for card link in notes</source>
 <translation>&amp;Procurar ligação de cartão em notas</translation>
+</message>
+<message>
+<source>Open dependency in browser</source>
+<translation type="unfinished">Open dependency in browser</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as not done</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as done</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
 </message>
 <message numerus="yes">
 <source>&amp;Move %n card(s)…</source>
@@ -7063,6 +7758,40 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <numerusform/>
 <numerusform/>
 </translation>
+</message>
+<message>
+<source>Mark card(s) as done</source>
+<translation type="unfinished">Mark card(s) as done</translation>
+</message>
+<message>
+<source>Mark card(s) as not done</source>
+<translation type="unfinished">Mark card(s) as not done</translation>
+</message>
+<message>
+<source>The current card has unsaved changes. Discard them?</source>
+<translation type="unfinished">The current card has unsaved changes. Discard them?</translation>
+</message>
+<message>
+<source>Card(s) moved</source>
+<translation type="unfinished">Card(s) moved</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack of the board.</source>
+<translation type="unfinished">
+<numerusform>Nextcloud Deck moved %n card(s) into the done stack of the board.</numerusform>
+<numerusform>Nextcloud Deck moved %n card(s) into the done stack of the board.</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack "%1".</source>
+<translation type="unfinished">
+<numerusform>Nextcloud Deck moved %n card(s) into the done stack "%1".</numerusform>
+<numerusform>Nextcloud Deck moved %n card(s) into the done stack "%1".</numerusform>
+</translation>
+</message>
+<message>
+<source>Marked as done on %1</source>
+<translation type="unfinished">Marked as done on %1</translation>
 </message>
 </context>
 <context>
@@ -7112,6 +7841,14 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">Moving the card failed with status code %1 and message: %2</translation>
 </message>
 <message>
+<source>The card could not be marked as done. %1</source>
+<translation type="unfinished">The card could not be marked as done. %1</translation>
+</message>
+<message>
+<source>The card could not be marked as not done. %1</source>
+<translation type="unfinished">The card could not be marked as not done. %1</translation>
+</message>
+<message>
 <source>Deleting the card failed with status code %1 and message: %2</source>
 <translation type="unfinished">Deleting the card failed with status code %1 and message: %2</translation>
 </message>
@@ -7138,6 +7875,42 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>Loading the archived cards failed with status code %1 and message: %2</source>
 <translation type="unfinished">Loading the archived cards failed with status code %1 and message: %2</translation>
+</message>
+<message>
+<source>The request to your Nextcloud server timed out.</source>
+<translation type="unfinished">The request to your Nextcloud server timed out.</translation>
+</message>
+<message>
+<source>The request failed with status code %1 and message: %2</source>
+<translation type="unfinished">The request failed with status code %1 and message: %2</translation>
+</message>
+<message>
+<source>unknown error</source>
+<translation type="unfinished">unknown error</translation>
+</message>
+<message>
+<source>Error while creating tag</source>
+<translation type="unfinished">Error while creating tag</translation>
+</message>
+<message>
+<source>The tag "%1" could not be created. %2</source>
+<translation type="unfinished">The tag "%1" could not be created. %2</translation>
+</message>
+<message>
+<source>Error while adding tag</source>
+<translation type="unfinished">Error while adding tag</translation>
+</message>
+<message>
+<source>The tag could not be added to the card. %1</source>
+<translation type="unfinished">The tag could not be added to the card. %1</translation>
+</message>
+<message>
+<source>Error while removing tag</source>
+<translation type="unfinished">Error while removing tag</translation>
+</message>
+<message>
+<source>The tag could not be removed from the card. %1</source>
+<translation type="unfinished">The tag could not be removed from the card. %1</translation>
 </message>
 </context>
 <context>
@@ -7290,6 +8063,37 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>Ignore the external changes and overwrite the note on disk with the current text</source>
 <translation type="unfinished">Ignore the external changes and overwrite the note on disk with the current text</translation>
+</message>
+</context>
+<context>
+<name>NoteDragTreeWidget</name>
+<message>
+<source>Collapse all folders</source>
+<translation type="unfinished">Collapse all folders</translation>
+</message>
+<message>
+<source>Expand all folders</source>
+<translation type="unfinished">Expand all folders</translation>
+</message>
+<message>
+<source>Collapse this branch</source>
+<translation type="unfinished">Collapse this branch</translation>
+</message>
+<message>
+<source>Expand this branch</source>
+<translation type="unfinished">Expand this branch</translation>
+</message>
+<message>
+<source>Copy</source>
+<translation type="unfinished">Copy</translation>
+</message>
+<message>
+<source>Move</source>
+<translation type="unfinished">Move</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation type="unfinished">Cancel</translation>
 </message>
 </context>
 <context>
@@ -7498,6 +8302,14 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <translation type="unfinished">"Notes" path on your server</translation>
 </message>
 <message>
+<source>Show and edit notes and subfolders linked to locations outside this note folder. Enable only for trusted folders: saving or renaming notes can modify external files. External links are hidden when disabled.</source>
+<translation type="unfinished">Show and edit notes and subfolders linked to locations outside this note folder. Enable only for trusted folders: saving or renaming notes can modify external files. External links are hidden when disabled.</translation>
+</message>
+<message>
+<source>Allow external symlinks (unsafe)</source>
+<translation type="unfinished">Allow external symlinks (unsafe)</translation>
+</message>
+<message>
 <source>This also allows note files to be renamed</source>
 <translation type="unfinished">This also allows note files to be renamed</translation>
 </message>
@@ -7567,6 +8379,10 @@ Se a reciclagem não estiver ativada no servidor de ownCloud não será possíve
 <message>
 <source>Could not remove merged conflicted database: %1</source>
 <translation type="unfinished">Could not remove merged conflicted database: %1</translation>
+</message>
+<message>
+<source>Kept conflicted database copy to avoid losing saved property views: %1</source>
+<translation type="unfinished">Kept conflicted database copy to avoid losing saved property views: %1</translation>
 </message>
 <message>
 <source>Delete conflicted database copies</source>
@@ -7646,6 +8462,13 @@ Restore current note?</translation>
 <numerusform>Stored %n note(s) to disk</numerusform>
 <numerusform>Stored %n note(s) to disk</numerusform>
 </translation>
+</message>
+</context>
+<context>
+<name>NoteLinkPreview</name>
+<message>
+<source>%1 × %2 px · %3</source>
+<translation type="unfinished">%1 × %2 px · %3</translation>
 </message>
 </context>
 <context>
@@ -7787,6 +8610,10 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
 <numerusform>Move %n selected note(s) to note subfolder &lt;strong&gt;%2&lt;/strong&gt;?</numerusform>
 </translation>
 </message>
+<message>
+<source>note folder</source>
+<translation type="unfinished">note folder</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s) were moved to note subfolder "%2"</source>
 <translation type="unfinished">
@@ -7907,6 +8734,248 @@ Do you want to delete those files as well?</numerusform>
 </message>
 </context>
 <context>
+<name>NotePropertiesWidget</name>
+<message>
+<source>Text</source>
+<translation type="unfinished">Text</translation>
+</message>
+<message>
+<source>Number</source>
+<translation type="unfinished">Number</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation type="unfinished">Boolean</translation>
+</message>
+<message>
+<source>Date</source>
+<translation type="unfinished">Date</translation>
+</message>
+<message>
+<source>List</source>
+<translation type="unfinished">List</translation>
+</message>
+<message>
+<source>&amp;Add…</source>
+<translation type="unfinished">&amp;Add…</translation>
+</message>
+<message>
+<source>&amp;Edit…</source>
+<translation type="unfinished">&amp;Edit…</translation>
+</message>
+<message>
+<source>&amp;Remove</source>
+<translation type="unfinished">&amp;Remove</translation>
+</message>
+<message>
+<source>Property</source>
+<translation type="unfinished">Property</translation>
+</message>
+<message>
+<source>Type</source>
+<translation type="unfinished">Type</translation>
+</message>
+<message>
+<source>Value</source>
+<translation type="unfinished">Value</translation>
+</message>
+<message>
+<source>Note properties</source>
+<translation type="unfinished">Note properties</translation>
+</message>
+<message>
+<source>No note selected.</source>
+<translation type="unfinished">No note selected.</translation>
+</message>
+<message>
+<source>Properties are unavailable for encrypted notes.</source>
+<translation type="unfinished">Properties are unavailable for encrypted notes.</translation>
+</message>
+<message>
+<source>This YAML front matter cannot be edited here. Edit it in the note source instead.</source>
+<translation type="unfinished">This YAML front matter cannot be edited here. Edit it in the note source instead.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation type="unfinished">This note is read-only.</translation>
+</message>
+<message>
+<source>This note has no properties.</source>
+<translation type="unfinished">This note has no properties.</translation>
+</message>
+<message>
+<source>The note or its editing state changed. No property was saved.</source>
+<translation type="unfinished">The note or its editing state changed. No property was saved.</translation>
+</message>
+<message>
+<source>Add note property</source>
+<translation type="unfinished">Add note property</translation>
+</message>
+<message>
+<source>Edit note property</source>
+<translation type="unfinished">Edit note property</translation>
+</message>
+<message>
+<source>Editing “%1” in %2</source>
+<translation type="unfinished">Editing “%1” in %2</translation>
+</message>
+<message>
+<source>Properties are stored in the note’s Markdown.</source>
+<translation type="unfinished">Properties are stored in the note’s Markdown.</translation>
+</message>
+<message>
+<source>Choose a name used in this folder, or enter a new one.</source>
+<translation type="unfinished">Choose a name used in this folder, or enter a new one.</translation>
+</message>
+<message>
+<source>e.g. status</source>
+<translation type="unfinished">e.g. status</translation>
+</message>
+<message>
+<source>False</source>
+<translation type="unfinished">False</translation>
+</message>
+<message>
+<source>True</source>
+<translation type="unfinished">True</translation>
+</message>
+<message>
+<source>&amp;Value:</source>
+<translation type="unfinished">&amp;Value:</translation>
+</message>
+<message>
+<source>&amp;Name:</source>
+<translation type="unfinished">&amp;Name:</translation>
+</message>
+<message>
+<source>&amp;Type:</source>
+<translation type="unfinished">&amp;Type:</translation>
+</message>
+<message>
+<source>e.g. unread</source>
+<translation type="unfinished">e.g. unread</translation>
+</message>
+<message>
+<source>Text stays text, even if it looks like a number or a date.</source>
+<translation type="unfinished">Text stays text, even if it looks like a number or a date.</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation type="unfinished">e.g. 3.5</translation>
+</message>
+<message>
+<source>Use a decimal point for fractions.</source>
+<translation type="unfinished">Use a decimal point for fractions.</translation>
+</message>
+<message>
+<source>Use for properties that are either true or false.</source>
+<translation type="unfinished">Use for properties that are either true or false.</translation>
+</message>
+<message>
+<source>Type a date or choose one from the calendar.</source>
+<translation type="unfinished">Type a date or choose one from the calendar.</translation>
+</message>
+<message>
+<source>Enter a date as YYYY-MM-DD.</source>
+<translation type="unfinished">Enter a date as YYYY-MM-DD.</translation>
+</message>
+<message>
+<source>&amp;Add property</source>
+<translation type="unfinished">&amp;Add property</translation>
+</message>
+<message>
+<source>&amp;Save changes</source>
+<translation type="unfinished">&amp;Save changes</translation>
+</message>
+<message>
+<source>Enter a property name.</source>
+<translation type="unfinished">Enter a property name.</translation>
+</message>
+<message>
+<source>A property with this name already exists.</source>
+<translation type="unfinished">A property with this name already exists.</translation>
+</message>
+<message>
+<source>Check the value of list item %1 for its selected type.</source>
+<translation type="unfinished">Check the value of list item %1 for its selected type.</translation>
+</message>
+<message>
+<source>Enter a valid %1 value.</source>
+<translation type="unfinished">Enter a valid %1 value.</translation>
+</message>
+<message>
+<source>Check the property name and value for the selected type.</source>
+<translation type="unfinished">Check the property name and value for the selected type.</translation>
+</message>
+</context>
+<context>
+<name>NotePropertyListEditor</name>
+<message>
+<source>&amp;List items</source>
+<translation type="unfinished">&amp;List items</translation>
+</message>
+<message>
+<source>List items</source>
+<translation type="unfinished">List items</translation>
+</message>
+<message>
+<source>Item</source>
+<translation type="unfinished">Item</translation>
+</message>
+<message>
+<source>Type</source>
+<translation type="unfinished">Type</translation>
+</message>
+<message>
+<source>No items yet. Choose Add item to start.</source>
+<translation type="unfinished">No items yet. Choose Add item to start.</translation>
+</message>
+<message>
+<source>Add item</source>
+<translation type="unfinished">Add item</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation type="unfinished">Remove</translation>
+</message>
+<message>
+<source>Remove selected item</source>
+<translation type="unfinished">Remove selected item</translation>
+</message>
+<message>
+<source>Move item up</source>
+<translation type="unfinished">Move item up</translation>
+</message>
+<message>
+<source>Move item down</source>
+<translation type="unfinished">Move item down</translation>
+</message>
+<message>
+<source>Item type:</source>
+<translation type="unfinished">Item type:</translation>
+</message>
+<message>
+<source>Item value:</source>
+<translation type="unfinished">Item value:</translation>
+</message>
+<message>
+<source>Enter text</source>
+<translation type="unfinished">Enter text</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation type="unfinished">e.g. 3.5</translation>
+</message>
+<message>
+<source>true or false</source>
+<translation type="unfinished">true or false</translation>
+</message>
+<message>
+<source>(empty)</source>
+<translation type="unfinished">(empty)</translation>
+</message>
+</context>
+<context>
 <name>NoteSubFolderTree</name>
 <message>
 <source>All notes</source>
@@ -7997,6 +9066,32 @@ Do you want to delete those files as well?</numerusform>
 <numerusform>Moved &lt;strong&gt;%n&lt;/strong&gt; note subfolder(s) to &lt;strong&gt;%1&lt;/strong&gt;</numerusform>
 </translation>
 </message>
+<message>
+<source>Copy selected folders</source>
+<translation type="unfinished">Copy selected folders</translation>
+</message>
+<message numerus="yes">
+<source>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</source>
+<translation type="unfinished">
+<numerusform>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</numerusform>
+<numerusform>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</numerusform>
+</translation>
+</message>
+<message>
+<source>%1 (copy %2)</source>
+<translation type="unfinished">%1 (copy %2)</translation>
+</message>
+<message numerus="yes">
+<source>Copied %n note subfolder(s) to %1</source>
+<translation type="unfinished">
+<numerusform>Copied %n note subfolder(s) to %1</numerusform>
+<numerusform>Copied %n note subfolder(s) to %1</numerusform>
+</translation>
+</message>
+<message>
+<source>Could not copy folders</source>
+<translation type="unfinished">Could not copy folders</translation>
+</message>
 </context>
 <context>
 <name>NoteTabManager</name>
@@ -8011,6 +9106,30 @@ Do you want to delete those files as well?</numerusform>
 <message>
 <source>Close note tab</source>
 <translation type="unfinished">Close note tab</translation>
+</message>
+<message>
+<source>Open note tabs</source>
+<translation type="unfinished">Open note tabs</translation>
+</message>
+<message>
+<source>Filter open note tabs…</source>
+<translation type="unfinished">Filter open note tabs…</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation type="unfinished">%1 — %2</translation>
+</message>
+<message>
+<source>Note folder</source>
+<translation type="unfinished">Note folder</translation>
+</message>
+<message>
+<source>No open note tabs</source>
+<translation type="unfinished">No open note tabs</translation>
+</message>
+<message>
+<source>No matching note tabs</source>
+<translation type="unfinished">No matching note tabs</translation>
 </message>
 </context>
 <context>
@@ -8100,6 +9219,10 @@ Do you want to delete those files as well?</numerusform>
 <translation type="unfinished">Open note in different window</translation>
 </message>
 <message>
+<source>Open as Reference</source>
+<translation type="unfinished">Open as Reference</translation>
+</message>
+<message>
 <source>Open note in Nextcloud Files</source>
 <translation type="unfinished">Open note in Nextcloud Files</translation>
 </message>
@@ -8184,8 +9307,8 @@ Do you want to delete those files as well?</numerusform>
 <translation type="unfinished">Note search panel</translation>
 </message>
 <message>
-<source>Disable auto-completion of previous searches</source>
-<translation type="unfinished">Disable auto-completion of previous searches</translation>
+<source>Enable auto-completion of previous searches</source>
+<translation type="unfinished">Enable auto-completion of previous searches</translation>
 </message>
 <message>
 <source>Show the number of matches in each note</source>
@@ -8296,6 +9419,18 @@ Do you want to delete those files as well?</numerusform>
 <translation type="unfinished">Hide tab close button</translation>
 </message>
 <message>
+<source>Show tag colors on note tabs</source>
+<translation type="unfinished">Show tag colors on note tabs</translation>
+</message>
+<message>
+<source>Highlight matching notes and tabs on hover</source>
+<translation type="unfinished">Highlight matching notes and tabs on hover</translation>
+</message>
+<message>
+<source>Customize tab menu…</source>
+<translation type="unfinished">Customize tab menu…</translation>
+</message>
+<message>
 <source>Note subfolders panel</source>
 <translation type="unfinished">Note subfolders panel</translation>
 </message>
@@ -8358,6 +9493,26 @@ Do you want to delete those files as well?</numerusform>
 <message>
 <source>Auto-select items in navigation panel when changing cursor position</source>
 <translation type="unfinished">Auto-select items in navigation panel when changing cursor position</translation>
+</message>
+<message>
+<source>Customize tab menu</source>
+<translation type="unfinished">Customize tab menu</translation>
+</message>
+<message>
+<source>Choose which actions appear in the note tab context menu.</source>
+<translation type="unfinished">Choose which actions appear in the note tab context menu.</translation>
+</message>
+<message>
+<source>Note tab menu actions</source>
+<translation type="unfinished">Note tab menu actions</translation>
+</message>
+<message>
+<source>Move up</source>
+<translation type="unfinished">Move up</translation>
+</message>
+<message>
+<source>Move down</source>
+<translation type="unfinished">Move down</translation>
 </message>
 </context>
 <context>
@@ -8447,6 +9602,18 @@ Do you want to delete those files as well?</numerusform>
 <translation type="unfinished">Rendering</translation>
 </message>
 <message>
+<source>Show note link previews</source>
+<translation type="unfinished">Show note link previews</translation>
+</message>
+<message>
+<source>Render LaTeX math in the preview</source>
+<translation type="unfinished">Render LaTeX math in the preview</translation>
+</message>
+<message>
+<source>Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</source>
+<translation type="unfinished">Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</translation>
+</message>
+<message>
 <source>Time to wait before refreshing the preview after typing:</source>
 <translation type="unfinished">Time to wait before refreshing the preview after typing:</translation>
 </message>
@@ -8461,6 +9628,14 @@ Do you want to delete those files as well?</numerusform>
 <message>
 <source>Use editor highlighting styles also for the preview</source>
 <translation type="unfinished">Use editor highlighting styles also for the preview</translation>
+</message>
+<message>
+<source>Render Markdown callouts</source>
+<translation type="unfinished">Render Markdown callouts</translation>
+</message>
+<message>
+<source>Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</source>
+<translation type="unfinished">Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</translation>
 </message>
 <message>
 <source>Enable underline rendering</source>
@@ -8892,6 +10067,38 @@ Click 'Cancel' to discard your changes and keep the external version.</translati
 <translation>Nota</translation>
 </message>
 <message>
+<source>Tip</source>
+<translation type="unfinished">Tip</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation type="unfinished">Warning</translation>
+</message>
+<message>
+<source>Note embed preview limit reached.</source>
+<translation type="unfinished">Note embed preview limit reached.</translation>
+</message>
+<message>
+<source>Embedded note not found.</source>
+<translation type="unfinished">Embedded note not found.</translation>
+</message>
+<message>
+<source>Circular note embed.</source>
+<translation type="unfinished">Circular note embed.</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation type="unfinished">Encrypted notes cannot be embedded.</translation>
+</message>
+<message>
+<source>Embedded heading not found.</source>
+<translation type="unfinished">Embedded heading not found.</translation>
+</message>
+<message>
+<source>Open source note</source>
+<translation type="unfinished">Open source note</translation>
+</message>
+<message>
 <source>Could not read image file: %1</source>
 <translation>Não foi possível ler o arquivo de imagem: %1</translation>
 </message>
@@ -9010,6 +10217,22 @@ Updating the interface takes a short while.</translation>
 <message>
 <source>Double-click to pin note to tab</source>
 <translation type="unfinished">Double-click to pin note to tab</translation>
+</message>
+<message>
+<source>Subfolder: %1</source>
+<translation type="unfinished">Subfolder: %1</translation>
+</message>
+<message>
+<source>Tags: %1</source>
+<translation type="unfinished">Tags: %1</translation>
+</message>
+<message>
+<source>Created: %1</source>
+<translation type="unfinished">Created: %1</translation>
+</message>
+<message>
+<source>Last modified: %1</source>
+<translation type="unfinished">Last modified: %1</translation>
 </message>
 <message>
 <source>Your Linux system seems to use the dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
@@ -9240,6 +10463,34 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <source>error 0x%1: %2</source>
 <translation type="unfinished">error 0x%1: %2</translation>
 </message>
+<message>
+<source>Cannot read directory: %1</source>
+<translation type="unfinished">Cannot read directory: %1</translation>
+</message>
+<message>
+<source>Cannot copy symbolic links or special files: %1</source>
+<translation type="unfinished">Cannot copy symbolic links or special files: %1</translation>
+</message>
+<message>
+<source>Cannot create directory: %1</source>
+<translation type="unfinished">Cannot create directory: %1</translation>
+</message>
+<message>
+<source>Cannot copy file: %1</source>
+<translation type="unfinished">Cannot copy file: %1</translation>
+</message>
+<message>
+<source>Cannot copy folder to an existing or invalid destination: %1</source>
+<translation type="unfinished">Cannot copy folder to an existing or invalid destination: %1</translation>
+</message>
+<message>
+<source>Cannot create temporary directory in: %1</source>
+<translation type="unfinished">Cannot create temporary directory in: %1</translation>
+</message>
+<message>
+<source>Cannot create copied folder: %1</source>
+<translation type="unfinished">Cannot create copied folder: %1</translation>
+</message>
 </context>
 <context>
 <name>QOwnNotesMarkdownTextEdit</name>
@@ -9287,6 +10538,18 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <message>
 <source>List operations</source>
 <translation type="unfinished">List operations</translation>
+</message>
+<message>
+<source>Check checkboxes</source>
+<translation type="unfinished">Check checkboxes</translation>
+</message>
+<message>
+<source>Uncheck checkboxes</source>
+<translation type="unfinished">Uncheck checkboxes</translation>
+</message>
+<message>
+<source>Disable checkboxes</source>
+<translation type="unfinished">Disable checkboxes</translation>
 </message>
 <message>
 <source>Markdown operations</source>
@@ -9616,6 +10879,495 @@ Are the folder and the file writable?</translation>
 </message>
 </context>
 <context>
+<name>QuickOpenNoteDialog</name>
+<message>
+<source>Choose Reference Note</source>
+<translation type="unfinished">Choose Reference Note</translation>
+</message>
+<message>
+<source>Quick Open Note</source>
+<translation type="unfinished">Quick Open Note</translation>
+</message>
+<message>
+<source>Search by title or filename…</source>
+<translation type="unfinished">Search by title or filename…</translation>
+</message>
+<message>
+<source>Search by title or filename, or create a note…</source>
+<translation type="unfinished">Search by title or filename, or create a note…</translation>
+</message>
+<message>
+<source>Search notes</source>
+<translation type="unfinished">Search notes</translation>
+</message>
+<message>
+<source>Quick Open results</source>
+<translation type="unfinished">Quick Open results</translation>
+</message>
+<message>
+<source>Type a title to create a note.</source>
+<translation type="unfinished">Type a title to create a note.</translation>
+</message>
+<message>
+<source>In %1</source>
+<translation type="unfinished">In %1</translation>
+</message>
+<message>
+<source>In the note folder</source>
+<translation type="unfinished">In the note folder</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation type="unfinished">%1 — %2</translation>
+</message>
+<message>
+<source>Recently modified</source>
+<translation type="unfinished">Recently modified</translation>
+</message>
+<message>
+<source>Recently opened</source>
+<translation type="unfinished">Recently opened</translation>
+</message>
+<message>
+<source>No matching notes</source>
+<translation type="unfinished">No matching notes</translation>
+</message>
+<message>
+<source>Top %1 of %2 results</source>
+<translation type="unfinished">Top %1 of %2 results</translation>
+</message>
+<message>
+<source>Search results</source>
+<translation type="unfinished">Search results</translation>
+</message>
+<message>
+<source>Create note “%1”</source>
+<translation type="unfinished">Create note “%1”</translation>
+</message>
+<message>
+<source>No notes in this folder</source>
+<translation type="unfinished">No notes in this folder</translation>
+</message>
+<message>
+<source>Esc  Close</source>
+<translation type="unfinished">Esc  Close</translation>
+</message>
+<message>
+<source>Enter  Create     ·     Esc  Close</source>
+<translation type="unfinished">Enter  Create     ·     Esc  Close</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</source>
+<translation type="unfinished">↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</source>
+<translation type="unfinished">↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</source>
+<translation type="unfinished">↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewDialog</name>
+<message>
+<source>New property view</source>
+<translation type="unfinished">New property view</translation>
+</message>
+<message>
+<source>Edit property view</source>
+<translation type="unfinished">Edit property view</translation>
+</message>
+<message>
+<source>Name:</source>
+<translation type="unfinished">Name:</translation>
+</message>
+<message>
+<source>Property columns</source>
+<translation type="unfinished">Property columns</translation>
+</message>
+<message>
+<source>Columns (drag to reorder):</source>
+<translation type="unfinished">Columns (drag to reorder):</translation>
+</message>
+<message>
+<source>Note name</source>
+<translation type="unfinished">Note name</translation>
+</message>
+<message>
+<source>Descending</source>
+<translation type="unfinished">Descending</translation>
+</message>
+<message>
+<source>Sort by:</source>
+<translation type="unfinished">Sort by:</translation>
+</message>
+<message>
+<source>Filters (all must match):</source>
+<translation type="unfinished">Filters (all must match):</translation>
+</message>
+<message>
+<source>Add filter</source>
+<translation type="unfinished">Add filter</translation>
+</message>
+<message>
+<source>Property</source>
+<translation type="unfinished">Property</translation>
+</message>
+<message>
+<source>Operator</source>
+<translation type="unfinished">Operator</translation>
+</message>
+<message>
+<source>Exists</source>
+<translation type="unfinished">Exists</translation>
+</message>
+<message>
+<source>Equals</source>
+<translation type="unfinished">Equals</translation>
+</message>
+<message>
+<source>Contains</source>
+<translation type="unfinished">Contains</translation>
+</message>
+<message>
+<source>Less than / before</source>
+<translation type="unfinished">Less than / before</translation>
+</message>
+<message>
+<source>Greater than / after</source>
+<translation type="unfinished">Greater than / after</translation>
+</message>
+<message>
+<source>Value type</source>
+<translation type="unfinished">Value type</translation>
+</message>
+<message>
+<source>Text</source>
+<translation type="unfinished">Text</translation>
+</message>
+<message>
+<source>Number</source>
+<translation type="unfinished">Number</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation type="unfinished">Boolean</translation>
+</message>
+<message>
+<source>Date</source>
+<translation type="unfinished">Date</translation>
+</message>
+<message>
+<source>Filter value</source>
+<translation type="unfinished">Filter value</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation type="unfinished">Remove</translation>
+</message>
+<message>
+<source>Enter a name for the view.</source>
+<translation type="unfinished">Enter a name for the view.</translation>
+</message>
+<message>
+<source>Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</source>
+<translation type="unfinished">Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewsWidget</name>
+<message>
+<source>Saved view</source>
+<translation type="unfinished">Saved view</translation>
+</message>
+<message>
+<source>New</source>
+<translation type="unfinished">New</translation>
+</message>
+<message>
+<source>Edit</source>
+<translation type="unfinished">Edit</translation>
+</message>
+<message>
+<source>Delete</source>
+<translation type="unfinished">Delete</translation>
+</message>
+<message>
+<source>Create a saved property view</source>
+<translation type="unfinished">Create a saved property view</translation>
+</message>
+<message>
+<source>Edit the selected view</source>
+<translation type="unfinished">Edit the selected view</translation>
+</message>
+<message>
+<source>Delete the selected view</source>
+<translation type="unfinished">Delete the selected view</translation>
+</message>
+<message>
+<source>Matching notes</source>
+<translation type="unfinished">Matching notes</translation>
+</message>
+<message>
+<source>Edit property</source>
+<translation type="unfinished">Edit property</translation>
+</message>
+<message>
+<source>Edit the selected property value (F2)</source>
+<translation type="unfinished">Edit the selected property value (F2)</translation>
+</message>
+<message>
+<source>Open note</source>
+<translation type="unfinished">Open note</translation>
+</message>
+<message>
+<source>Could not load saved views for this note folder.</source>
+<translation type="unfinished">Could not load saved views for this note folder.</translation>
+</message>
+<message>
+<source>Create a view to organize notes by their properties.</source>
+<translation type="unfinished">Create a view to organize notes by their properties.</translation>
+</message>
+<message>
+<source>This saved view uses an unsupported definition.</source>
+<translation type="unfinished">This saved view uses an unsupported definition.</translation>
+</message>
+<message>
+<source>Note</source>
+<translation type="unfinished">Note</translation>
+</message>
+<message>
+<source>%1 — Unsupported front matter</source>
+<translation type="unfinished">%1 — Unsupported front matter</translation>
+</message>
+<message>
+<source>Unavailable</source>
+<translation type="unfinished">Unavailable</translation>
+</message>
+<message numerus="yes">
+<source>%n matching note(s)</source>
+<translation type="unfinished">
+<numerusform>%n matching note(s)</numerusform>
+<numerusform>%n matching note(s)</numerusform>
+</translation>
+</message>
+<message>
+<source>This note is no longer available for property editing.</source>
+<translation type="unfinished">This note is no longer available for property editing.</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation type="unfinished">This note is read-only.</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation type="unfinished">This note has unsaved changes. Save it before editing its property here.</translation>
+</message>
+<message>
+<source>The property changed on disk or can no longer be edited here.</source>
+<translation type="unfinished">The property changed on disk or can no longer be edited here.</translation>
+</message>
+<message>
+<source>The note folder changed. No property was saved.</source>
+<translation type="unfinished">The note folder changed. No property was saved.</translation>
+</message>
+<message>
+<source>The note changed while you were editing. No property was saved.</source>
+<translation type="unfinished">The note changed while you were editing. No property was saved.</translation>
+</message>
+<message>
+<source>Could not save this property. The note was not changed.</source>
+<translation type="unfinished">Could not save this property. The note was not changed.</translation>
+</message>
+<message>
+<source>The property was saved to the note, but the view could not be updated.</source>
+<translation type="unfinished">The property was saved to the note, but the view could not be updated.</translation>
+</message>
+<message>
+<source>Property saved.</source>
+<translation type="unfinished">Property saved.</translation>
+</message>
+<message>
+<source>Property saved. The note no longer matches this view.</source>
+<translation type="unfinished">Property saved. The note no longer matches this view.</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation type="unfinished">Saved property views</translation>
+</message>
+<message>
+<source>Could not save the view. The folder or view may have changed.</source>
+<translation type="unfinished">Could not save the view. The folder or view may have changed.</translation>
+</message>
+<message>
+<source>Delete property view</source>
+<translation type="unfinished">Delete property view</translation>
+</message>
+<message>
+<source>Delete the view “%1”? No notes will be deleted.</source>
+<translation type="unfinished">Delete the view “%1”? No notes will be deleted.</translation>
+</message>
+<message>
+<source>Could not delete the view. The folder or view may have changed.</source>
+<translation type="unfinished">Could not delete the view. The folder or view may have changed.</translation>
+</message>
+</context>
+<context>
+<name>ScriptEditorDialog</name>
+<message>
+<source>A minimal QML script to build on.</source>
+<translation type="unfinished">A minimal QML script to build on.</translation>
+</message>
+<message>
+<source>Give new notes a default status and creation date.</source>
+<translation type="unfinished">Give new notes a default status and creation date.</translation>
+</message>
+<message>
+<source>Prefix new note headings with the current date.</source>
+<translation type="unfinished">Prefix new note headings with the current date.</translation>
+</message>
+<message>
+<source>Create a local script</source>
+<translation type="unfinished">Create a local script</translation>
+</message>
+<message>
+<source>Edit local script</source>
+<translation type="unfinished">Edit local script</translation>
+</message>
+<message>
+<source>Start with a template or write your own QML script.</source>
+<translation type="unfinished">Start with a template or write your own QML script.</translation>
+</message>
+<message>
+<source>Save to: %1</source>
+<translation type="unfinished">Save to: %1</translation>
+</message>
+<message>
+<source>Blank script</source>
+<translation type="unfinished">Blank script</translation>
+</message>
+<message>
+<source>Add properties to new notes</source>
+<translation type="unfinished">Add properties to new notes</translation>
+</message>
+<message>
+<source>Change the name of new notes</source>
+<translation type="unfinished">Change the name of new notes</translation>
+</message>
+<message>
+<source>&amp;Template:</source>
+<translation type="unfinished">&amp;Template:</translation>
+</message>
+<message>
+<source>The .qml extension is added automatically.</source>
+<translation type="unfinished">The .qml extension is added automatically.</translation>
+</message>
+<message>
+<source>&amp;File name:</source>
+<translation type="unfinished">&amp;File name:</translation>
+</message>
+<message>
+<source>QML source</source>
+<translation type="unfinished">QML source</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; · &lt;a href="%2"&gt;Report an issue&lt;/a&gt;</source>
+<translation type="unfinished">&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; · &lt;a href="%2"&gt;Report an issue&lt;/a&gt;</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt;</source>
+<translation type="unfinished">&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt;</translation>
+</message>
+<message>
+<source>Check syntax</source>
+<translation type="unfinished">Check syntax</translation>
+</message>
+<message>
+<source>Create script</source>
+<translation type="unfinished">Create script</translation>
+</message>
+<message>
+<source>Save changes</source>
+<translation type="unfinished">Save changes</translation>
+</message>
+<message>
+<source>Create the script without enabling it.</source>
+<translation type="unfinished">Create the script without enabling it.</translation>
+</message>
+<message>
+<source>Save the script to its original file.</source>
+<translation type="unfinished">Save the script to its original file.</translation>
+</message>
+<message>
+<source>Enter a file name using letters, numbers, spaces, hyphens or underscores.</source>
+<translation type="unfinished">Enter a file name using letters, numbers, spaces, hyphens or underscores.</translation>
+</message>
+<message>
+<source>Could not read the script file.</source>
+<translation type="unfinished">Could not read the script file.</translation>
+</message>
+<message>
+<source>The script could not be read as UTF-8 text.</source>
+<translation type="unfinished">The script could not be read as UTF-8 text.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation type="unfinished">No syntax errors found. The script was not run.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation type="unfinished">QML check failed:
+%1</translation>
+</message>
+<message>
+<source>Could not create the local scripts folder.</source>
+<translation type="unfinished">Could not create the local scripts folder.</translation>
+</message>
+<message>
+<source>Could not create %1: %2</source>
+<translation type="unfinished">Could not create %1: %2</translation>
+</message>
+<message>
+<source>Could not write the script: %1</source>
+<translation type="unfinished">Could not write the script: %1</translation>
+</message>
+<message>
+<source>The script changed on disk. Copy your edits and reopen the editor before trying again.</source>
+<translation type="unfinished">The script changed on disk. Copy your edits and reopen the editor before trying again.</translation>
+</message>
+<message>
+<source>Could not save the script: %1</source>
+<translation type="unfinished">Could not save the script: %1</translation>
+</message>
+<message>
+<source>Change template</source>
+<translation type="unfinished">Change template</translation>
+</message>
+<message>
+<source>Replace your current edits with the selected template?</source>
+<translation type="unfinished">Replace your current edits with the selected template?</translation>
+</message>
+<message>
+<source>The selected script template could not be opened.</source>
+<translation type="unfinished">The selected script template could not be opened.</translation>
+</message>
+<message>
+<source>QML  ·  Ln %1, Col %2</source>
+<translation type="unfinished">QML  ·  Ln %1, Col %2</translation>
+</message>
+<message>
+<source>Discard changes</source>
+<translation type="unfinished">Discard changes</translation>
+</message>
+<message>
+<source>Discard your unsaved script edits?</source>
+<translation type="unfinished">Discard your unsaved script edits?</translation>
+</message>
+</context>
+<context>
 <name>ScriptRepositoryDialog</name>
 <message>
 <source>Script repository</source>
@@ -9831,8 +11583,8 @@ Deseja instalá-lo assim mesmo?</translation>
 <context>
 <name>ScriptingService</name>
 <message>
-<source>file doesn't exist</source>
-<translation>ficheiro não existe</translation>
+<source>Script imports are still loading.</source>
+<translation type="unfinished">Script imports are still loading.</translation>
 </message>
 </context>
 <context>
@@ -9852,6 +11604,10 @@ Deseja instalá-lo assim mesmo?</translation>
 <message>
 <source>Search scripts</source>
 <translation type="unfinished">Search scripts</translation>
+</message>
+<message>
+<source>Shortcuts…</source>
+<translation type="unfinished">Shortcuts…</translation>
 </message>
 <message>
 <source>Description:</source>
@@ -9882,6 +11638,10 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation type="unfinished">Script path:</translation>
 </message>
 <message>
+<source>Edit source…</source>
+<translation type="unfinished">Edit source…</translation>
+</message>
+<message>
 <source>Validate script</source>
 <translation type="unfinished">Validate script</translation>
 </message>
@@ -9906,16 +11666,12 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation type="unfinished">The name</translation>
 </message>
 <message>
+<source>New script…</source>
+<translation type="unfinished">New script…</translation>
+</message>
+<message>
 <source>New script</source>
 <translation type="unfinished">New script</translation>
-</message>
-<message>
-<source>Take a look at the &lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; to get started fast.</source>
-<translation type="unfinished">Take a look at the &lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; to get started fast.</translation>
-</message>
-<message>
-<source>If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href="%1"&gt; QOwnNotes issue page&lt;/a&gt;.</source>
-<translation type="unfinished">If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href="%1"&gt; QOwnNotes issue page&lt;/a&gt;.</translation>
 </message>
 <message>
 <source>Search script repository</source>
@@ -9930,12 +11686,60 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation type="unfinished">Check for script updates</translation>
 </message>
 <message>
-<source>Add local script</source>
-<translation type="unfinished">Add local script</translation>
+<source>Add existing local script…</source>
+<translation type="unfinished">Add existing local script…</translation>
 </message>
 <message>
-<source>Add an existing, local script</source>
-<translation type="unfinished">Add an existing, local script</translation>
+<source>Open local scripts folder</source>
+<translation type="unfinished">Open local scripts folder</translation>
+</message>
+<message>
+<source>Local scripts</source>
+<translation type="unfinished">Local scripts</translation>
+</message>
+<message>
+<source>Could not open the scripts folder.</source>
+<translation type="unfinished">Could not open the scripts folder.</translation>
+</message>
+<message>
+<source>Configure script shortcuts…</source>
+<translation type="unfinished">Configure script shortcuts…</translation>
+</message>
+<message>
+<source>No loaded scripts have registered custom actions.</source>
+<translation type="unfinished">No loaded scripts have registered custom actions.</translation>
+</message>
+<message>
+<source>No scripts yet</source>
+<translation type="unfinished">No scripts yet</translation>
+</message>
+<message>
+<source>No matching scripts</source>
+<translation type="unfinished">No matching scripts</translation>
+</message>
+<message>
+<source>Create a script from an example, add a local file, or explore the script repository from the Add script menu.</source>
+<translation type="unfinished">Create a script from an example, add a local file, or explore the script repository from the Add script menu.</translation>
+</message>
+<message>
+<source>Try a different search or clear the filter to see all scripts.</source>
+<translation type="unfinished">Try a different search or clear the filter to see all scripts.</translation>
+</message>
+<message>
+<source>Could not add %1 to your scripts. The file was not removed.</source>
+<translation type="unfinished">Could not add %1 to your scripts. The file was not removed.</translation>
+</message>
+<message>
+<source>Script created. Check its box in the list when you are ready to enable it.</source>
+<translation type="unfinished">Script created. Check its box in the list when you are ready to enable it.</translation>
+</message>
+<message>
+<source>Script saved and reloaded.</source>
+<translation type="unfinished">Script saved and reloaded.</translation>
+</message>
+<message>
+<source>Script saved. It remains disabled.</source>
+<translation type="unfinished">Script saved. It remains disabled.</translation>
 </message>
 <message>
 <source>Remove script</source>
@@ -9954,22 +11758,50 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation type="unfinished">Please select your QML file</translation>
 </message>
 <message>
+<source>Select an existing QML file to edit this script.</source>
+<translation type="unfinished">Select an existing QML file to edit this script.</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation type="unfinished">No syntax errors found. The script was not run.</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation type="unfinished">QML check failed:
+%1</translation>
+</message>
+<message>
 <source>Open repository</source>
 <translation type="unfinished">Open repository</translation>
-</message>
-<message>
-<source>Your script seems to be valid</source>
-<translation type="unfinished">Your script seems to be valid</translation>
-</message>
-<message>
-<source>There were script errors:
-%1</source>
-<translation type="unfinished">There were script errors:
-%1</translation>
 </message>
 </context>
 <context>
 <name>SearchFilterManager</name>
+<message>
+<source>Search text</source>
+<translation type="unfinished">Search text</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation type="unfinished">Tags</translation>
+</message>
+<message>
+<source>Subfolders</source>
+<translation type="unfinished">Subfolders</translation>
+</message>
+<message>
+<source>Any text</source>
+<translation type="unfinished">Any text</translation>
+</message>
+<message>
+<source>Any tag</source>
+<translation type="unfinished">Any tag</translation>
+</message>
+<message>
+<source>All subfolders</source>
+<translation type="unfinished">All subfolders</translation>
+</message>
 <message numerus="yes">
 <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of &lt;strong&gt;%1&lt;/strong&gt;</source>
 <translation type="unfinished">
@@ -9991,6 +11823,198 @@ Deseja instalá-lo assim mesmo?</translation>
 <message>
 <source>Current note could not be stored to disk</source>
 <translation type="unfinished">Current note could not be stored to disk</translation>
+</message>
+<message>
+<source>Saved searches</source>
+<translation type="unfinished">Saved searches</translation>
+</message>
+<message>
+<source>Save current search…</source>
+<translation type="unfinished">Save current search…</translation>
+</message>
+<message>
+<source>Untagged notes</source>
+<translation type="unfinished">Untagged notes</translation>
+</message>
+<message>
+<source>Saved search “%1”</source>
+<translation type="unfinished">Saved search “%1”</translation>
+</message>
+<message>
+<source>Save the search text, tags and subfolders that are active now</source>
+<translation type="unfinished">Save the search text, tags and subfolders that are active now</translation>
+</message>
+<message>
+<source>Enter search text or select a tag or subfolder first</source>
+<translation type="unfinished">Enter search text or select a tag or subfolder first</translation>
+</message>
+<message>
+<source>No saved searches yet</source>
+<translation type="unfinished">No saved searches yet</translation>
+</message>
+<message>
+<source>Manage saved searches…</source>
+<translation type="unfinished">Manage saved searches…</translation>
+</message>
+<message>
+<source>Note folder root</source>
+<translation type="unfinished">Note folder root</translation>
+</message>
+<message>
+<source>Search text: %1
+Tags: %2
+Subfolders: %3</source>
+<translation type="unfinished">Search text: %1
+Tags: %2
+Subfolders: %3</translation>
+</message>
+<message>
+<source>Rename saved search</source>
+<translation type="unfinished">Rename saved search</translation>
+</message>
+<message>
+<source>Save search</source>
+<translation type="unfinished">Save search</translation>
+</message>
+<message>
+<source>Save current search</source>
+<translation type="unfinished">Save current search</translation>
+</message>
+<message>
+<source>Only the name changes. The search text and filters stay the same.</source>
+<translation type="unfinished">Only the name changes. The search text and filters stay the same.</translation>
+</message>
+<message>
+<source>Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</source>
+<translation type="unfinished">Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</translation>
+</message>
+<message>
+<source>&amp;Name</source>
+<translation type="unfinished">&amp;Name</translation>
+</message>
+<message>
+<source>For example, Project meetings</source>
+<translation type="unfinished">For example, Project meetings</translation>
+</message>
+<message>
+<source>A saved search with this name already exists in this note folder.</source>
+<translation type="unfinished">A saved search with this name already exists in this note folder.</translation>
+</message>
+<message>
+<source>Saved search</source>
+<translation type="unfinished">Saved search</translation>
+</message>
+<message>
+<source>What will be saved</source>
+<translation type="unfinished">What will be saved</translation>
+</message>
+<message>
+<source>Rename</source>
+<translation type="unfinished">Rename</translation>
+</message>
+<message>
+<source>Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</source>
+<translation type="unfinished">Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</translation>
+</message>
+<message>
+<source>&amp;Open</source>
+<translation type="unfinished">&amp;Open</translation>
+</message>
+<message>
+<source>Run this search and close the dialog</source>
+<translation type="unfinished">Run this search and close the dialog</translation>
+</message>
+<message>
+<source>Re&amp;name…</source>
+<translation type="unfinished">Re&amp;name…</translation>
+</message>
+<message>
+<source>Change the name of this saved search</source>
+<translation type="unfinished">Change the name of this saved search</translation>
+</message>
+<message>
+<source>&amp;Update to current search…</source>
+<translation type="unfinished">&amp;Update to current search…</translation>
+</message>
+<message>
+<source>No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</source>
+<translation type="unfinished">No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</translation>
+</message>
+<message>
+<source>&amp;Remove…</source>
+<translation type="unfinished">&amp;Remove…</translation>
+</message>
+<message>
+<source>Remove the selected saved search. No notes are deleted.</source>
+<translation type="unfinished">Remove the selected saved search. No notes are deleted.</translation>
+</message>
+<message>
+<source>Keep the name, but use the search text and filters that are active now</source>
+<translation type="unfinished">Keep the name, but use the search text and filters that are active now</translation>
+</message>
+<message>
+<source>There is no active search to use. Enter search text or select a tag or subfolder first.</source>
+<translation type="unfinished">There is no active search to use. Enter search text or select a tag or subfolder first.</translation>
+</message>
+<message>
+<source>Update saved search</source>
+<translation type="unfinished">Update saved search</translation>
+</message>
+<message>
+<source>Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</source>
+<translation type="unfinished">Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</translation>
+</message>
+<message>
+<source>Update</source>
+<translation type="unfinished">Update</translation>
+</message>
+<message>
+<source>Remove saved search</source>
+<translation type="unfinished">Remove saved search</translation>
+</message>
+<message>
+<source>Remove “%1” from saved searches?
+
+No notes will be deleted.</source>
+<translation type="unfinished">Remove “%1” from saved searches?
+
+No notes will be deleted.</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation type="unfinished">Remove</translation>
+</message>
+<message>
+<source>Cannot open saved search</source>
+<translation type="unfinished">Cannot open saved search</translation>
+</message>
+<message>
+<source>This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</source>
+<translation type="unfinished">This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</translation>
+</message>
+<message>
+<source>The saved subfolder “%1” is no longer available.</source>
+<translation type="unfinished">The saved subfolder “%1” is no longer available.</translation>
+</message>
+<message>
+<source>The saved tag “%1” is no longer available.</source>
+<translation type="unfinished">The saved tag “%1” is no longer available.</translation>
 </message>
 </context>
 <context>
@@ -10244,16 +12268,16 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation>No modo portátil</translation>
 </message>
 <message>
-<source>the internal sqlite database and the settings will be stored inside a &lt;code&gt;Data&lt;/code&gt; folder at the binary's location</source>
-<translation>o banco de dados interno do sqlite e as configurações serão armazenadas dentro de uma pasta &lt;code&gt; Data &lt;/code&gt; no local do binário</translation>
+<source>The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</source>
+<translation type="unfinished">The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</translation>
 </message>
 <message>
-<source>the settings will be stored in an ini file</source>
-<translation>as configurações serão armazenadas em um arquivo ini</translation>
+<source>The settings are stored in an INI file.</source>
+<translation type="unfinished">The settings are stored in an INI file.</translation>
 </message>
 <message>
-<source>the note folders, script paths and path to an external editor will be automatically stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so that the correct note folders, scripts and external editor will be loaded regardless where your QOwnNotes installation is currently located</source>
-<translation>as pastas de anotações, os caminhos de script e o caminho para um editor externo serão armazenados automaticamente em relação à pasta &lt;code&gt; Data &lt;/code&gt;, para que as pastas de anotações, scripts e editor externo corretos sejam carregados, independentemente de onde sua instalação do QOwnNotes esteja localizada</translation>
+<source>Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</source>
+<translation type="unfinished">Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</translation>
 </message>
 <message>
 <source>It will be activated if you run QOwnNotes with the parameter &lt;code&gt;--portable&lt;/code&gt;.</source>
@@ -10826,6 +12850,10 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation type="unfinished">Recent tasks</translation>
 </message>
 <message>
+<source>Recent Deck cards</source>
+<translation type="unfinished">Recent Deck cards</translation>
+</message>
+<message>
 <source>Quit</source>
 <translation type="unfinished">Quit</translation>
 </message>
@@ -10945,6 +12973,49 @@ Deseja instalá-lo assim mesmo?</translation>
 </message>
 </context>
 <context>
+<name>TagChipsWidget</name>
+<message>
+<source>Add or remove tags, or create new tags</source>
+<translation type="unfinished">Add or remove tags, or create new tags</translation>
+</message>
+<message>
+<source>Remove tag "%1"</source>
+<translation type="unfinished">Remove tag "%1"</translation>
+</message>
+<message>
+<source>Add tag</source>
+<translation type="unfinished">Add tag</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation type="unfinished">Tags</translation>
+</message>
+<message>
+<source>Search or create tag…</source>
+<translation type="unfinished">Search or create tag…</translation>
+</message>
+<message>
+<source>Color:</source>
+<translation type="unfinished">Color:</translation>
+</message>
+<message>
+<source>Use the color #%1 for the new tag</source>
+<translation type="unfinished">Use the color #%1 for the new tag</translation>
+</message>
+<message>
+<source>Create tag "%1"</source>
+<translation type="unfinished">Create tag "%1"</translation>
+</message>
+<message>
+<source>There are no tags yet. Type a name to create one.</source>
+<translation type="unfinished">There are no tags yet. Type a name to create one.</translation>
+</message>
+<message>
+<source>No matching tags</source>
+<translation type="unfinished">No matching tags</translation>
+</message>
+</context>
+<context>
 <name>TagManager</name>
 <message>
 <source>Show all notes (%1)</source>
@@ -10965,14 +13036,6 @@ Deseja instalá-lo assim mesmo?</translation>
 <message>
 <source>Show all notes tagged with '%1' (%2)</source>
 <translation type="unfinished">Show all notes tagged with '%1' (%2)</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation type="unfinished">Add a tag to the current note</translation>
-</message>
-<message>
-<source>Add a tag to the selected notes</source>
-<translation type="unfinished">Add a tag to the selected notes</translation>
 </message>
 <message>
 <source>%1 and %2</source>
@@ -11000,12 +13063,31 @@ Deseja instalá-lo assim mesmo?</translation>
 </translation>
 </message>
 <message>
-<source>Remove tag '%1' from the current note</source>
-<translation type="unfinished">Remove tag '%1' from the current note</translation>
+<source>Click to show all notes tagged with "%1"</source>
+<translation type="unfinished">Click to show all notes tagged with "%1"</translation>
 </message>
 <message>
-<source>Remove tag '%1' from the selected notes</source>
-<translation type="unfinished">Remove tag '%1' from the selected notes</translation>
+<source>Remove tag "%1"</source>
+<translation type="unfinished">Remove tag "%1"</translation>
+</message>
+<message>
+<source>Only some of the selected notes have this tag</source>
+<translation type="unfinished">Only some of the selected notes have this tag</translation>
+</message>
+<message>
+<source>Add or remove tags of the current note</source>
+<translation type="unfinished">Add or remove tags of the current note</translation>
+</message>
+<message>
+<source>Add or remove tags of the selected notes</source>
+<translation type="unfinished">Add or remove tags of the selected notes</translation>
+</message>
+<message numerus="yes">
+<source>%n item(s):</source>
+<translation type="unfinished">
+<numerusform>%n item(s):</numerusform>
+<numerusform>%n item(s):</numerusform>
+</translation>
 </message>
 <message>
 <source>&amp;Add tag</source>
@@ -11132,6 +13214,60 @@ Deseja instalá-lo assim mesmo?</translation>
 </message>
 </context>
 <context>
+<name>TimePickerButton</name>
+<message>
+<source>Pick a time</source>
+<translation type="unfinished">Pick a time</translation>
+</message>
+</context>
+<context>
+<name>TimePickerPopup</name>
+<message>
+<source>Pick the hour</source>
+<translation type="unfinished">Pick the hour</translation>
+</message>
+<message>
+<source>Pick the minute</source>
+<translation type="unfinished">Pick the minute</translation>
+</message>
+<message>
+<source>Morning</source>
+<translation type="unfinished">Morning</translation>
+</message>
+<message>
+<source>Noon</source>
+<translation type="unfinished">Noon</translation>
+</message>
+<message>
+<source>Afternoon</source>
+<translation type="unfinished">Afternoon</translation>
+</message>
+<message>
+<source>Evening</source>
+<translation type="unfinished">Evening</translation>
+</message>
+<message>
+<source>%1: set the time to %2</source>
+<translation type="unfinished">%1: set the time to %2</translation>
+</message>
+<message>
+<source>Now</source>
+<translation type="unfinished">Now</translation>
+</message>
+<message>
+<source>Set the current time</source>
+<translation type="unfinished">Set the current time</translation>
+</message>
+<message>
+<source>Done</source>
+<translation type="unfinished">Done</translation>
+</message>
+<message>
+<source>Use the selected time (Enter), Escape restores the previous time</source>
+<translation type="unfinished">Use the selected time (Enter), Escape restores the previous time</translation>
+</message>
+</context>
+<context>
 <name>TodoDialog</name>
 <message>
 <source>Todo</source>
@@ -11156,6 +13292,10 @@ Deseja instalá-lo assim mesmo?</translation>
 <message>
 <source>Summary</source>
 <translation>Resumo</translation>
+</message>
+<message>
+<source>Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</source>
+<translation type="unfinished">Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</translation>
 </message>
 <message>
 <source>Reminder:</source>
@@ -11282,6 +13422,10 @@ Deseja instalá-lo assim mesmo?</translation>
 <translation>Limpar o cache do calendário e recarregar tarefas do servidor</translation>
 </message>
 <message>
+<source>Search todo items</source>
+<translation type="unfinished">Search todo items</translation>
+</message>
+<message>
 <source>The due date is in the past</source>
 <translation type="unfinished">The due date is in the past</translation>
 </message>
@@ -11332,6 +13476,10 @@ Isso não poderá ser desfeito!</translation>
 <numerusform>%1 of %n todo item(s)</numerusform>
 <numerusform>%1 of %n todo item(s)</numerusform>
 </translation>
+</message>
+<message>
+<source>View Deck item</source>
+<translation type="unfinished">View Deck item</translation>
 </message>
 <message>
 <source>Edit completed todo item</source>
@@ -11603,37 +13751,60 @@ Isso não poderá ser desfeito!</translation>
 <translation type="unfinished">Find note name or text</translation>
 </message>
 <message>
-<source>&amp;Restore selected note on server</source>
-<translation>&amp;Restaurar a nota selecionada no servidor</translation>
+<source>Select or deselect all trashed notes in the list</source>
+<translation type="unfinished">Select or deselect all trashed notes in the list</translation>
 </message>
 <message>
-<source>&amp;Download selected note</source>
-<translation>&amp;Descarregar a nota selecionada</translation>
-</message>
-<message>
-<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The note will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until it is synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
-<translation type="unfinished">&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The note will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until it is synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</translation>
+<source>Select all</source>
+<translation type="unfinished">Select all</translation>
 </message>
 <message>
 <source>Select a trashed note to see its text</source>
 <translation type="unfinished">Select a trashed note to see its text</translation>
 </message>
 <message>
-<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The note will be created with the text from the preview.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the note will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the note and its versions later.&lt;/p&gt;</source>
-<translation type="unfinished">&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The note will be created with the text from the preview.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the note will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the note and its versions later.&lt;/p&gt;</translation>
-</message>
-<message>
 <source>&amp;Delete</source>
 <translation>&amp;Eliminar</translation>
 </message>
 <message>
-<source>Delete selected note on server</source>
-<translation>Excluir nota selecionada no servidor
-</translation>
+<source>&amp;Restore on server</source>
+<translation type="unfinished">&amp;Restore on server</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The selected notes will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until they are synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
+<translation type="unfinished">&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The selected notes will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until they are synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>&amp;Download</source>
+<translation type="unfinished">&amp;Download</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The selected notes will be created with the text from the trash.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the notes will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the notes and their versions later.&lt;/p&gt;</source>
+<translation type="unfinished">&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The selected notes will be created with the text from the trash.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the notes will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the notes and their versions later.&lt;/p&gt;</translation>
+</message>
+<message>
+<source>Permanently delete selected notes on server</source>
+<translation type="unfinished">Permanently delete selected notes on server</translation>
 </message>
 <message>
 <source>&amp;Cancel</source>
 <translation>&amp;Cancelar</translation>
+</message>
+<message>
+<source>Restore on server</source>
+<translation type="unfinished">Restore on server</translation>
+</message>
+<message>
+<source>Download</source>
+<translation type="unfinished">Download</translation>
+</message>
+<message>
+<source>Delete on server</source>
+<translation type="unfinished">Delete on server</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation type="unfinished">Clear selection</translation>
 </message>
 <message numerus="yes">
 <source>%n trashed note(s)</source>
@@ -11647,6 +13818,55 @@ Isso não poderá ser desfeito!</translation>
 <translation type="unfinished">
 <numerusform>%1 of %n trashed note(s)</numerusform>
 <numerusform>%1 of %n trashed note(s)</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation type="unfinished">
+<numerusform>%1 · %n selected</numerusform>
+<numerusform>%1 · %n selected</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes on server</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Download %n notes</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Delete %n notes</source>
+<translation type="unfinished">
+<numerusform/>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes on server</source>
+<translation type="unfinished">
+<numerusform>Restore %n notes on server</numerusform>
+<numerusform>Restore %n notes on server</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Download %n notes</source>
+<translation type="unfinished">
+<numerusform>Download %n notes</numerusform>
+<numerusform>Download %n notes</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Delete %n notes on server</source>
+<translation type="unfinished">
+<numerusform>Delete %n notes on server</numerusform>
+<numerusform>Delete %n notes on server</numerusform>
 </translation>
 </message>
 <message>
@@ -11666,23 +13886,71 @@ Isso não poderá ser desfeito!</translation>
 <translation type="unfinished">No trashed note selected</translation>
 </message>
 <message>
-<source>Delete note on server</source>
-<translation>Excluir nota no servidor
+<source>Restore notes on server</source>
+<translation type="unfinished">Restore notes on server</translation>
+</message>
+<message numerus="yes">
+<source>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</source>
+<translation type="unfinished">
+<numerusform>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</numerusform>
+<numerusform>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</numerusform>
 </translation>
 </message>
 <message>
-<source>Delete selected trashed note on server?</source>
-<translation>Excluir a nota da lixeira selecionada no servidor?
+<source>Download notes</source>
+<translation type="unfinished">Download notes</translation>
+</message>
+<message numerus="yes">
+<source>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</source>
+<translation type="unfinished">
+<numerusform>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</numerusform>
+<numerusform>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</numerusform>
 </translation>
 </message>
 <message>
-<source>Error while deleting note</source>
-<translation>Erro ao excluir a nota
+<source>Delete notes on server</source>
+<translation type="unfinished">Delete notes on server</translation>
+</message>
+<message numerus="yes">
+<source>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</source>
+<translation type="unfinished">
+<numerusform>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</numerusform>
+<numerusform>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</numerusform>
 </translation>
 </message>
 <message>
-<source>Deleting trashed note failed with status code: %1</source>
-<translation>A exclusão da nota da lixeira falhou com o código de status: %1</translation>
+<source>Cancel</source>
+<translation type="unfinished">Cancel</translation>
+</message>
+<message>
+<source>Deleting notes on server</source>
+<translation type="unfinished">Deleting notes on server</translation>
+</message>
+<message>
+<source>Deleting %1…</source>
+<translation type="unfinished">Deleting %1…</translation>
+</message>
+<message>
+<source>%1 (status code: %2)</source>
+<translation type="unfinished">%1 (status code: %2)</translation>
+</message>
+<message>
+<source>Error while deleting notes</source>
+<translation type="unfinished">Error while deleting notes</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</source>
+<translation type="unfinished">
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</numerusform>
+<numerusform>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation type="unfinished">
+<numerusform>…and %n more</numerusform>
+<numerusform>…and %n more</numerusform>
+</translation>
 </message>
 </context>
 <context>
@@ -11949,6 +14217,24 @@ Isso não poderá ser desfeito!</translation>
 <translation>&amp;Cancelar</translation>
 </message>
 <message>
+<source>Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</source>
+<translation type="unfinished">Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</translation>
+</message>
+<message>
+<source>Select a server version to compare</source>
+<translation type="unfinished">Select a server version to compare</translation>
+</message>
+<message>
+<source>Compare with local note</source>
+<translation type="unfinished">Compare with local note</translation>
+</message>
+<message>
+<source>Current note</source>
+<translation type="unfinished">Current note</translation>
+</message>
+<message>
 <source>Version from %1</source>
 <translation type="unfinished">Version from %1</translation>
 </message>
@@ -11964,11 +14250,30 @@ Isso não poderá ser desfeito!</translation>
 <source>No version selected</source>
 <translation type="unfinished">No version selected</translation>
 </message>
+<message>
+<source>Historical versions are compared with this snapshot.</source>
+<translation type="unfinished">Historical versions are compared with this snapshot.</translation>
+</message>
+<message>
+<source>The selected server version could not be decrypted for comparison.</source>
+<translation type="unfinished">The selected server version could not be decrypted for comparison.</translation>
+</message>
+<message>
+<source>No differences from the local editor text.</source>
+<translation type="unfinished">No differences from the local editor text.</translation>
+</message>
 <message numerus="yes">
 <source>%n version(s)</source>
 <translation type="unfinished">
 <numerusform>%n version(s)</numerusform>
 <numerusform>%n version(s)</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%n historical version(s)</source>
+<translation type="unfinished">
+<numerusform>%n historical version(s)</numerusform>
+<numerusform>%n historical version(s)</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -11978,24 +14283,39 @@ Isso não poderá ser desfeito!</translation>
 <numerusform>%1 of %n version(s)</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 of %n historical version(s)</source>
+<translation type="unfinished">
+<numerusform>%1 of %n historical version(s)</numerusform>
+<numerusform>%1 of %n historical version(s)</numerusform>
+</translation>
+</message>
 </context>
 <context>
 <name>WebAppClientService</name>
-<message>
-<source>QOwnNotes is now connected via websocket to %1</source>
-<translation>QOwnNotes está agora conectado via websocket a %1</translation>
-</message>
-<message>
-<source>QOwnNotes is now disconnected from websocket to %1</source>
-<translation>QOwnNotes está agora desconectado do websocket a %1</translation>
-</message>
 <message>
 <source>Image received</source>
 <translation>Imagem recebida</translation>
 </message>
 <message>
-<source>Insert image received from QOwnNotes web application?</source>
-<translation>Inserir imagem recebida da aplicação web QOwnNotes?</translation>
+<source>QOwnNotes is now connected to the web application relay</source>
+<translation type="unfinished">QOwnNotes is now connected to the web application relay</translation>
+</message>
+<message>
+<source>QOwnNotes is now disconnected from the web application relay</source>
+<translation type="unfinished">QOwnNotes is now disconnected from the web application relay</translation>
+</message>
+<message>
+<source>Insert an image from a device connected to the web application relay?</source>
+<translation type="unfinished">Insert an image from a device connected to the web application relay?</translation>
+</message>
+<message>
+<source>Clipboard content received</source>
+<translation type="unfinished">Clipboard content received</translation>
+</message>
+<message>
+<source>Replace your clipboard with content from the paired desktop?</source>
+<translation type="unfinished">Replace your clipboard with content from the paired desktop?</translation>
 </message>
 <message>
 <source>Text received from web app and copied to clipboard</source>
@@ -12073,6 +14393,26 @@ Isso não poderá ser desfeito!</translation>
 <translation type="unfinished">Refresh</translation>
 </message>
 <message>
+<source>Clipboard pairing</source>
+<translation type="unfinished">Clipboard pairing</translation>
+</message>
+<message>
+<source>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</source>
+<translation type="unfinished">Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</translation>
+</message>
+<message>
+<source>Clipboard pairing token</source>
+<translation type="unfinished">Clipboard pairing token</translation>
+</message>
+<message>
+<source>Show</source>
+<translation type="unfinished">Show</translation>
+</message>
+<message>
+<source>Generate token</source>
+<translation type="unfinished">Generate token</translation>
+</message>
+<message>
 <source>Server URL:</source>
 <translation type="unfinished">Server URL:</translation>
 </message>
@@ -12091,6 +14431,10 @@ Isso não poderá ser desfeito!</translation>
 <message>
 <source>Show QR code</source>
 <translation type="unfinished">Show QR code</translation>
+</message>
+<message>
+<source>Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</source>
+<translation type="unfinished">Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</translation>
 </message>
 <message>
 <source>Connection test</source>
@@ -12346,6 +14690,10 @@ Isso não poderá ser desfeito!</translation>
 <translation>Pasta da nota</translation>
 </message>
 <message>
+<source>If you already use QOwnNotes or Nextcloud Notes on another device or on the web, select the folder that contains these notes in your locally synchronized Nextcloud folder. Depending on your language, it may be named "Notes", "Notizen" or something else.</source>
+<translation type="unfinished">If you already use QOwnNotes or Nextcloud Notes on another device or on the web, select the folder that contains these notes in your locally synchronized Nextcloud folder. Depending on your language, it may be named "Notes", "Notizen" or something else.</translation>
+</message>
+<message>
 <source>Create note folder if not existing</source>
 <translation>Crie uma pasta de notas se não existir</translation>
 </message>
@@ -12356,6 +14704,14 @@ Isso não poderá ser desfeito!</translation>
 <message>
 <source>Select folder</source>
 <translation>Selecionar pasta</translation>
+</message>
+<message>
+<source>Existing note folders found</source>
+<translation type="unfinished">Existing note folders found</translation>
+</message>
+<message>
+<source>These folders already seem to contain notes. Click one to use it, so your notes are not split between different folders.</source>
+<translation type="unfinished">These folders already seem to contain notes. Click one to use it, so your notes are not split between different folders.</translation>
 </message>
 <message>
 <source>If you want to be able to access your note versions and your trashed notes on your Nextcloud / ownCloud server, you can configure QOwnNotes for it now. You can also do it at a later time.</source>
@@ -12425,6 +14781,49 @@ Isso não poderá ser desfeito!</translation>
 <source>Keep in mind that the note folder will be stored relative to the directory where QOwnNotes resides in portable mode! So you need to stay on the same drive.</source>
 <translation>Lembre-se de que a pasta de anotações será armazenada em relação ao diretório em que o QOwnNotes reside no modo portátil! Então você precisa permanecer na mesma unidade.</translation>
 </message>
+<message>
+<source>%1+ notes</source>
+<translation type="unfinished">%1+ notes</translation>
+</message>
+<message>
+<source>1 note</source>
+<translation type="unfinished">1 note</translation>
+</message>
+<message numerus="yes">
+<source>%n notes</source>
+<translation type="unfinished">
+<numerusform>%n notes</numerusform>
+<numerusform>%n notes</numerusform>
+</translation>
+</message>
+<message>
+<source>with subfolders</source>
+<translation type="unfinished">with subfolders</translation>
+</message>
+<message>
+<source>used by QOwnNotes</source>
+<translation type="unfinished">used by QOwnNotes</translation>
+</message>
+<message>
+<source>The folder &lt;strong&gt;%1&lt;/strong&gt; on your computer already seems to contain notes.</source>
+<translation type="unfinished">The folder &lt;strong&gt;%1&lt;/strong&gt; on your computer already seems to contain notes.</translation>
+</message>
+<message>
+<source>Some folders on your computer already seem to contain notes, for example &lt;strong&gt;%1&lt;/strong&gt;.</source>
+<translation type="unfinished">Some folders on your computer already seem to contain notes, for example &lt;strong&gt;%1&lt;/strong&gt;.</translation>
+</message>
+<message>
+<source>Creating the new note folder &lt;strong&gt;%1&lt;/strong&gt; will keep your notes separate. If you already use QOwnNotes or Nextcloud Notes on another device or on the web, you probably want to use the existing folder instead.</source>
+<translation type="unfinished">Creating the new note folder &lt;strong&gt;%1&lt;/strong&gt; will keep your notes separate. If you already use QOwnNotes or Nextcloud Notes on another device or on the web, you probably want to use the existing folder instead.</translation>
+</message>
+<message>
+<source>Use existing folder</source>
+<translation type="unfinished">Use existing folder</translation>
+</message>
+<message>
+<source>Create new folder</source>
+<translation type="unfinished">Create new folder</translation>
+</message>
 </context>
 <context>
 <name>main</name>
@@ -12447,6 +14846,10 @@ Isso não poderá ser desfeito!</translation>
 <message>
 <source>Allows multiple instances of QOwnNotes to be started even if disallowed in the settings.</source>
 <translation>Permite que várias instâncias do QOwnNotes sejam iniciadas, mesmo que não sejam permitidas nas configurações.</translation>
+</message>
+<message>
+<source>Prints startup phase timings to standard error.</source>
+<translation type="unfinished">Prints startup phase timings to standard error.</translation>
 </message>
 <message>
 <source>Clears the settings and runs the application.</source>

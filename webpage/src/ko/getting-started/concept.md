@@ -135,6 +135,20 @@ graph TB
 - QOwnNotes 옆에서 원하는 텍스트 편집기를 사용하여 노트 파일을 보거나 편집할 수 있습니다
 - [Nextcloud](https://nextcloud.com/) 또는 [ownCloud](https://owncloud.org/) 동기화 클라이언트를 사용하여 다른 장치( 데스크톱 및 모바일)와 서버에 **노트를 동기화**
 
+### Symlinks to external notes and folders
+
+By default, notes and subfolders linked to locations outside the note folder are hidden. Links whose targets stay inside the note folder continue to work.
+
+To edit external Markdown files through symlinks, select the note folder in **Settings → Note folders** and enable **Allow external symlinks (unsafe)**. For linked directories, also enable **Use note subfolders**. The permission applies only to that note folder and takes effect after closing settings.
+
+::: warning
+Enable this only for trusted note folders. Editing or renaming a note inside a linked
+directory modifies the external files. Links received through syncing or shared repositories
+can point to sensitive files. Other path security checks remain enabled.
+:::
+
+Deleting a symlinked subfolder removes only the link, not the target directory. Broken links and recursive directory links are not shown.
+
 ## QOwnNotes 브라우저 확장
 
 QOwnNotes를 사용하여 **브라우저 북마크를 관리**하거나 **웹 클리퍼**로 사용할 수 있습니다.
@@ -238,7 +252,7 @@ QOwnNotes는 편집기에서 로컬 [하퍼](https://writewithharper.com/) 서�
 물론 **Dropbox**, **Syncthing**, **Seafile** 또는 BitTorrent Sync와 같은 다른 솔루션도 노트 및 기타 파일을 호스팅하는 데 사용할 수 있습니다.
 :::
 
-## QOwnNotes Nextcloud App
+## QOwnNotes Nextcloud 앱
 
 [**QOwnNotes for Nextcloud**](https://github.com/qownnotes/qownnotes-nextcloud) lets you **edit your notes in the web**, including **note subfolders** and **tags**, and provides the server APIs for QOwnNotes Desktop and QOwnNotes Android.
 

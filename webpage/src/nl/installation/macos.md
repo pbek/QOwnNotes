@@ -4,9 +4,9 @@ Download de nieuwste **macOS disk image** van [QOwnNotes Releases on GitHub](htt
 
 Om te beginnen moet je met de rechtermuisknop op de applicatie klikken en op **Open** klikken om QOwnNotes te openen.
 
-The GitHub release `QOwnNotes.dmg` is a **universal binary**, built with **Qt6**. You need at least macOS 13 (Ventura) to run the universal binary.
+De GitHub-uitgave `QOwnNotes.dmg` is een **universeel uitvoerbaar bestand** dat met **Qt6** is gebouwd. Voor het universele uitvoerbare bestand is minimaal macOS 13 (Ventura) vereist.
 
-The Qt5 legacy version is available as `QOwnNotesQt5.dmg`. You can't use the internal updater with this version, so you have to download new versions manually.
+De oudere Qt5-versie is beschikbaar als `QOwnNotesQt5.dmg`. In deze versie kunt u de ingebouwde updater niet gebruiken, dus moet u nieuwe versies handmatig downloaden.
 
 ::: waarschuwing Bij de foutmelding `QOwnNotes.app niet kan worden geopend omdat de ontwikkelaar niet kan worden geverifieerd` kunt u de macOS **Beveiligingsinstellingen** openen en `Toch openen` selecteren.
 
@@ -24,9 +24,9 @@ De applicatie gebruikt een **interne updater** om zichzelf bij te werken. Rechts
 
 ## Homebrew
 
-Homebrew heeft de [officiële QOwnNotes-cask](https://formulae.brew.sh/cask/qownnotes) op 1 september 2026 uitgeschakeld omdat deze niet door de Gatekeeper-controle kwam. Gebruik voor een directe installatie de hierboven gelinkte schijfkopie van GitHub.
+Homebrew heeft zijn [officiële QOwnNotes-cask](https://formulae.brew.sh/cask/qownnotes) op 1 september 2026 uitgeschakeld omdat die niet door de Gatekeeper-controles kwam. Gebruik voor een directe installatie de hierboven genoemde schijfkopie van GitHub.
 
-De [externe repository Open Tap](https://github.com/open-tap/homebrew-casks) biedt een cask die de schijfkopie van GitHub downloadt en tijdens de installatie de macOS-quarantainemarkering verwijdert:
+De [externe Open Tap-repository](https://github.com/open-tap/homebrew-casks) biedt een cask die de schijfkopie van GitHub downloadt en tijdens de installatie de macOS-quarantainemarkering verwijdert:
 
 ```bash
 brew install --cask open-tap/casks/qownnotes
@@ -37,5 +37,5 @@ brew install --cask open-tap/casks/qownnotes
 Je kunt QOwnNotes ook installeren met de [Nix pakketbeheerder](https://wiki.nixos.org/wiki/Nix_package_manager) onder macOS op **x86 en Apple Silicon**, zie [Installatie via Nix](./nix.md).
 
 ::: tip
-Best use the NixOS Unstable channel to get the latest version of QOwnNotes!
+Gebruik bij voorkeur het NixOS Unstable-kanaal om de nieuwste versie van QOwnNotes te krijgen.
 :::

@@ -5,6 +5,7 @@
 ### 기본 창에서
 
 - <kbd>Ctrl</kbd> + <kbd>N</kbd> 이름에 현재 날짜와 시간이 포함된 새 노트를 만듭니다
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> 새 탭에서 새 노트를 만듭니다
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> 노트를 검색할 수 있습니다 (노트 이름 및 내용)
 - <kbd>Alt</kbd> + <kbd>F</kbd> 모든 태그/하위 폴더에서 노트를 검색할 수 있습니다
@@ -120,6 +121,7 @@
 ### 기본 창에서
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> 이름에 현재 날짜와 시간이 포함된 새 노트를 만듭니다
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> 새 탭에 새 노트를 만듭니다
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> 노트를 검색할 수 있습니다 (노트 및 내용 이름)
 - <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> 모든 태그/하위 폴더에서 노트를 검색할 수 있습니다

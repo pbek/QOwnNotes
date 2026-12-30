@@ -26,7 +26,7 @@ SigLevel = Optional TrustAll
 Server = http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra/$arch
 ```
 
-Run the following shell commands to trust the repository:
+برای افزودن مخزن به فهرست منابع مورد اعتماد، فرمان‌های پوستهٔ زیر را اجرا کنید:
 
 ```bash
 wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra/x86_64/home_pbek_QOwnNotes_Arch_Extra.key -O - | sudo pacman-key --add -
@@ -49,26 +49,26 @@ You can now synchronize your package database and install the package with `pacm
 sudo pacman -Syy qownnotes
 ```
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra)
+[دانلود مستقیم](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Arch_Extra)
 
 ::: tip
 Of course you can also use this repository with other Arch Linux based distributions, like Manjaro.
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+اگر QOwnNotes پیام `Could not write secret to keychain` را ثبت کرد، بسته‌های لازم Secret Service را نصب کنید و نشست دسکتاپ را دوباره راه‌اندازی کنید.
 
-For GNOME and other Secret Service based desktops:
+برای GNOME و سایر محیط‌های دسکتاپ مبتنی بر Secret Service:
 
 ```bash
 sudo pacman -S gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+برای KDE Plasma:
 
 ```bash
 sudo pacman -S kwalletmanager kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+اگر دسته‌کلید محیط دسکتاپ در دسترس نباشد، QOwnNotes از روش قدیمی رمزگذاری استفاده می‌کند.
 :::

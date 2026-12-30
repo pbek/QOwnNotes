@@ -1,4 +1,4 @@
-# QOwnNotes Nextcloud App
+# QOwnNotes-app voor Nextcloud
 
 ![QOwnNotes for Nextcloud with Markdown editor, note subfolders and tags](/img/qownnotes-nextcloud-editor.webp)
 
@@ -13,7 +13,7 @@ It also provides the server APIs for [QOwnNotes Desktop](concept.md#qownnotes)
 [QOwnNotesAPI](https://github.com/pbek/qownnotesapi) app and, for QOwnNotes Android, the
 Nextcloud Notes app.
 
-## Features
+## Kenmerken
 
 - Notes stay **plain Markdown files** in your Nextcloud, organized in note
   subfolders like in QOwnNotes Desktop
@@ -31,14 +31,14 @@ Nextcloud Notes app.
 - **API-only mode**: administrators can disable the web interface and only
   provide the APIs
 
-## Requirements
+## Vereisten
 
 - Nextcloud 32 to 35
 - PHP 8.2 to 8.5
 - The PHP extension `pdo_sqlite` for tags (the admin settings show a hint if
   it is missing)
 
-## Installation
+## Installatie
 
 Install **QOwnNotes** from the
 [Nextcloud App Store](https://apps.nextcloud.com/apps/qownnotes)
@@ -55,7 +55,7 @@ files in your Nextcloud as QOwnNotesAPI and Nextcloud Notes, and all three apps
 can be installed at the same time.
 :::
 
-## Note folder
+## Notitiemap
 
 If you never set a note folder in the app, it uses the note folder of the
 Nextcloud Notes app, or `Notes`. You can change it in **QOwnNotes settings** in
@@ -74,7 +74,7 @@ Markdown markers and comments. Fenced code blocks with a language label (for
 example `js`, `python` or `php`) also get syntax highlighting in the editor and
 the preview, with colors for light and dark themes.
 
-| Shortcut                     | Action                                                                   |
+| Shortcut                     | Actie                                                                    |
 | ---------------------------- | ------------------------------------------------------------------------ |
 | <kbd>Ctrl + F</kbd>          | Search in the note (also case, whole words and regex) |
 | <kbd>Enter</kbd>             | Jump to the next match in the search field                               |
@@ -169,7 +169,7 @@ Please read the
 [migration guide](https://github.com/qownnotes/qownnotes-nextcloud/blob/main/docs/migration.md)
 for all the details.
 
-## More information
+## Meer informatie
 
 - [Nextcloud App Store](https://apps.nextcloud.com/apps/qownnotes)
 - [GitHub repository](https://github.com/qownnotes/qownnotes-nextcloud)

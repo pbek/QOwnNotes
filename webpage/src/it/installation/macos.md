@@ -25,9 +25,9 @@ The application uses its **internal updater** to update itself. You can see the 
 
 ## Homebrew
 
-Homebrew ha disattivato il [cask ufficiale di QOwnNotes](https://formulae.brew.sh/cask/qownnotes) il 1° settembre 2026 perché non ha superato i controlli di Gatekeeper. Per l'installazione diretta, usa l'immagine disco di GitHub indicata sopra.
+Homebrew ha disabilitato il [cask ufficiale di QOwnNotes](https://formulae.brew.sh/cask/qownnotes) il 1º settembre 2026 perché non ha superato i controlli di Gatekeeper. Per l’installazione diretta, usa l’immagine disco di GitHub indicata sopra.
 
-Il [repository di terze parti Open Tap](https://github.com/open-tap/homebrew-casks) offre un cask che scarica l'immagine disco da GitHub e rimuove il contrassegno di quarantena di macOS durante l'installazione:
+Il [repository di terze parti Open Tap](https://github.com/open-tap/homebrew-casks) offre un cask che scarica l’immagine disco di GitHub e rimuove la quarantena di macOS durante l’installazione:
 
 ```bash
 brew install --cask open-tap/casks/qownnotes

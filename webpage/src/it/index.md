@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: Applicativo per salvare note in formato markdown gratuito e open source che si integra con Nextcloud / ownCloud
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: Guida rapida →
+    link: /it/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: Altamente personalizzabile e scriptabile, hai il pieno controllo su come lavorare con le tue note.
 footer: Fatto con il ❤️ da Patrizio Bekerle
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 

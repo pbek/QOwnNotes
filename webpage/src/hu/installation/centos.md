@@ -1,21 +1,21 @@
 # Telepítés a CentOS Linux rendszerre
 
-There are community-created packages for **RHEL 8/9, AlmaLinux 8/9, RockyLinux 8/9, CentOS 8/9 and Oracle 8/9** by _Jörg Woll_ at [QOwnNotes packages for x86_64 for el7](http://wilhelm949.spdns.org:10443/w3bservice/7/x86_64/w3bservice/Packages/repoview/qownnotes.html) deprecated CentOS 7 EOL, [QOwnNotes packages for ARM for el7](http://wilhelm949.spdns.org:10443/w3bservice/7/armhfp/w3bservice/Packages/repoview/qownnotes.html) deprecated CentOS 7 EOL, [QOwnNotes packages for x86_64 for el8](http://wilhelm949.spdns.org:10443/w3bservice/8/x86_64/w3bservice/Packages/repoview/qownnotes.html). [QOwnNotes packages for x86_64 for el9](http://wilhelm949.spdns.org:10443/w3bservice/9/x86_64/w3bservice/Packages/repoview/qownnotes.html).
+A **RHEL 8/9, AlmaLinux 8/9, RockyLinux 8/9, CentOS 8/9 és Oracle 8/9** rendszerekhez _Jörg Woll_ készített közösségi csomagokat: [QOwnNotes-csomagok x86_64 architektúrához az el7 rendszeren](http://wilhelm949.spdns.org:10443/w3bservice/7/x86_64/w3bservice/Packages/repoview/qownnotes.html) (elavult; a CentOS 7 támogatása lejárt), [QOwnNotes-csomagok ARM architektúrához az el7 rendszeren](http://wilhelm949.spdns.org:10443/w3bservice/7/armhfp/w3bservice/Packages/repoview/qownnotes.html) (elavult; a CentOS 7 támogatása lejárt), [QOwnNotes-csomagok x86_64 architektúrához az el8 rendszeren](http://wilhelm949.spdns.org:10443/w3bservice/8/x86_64/w3bservice/Packages/repoview/qownnotes.html). [QOwnNotes-csomagok x86_64 architektúrához az el9 rendszeren](http://wilhelm949.spdns.org:10443/w3bservice/9/x86_64/w3bservice/Packages/repoview/qownnotes.html).
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Ha a QOwnNotes naplójában a `Could not write secret to keychain` üzenet jelenik meg, telepítse a hiányzó Secret Service-csomagokat, majd indítsa újra az asztali munkamenetet.
 
-For GNOME and other Secret Service based desktops:
+GNOME és a Secret Service-t használó más asztali környezetek esetén:
 
 ```bash
 sudo dnf install gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+KDE Plasma esetén:
 
 ```bash
 sudo dnf install kwalletmanager kf6-kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ha az asztali környezet kulcstartója nem érhető el, a QOwnNotes a korábbi titkosítási módot használja.
 :::

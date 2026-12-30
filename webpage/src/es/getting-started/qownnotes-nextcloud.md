@@ -1,4 +1,4 @@
-# QOwnNotes Nextcloud App
+# Aplicación de QOwnNotes para Nextcloud
 
 ![QOwnNotes for Nextcloud with Markdown editor, note subfolders and tags](/img/qownnotes-nextcloud-editor.webp)
 
@@ -13,7 +13,7 @@ It also provides the server APIs for [QOwnNotes Desktop](concept.md#qownnotes)
 [QOwnNotesAPI](https://github.com/pbek/qownnotesapi) app and, for QOwnNotes Android, the
 Nextcloud Notes app.
 
-## Features
+## Características
 
 - Notes stay **plain Markdown files** in your Nextcloud, organized in note
   subfolders like in QOwnNotes Desktop
@@ -102,7 +102,7 @@ The editor and the preview scroll together like in QOwnNotes Desktop, and
 switching between them keeps the position. This preference is remembered in the
 current browser only.
 
-## Tags
+## Etiquetas
 
 Tags are stored in the `notes.sqlite` database of your note folder, the same
 database that QOwnNotes Desktop uses. In the web interface you can:

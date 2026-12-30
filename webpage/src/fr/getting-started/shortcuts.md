@@ -5,6 +5,7 @@
 ### Dans la fenêtre principale
 
 - <kbd>Ctrl</kbd> + <kbd>N</kbd> crée une nouvelle note avec la date et l'heure actuelles dans le nom
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Ctrl</kbd> + <kbd>⇧ Maj</kbd> + <kbd>N</kbd> crée une nouvelle note dans un nouvel onglet
 - <kbd>Ctrl</kbd> + <kbd>⇧ Maj</kbd> + <kbd>F</kbd> permet de rechercher des notes (dans le nom de la note et dans son contenu)
 - <kbd>Alt</kbd> + <kbd>F</kbd> vous permet de rechercher des notes dans tous les tags / sous-dossiers
@@ -120,6 +121,7 @@
 ### Dans la fenêtre principale
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> crée une nouvelle note avec la date et l'heure actuelles dans son nom
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Maj</kbd> + <kbd>N</kbd> crée une nouvelle note dans un nouvel onglet
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Maj</kbd> + <kbd>F</kbd> permet de rechercher des notes (dans le nom de la note et dans son contenu)
 - <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> permet de rechercher des notes dans tous les tags / sous-dossiers

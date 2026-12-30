@@ -1,5 +1,5 @@
 # Installa su FreeBSD
 
-There is a community-created package for **FreeBSD** by _Matthew Stobbs_ at [QOwnNotes FreeBSD port](https://www.freshports.org/deskutils/qownnotes).
+Per **FreeBSD** è disponibile un pacchetto della comunità creato da _Matthew Stobbs_, reperibile nel [port di QOwnNotes per FreeBSD](https://www.freshports.org/deskutils/qownnotes).
 
 Un grande grazie a Matthew!

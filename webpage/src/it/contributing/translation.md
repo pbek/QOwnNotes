@@ -5,7 +5,7 @@ Grazie per l'aiuto!
 Come posso aiutare a tradurre QOwnNotes?
 
 ::: warning
-Please don't attempt to edit the translation files in `src/languages` directly. They are all generated automatically via [Crowdin](https://crowdin.com/project/qownnotes).
+Non modificare direttamente i file di traduzione in `src/languages`. I file vengono generati tutti automaticamente tramite [Crowdin](https://crowdin.com/project/qownnotes).
 :::
 
 ## Unisciti a noi su Crowdin per tradurre QOwnNotes

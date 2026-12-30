@@ -2,7 +2,7 @@
 
 می توانید **QOwnNotes** را در بسیاری از سیستم عامل ها نصب کنید یا [آن را خودتان بسازید](building.md).
 
-If not stated otherwise you can run QOwnNotes afterward by executing `QOwnNotes`.
+مگر اینکه خلاف آن ذکر شده باشد، پس از نصب می‌توانید برنامه را با اجرای `QOwnNotes` راه‌اندازی کنید.
 
 در صورتی که در مورد بسته ها یا مخزن ها با مشکل مواجه شدید، لطفاً آن را در [صفحه مسائل QOwnNotes](https://github.com/pbek/QOwnNotes/issues) مطرح کنید.
 

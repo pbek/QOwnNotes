@@ -1,7 +1,9 @@
 # AI-ondersteuning
 
 Je kunt ervoor kiezen om je favoriete AI-model (LLM) te gebruiken om je te helpen met je notities.
-Er is ingebouwde ondersteuning voor **[Groq](https://groq.com/)** (omdat je gratis API-sleutels kunt krijgen) en **[OpenAI](https://openai.com/)**, maar de interne API is ontworpen om gemakkelijk uit te breiden naar andere AI-modellen met scripts.
+There is built-in support for **[OpenRouter](https://openrouter.ai/)**,
+**[Groq](https://groq.com/)** (because you can get free API keys) and **[OpenAI](https://openai.com/)**,
+but the internal API is designed to be easily extendable to other AI models with scripts.
 Er zijn verschillende scripts voor AI-backend-integraties beschikbaar in de script-opslagplaats om je op weg te helpen.
 
 ::: tip
@@ -10,7 +12,7 @@ Zo kun je doen wat je wilt en ermee experimenteren.
 :::
 
 - Er is een **AI-werkbalk** en een sectie in het **Hoofdmenu bewerken**, waar je de service aan kunt zetten, en de AI-backend en het AI-model selecteren
-- Je kunt een [OpenAI](https://openai.com/) en [Groq](https://groq.com/) API-sleutel toevoegen in de nieuwe **AI-instellingen**
+- You can add an [OpenRouter](https://openrouter.ai/settings/keys), [Groq](https://groq.com/) or [OpenAI](https://openai.com/) API key in **AI settings**
   - Look for more **AI backend integrations**, like _Ollama_ and _llama.cpp_ in the script repository
 - Gebruik het nieuwe scriptcommando 'script.aiComplete(prompt)' naar je eigen idee
   - Voor meer informatie kun je de
@@ -23,6 +25,28 @@ Zo kun je doen wat je wilt en ermee experimenteren.
   bijvoorbeeld om het samen te vatten, te vertalen of om typefouten en grammaticale fouten te herstellen
 
 ![ai-instellingen](/img/editor/ai-settings.webp)
+
+## OpenRouter free models
+
+OpenRouter is listed first in AI settings. Create an API key, enter it there, and use
+the connection test. Then select **OpenRouter** in the AI toolbar and enable AI.
+API keys are stored encrypted, like the other built-in providers.
+
+The default OpenRouter model, `openrouter/free`, routes requests only to available
+free models. It is the best option if you do not want to depend on a particular
+free model remaining available. You can also select:
+
+- `google/gemma-4-26b-a4b-it:free` — an efficient instruction-following model for note editing
+- `google/gemma-4-31b-it:free` — a larger model for summarizing, rewriting and organizing notes
+- `liquid/lfm-2.5-2.6b:free` — a compact model for extracting information from notes
+
+These models have zero input and output token prices when added, but perpetual free
+hosting cannot be guaranteed. Free variants can be retired or rate-limited. QOwnNotes
+does not configure a fallback to paid models. See OpenRouter's
+[free model documentation](https://openrouter.ai/docs/guides/routing/model-variants/free).
+
+Note text submitted to AI is sent to OpenRouter and the selected model provider.
+Review their privacy and data policies before sending sensitive notes.
 
 ## MCP Server
 

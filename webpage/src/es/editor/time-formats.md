@@ -1,8 +1,6 @@
 # Formatos de hora
 
-Puede utilizar su propio formato de hora al insertar la hora actual en una nota.
-
-Puede utilizar esta página para crear un formato de hora predeterminado personal. Puede introducir esa cadena en _Nota_ > _Configuración_ > _Editor _ > _Insertar hora actual_.
+Usa las expresiones de abajo para crear un formato de fecha y hora para la acción _Insertar fecha y hora actuales_. Introdúcelo en _Nota_ > _Ajustes_ > _Editor_ > _Insertar fecha y hora actuales_. Si dejas el formato vacío, la acción solo inserta la fecha en el formato corto de tu sistema.
 
 ## Expresiones para la fecha
 
@@ -47,10 +45,8 @@ Puede utilizar esta página para crear un formato de hora predeterminado persona
 | `hh:mm:ss.zzz`     | 14:13:09.042     |
 | `h:m:s ap`         | 2:13:9 pm        |
 
-::: tip
-Información Eche un vistazo a la [documentación de Qt](http://doc.qt.io/qt-5/qdatetime.html#toString) para obtener más información sobre los formatos de hora.
-:::
+Puede utilizar esta página para crear un formato de hora predeterminado personal. Puede introducir esa cadena en _Nota_ > _Configuración_ > _Editor _ > _Insertar hora actual_.
 
 ::: tip
-Si necesita realizar operaciones más complejas para generar la hora actual, por favor considere crear una [acción personalizada](../scripting/methods-and-objects.md#registering-a-custom-action).
+Información Eche un vistazo a la [documentación de Qt](http://doc.qt.io/qt-5/qdatetime.html#toString) para obtener más información sobre los formatos de hora.
 :::

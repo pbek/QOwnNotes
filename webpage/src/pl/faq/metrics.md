@@ -2,7 +2,7 @@
 
 ## Dlaczego metryki są przydatne?
 
-QOwnNotes (as in the application itself) is **developed by mostly one person in his spare time**.
+Samą aplikację QOwnNotes **rozwija głównie jedna osoba w wolnym czasie**.
 
 Wydania są budowane dla wielu platform i dystrybucji (często bardzo starych wersji). Utrzymanie ich to dużo pracy.
 

@@ -5,7 +5,7 @@ Köszönjük a segítségét!
 Hogyan segíthetek a QOwnNotes fordításában?
 
 ::: warning
-Please don't attempt to edit the translation files in `src/languages` directly. They are all generated automatically via [Crowdin](https://crowdin.com/project/qownnotes).
+Ne szerkessze közvetlenül a fordítási fájlokat a `src/languages` könyvtárban. Az összes ilyen fájl automatikusan készül a [Crowdinban](https://crowdin.com/project/qownnotes).
 :::
 
 ## Csatlakozzon hozzánk Crowdin webalkalmazáson a QOwnNotes fordításához
@@ -14,7 +14,7 @@ Please don't attempt to edit the translation files in `src/languages` directly. 
 
 A **Crowdin** egy népszerű Lokalizációkezelési felületen a mobilalkalmazásokhoz, webes, asztali szoftverekhez és kapcsolódó eszközökhez.
 
-You can sign up at [Crowdin](https://crowdin.com/project/qownnotes) and **translate** **QOwnNotes** to your language with easy tools.
+Regisztrálhat a [Crowdinon](https://crowdin.com/project/qownnotes), ahol könnyen használható eszközökkel **lefordíthatja** a **QOwnNotes** alkalmazást a saját nyelvére.
 
 **[QOwnNotes a Crowdinról](https://crowdin.com/project/qownnotes)**
 

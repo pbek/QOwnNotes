@@ -1,12 +1,12 @@
 # Installer sur Microsoft Windows™
 
-## Installer
+## Installeur
 
 Download the latest **Windows installer** from [QOwnNotes Releases on GitHub](https://github.com/pbek/QOwnNotes/releases) (look for a file called `QOwnNotes.msi`) and double-click it to install QOwnNotes.
 
 QOwnNotes will be installed for your user account into `%LOCALAPPDATA%\Programs\QOwnNotes`, so no administration permissions are needed and the **automatic updater** will work. A shortcut will be added to the start menu.
 
-## ZIP archive
+## Achive ZIP
 
 Alternatively, download the latest **Windows archive** from [QOwnNotes Releases on GitHub](https://github.com/pbek/QOwnNotes/releases) (look for a file called `QOwnNotes.zip`) and unzip it to anywhere you like. Aucune installation n'est nécessaire!
 
@@ -28,7 +28,7 @@ Vous n'avez pas absolument besoin du mode portable si vous ne disposez juste pas
 
 La version pour Windows est compilée avec **Qt6** et nécessite au moins **Windows 10**.
 
-L’ancienne version avec Qt 5.7 pour Windows XP à Windows 8.1 n’est plus mis à jour. La version finale est **QOwnNotes 26.10.0**, que vous pouvez télécharger avec [QOwnNotes-Qt5.7-legacy.zip](https://github.com/pbek/QOwnNotes/releases/download/v26.10.0/QOwnNotes-Qt5.7-legacy.zip) ([somme de contrôle SHA-256](https://github.com/pbek/QOwnNotes/releases/download/v26.10.0/QOwnNotes-Qt5.7-legacy.zip.sha256sum)) depuis la [page GitHub de la version 26.10.0](https://github.com/pbek/QOwnNotes/releases/tag/v26.10.0).
+L’ancienne version avec Qt 5.7 pour Windows XP à Windows 8.1 n’est plus mise à jour. La version définitive est **QOwnNotes 26.10.0**, que vous pouvez télécharger avec [QOwnNotes-Qt5.7-legacy.zip](https://github.com/pbek/QOwnNotes/releases/download/v26.10.0/QOwnNotes-Qt5.7-legacy.zip) ([somme de contrôle SHA-256](https://github.com/pbek/QOwnNotes/releases/download/v26.10.0/QOwnNotes-Qt5.7-legacy.zip.sha256sum)) depuis la [page GitHub de la version 26.10.0](https://github.com/pbek/QOwnNotes/releases/tag/v26.10.0).
 
 Décompressez-le vers un dossier de votre préférence et exécutez `QOwnNotes.exe` depuis ce dossier, aucune installation n’est requise.
 

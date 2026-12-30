@@ -2,16 +2,16 @@
 
 آخرین **دیسک ایمیج سیستم عامل مکینتاش** را از [انتشارهای QOwnNotes در گیت هاب](https://github.com/pbek/QOwnNotes/releases) بارگیری کرده، آن را باز کنید و اپ **QOwnNotes** را به **پوشه برنامه** خود بکشید.
 
-The first time you have to right-click the application and click **Open** to open QOwnNotes.
+بار اول برای باز کردن QOwnNotes روی برنامه کلیک راست کنید و **Open** را بزنید.
 
-The GitHub release `QOwnNotes.dmg` is a **universal binary**, built with **Qt6**. You need at least macOS 13 (Ventura) to run the universal binary.
+نسخهٔ `QOwnNotes.dmg` در GitHub یک **پروندهٔ اجرایی یونیورسال** است که با **Qt6** ساخته شده است. برای اجرای نسخهٔ یونیورسال به macOS 13 (Ventura) یا جدیدتر نیاز دارید.
 
-The Qt5 legacy version is available as `QOwnNotesQt5.dmg`. You can't use the internal updater with this version, so you have to download new versions manually.
+نسخهٔ قدیمی Qt5 با نام `QOwnNotesQt5.dmg` در دسترس است. در این نسخه نمی‌توانید از به‌روزرسان داخلی استفاده کنید، بنابراین باید نسخه‌های جدید را دستی بارگیری کنید.
 
 ::: warning
-If you get an error message `QOwnNotes.app cannot be opened because the developer cannot be verified` you need to visit your macOS **Security settings** and click on `Open anyway`.
+اگر پیام خطای `QOwnNotes.app cannot be opened because the developer cannot be verified` را می‌بینید، به **تنظیمات امنیتی** macOS بروید و روی `Open anyway` کلیک کنید.
 
-To take the application out of the quarantine you can also run the following command in the terminal:
+برای برداشتن نشان قرنطینه از برنامه، می‌توانید دستور زیر را نیز در پایانه اجرا کنید:
 
 ```bash
 xattr -r -d com.apple.quarantine /Applications/QOwnNotes.app
@@ -20,14 +20,14 @@ xattr -r -d com.apple.quarantine /Applications/QOwnNotes.app
 :::
 
 ::: tip
-The application uses its **internal updater** to update itself. You can see the latest version on the bottom right of the application.
+برنامه با **به‌روزرسان داخلی** خود به‌روز می‌شود. آخرین نسخه را می‌توانید در گوشهٔ پایین سمت راست برنامه ببینید.
 :::
 
 ## هوم برو
 
-هوم برو در ۱ سپتامبر ۲۰۲۶ [بستهٔ رسمی QOwnNotes](https://formulae.brew.sh/cask/qownnotes) را غیرفعال کرد، چون بررسی‌های Gatekeeper را با موفقیت پشت سر نگذاشت. برای نصب مستقیم، از تصویر دیسک گیت‌هاب که در بالا معرفی شده است استفاده کنید.
+Homebrew در ۱ سپتامبر ۲۰۲۶ [بستهٔ رسمی cask برای QOwnNotes](https://formulae.brew.sh/cask/qownnotes) را غیرفعال کرد، زیرا این بسته بررسی‌های Gatekeeper را با موفقیت پشت سر نگذاشت. برای نصب مستقیم، از تصویر دیسک GitHub که در بالا آمده است استفاده کنید.
 
-[مخزن شخص ثالث Open Tap](https://github.com/open-tap/homebrew-casks) بسته‌ای ارائه می‌کند که تصویر دیسک را از گیت‌هاب بارگیری می‌کند و هنگام نصب علامت قرنطینهٔ macOS را برمی‌دارد:
+[مخزن شخص ثالث Open Tap](https://github.com/open-tap/homebrew-casks) یک بستهٔ cask ارائه می‌دهد که تصویر دیسک را از GitHub بارگیری می‌کند و نشان قرنطینهٔ macOS را در روند نصب برمی‌دارد:
 
 ```bash
 brew install --cask open-tap/casks/qownnotes
@@ -35,8 +35,8 @@ brew install --cask open-tap/casks/qownnotes
 
 ## Nix
 
-You can also install QOwnNotes with the [Nix package manager](https://wiki.nixos.org/wiki/Nix_package_manager) under macOS natively on **x86 and Apple Silicon**, see [Install via Nix](./nix.md).
+می‌توانید QOwnNotes را با [مدیر بستهٔ Nix](https://wiki.nixos.org/wiki/Nix_package_manager) نیز به‌صورت بومی روی macOS در **x86 و Apple Silicon** نصب کنید؛ به [نصب با Nix](./nix.md) مراجعه کنید.
 
 ::: tip
-Best use the NixOS Unstable channel to get the latest version of QOwnNotes!
+برای دریافت آخرین نسخهٔ QOwnNotes بهتر است از کانال NixOS Unstable استفاده کنید.
 :::

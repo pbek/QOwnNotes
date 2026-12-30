@@ -13,7 +13,7 @@ bezit **Notes** voor de notities die u maakt
 [QOwnNotes](https://www.qownnotes.org/) is het **open source** (GPL) platte tekstbestand **markdown notitie**-applicatie **voor GNU / Linux**, **MacOS** en **Windows**, die (optioneel) samenwerkt met de [**notitietoepassing**](https://github.com/nextcloud/notes) van [Nextcloud](https://nextcloud.com/) en [ownCloud](https://owncloud.org/) (opent nieuw venster).
 
 ::: tip
-Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect with the QOwnNotes community.
+Sluit u aan bij onze [Telegram-groep](https://t.me/QOwnNotes) om ervaringen uit te wisselen, vragen te stellen en andere QOwnNotes-gebruikers te ontmoeten.
 :::
 
 [Begrijp het concept van QOwnNotes](concept.md)
@@ -28,37 +28,38 @@ Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect
 - Ondersteuning voor **Delen van notities** op uw **OwnCloud** / **Nextcloud** server
 - Beheer uw Nextcloud / ownCloud **todolijsten** (**Nextcloud-taken ** of **Tasks Plus** / **Calendar Plus**) of gebruik een andere **CalDAV-server** om uw taken te synchroniseren
 - Verouderde **versies** van uw notities kunnen **hersteld** worden vanaf uw **Nextcloud / ownCloud **server
-- **Trashed notes** can be **restored** from your **Nextcloud / ownCloud** server
-  - There are also **local trash** and **system trash** modes
+- **Notities in de prullenbak** kunnen vanaf uw **Nextcloud- of ownCloud**-server worden **hersteld**.
+  - U kunt ook de **lokale prullenbak** of de **systeemprullenbak** gebruiken.
 - **Externe wijzigingen** van notitiebestanden worden **bewaakt** (notities of notitielijsten worden opnieuw geladen)
 - Ondersteuning voor **hiërarchische labeling van notities** en **notitie-submappen**
-  - Includes moving and reorganizing subfolders with link updates and selective subfolder visibility
-- Optional **wiki-style note links** like `[[Note]]` with autocomplete, heading anchors, aliases, backlinks, and refactoring support
+  - U kunt submappen verplaatsen en herschikken, waarbij links worden bijgewerkt, en kiezen welke submappen zichtbaar zijn.
+- Optionele **notitielinks in wikistijl**, zoals `[[Note]]`, met automatisch aanvullen, kopankers, aliassen, teruglinks en ondersteuning voor herstructurering.
+- [**Ingesloten notities**](markdown.md#note-embeds) zoals `![[Note]]` en `![[Note#Heading]]` tonen broninhoud in het Markdown-voorbeeld, ongeacht of links in wikistijl worden ondersteund. Plaats de insluiting op een aparte regel of kies een notitie of kop via **Invoegen → Notitie insluiten…**. Volg de bronlink om de ingesloten inhoud te bewerken.
 - Optionele **versleuteling** van notities. AES-256 is ingebouwd, of u kunt aangepaste coderingsmethoden gebruiken zoals **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) of **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml))
 - De **Notites-map** is **vrij te kiezen** (meerdere mappen met notities zijn ook mogelijk)
 - **Het zoeken naar delen van woorden** in notities is mogelijk en zoekresultaten worden gemarkeerd in de notities
 - [**Browser-extensie**](browser-extension.md) om **notities toe te voegen uit geselecteerde tekst**, **maak schermopnamen** of **beheer uw bladwijzers**
-- [**Spellchecking**](../editor/spellchecking.md), optional [**LanguageTool**](../editor/languagetool.md), optional [**Harper**](../editor/harper.md), and optional [**Markdown LSP**](../editor/markdownlsp.md) support (e.g. [Marksman](https://github.com/artempyanykh/marksman) for completions and diagnostics, or [Rumdl](https://github.com/rvben/rumdl) for linting)
+- [**Spellingcontrole**](../editor/spellchecking.md) en optionele ondersteuning voor [**LanguageTool**](../editor/languagetool.md), [**Harper**](../editor/harper.md) en [**Markdown LSP**](../editor/markdownlsp.md) (bijvoorbeeld [Marksman](https://github.com/artempyanykh/marksman) voor automatische aanvulling en diagnostiek of [Rumdl](https://github.com/rvben/rumdl) voor Markdown-controle).
 - **Portable modus** om QOwnNotes mee te nemen op USB-sticks
 - Ondersteuning voor **Scripting** en een online [**scriptrepository**](https://github.com/qownnotes/scripts) waar u scripts in de applicatie kunt installeren
-- Built-in **AI support** with script integration for providers like **OpenAI** and **Groq**
-  - Includes a built-in **MCP server** so external AI agents can search and fetch notes securely
+- Ingebouwde **AI-ondersteuning** met scriptintegratie voor aanbieders als **OpenAI** en **Groq**.
+  - Een ingebouwde **MCP-server** laat externe AI-agenten veilig notities zoeken en ophalen.
 - **Vim-modus**
 - **[Webapplicatie](web-app.md)** om **foto's van uw mobiele telefoon toe te voegen** in de huidige notitie in QOwnNotes op uw PC/laptop
 
 ## Uiterlijk
 
 - **Markdown-markering** van notities en een **markdown-voorbeeldmodus**
-  - Includes **inline image previews**, **Markdown heading folding**, and optional hiding of Markdown formatting syntax
-- **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
+  - Ondersteunt **afbeeldingsvoorbeelden in de tekst**, **secties inklappen op basis van Markdown-koppen** en het optioneel verbergen van Markdown-opmaaktekens.
+- **Ondersteuning voor donkere thema’s** met direct omschakelen en aangepaste **kleurmodi** met een eigen **accentkleur**.
 - Ondersteuning voor **Thema's** bij de **Markdown syntaxisaccentuering**
-- Alle **panelen kunnen worden geplaatst waar u maar wilt**, ze kunnen zelfs **zweven** of **stapelen** (volledig dockbaar)
+- U kunt [panelen](/panels/) herschikken, losmaken of stapelen om uw werkruimte in te delen.
 - Ondersteuning voor **freedesktop-themapictogrammen**, u kunt QOwnNotes gebruiken met uw **native bureaubladpictogrammen** en met uw favoriete **donkere bureaubladthema**
 - **Distraction free mode**, **Full-screen mode** en **Typewriter mode**
 - **Regelnummers**
-- **Block selection** and other power-user editor workflows
-- Support for **global keyboard shortcuts on Wayland**
-- **Differences** between current note and externally changed note are **shown** in a dialog
+- **Blokselectie** en andere geavanceerde bewerkingsfuncties.
+- Ondersteuning voor **globale sneltoetsen onder Wayland**.
+- **Verschillen** tussen de huidige notitie en de extern gewijzigde versie worden in een dialoogvenster **weergegeven**.
 
 ## Talen
 

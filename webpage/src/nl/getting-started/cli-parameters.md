@@ -11,6 +11,7 @@ U kunt deze parameters op de opdrachtregelinterface (CLI) gebruiken om het gedra
 | `--dump-settings`                          | Print een dump van de instellingen en andere informatie over de applicatie en omgeving in GitHub Markdown en sluit de applicatie af |
 | `--session <name>`                   | Voert de applicatie uit in een andere context voor instellingen en interne bestanden                                                |
 | `--allow-multiple-instances`               | Maakt het mogelijk om meerdere exemplaren van QOwnNotes te starten, zelfs als dit niet is toegestaan in de instellingen             |
+| `--startup-timing`                         | Prints a startup timing summary to standard error when opening a new main window                                                    |
 | `--action <name>`                    | Activeert een menuactie nadat de applicatie is gestart (zie hieronder)                                                              |
 | `--completion <shell>`               | Genereer shell-voltooiingscode. Met ondersteuning voor `fish`, `bash`.                                                              |
 | `--decrypt-note <file>`              | Prints the decrypted text of an encrypted note file to the command line and exits                                                   |
@@ -52,6 +53,18 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting a slow launch. It contains phase durations and the total elapsed time from application entry until QOwnNotes shows its main window. It does not include note names, paths, or contents, and does not measure when the desktop first paints the window.
+
+`note-index` is the total time spent indexing. The `index-scan`, `index-file-read`, `index-db`, and `index-other` fields break that total down into directory enumeration, reading note contents, database work, and the remaining indexing work, respectively.
 
 ## Print decrypted encrypted note text
 

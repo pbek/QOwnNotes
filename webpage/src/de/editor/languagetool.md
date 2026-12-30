@@ -3,17 +3,17 @@
 QOwnNotes can use a local or remote [LanguageTool](https://languagetool.org/) service for
 optional **grammar and style checking** in the note editor.
 
-It complements the existing [spellchecking](spellchecking.md) support instead of replacing it.
+Es ergänzt die vorhandene [Rechtschreibprüfung](spellchecking.md), statt sie zu ersetzen.
 
-## Features
+## Funktionen
 
 - Colored underlines for detected grammar, style, punctuation, and typography issues
-- Context-menu suggestions for replacements
+- Ersetzungsvorschläge im Kontextmenü
 - `More info...` links for rules that provide extra documentation
 - `Ignore this rule` actions for rules you do not want to see again
 - A quick toggle in the **Spelling** menu with `Check grammar with LanguageTool`
 
-## Setup
+## Einrichtung
 
 Open `Settings -> Editor` and configure the **LanguageTool** section.
 
@@ -28,7 +28,7 @@ Open `Settings -> Editor` and configure the **LanguageTool** section.
   or another LanguageTool service that requires authentication
   - Set the `Server URL` to `https://api.languagetoolplus.com` to use the LanguageTool Premium service
   - Both fields are sent together; leave them empty for a local or free server that needs no credentials
-- Adjust the `Check delay` to control how long QOwnNotes waits after typing before sending a request
+- Mit `Check delay` stellen Sie ein, wie lange QOwnNotes nach der Eingabe mit dem Senden einer Anfrage wartet
 - Select which categories should be checked
   - `Spelling`
   - `Grammar`
@@ -38,20 +38,20 @@ Open `Settings -> Editor` and configure the **LanguageTool** section.
 
 Use `Test Connection` to verify that the configured service is reachable.
 
-## How It Works
+## Funktionsweise
 
-- QOwnNotes checks visible editor blocks instead of the whole document at once
-- Empty lines, headings, and code blocks are skipped
+- QOwnNotes prüft die sichtbaren Blöcke im Editor statt des gesamten Dokuments auf einmal
+- Leerzeilen, Überschriften und Codeblöcke werden übersprungen
 - Requests are debounced so the service is not queried on every keystroke
-- Results are shown inline in the Markdown editor
+- Die Ergebnisse erscheinen direkt im Markdown-Editor
 
-## Notes
+## Notizen
 
 - LanguageTool support is optional and depends on the feature being enabled in your build
 - If the service cannot be reached, QOwnNotes shows a warning and stops checking until it is available again
 - You can use it with a local self-hosted LanguageTool server or another compatible LanguageTool endpoint
 
-## Related
+## Verwandte Themen
 
-- [Spellchecking](spellchecking.md)
-- [Concept](../getting-started/concept.md)
+- [Rechtschreibprüfung](spellchecking.md)
+- [Konzept](../getting-started/concept.md)

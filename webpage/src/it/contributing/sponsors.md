@@ -1,5 +1,5 @@
 # Sponsor
 
-A big thank-you to [JetBrains](http://www.jetbrains.com) for a free license to their development products!
+Un grande grazie a [JetBrains](http://www.jetbrains.com) per averci offerto una licenza gratuita per i suoi strumenti di sviluppo!
 
-[![JetBrains logo](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)
+[![Logo di JetBrains](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)

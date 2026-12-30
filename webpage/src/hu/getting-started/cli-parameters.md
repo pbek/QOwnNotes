@@ -11,6 +11,7 @@ Ezeket a paramétereket használhatja a parancssori felületen (CLI) az alkalmaz
 | `--dump-settings`                          | Kiírja a GitHub Markdown beállításainak és az alkalmazással és a környezettel kapcsolatos egyéb információkat, és kilép az alkalmazásból |
 | `--session <name>`                   | Az alkalmazást a beállításoknál és a belső fájloknál egy különböző környezetben futtat                                                   |
 | `--allow-multiple-instances`               | Lehetővé teszi, hogy a QOwnNotes több példányát indítsa, még akkor is, ha a beállításokban nincs engedélyezve                            |
+| `--startup-timing`                         | Prints a startup timing summary to standard error when opening a new main window                                                         |
 | `--action <name>`                    | Menüműveletet indít el az alkalmazás elindítása után (lásd alább)                                                                        |
 | `--completion <shell>`               | Generate shell completion code. Supports `fish`, `bash`.                                                                                 |
 | `--decrypt-note <file>`              | Prints the decrypted text of an encrypted note file to the command line and exits                                                        |
@@ -51,6 +52,18 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting a slow launch. It contains phase durations and the total elapsed time from application entry until QOwnNotes shows its main window. It does not include note names, paths, or contents, and does not measure when the desktop first paints the window.
+
+`note-index` is the total time spent indexing. The `index-scan`, `index-file-read`, `index-db`, and `index-other` fields break that total down into directory enumeration, reading note contents, database work, and the remaining indexing work, respectively.
 
 ## Print decrypted encrypted note text
 

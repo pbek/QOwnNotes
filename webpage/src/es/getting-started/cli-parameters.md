@@ -11,6 +11,7 @@ Puede utilizar estos parámetros en la interfaz de las comandos de terminal (CLI
 | `--dump-settings`                          | Imprime un volcado de la configuración y otra información sobre la aplicación y el entorno de GitHub en markdown y sale de la aplicación |
 | `--session <name>`                   | Ejecuta la aplicación en un contexto diferente para la configuración y archivos internos                                                 |
 | `--allow-multiple-instances`               | Permite iniciar varias instancias de QOwnNotes, incluso si no está permitido en la configuración                                         |
+| `--startup-timing`                         | Prints a startup timing summary to standard error when opening a new main window                                                         |
 | `--action <name>`                    | Activa una acción de menú después de que se inicie la aplicación (vea abajo)                                                             |
 | `--completion <shell>`               | Genera un código de finalización de consola. Soporta `fish` y `bash`.                                                                    |
 | `--decrypt-note <file>`              | Imprime el texto descifrado de un archivo de notas cifrado en la línea de comandos y sale                                                |
@@ -51,6 +52,18 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting a slow launch. It contains phase durations and the total elapsed time from application entry until QOwnNotes shows its main window. It does not include note names, paths, or contents, and does not measure when the desktop first paints the window.
+
+`note-index` is the total time spent indexing. The `index-scan`, `index-file-read`, `index-db`, and `index-other` fields break that total down into directory enumeration, reading note contents, database work, and the remaining indexing work, respectively.
 
 ## Imprimir texto descifrado de nota cifrada
 

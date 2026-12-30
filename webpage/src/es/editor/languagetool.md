@@ -28,7 +28,7 @@ Open `Settings -> Editor` and configure the **LanguageTool** section.
   or another LanguageTool service that requires authentication
   - Set the `Server URL` to `https://api.languagetoolplus.com` to use the LanguageTool Premium service
   - Both fields are sent together; leave them empty for a local or free server that needs no credentials
-- Adjust the `Check delay` to control how long QOwnNotes waits after typing before sending a request
+- Ajusta `Check delay` para controlar cuánto espera QOwnNotes después de que escribas antes de enviar una solicitud
 - Seleccione las categorías que deben verificarse
   - `Ortografía`
   - `Gramática`

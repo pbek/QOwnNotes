@@ -9,7 +9,7 @@ The KDE build is currently only available for Linux and Qt6. All features check 
 needed desktop services are available, so the KDE build also works on other desktops.
 :::
 
-## Features
+## Funkcje
 
 ### Plasma global shortcuts
 

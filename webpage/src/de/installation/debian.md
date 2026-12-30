@@ -2,7 +2,7 @@
 
 ## Debian Unstable
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. Wenn der Schlüssel abläuft, müssen Sie diesen Schritt möglicherweise wiederholen.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -22,14 +22,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Dieses Paket wird mit Qt6 erstellt.
 :::
 
 [Direkter Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable)
 
 ## Debian 13.0
 
-Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. You might need to repeat this step when the key expires.
+Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. Wenn der Schlüssel abläuft, müssen Sie diesen Schritt möglicherweise wiederholen.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -49,14 +49,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Dieses Paket wird mit Qt6 erstellt.
 :::
 
 [Direkter Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13)
 
 ## Debian 12.0
 
-Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. You might need to repeat this step when the key expires.
+Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. Wenn der Schlüssel abläuft, müssen Sie diesen Schritt möglicherweise wiederholen.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -76,14 +76,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+Dieses Paket wird mit Qt6 erstellt.
 :::
 
 [Direkter Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12)
 
 ## Debian 11.0
 
-Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. You might need to repeat this step when the key expires.
+Führen Sie die folgenden Shell-Befehle aus, um dem Repository zu vertrauen. Wenn der Schlüssel abläuft, müssen Sie diesen Schritt möglicherweise wiederholen.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -109,19 +109,19 @@ Falls Sie dieses Repository für andere Debian Linux-Versionen verwenden, gehen 
 [Direkter Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Falls QOwnNotes `Could not write secret to keychain` protokolliert, installieren Sie die fehlenden Secret-Service-Pakete und starten Sie Ihre Desktop-Sitzung neu.
 
-For GNOME and other Secret Service based desktops:
+Für GNOME und andere Desktopumgebungen, die Secret Service verwenden:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Für KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ist der Schlüsselbund der Desktopumgebung nicht verfügbar, verwendet QOwnNotes das ältere Verschlüsselungsverfahren.
 :::

@@ -39,7 +39,7 @@ Alapértelmezés szerint az `fzf` kifejezést használja a kereséshez, de haszn
 
 ![socket-server-token](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+A parancsrészlet-kezelő használata előtt engedélyezze a _WebSocket-kiszolgálót_ (2) a QOwnNotes _Böngészőbővítmény / parancsrészletek_ (1) beállításainál.
 
 Ezután meg kell mutatnia a biztonsági tokent (3), és ki kell másolnia (4).
 

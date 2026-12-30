@@ -13,7 +13,7 @@
 [QOwnNotes](https://www.qownnotes.org/) è l'applicazione **open source** (GPL) file di testo semplice per **prendere note in markdown** per **GNU / Linux**, **macOS** e **Windows**, che (opzionalmente) funziona insieme all '[**applicazione note**](https://github.com/nextcloud/notes) di [Nextcloud](https://nextcloud.com/) e [ownCloud](https://owncloud.org/).
 
 ::: tip
-Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect with the QOwnNotes community.
+Unisciti al nostro [gruppo Telegram](https://t.me/QOwnNotes) per discutere, imparare e conoscere la comunità di QOwnNotes.
 :::
 
 [Comprendere il concetto di QOwnNotes](concept.md)
@@ -28,37 +28,38 @@ Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect
 - Supporto per la **condivisione delle note** sul tuo server **ownCLoud** / **Nextcloud**
 - Gestisci la tua **lista delle cose da fare** di Nextcloud / OwnCloud (**Nextcloud tasks** o **Tasks Plus** / **Calendar Plus**) o usa un altro **server CalDAV** per sincronizzare i tuoi incarichi
 - Le **note cancellate** possono essere **ripristinate** dal tuo server **Nextcloud / ownCloud**
-- **Trashed notes** can be **restored** from your **Nextcloud / ownCloud** server
-  - There are also **local trash** and **system trash** modes
+- Le **note nel cestino** possono essere **ripristinate** dal tuo server **Nextcloud / ownCloud**.
+  - Puoi usare anche il **cestino locale** o il **cestino di sistema**.
 - Le ** modifiche esterne** ai files delle note vengono **prese in considerazione** (le note o l'elenco di esse vengono aggiornati)
 - Supporto per la **gerarchia dell'etichettatura alle note** e alle **sottocartelle delle note**
-  - Includes moving and reorganizing subfolders with link updates and selective subfolder visibility
-- Optional **wiki-style note links** like `[[Note]]` with autocomplete, heading anchors, aliases, backlinks, and refactoring support
+  - Puoi spostare e riorganizzare le sottocartelle aggiornando i collegamenti e scegliere quali sottocartelle mostrare.
+- **Collegamenti alle note in stile wiki** facoltativi, come `[[Note]]`, con completamento automatico, ancore per le intestazioni, alias, collegamenti in entrata e supporto al refactoring.
+- Gli [**incorporamenti di note**](markdown.md#note-embeds) come `![[Note]]` e `![[Note#Heading]]` mostrano il contenuto originale nell’anteprima Markdown, indipendentemente dal supporto dei collegamenti in stile wiki. Inserisci il riferimento su una riga a sé stante oppure usa **Inserisci → Incorpora nota…** per scegliere una nota o un’intestazione. Segui il collegamento alla fonte per modificare il contenuto incorporato.
 - **Cifratura** opzionale delle note. Sistema AES-256 preinstallato, altrimenti puoi usare il tuo metodo di cifratura come **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) o **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml))
 - La **cartella delle note** può essere **scelta liberamente** (è possibile scegliere più cartelle delle note)
 - **La ricerca di parole parziali** nelle note è possibile e i risultati di essa sono evidenziati nelle note
 - [**Estensione browser**](browser-extension.md) per **inserire note da testo selezionato**, **fare catture di schermata** o **gestire i tuoi segnalibri**
-- [**Spellchecking**](../editor/spellchecking.md), optional [**LanguageTool**](../editor/languagetool.md), optional [**Harper**](../editor/harper.md), and optional [**Markdown LSP**](../editor/markdownlsp.md) support (e.g. [Marksman](https://github.com/artempyanykh/marksman) for completions and diagnostics, or [Rumdl](https://github.com/rvben/rumdl) for linting)
+- [**Controllo ortografico**](../editor/spellchecking.md) e supporto facoltativo per [**LanguageTool**](../editor/languagetool.md), [**Harper**](../editor/harper.md) e [**Markdown LSP**](../editor/markdownlsp.md) (ad esempio [Marksman](https://github.com/artempyanykh/marksman) per completamento e diagnostica o [Rumdl](https://github.com/rvben/rumdl) per controllare il Markdown).
 - **Modalità portatile** per portare QOwnNotes con te su una chiavetta USB
 - **Supporto allo scripting** e un [**repository di script**](https://github.com/qownnotes/scripts) online da cui puoi installare script nella tua applicazione
-- Built-in **AI support** with script integration for providers like **OpenAI** and **Groq**
-  - Includes a built-in **MCP server** so external AI agents can search and fetch notes securely
+- **Supporto per l’IA** integrato, con integrazione tramite script per servizi come **OpenAI** e **Groq**.
+  - Il **server MCP** integrato consente agli agenti IA esterni di cercare e recuperare le note in modo sicuro.
 - **Modalità Vim**
 - **[Applicazione web](web-app.md)** per **inserire foto dal tuo telefono cellulare** nella nota corrente di QOwnNotes sul tuo desktop</ul>
 
 ## Aspetto
 
 - **Evidenziazione del markdown** delle note e **modalità di anteprima del markdown**
-  - Includes **inline image previews**, **Markdown heading folding**, and optional hiding of Markdown formatting syntax
-- **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
+  - Include **anteprime delle immagini nel testo**, **compressione delle sezioni per intestazione Markdown** e la possibilità di nascondere la sintassi di formattazione Markdown.
+- Supporto per il **tema scuro** con passaggio immediato e **modalità colore** personalizzate con un proprio **colore di risalto**.
 - **Supporto dei temi** per l'**evidenziazione della sintassi di Markdown**
-- Tutti i **pannelli possono essere posizionati dove vuoi**, possono anche essere **separati** o essere **impilati** (completamente agganciabili)
+- Puoi riordinare, sganciare o impilare i [pannelli](/panels/) per adattarli alla tua area di lavoro.
 - Supporto per **icone del tema freedesktop**, puoi usare QOwnNotes con le tue **icone desktop native** e con il tuo **tema desktop scuro** preferito
 - **Modalità senza distrazioni**, **Modalità a schermo intero** e **Modalità macchina da scrivere**
 - **Numeri di riga**
-- **Block selection** and other power-user editor workflows
-- Support for **global keyboard shortcuts on Wayland**
-- **Differences** between current note and externally changed note are **shown** in a dialog
+- **Selezione a blocchi** e altre funzioni avanzate di modifica.
+- Supporto per le **scorciatoie da tastiera globali in Wayland**.
+- Le **differenze** tra la nota corrente e la versione modificata esternamente vengono **mostrate** in una finestra di dialogo.
 
 ## Lingue
 

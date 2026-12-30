@@ -264,33 +264,36 @@ You may want to take a look at the example [scribble.qml](https://github.com/pbe
 
 ```cpp
 /**
- * Egyéni műveletet regisztrál
+ * Registers a custom action
  *
- * @param azonosítója a művelet azonosítója
- * @param menü Szöveg a menüben látható szöveg
- * @param gombText a gombon látható szöveg
- * (üres gomb nem jelenik meg)
- * @param ikon az ikonfájl útvonala vagy a freeskesk téma téma neve
- * az ikonok listáját itt találja:
- * https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html
- * @param useInNoteEditContextMenu, ha igaz, használja a műveletet a jegyzet szerkesztésében
- * helyi menü (alapértelmezett: hamis)
- * @param hideButtonInToolbar ha igaz, akkor a gomb nem jelenik meg a
- * egyéni műveleti eszköztár (alapértelmezett: hamis)
- * @param useInNoteListContextMenu, ha igaz, használja a jegyzetlista műveletét
- * helyi menü (alapértelmezett: hamis)
+ * @param identifier the identifier of the action
+ * @param menuText the text shown in the menu
+ * @param buttonText the text shown in the button
+ *                   (no button will be viewed if empty)
+ * @param icon the icon file path or the name of a freedesktop theme icon
+ *             you will find a list of icons here:
+ *             https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html
+ * @param useInNoteEditContextMenu if true use the action in the note edit
+ *                                 context menu (default: false)
+ * @param hideButtonInToolbar if true the button will not be shown in the
+ *                            custom action toolbar (default: false)
+ * @param useInNoteListContextMenu if true use the action in the note list
+ *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the Tags context
+ *                                menu (default: false)
  */
 void ScriptingService::registerCustomAction(QString identifier,
                                             QString menuText,
                                             QString buttonText,
-                                            QString ikon,
+                                            QString icon,
                                             bool useInNoteEditContextMenu,
                                             bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu);
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu);
 ```
 
 ::: tip
-You can also assign local and global shortcuts to your custom actions in the _Shortcuts settings_.
+You can also assign local and global shortcuts to your custom actions in the _Shortcuts settings_. To jump to the custom actions section, select **Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: Figyelem Ne feledje, hogy az [ingyenes asztali téma ikonok](https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html) többnyire csak Linux alatt érhetők el. Tehát ha valóban ikont szeretne használni alatta macOS vagy Windows rendszert kell biztosítania a szkripthez. A [scriptDirPath tulajdonság](methods-and-objects.md#reading-the-path-to-the-directory-of-your-script) használatával lekérheti a szkript elérési útját, hogy beállítsa az ikon megfelelő elérési útját.
@@ -974,7 +977,7 @@ NoteApi* ScriptingService::fetchNoteById(int id);
 script.fetchNoteById (243);
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+Érdemes megnézni a következő példát: [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
 ## Annak ellenőrzése, hogy létezik-e jegyzet a fájlneve alapján
 
@@ -1050,7 +1053,7 @@ script.setCurrentNote(note);
 script.setCurrentNote(note, true);
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+Érdemes megnézni a következő példát: [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
 
 ## Ugrás egy jegyzet almappájára
 
@@ -1154,7 +1157,7 @@ int ScriptingService :: questionMessageBox(
         QString text, QString title, int buttons, int defaultButton);
 ```
 
-### Example
+### Példa
 
 ```js
 // show a question message box with an apply and a help button
@@ -1228,7 +1231,7 @@ var fileName = script.getSaveFileName(
 );
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+Érdemes megnézni a következő példát: [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
 ## Registering script settings variables
 
@@ -1582,7 +1585,39 @@ QList <int> ScriptingService :: selectedNotesIds ();
 // az összes kijelölt jegyzet azonosítóinak listáját adja vissza a script.log (script.selectedNotesIds());
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+Érdemes megnézni a következő példát: [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+
+## Getting the selected tag IDs
+
+Call `script.selectedTagIds()` to get a list of the IDs of the tags currently selected in the **Tags** panel. It returns an empty list if no real tags are selected. **All notes** and **Untagged notes** are filters and are not included. Nested tags can share a name, so use `script.fetchTagById(id)` to get the corresponding `Tag` object (or `null` if the tag no longer exists). The object provides the tag's `name`, `parentId`, and linked `notes`.
+
+To show a custom action in the **Tags** context menu, set the final `useInTagListContextMenu` argument of [`registerCustomAction`](#registering-a-custom-action) to `true`. The action is shown in that context menu only when at least one real tag is selected. The `customActionInvoked` callback still receives just the action identifier.
+
+```qml
+import QtQml 2.0
+import QOwnNotesTypes 1.0
+
+Script {
+    function init() {
+        script.registerCustomAction("logSelectedTags", "Log selected tags",
+                                    "", "", false, true, false, true);
+    }
+
+    function customActionInvoked(identifier) {
+        if (identifier !== "logSelectedTags") {
+            return;
+        }
+
+        const ids = script.selectedTagIds();
+        for (let i = 0; i < ids.length; i++) {
+            const tag = script.fetchTagById(ids[i]);
+            if (tag) {
+                script.log(tag.name + " (" + tag.id + ")");
+            }
+        }
+    }
+}
+```
 
 ## Menüművelet kiváltása
 
@@ -1703,7 +1738,7 @@ QString ScriptingService::inputDialogGetItem(
         int current, bool editable);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+Ha a `Cancel` gombra kattint vagy megnyomja az `Escape` billentyűt, a visszatérési érték egy üres karakterlánc.
 
 ### Példa
 
@@ -1720,7 +1755,7 @@ You may want to take a look at the example [input-dialogs.qml](https://github.co
 
 ## Beviteli párbeszédpanel megnyitása sorszerkesztéssel
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1735,7 +1770,7 @@ QString ScriptingService::inputDialogGetText(
         const QString &title, const QString &label, const QString &text);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+Ha a `Cancel` gombra kattint vagy megnyomja az `Escape` billentyűt, a visszatérési érték egy üres karakterlánc.
 
 ### Példa
 
@@ -1750,7 +1785,7 @@ script.log(result);
 
 ## Opening an input dialog with a multi-line text edit
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1765,9 +1800,9 @@ QString ScriptingService::inputDialogGetMultiLineText(
         const QString &title, const QString &label, const QString &text);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+Ha a `Cancel` gombra kattint vagy megnyomja az `Escape` billentyűt, a visszatérési érték egy üres karakterlánc.
 
-### Example
+### Példa
 
 ```js
 var result = script.inputDialogGetMultiLineText(
@@ -1780,7 +1815,7 @@ script.log(result);
 
 ## Opening a dialog to show the differences between two texts
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1796,9 +1831,9 @@ script.log(result);
                                            const QString &text1, const QString &text2);
 ```
 
-`text2` is the text you will be able to edit in the dialog. An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+`text2` is the text you will be able to edit in the dialog. Ha a `Cancel` gombra kattint vagy megnyomja az `Escape` billentyűt, a visszatérési érték egy üres karakterlánc.
 
-### Example
+### Példa
 
 ```js
 const text = script.noteTextEditSelectedText();
@@ -1816,7 +1851,7 @@ script.log(result);
 
 ## Ellenőrizze, hogy létezik-e fájl
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1827,7 +1862,7 @@ script.log(result);
 bool ScriptingService::fileExists(QString &filePath);
 ```
 
-### Example
+### Példa
 
 ```js
 var result = script.fileExists(filePath);
@@ -1836,7 +1871,7 @@ script.log(result);
 
 ## Szöveg olvasása egy fájlból
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1849,7 +1884,7 @@ script.log(result);
 QString ScriptingService::readFromFile (const QString & filePath, const QString & kodek)
 ```
 
-### Example
+### Példa
 
 ```js
 if (script.fileExists(filePath)) {
@@ -1860,7 +1895,7 @@ if (script.fileExists(filePath)) {
 
 ## Szöveg írása fájlba
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -1874,20 +1909,20 @@ if (script.fileExists(filePath)) {
 bool ScriptingService :: writeToFile (const QString & amp; filePath, const QString & amp; adatok, bool createParentDirs);
 ```
 
-### Example
+### Példa
 
 ```js
 var result = script.writeToFile(filePath, html);
 script.log(result);
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+Érdemes megnézni a következő példát: [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
 ## Formatting dates and times
 
 You don't need to write your own date formatting function in your scripts. The QML engine already provides `Qt.formatDateTime`, `Qt.formatDate` and `Qt.formatTime` to format a JavaScript `Date` object with a format string.
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```js
 /**
@@ -1928,7 +1963,7 @@ For all available placeholders please take a look at the Qt documentation of [QD
 The placeholders are case-sensitive. `yyyy` is the year and `MM` is the month, while `mm` is the minute. Placeholders like `YYYY` or `DD`, which are known from other date libraries, are not supported. ISO week numbers are also not supported by the format strings.
 :::
 
-### Example
+### Példa
 
 ```js
 var date = new Date();
@@ -1950,7 +1985,7 @@ var note = script.currentNote();
 script.log(Qt.formatDateTime(note.fileLastModified, "yyyy-MM-dd HH:mm:ss"));
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+Érdemes megnézni a következő példát: [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
 
 ## Webhálózatok használata
 
@@ -1966,7 +2001,7 @@ Ne feledje, hogy ennek használatához telepítenie kell a Qt QML `websocket` k�
 
 A kiemelési szabályokat közvetlenül beillesztheti a szerkesztőbe úgy, hogy reguláris kifejezéseket definiál és kiemelési állapothoz rendel.
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -2021,7 +2056,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 | LinkInternal               | 34  |
 | Whitespace                 | 35  |
 
-### Example
+### Példa
 
 ```js
 // Jelöljön ki egy szövegsort, mint például a „BLOCK: some text”, mint idézőjel (18-as állapot)
@@ -2039,7 +2074,7 @@ You can also take a look at the examples in [highlighting.qml](https://github.co
 
 You can also add highlighting rules with custom foreground/background colors and font styles, instead of being limited to the predefined highlighting states. This allows you to define your own color schemes for custom syntax patterns.
 
-### Method call and parameters
+### Módszerhívás és paraméterek
 
 ```cpp
 /**
@@ -2070,7 +2105,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 You can combine a predefined `state` with custom format properties. The custom properties will override the state's defaults. Use state `-1` (`NoState`) if you only want to use custom formatting.
 :::
 
-### Example
+### Példa
 
 ```js
 function init() {

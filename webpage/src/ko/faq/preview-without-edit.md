@@ -1,9 +1,9 @@
 # 노트 편집 패널 없이 미리 보기 패널만 표시하려면 어떻게 해야 합니까?
 
-Open **Settings > Interface > Layouts**, select the layout, and choose **Note preview** as its **central widget**.
+**설정 > 인터페이스 > 레이아웃**을 열고 레이아웃을 선택한 다음 **노트 미리보기**를 **중앙 위젯**으로 지정하세요.
 
-You can create a new layout first with **Add from current**, or use **Add from preset...** and select the **Preview only** preset.
+**현재 레이아웃으로 추가**를 사용하여 먼저 레이아웃을 만들거나, **사전 설정에서 추가…**를 사용하여 **미리보기만** 사전 설정을 선택할 수 있습니다.
 
-Afterward, turn off the note edit panel in the **Window > Panels** menu. The preview will automatically use the available central area.
+그런 다음 **창(W) > 패널** 메뉴에서 노트 편집 패널을 끄세요. 미리보기가 사용 가능한 중앙 영역을 자동으로 채웁니다.
 
 기본 메뉴에서 **창 / 잠금 해제 패널**을 클릭하여 원하는 대로 모든 패널을 이동할 수 있습니다. 필요에 따라 모든 패널의 크기를 조정할 수도 있습니다.

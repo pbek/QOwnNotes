@@ -1,21 +1,21 @@
 # Zainstaluj na CentOS Linux
 
-There are community-created packages for **RHEL 8/9, AlmaLinux 8/9, RockyLinux 8/9, CentOS 8/9 and Oracle 8/9** by _Jörg Woll_ at [QOwnNotes packages for x86_64 for el7](http://wilhelm949.spdns.org:10443/w3bservice/7/x86_64/w3bservice/Packages/repoview/qownnotes.html) deprecated CentOS 7 EOL, [QOwnNotes packages for ARM for el7](http://wilhelm949.spdns.org:10443/w3bservice/7/armhfp/w3bservice/Packages/repoview/qownnotes.html) deprecated CentOS 7 EOL, [QOwnNotes packages for x86_64 for el8](http://wilhelm949.spdns.org:10443/w3bservice/8/x86_64/w3bservice/Packages/repoview/qownnotes.html). [QOwnNotes packages for x86_64 for el9](http://wilhelm949.spdns.org:10443/w3bservice/9/x86_64/w3bservice/Packages/repoview/qownnotes.html).
+_Jörg Woll_ przygotował pakiety społecznościowe dla systemów **RHEL 8/9, AlmaLinux 8/9, RockyLinux 8/9, CentOS 8/9 oraz Oracle 8/9**: [Pakiety QOwnNotes dla x86_64 w el7](http://wilhelm949.spdns.org:10443/w3bservice/7/x86_64/w3bservice/Packages/repoview/qownnotes.html) (przestarzałe, zakończono wsparcie dla CentOS 7), [Pakiety QOwnNotes dla ARM w el7](http://wilhelm949.spdns.org:10443/w3bservice/7/armhfp/w3bservice/Packages/repoview/qownnotes.html) (przestarzałe, zakończono wsparcie dla CentOS 7), [Pakiety QOwnNotes dla x86_64 w el8](http://wilhelm949.spdns.org:10443/w3bservice/8/x86_64/w3bservice/Packages/repoview/qownnotes.html). [Pakiety QOwnNotes dla x86_64 w el9](http://wilhelm949.spdns.org:10443/w3bservice/9/x86_64/w3bservice/Packages/repoview/qownnotes.html).
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Jeśli QOwnNotes zapisze w dzienniku komunikat `Could not write secret to keychain`, zainstaluj brakujące pakiety Secret Service i uruchom ponownie sesję graficzną.
 
-For GNOME and other Secret Service based desktops:
+Dla GNOME i innych środowisk graficznych korzystających z Secret Service:
 
 ```bash
 sudo dnf install gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+Dla KDE Plasma:
 
 ```bash
 sudo dnf install kwalletmanager kf6-kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Jeśli pęk kluczy środowiska graficznego jest niedostępny, QOwnNotes użyje starszej metody szyfrowania.
 :::

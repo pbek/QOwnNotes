@@ -264,21 +264,23 @@ Vous voudrez peut-être jeter un coup d'œil à l'exemple [scribble.qml](https:/
 
 ```cpp
 /**
- * Enregistre une action personnalisée
+ * Registers a custom action
  *
- * @param identifier l'identifiant de l'action
- * @param menuText le texte affiché dans le menu
- * @param buttonText le texte affiché dans le bouton
- *                   (aucun bouton vide ne sera affiché)
- * @param icon le chemin d'accès vers l'icône ou le nom d'un icône du thème freedesktop
- *             vous trouverez ici une liste des icônes :
+ * @param identifier the identifier of the action
+ * @param menuText the text shown in the menu
+ * @param buttonText the text shown in the button
+ *                   (no button will be viewed if empty)
+ * @param icon the icon file path or the name of a freedesktop theme icon
+ *             you will find a list of icons here:
  *             https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html
- * @param useInNoteEditContextMenu si true utiilser l'action dans l'éditeur de notes
+ * @param useInNoteEditContextMenu if true use the action in the note edit
  *                                 context menu (default: false)
- * @param hideButtonInToolbar si true le bouton ne sera pas affiché dans
- *                            la barre d'outil des actions personnalisées (par défaut : false)
- * @param useInNoteListContextMenu si true utiliser l'action dans le menu contextuel de
- *                                 la liste de notes (par défaut : false)
+ * @param hideButtonInToolbar if true the button will not be shown in the
+ *                            custom action toolbar (default: false)
+ * @param useInNoteListContextMenu if true use the action in the note list
+ *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the Tags context
+ *                                menu (default: false)
  */
 void ScriptingService::registerCustomAction(QString identifier,
                                             QString menuText,
@@ -286,11 +288,12 @@ void ScriptingService::registerCustomAction(QString identifier,
                                             QString icon,
                                             bool useInNoteEditContextMenu,
                                             bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu);
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu);
 ```
 
 ::: tip
-Vous pouvez également attribuer des raccourcis locaux ou globaux à vos actions personnalisées dans les _Préférences des raccourcis_.
+Vous pouvez également attribuer des raccourcis locaux ou globaux à vos actions personnalisées dans les _Préférences des raccourcis_. To jump to the custom actions section, select **Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: warning
@@ -1112,7 +1115,7 @@ script.informationMessageBox ("Le texte que je veux afficher", "Un titre faculta
 /**
  * Affiche une notification sur le bureau
  *
- * Dans les environnements KDE, la notification peut êre configurée dans les préférences de notifications de Plasma.
+ * Dans les environnements KDE, la notification peut être configurée dans les préférences de notifications de Plasma.
  * Sans service de notifications, se reporte sur la barre système puis vers la
  * barre de statut. Les notifications identiques espacées de moins de 10 secondes ne sont montrées qu’une seule fois.
  *
@@ -1587,6 +1590,38 @@ script.log(script.selectedNotesIds());
 
 Vous voudrez peut-être jeter un coup d'œil à l'exemple [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
+## Getting the selected tag IDs
+
+Call `script.selectedTagIds()` to get a list of the IDs of the tags currently selected in the **Tags** panel. It returns an empty list if no real tags are selected. **All notes** and **Untagged notes** are filters and are not included. Nested tags can share a name, so use `script.fetchTagById(id)` to get the corresponding `Tag` object (or `null` if the tag no longer exists). The object provides the tag's `name`, `parentId`, and linked `notes`.
+
+To show a custom action in the **Tags** context menu, set the final `useInTagListContextMenu` argument of [`registerCustomAction`](#registering-a-custom-action) to `true`. The action is shown in that context menu only when at least one real tag is selected. The `customActionInvoked` callback still receives just the action identifier.
+
+```qml
+import QtQml 2.0
+import QOwnNotesTypes 1.0
+
+Script {
+    function init() {
+        script.registerCustomAction("logSelectedTags", "Log selected tags",
+                                    "", "", false, true, false, true);
+    }
+
+    function customActionInvoked(identifier) {
+        if (identifier !== "logSelectedTags") {
+            return;
+        }
+
+        const ids = script.selectedTagIds();
+        for (let i = 0; i < ids.length; i++) {
+            const tag = script.fetchTagById(ids[i]);
+            if (tag) {
+                script.log(tag.name + " (" + tag.id + ")");
+            }
+        }
+    }
+}
+```
+
 ## Déclencher une action de menu
 
 ### Appel de méthode et paramètres
@@ -1618,7 +1653,7 @@ Vous voudrez peut-être jeter un coup d'œil à l'exemple [disable-readonly-mode
 Vous pouvez obtenir les noms d'objet de l'action de menu avec [mainwindow.ui](https://github.com/pbek/QOwnNotes/blob/main/src/mainwindow.ui). Recherchez simplement le titre du menu en anglais. Notez que ces textes peuvent changer avec le temps.
 :::
 
-## Working with color modes
+## Travailler avec des modes de couleurs
 
 Color modes (like _System_ and _Dark_) can be managed in the _Color modes_ settings. They bundle the dark mode, icon theme and editor color schema settings.
 
@@ -1884,7 +1919,7 @@ script.log(result);
 
 Vous voudrez peut-être jeter un coup d'œil à l'exemple [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
-## Formatting dates and times
+## Formatter des horodatages
 
 You don't need to write your own date formatting function in your scripts. The QML engine already provides `Qt.formatDateTime`, `Qt.formatDate` and `Qt.formatTime` to format a JavaScript `Date` object with a format string.
 
@@ -1901,25 +1936,25 @@ string Qt.formatDate(Date date, string format);
 string Qt.formatTime(Date date, string format);
 ```
 
-Commonly used placeholders are:
+Les *placeholders* couramment utilisés sont :
 
-| Placeholder | Meaning                                 | Example     |
-| ----------- | --------------------------------------- | ----------- |
-| `yyyy`      | Year with four digits                   | `2026`      |
-| `yy`        | Year with two digits                    | `26`        |
-| `MM`        | Month with leading zero                 | `09`        |
-| `M`         | Month without leading zero              | `9`         |
-| `MMM`       | Abbreviated localized month name        | `sept.`     |
-| `MMMM`      | Full localized month name               | `septembre` |
-| `dd`        | Day with leading zero                   | `05`        |
-| `d`         | Day without leading zero                | `5`         |
-| `ddd`       | Abbreviated localized day name          | `Mar`       |
-| `dddd`      | Full localized day name                 | `Mardi`     |
-| `HH`        | Hour (0-23) with leading zero           | `07`        |
-| `hh`        | Hour with leading zero (1-12 with `AP`) | `07`        |
-| `mm`        | Minute with leading zero                | `04`        |
-| `ss`        | Second with leading zero                | `09`        |
-| `AP` / `ap` | AM/PM or am/pm                          | `AM`        |
+| *Placeholder* | Signification                             | Exemple     |
+| ------------- | ----------------------------------------- | ----------- |
+| `yyyy`        | Année avec quatre chiffres                | `2026`      |
+| `yy`          | Année avec deux chiffres                  | `26`        |
+| `MM`          | Mois avec un zéro à gauche                | `09`        |
+| `M`           | Mois sans zéro à gauche                   | `9`         |
+| `MMM`         | Nom traduit et abrégé du mois             | `sept.`     |
+| `MMMM`        | Nom traduit complet du mois               | `septembre` |
+| `dd`          | Jour avec zéro à gauche                   | `05`        |
+| `d`           | Jour sans zéro à gauche                   | `5`         |
+| `ddd`         | Nom traduit et abrégé du jour             | `mar`       |
+| `dddd`        | Nom traduit complet du jour               | `mardi`     |
+| `HH`          | Heure (0-23) avec zéro à gauche           | `07`        |
+| `hh`          | Heure sans zéro à gauche (1-12 avec `AP`) | `07`        |
+| `mm`          | Minute avec zéro à gauche                 | `04`        |
+| `ss`          | Seconde avec zéro à gauche                | `09`        |
+| `AP` / `ap`   | AM/PM ou am/pm                            | `AM`        |
 
 Text inside single quotes is not interpreted as a placeholder, for example `"yyyy-MM-dd 'at' HH:mm"`.
 
@@ -1940,18 +1975,18 @@ script.log(Qt.formatDateTime(date, "yyyy-MM-dd"));
 // "20260929"
 script.log(Qt.formatDateTime(date, "yyyyMMdd"));
 
-// "Tuesday, 29. September 2026 at 14:05"
-script.log(Qt.formatDateTime(date, "dddd, d. MMMM yyyy 'at' HH:mm"));
+// "mardi, 29. septembre 2026 à 14:05"
+script.log(Qt.formatDateTime(date, "dddd, d. MMMM yyyy 'à' HH:mm"));
 
-// Tag the current note with the current year and month, like "2026-09"
+// Tagger la note courante avec l’année et le mois courant, par exemple "2026-09"
 script.tagCurrentNote(Qt.formatDateTime(date, "yyyy-MM"));
 
-// Also works with the dates of a note
+// Fonctionne aussi avec les dates d’une note
 var note = script.currentNote();
 script.log(Qt.formatDateTime(note.fileLastModified, "yyyy-MM-dd HH:mm:ss"));
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+Vous voudrez peut-être jeter un coup d'œil à l'exemple [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
 
 ## Travailler avec des Websockets
 

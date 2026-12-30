@@ -13,52 +13,53 @@
 [QOwnNotes](https://www.qownnotes.org/) برنامه **یادداشت برداری مارک داون** پرونده با متن ساده و **متن باز** (GPL) برای سیستم عامل های **لینوکس (GNU)**، **مکینتاش X** و **ویندوز** است که (به طور اختیاری) با هم با [**برنامه یادداشت**](https://github.com/nextcloud/notes) [نکست کلود](https://nextcloud.com/) و [اون کلود](https://owncloud.org/) کار می کند.
 
 ::: tip
-Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect with the QOwnNotes community.
+برای گفتگو، یادگیری و ارتباط با جامعهٔ QOwnNotes به [گروه تلگرام ما](https://t.me/QOwnNotes) بپیوندید.
 :::
 
 [مفهوم QOwnNotes را درک کنید](concept.md)
 
 ## ویژگی ها
 
-- You can use your **existing text or markdown files**, no need for an import
+- می‌توانید از **پرونده‌های متنی یا مارک‌داون موجود** استفاده کنید؛ نیازی به وارد کردن آن‌ها نیست.
 - QOwnNotes در ++C نوشته شده و برای **مصرف منابع کم** بهینه سازی شده است (بدون برنامه الکترونی نیازمند (hungry Electron app) به حافظه و CPU).
 - **ورودی اورنوت و جاپلین**
-- **Compatible** with the [Notes](https://apps.nextcloud.com/apps/notes) application of **Nextcloud / ownCloud** and **mobile** and Nextcloud Text
-- Create **[Nextcloud Deck](https://apps.nextcloud.com/apps/deck) cards** and link to them in your notes
-- Support for **sharing notes** on your **ownCloud** / **Nextcloud** server
-- Manage your Nextcloud / ownCloud **todo lists** (**Nextcloud tasks** or **Tasks Plus** / **Calendar Plus**) or use another **CalDAV server** to sync your tasks to
-- Older **versions** of your notes can be **restored** from your **Nextcloud / ownCloud** server
-- **Trashed notes** can be **restored** from your **Nextcloud / ownCloud** server
-  - There are also **local trash** and **system trash** modes
-- **External changes** of note files are **watched** (notes or note list are reloaded)
-- Support for **hierarchical note tagging** and **note subfolders**
-  - Includes moving and reorganizing subfolders with link updates and selective subfolder visibility
-- Optional **wiki-style note links** like `[[Note]]` with autocomplete, heading anchors, aliases, backlinks, and refactoring support
-- Optional **encryption** of notes, AES-256 is built in, or you can use custom encryption methods like **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) or **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml))
-- The **notes folder** can be **freely chosen** (multiple note folders can be used)
-- **Searching parts of words** in notes is possible and search results are highlighted in the notes
-- [**Browser extension**](browser-extension.md) to **add notes from the selected text**, **make screenshots** or **manage your bookmarks**
-- [**Spellchecking**](../editor/spellchecking.md), optional [**LanguageTool**](../editor/languagetool.md), optional [**Harper**](../editor/harper.md), and optional [**Markdown LSP**](../editor/markdownlsp.md) support (e.g. [Marksman](https://github.com/artempyanykh/marksman) for completions and diagnostics, or [Rumdl](https://github.com/rvben/rumdl) for linting)
-- **Portable mode** for carrying QOwnNotes around on USB sticks
-- **Scripting support** and an online [**script repository**](https://github.com/qownnotes/scripts) where you can install scripts inside the application
-- Built-in **AI support** with script integration for providers like **OpenAI** and **Groq**
-  - Includes a built-in **MCP server** so external AI agents can search and fetch notes securely
-- **Vim mode**
-- **[Web application](web-app.md)** to **insert photos from your mobile phone** into the current note in QOwnNotes on your desktop
+- **سازگار** با برنامهٔ [Notes](https://apps.nextcloud.com/apps/notes) برای **Nextcloud / ownCloud**، برنامه‌های **تلفن همراه** و Nextcloud Text.
+- **کارت‌های [Nextcloud Deck](https://apps.nextcloud.com/apps/deck)** بسازید و در یادداشت‌هایتان به آن‌ها پیوند دهید.
+- پشتیبانی از **هم‌رسانی یادداشت‌ها** روی سرور **ownCloud** یا **Nextcloud** شما.
+- **فهرست کارهای** Nextcloud یا ownCloud خود را مدیریت کنید (**Nextcloud Tasks** یا **Tasks Plus** / **Calendar Plus**) یا کارهایتان را با **سرور CalDAV** دیگری همگام کنید.
+- **نسخه های** قدیمی تر یادداشت های شما از سرور **نکست کلود یا اون کلود** شما قابل **بازیابی** هستند
+- **یادداشت‌های منتقل‌شده به زباله‌دان** را می‌توانید از سرور **Nextcloud / ownCloud** خود **بازیابی** کنید.
+  - حالت‌های **زباله‌دان محلی** و **زباله‌دان سیستم** نیز در دسترس‌اند.
+- **تغییرات بیرونی** پرونده‌های یادداشت **پایش** می‌شوند و یادداشت‌ها یا فهرست آن‌ها دوباره بارگیری می‌شود.
+- پشتیبانی از **برچسب‌گذاری سلسله‌مراتبی یادداشت‌ها** و **زیرپوشه‌های یادداشت**.
+  - می‌توانید زیرپوشه‌ها را جابه‌جا و مرتب کنید تا پیوندها به‌روز شوند، و انتخاب کنید کدام زیرپوشه‌ها نمایش داده شوند.
+- **پیوندهای اختیاری به سبک ویکی** مانند `[[Note]]` با تکمیل خودکار، لنگر عنوان، نام مستعار، پیوند برگشتی و پشتیبانی از بازآرایی.
+- [**درج محتوای یادداشت**](markdown.md#note-embeds) با ساختارهایی مانند `![[Note]]` و `![[Note#Heading]]` محتوای منبع را در پیش‌نمایش مارک‌داون نشان می‌دهد، حتی اگر پیوندهای ویکی فعال نباشند. دستور درج را در خطی جداگانه بگذارید یا از **درج ← درج محتوای یادداشت…** برای انتخاب یادداشت یا عنوان استفاده کنید. برای ویرایش محتوای درج‌شده، پیوند منبع را باز کنید.
+- **رمزگذاری** یادداشت‌ها اختیاری است. می‌توانید از AES-256 داخلی یا روش دلخواهی مانند **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) یا **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml)) استفاده کنید.
+- **پوشهٔ یادداشت‌ها** را می‌توانید **آزادانه انتخاب کنید** و حتی از چند پوشه استفاده کنید.
+- می‌توانید **بخشی از واژه‌ها را جست‌وجو کنید** و نتیجه‌ها در متن یادداشت‌ها برجسته می‌شوند.
+- [**افزونهٔ مرورگر**](browser-extension.md) برای **ساخت یادداشت از متن انتخاب‌شده**، **گرفتن تصویر صفحه** یا **مدیریت نشانک‌ها**.
+- [**بررسی املا**](../editor/spellchecking.md) و پشتیبانی اختیاری از [**LanguageTool**](../editor/languagetool.md)، [**Harper**](../editor/harper.md) و [**Markdown LSP**](../editor/markdownlsp.md) (برای نمونه، [Marksman](https://github.com/artempyanykh/marksman) برای تکمیل و تشخیص مشکلات، یا [Rumdl](https://github.com/rvben/rumdl) برای بررسی مارک‌داون).
+- **حالت قابل‌حمل** برای همراه داشتن QOwnNotes روی حافظهٔ USB.
+- **پشتیبانی از اسکریپت** و یک [**مخزن آنلاین اسکریپت‌ها**](https://github.com/qownnotes/scripts) که اسکریپت‌های آن را می‌توانید از درون برنامه نصب کنید.
+- **پشتیبانی داخلی از هوش مصنوعی** با یکپارچه‌سازی سرویس‌هایی مانند **OpenAI** و **Groq** از طریق اسکریپت.
+  - **سرور داخلی MCP** به عامل‌های هوش مصنوعی بیرونی امکان می‌دهد یادداشت‌ها را به‌صورت امن جست‌وجو و دریافت کنند.
+- **حالت Vim**
+- **[برنامهٔ وب](web-app.md)** برای **درج عکس‌های تلفن همراه** در یادداشت فعلی QOwnNotes روی رایانه.
 
 ## ظاهر
 
 - **برجسته سازی مارک داون** یادداشت ها و **حالت پیش نمایش مارک داون**
-  - Includes **inline image previews**, **Markdown heading folding**, and optional hiding of Markdown formatting syntax
-- **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
-- **Theming support** for the **Markdown syntax highlighting**
-- همه **پنل ها در هر جایی که می خواهید می توانند قرار بگیرند**، حتی می توانند **شناور** یا **انباشته** باشند (کاملاً قابل اتصال)
+  - شامل **پیش‌نمایش تصویر در متن**، **جمع‌کردن بخش‌ها بر اساس عنوان‌های مارک‌داون** و گزینهٔ پنهان کردن نشانه‌های قالب‌بندی مارک‌داون.
+- **پشتیبانی از پوستهٔ تاریک** با امکان تغییر فوری و **حالت‌های رنگی** سفارشی که هر کدام **رنگ تأکیدی** خاص خود را دارند.
+- **پشتیبانی از پوسته‌ها** برای **برجسته‌سازی نحو مارک‌داون**.
+- می‌توانید [پنل‌ها](/panels/) را جابه‌جا، شناور یا روی هم قرار دهید تا با فضای کاری‌تان متناسب شوند.
 - با پشتیبانی از **شمایل های پوسته freedesktop**، می توانید با **شمایل های دسکتاپ مجلی** و با **پوسته دسکتاپ تاریک** و محبوب خود از QOwnNotes بهره مند شوید
 - **حالت بدون مزاحمت**، **حالت تمام صفحه** و **حالت ماشین تحریر**
 - **شماره خط**
-- **Block selection** and other power-user editor workflows
-- Support for **global keyboard shortcuts on Wayland**
-- **Differences** between current note and externally changed note are **shown** in a dialog
+- **انتخاب بلوکی متن** و دیگر امکانات پیشرفتهٔ ویرایش.
+- پشتیبانی از **میانبرهای سراسری صفحه‌کلید در Wayland**.
+- **تفاوت‌های** یادداشت فعلی و نسخهٔ تغییریافته در بیرون از برنامه، در کادر محاوره‌ای **نمایش داده می‌شوند**.
 
 ## زبان ها
 

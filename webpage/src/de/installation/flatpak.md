@@ -16,11 +16,11 @@ Bitte eröffnen Sie GitHub-issues mit dem Flatpak-Paket unter [QOwnNotes Flatpak
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages on the host system and restart your desktop session.
+Falls QOwnNotes `Could not write secret to keychain` protokolliert, installieren Sie die fehlenden Secret-Service-Pakete auf dem Hostsystem und starten Sie Ihre Desktop-Sitzung neu.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse`.
+Installieren Sie für GNOME und andere Desktopumgebungen mit Secret Service die Pakete `gnome-keyring`, `libsecret` und `seahorse`.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+Installieren Sie für KDE Plasma KWallet-Unterstützung, beispielsweise `kwalletmanager`.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ist der Schlüsselbund der Desktopumgebung nicht verfügbar, verwendet QOwnNotes das ältere Verschlüsselungsverfahren.
 :::

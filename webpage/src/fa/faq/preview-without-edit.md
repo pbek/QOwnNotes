@@ -1,9 +1,9 @@
 # چطور می توانم پنل پیش نمایش را دقیقاً بدون پنل ویرایش یادداشت نشان دهم؟
 
-Open **Settings > Interface > Layouts**, select the layout, and choose **Note preview** as its **central widget**.
+به **تنظیمات > رابط کاربری > چیدمان‌ها** بروید، چیدمان را انتخاب کنید و **پیش‌نمایش یادداشت** را به‌عنوان **ابزارک مرکزی** برگزینید.
 
-You can create a new layout first with **Add from current**, or use **Add from preset...** and select the **Preview only** preset.
+می‌توانید ابتدا با **افزودن از چیدمان فعلی** چیدمانی جدید بسازید، یا **افزودن از پیش‌تنظیم…** را بزنید و پیش‌تنظیم **فقط پیش‌نمایش** را انتخاب کنید.
 
-Afterward, turn off the note edit panel in the **Window > Panels** menu. The preview will automatically use the available central area.
+سپس از منوی **پنجره > پنل‌ها** پنل ویرایش یادداشت را پنهان کنید. پیش‌نمایش به‌طور خودکار فضای میانیِ در دسترس را اشغال می‌کند.
 
 به خاطر داشته باشید که می توانید همه پنل ها را همانگونه که دوست دارید با کلیک کردن روی **پنجره / گشودن پنل ها** در منوی اصلی جابجا کنید. همچنین به تناسب نیازتان می توانید اندازه همه پنل ها را تغییر دهید.

@@ -18,7 +18,7 @@ dnf config-manager addrepo --from-repofile=https://download.opensuse.org/reposit
 dnf install qownnotes
 ```
 
-위 코드에서 사용 중인 Fedora 버전으로 `Fedora_42` 부분을 변경합니다 (예: `Fedora_41`, `Fedora_Rawhide`  등).
+Replace `Fedora_42` in the command with the repository for your Fedora release. For Fedora 45, use `Fedora_45` once packages are published in the [QOwnNotes repository index](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/). For Fedora Rawhide, use `Fedora_Rawhide`.
 
 ## Config-manager dnf 플러그인이 있는 시스템
 
@@ -91,19 +91,19 @@ sudo rpm -e $(rpm -q --qf "%{NAME}-%{VERSION}-%{RELEASE}\t%{SUMMARY}\n" gpg-pubk
 만료된 키를 삭제한 후에는, 이 설치 안내서의 초반부에 설명된 대로 **현재** 키를 수동으로 새로 _가져오기_ 합니다.
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+QOwnNotes 로그에 `Could not write secret to keychain`가 나타나면 누락된 Secret Service 패키지를 설치하고 데스크톱 세션을 다시 시작하세요.
 
-For GNOME and other Secret Service based desktops:
+GNOME 및 Secret Service를 사용하는 다른 데스크톱 환경:
 
 ```bash
 sudo dnf install gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+KDE Plasma:
 
 ```bash
 sudo dnf install kwalletmanager kf6-kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+데스크톱 키체인을 사용할 수 없으면 QOwnNotes는 기존 암호화 방식으로 돌아갑니다.
 :::

@@ -5,6 +5,7 @@
 ### Im Hauptfenster
 
 - <kbd>Strg</kbd> + <kbd>N</kbd> erstellt eine neue Notiz mit dem aktuellen Datum und der aktuellen Uhrzeit im Namen
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Strg</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>N</kbd> erstellt eine neue Notiz in einem neuen Tab
 - Mit <kbd>Strg</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>F</kbd> können Sie nach Notizen suchen (im Namen der Notiz und ihren Inhalten)
 - Mit <kbd>Alt</kbd> + <kbd>F</kbd> können Sie in allen Schlagwörtern / Unterordnern nach Notizen suchen
@@ -49,7 +50,7 @@
 ### In der Notizsuchleiste
 
 - <kbd>Pfeil nach unten</kbd> oder <kbd>Tab</kbd> legt den Fokus auf die Notizenliste
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> erstellt eine neue Notiz mit dem Text aus der Suchleiste als Überschrift
 
 ### In der Notizliste
 
@@ -61,7 +62,7 @@
 
 - <kbd>Strg</kbd> + <kbd>Klicken</kbd> Sie auf einen Link, um ihn zu öffnen
 - Mit <kbd>Strg</kbd> + <kbd>F</kbd> können Sie in der aktuellen Notiz suchen
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - mit <kbd>Up</kbd> und <kbd>Down</kbd> oder <kbd>F3</kbd> und <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> zum vorherigen und nächsten Treffer springen
   - <kbd>Esc</kbd> schließt die Suchleiste
 - Mit <kbd>Strg</kbd> + <kbd>R</kbd> können Sie in der aktuellen Notiz suchen und ersetzen
 - <kbd>Strg</kbd> + <kbd>D</kbd> dupliziert die aktuelle Zeile oder den ausgewählten Text
@@ -83,9 +84,9 @@
 - <kbd>Strg</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>U</kbd> blättert durch die Groß- und Kleinschreibung des ausgewählten Textes
 - <kbd>Tab</kbd> rückt den ausgewählten Text ein (funktioniert auch für mehrere Zeilen)
   - <kbd>⇧ Umschalt</kbd> + <kbd>Tab</kbd> hebt die Einrückung für den ausgewählten Text auf
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> nach einem Aufzählungszeichen rückt den Listeneintrag ein
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> nach einem Aufzählungszeichen verringert den Einzug des Listeneintrags
+- <kbd>Return</kbd> fügt in einer Liste einen neuen Listeneintrag hinzu
 - <kbd>Alt</kbd> + <kbd>Pfeil nach links</kbd> springt im Notizverlauf ein Element zurück
   - <kbd>Alt</kbd> + <kbd>Pfeil nach rechts</kbd> springt im Notizverlauf ein Element vorwärts
 - <kbd>Strg</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>1..9</kbd> setzt ein Notiz-Lesezeichen auf den Lesezeichen-Slot 1..9
@@ -106,7 +107,7 @@
 ### In der Notizvorschau
 
 - Mit <kbd>Strg</kbd> + <kbd>F</kbd> können Sie in der aktuellen Notiz suchen
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - mit <kbd>Up</kbd> und <kbd>Down</kbd> oder <kbd>F3</kbd> und <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> zum vorherigen und nächsten Treffer springen
   - <kbd>Esc</kbd> schließt die Suchleiste
 
 ### In der To-do-Liste
@@ -120,6 +121,7 @@
 ### Im Hauptfenster
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> erstellt eine neue Notiz mit dem aktuellen Datum und der Uhrzeit im Namen
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>N</kbd> erstellt eine neue Notiz in einem neuen Tab
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>F</kbd> lässt Sie nach Notizen suchen (im Namen der Notiz und ihren Inhalten)
 - <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> ermöglicht die Suche nach Notizen in allen Schlagwörtern / Unterordnern
@@ -164,7 +166,7 @@
 ### In der Notizsuchleiste
 
 - <kbd>Pfeil nach unten</kbd> oder <kbd>Tab</kbd> richtet den Fokus auf die Notizenliste
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> erstellt eine neue Notiz mit dem Text aus der Suchleiste als Überschrift
 
 ### In der Notizliste
 
@@ -176,7 +178,7 @@
 
 - <kbd>⌘ Cmd</kbd> + <kbd>Klicken</kbd> Sie auf einen Link, um ihn zu öffnen
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> ermöglicht die Suche in der aktuellen Notiz
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - mit <kbd>Up</kbd> und <kbd>Down</kbd> oder <kbd>F3</kbd> und <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> zum vorherigen und nächsten Treffer springen
   - <kbd>Esc</kbd> schließt die Suchleiste
 - Mit <kbd>⌘ Cmd</kbd> + <kbd>R</kbd> können Sie in der aktuellen Notiz suchen und ersetzen
 - <kbd>⌘ Cmd</kbd> + <kbd>D</kbd> dupliziert die aktuelle Zeile oder den ausgewählten Text
@@ -198,9 +200,9 @@
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>U</kbd> wechselt die Groß-/Kleinschreibung des ausgewählten Textes
 - <kbd>Tab</kbd> rückt den ausgewählten Text ein (funktioniert auch für mehrere Zeilen)
   - <kbd>⇧ Umschalt</kbd> + <kbd>Tab</kbd> hebt die Einrückung für den ausgewählten Text auf
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> nach einem Aufzählungszeichen rückt den Listeneintrag ein
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> nach einem Aufzählungszeichen verringert den Einzug des Listeneintrags
+- <kbd>Return</kbd> fügt in einer Liste einen neuen Listeneintrag hinzu
 - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Pfeil nach links</kbd> springt im Notizverlauf zurück
   - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Pfeil nach rechts</kbd> springt im Notizverlauf vorwärts
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Umschalt</kbd> + <kbd>1..9</kbd> setzt ein Notiz-Lesezeichen auf Lesezeichenplatz 1..9
@@ -221,7 +223,7 @@
 ### Im Notizvorschaufenster
 
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> ermöglicht die Suche in der aktuellen Notiz
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - mit <kbd>Up</kbd> und <kbd>Down</kbd> oder <kbd>F3</kbd> und <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> zum vorherigen und nächsten Treffer springen
   - <kbd>Esc</kbd> schließt die Suchleiste
 
 ### In der To-do-Liste

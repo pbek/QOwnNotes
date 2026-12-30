@@ -1,5 +1,5 @@
 # التثبيت على FreeBSD
 
-There is a community-created package for **FreeBSD** by _Matthew Stobbs_ at [QOwnNotes FreeBSD port](https://www.freshports.org/deskutils/qownnotes).
+تتوفر حزمة أنشأها _Matthew Stobbs_ من مجتمع **FreeBSD** في [منفذ QOwnNotes لـ FreeBSD](https://www.freshports.org/deskutils/qownnotes).
 
 شكرا جزيلا لـ&nbsp;Matthew!

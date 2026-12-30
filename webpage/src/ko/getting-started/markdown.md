@@ -40,10 +40,11 @@ Alt-H2
 
 ## 강조
 
+<!-- prettier-ignore -->
 ```markdown
-Emphasis, aka italics, with *asterisks* or _underscores_.
+강조, 즉 기울임꼴는 *별표* 또는 _밑줄_과 함께 사용됩니다.
 
-Strong emphasis, aka bold, with **asterisks** or __underscores__.
+강하게 강조하려면 **별표** 또는 __밑줄__을 사용하세요.
 
 **별표와 밑줄**을 함께 사용하여 강조합니다.
 ```
@@ -77,6 +78,7 @@ _밑줄_
 
 목록을 만드는 방법은 여러 가지가 있습니다.
 
+<!-- prettier-ignore -->
 ```markdown
 1. 첫 번째 정렬된 목록 항목
 2. 다른 항목
@@ -86,11 +88,11 @@ _밑줄_
 1. 실제 숫자는 중요하지 않습니다. 단지 숫자일 뿐입니다
 1. 그리고 또 다른 항목입니다.
 
-* Unordered list can use asterisks
+* 순서 없는 목록에는 별표를 사용할 수 있습니다.
 
-- Or minuses
+- 또는 빼기 기호
 
-+ Or pluses
++ 또는 더하기 기호
 ```
 
 ::: tip
@@ -158,6 +160,49 @@ http://www.example.com 또는 &lt;http://www.example.com&gt;
 </p>
 
 <h3 spaces-before="0">
+  Note embeds
+</h3>
+
+<p spaces-before="0">
+  An embed shows another note’s content directly in the <strong x-id="1">Note preview</strong>. Unlike a regular wiki link (`[[Weekly priorities]]`), it displays the content without making a copy.
+</p>
+
+<p spaces-before="0">
+  Note embeds are enabled by default, even when regular wiki-style links are off. To disable them, uncheck <strong x-id="1">Enable note embeds ![[note name]] in the preview</strong> in <strong x-id="1">Settings → Editor</strong>.
+</p>
+
+<ol start="1">
+  <li>
+    <p spaces-before="0">
+      Choose <strong x-id="1">Insert → Insert note embed…</strong> and select a note. Choose <strong x-id="1">Entire note</strong> or pick a heading to embed only that section.
+    </p>
+  </li>
+  
+  <li>
+    <p spaces-before="0">
+      Open the <strong x-id="1">Note preview</strong> to see the result. Click the source link at the top of the embed to open the original note.
+    </p>
+  </li>
+</ol>
+
+<p spaces-before="0">
+  You can also type either form directly in the editor. Put each embed on its own line:
+</p>
+
+<pre><code class="markdown">![[Weekly priorities]]
+
+![[Website redesign#Next steps]]
+</pre>
+
+<p spaces-before="0">
+  The second example shows <strong x-id="1">Next steps</strong>, including any subheadings, and stops before the next heading of the same or higher level. Relative links and images are resolved from the source note’s location. When note embeds are enabled, the editor highlights them as links. <kbd>Ctrl</kbd>-click an embed to open the source note and jump to the embedded heading, if specified. The host note stores only the embed markup.
+</p>
+
+<p spaces-before="0">
+  <img src="/screenshots/screenshot-note-embeds.webp" alt="Weekly review in QOwnNotes, with Markdown for a whole-note embed and a section embed on the left and both rendered on the right" />
+</p>
+
+<h3 spaces-before="0">
   Footnotes
 </h3>
 
@@ -188,6 +233,27 @@ This is a statement with a named footnote.[^source]
 
 <pre><code class="markdown">- [웹페이지 이름](https://www.example.com) #tag1 #tag2 일부 설명 및 태그
 </pre>
+
+<h2 spaces-before="0">
+  LaTeX math
+</h2>
+
+<p spaces-before="0">
+  <img src="/screenshots/screenshot-latex-math.webp" alt="Highlighted LaTeX formulas in the QOwnNotes editor beside their rendered preview" />
+</p>
+
+<p spaces-before="0">
+  LaTeX math renders in the note preview by default, without a script or an internet connection. Write `$E = mc^2$` for inline math. For display math, put `$$` on its own line before and after the formula:
+</p>
+
+<pre><code class="markdown">$$
+\frac{1}{2} + \frac{1}{2} = 1
+$$
+</pre>
+
+<p spaces-before="0">
+  The editor highlights LaTeX commands, numbers, and operators in formulas. Unsupported formulas are shown as source in the preview. To disable rendering, uncheck <strong x-id="1">Render LaTeX math in the preview</strong> in <strong x-id="1">Settings → Preview</strong>. This does not affect editor highlighting, the Markdown source, or standard note exports.
+</p>
 
 <h2 spaces-before="0">
   이미지
@@ -302,7 +368,7 @@ cd Notes
 </pre>
 
 <pre>
-현재 지원되는 언어(및 코드 블록 식별자)는 다음과 같습니다:
+Currently, supported languages (and code block identifiers) are:
 
 - BASh scripting, `bash`
 - C, `c`
@@ -324,6 +390,8 @@ cd Notes
 - JavaScript, `js`
 - JSON, `json`
 - Makefile, `make`
+- Markdown, `markdown` or `md` (highlights source such as headings, emphasis,
+  lists, links, images, and inline code in the editor and preview)
 - Nix, `nix`
 - PHP, `php`
 - Python, `py`
@@ -345,9 +413,12 @@ cd Notes
 - YAML, `yml`
 - YAML, `yaml`
 
+The editor and Markdown preview also highlight React tags and attributes in
+`jsx` and `react` code blocks, and in TypeScript blocks marked `tsx`.
+
 ## Tables
 
-테이블은 핵심 마크다운 사양의 일부는 아니지만, QOwnNotes 미리보기가 이를 지원합니다.
+Tables aren't part of the core Markdown spec, but the QOwnNotes preview supports them.
 
 ```마크다운
 콜론은 열을 정렬하는 데 사용할 수 있습니다.
@@ -399,6 +470,45 @@ cd Notes
 </p>
 
 <h2 spaces-before="0">
+  Callouts
+</h2>
+
+<p spaces-before="0">
+  A blockquote that starts with `[!NOTE]`, `[!TIP]` or `[!WARNING]` is shown as a callout in the note preview and in HTML and PDF exports.
+</p>
+
+<pre><code class="markdown">&gt; [!NOTE]
+&gt; Without a custom title, the callout is titled **Note**, **Tip** or **Warning**.
+
+&gt; [!WARNING] Before upgrading
+&gt; Back up your note folder first.
+&gt;
+&gt; - The text can contain any other Markdown
+</pre>
+
+<p spaces-before="0">
+  The type isn't case-sensitive and has to be on the first line of the blockquote. A custom title is shown as plain text after the name of the type, like <em x-id="4">Warning: Before upgrading</em>.
+</p>
+
+<p spaces-before="0">
+  Use <strong x-id="1">Insert → Insert callout…</strong> to add an empty callout, or select some lines first to wrap them in one. You can also run it with <strong x-id="1">Find action</strong> or assign a shortcut to it in the <em x-id="4">Shortcuts settings</em>.
+</p>
+
+<p spaces-before="0">
+  The first line of a callout is also highlighted in the note editor. You can change the colors under <strong x-id="1">Callout (note)</strong>, <strong x-id="1">Callout (tip)</strong> and <strong x-id="1">Callout (warning)</strong> in the <em x-id="4">Editor fonts & colors settings</em>. The editor, the note preview and the exports use the same entries. If you use a dark color schema, exports use the default light colors.
+</p>
+
+<p spaces-before="0">
+  If you want to see callouts as ordinary blockquotes in the note preview and in exports, turn off <strong x-id="1">Render Markdown callouts</strong> in the <em x-id="4">Preview settings</em>.
+</p>
+
+<p spaces-before="0">
+  ::: tip
+Callouts are ordinary blockquotes in your note, so other Markdown applications can still show them. Other types and foldable callouts like `[!TIP]-` aren't supported yet and stay blockquotes in the preview.
+:::
+</p>
+
+<h2 spaces-before="0">
   수평 규칙
 </h2>
 
@@ -406,6 +516,7 @@ cd Notes
   수평 규칙을 얻는 세 가지 방법이 있습니다: 하이픈, 별표 또는 밑줄을 사용할 수 있습니다.
 </p>
 
+<!-- prettier-ignore -->
 <pre><code class="markdown">3개 이상...
 
 Hyphens
@@ -488,8 +599,8 @@ ___
 </pre>
 
 <p spaces-before="0">
-  ::: 팁
-미리보기에서 확인란을 선택하거나 선택 취소할 수 있습니다.
+  ::: tip
+Press <kbd>Alt</kbd> + <kbd>L</kbd> in the note editor to insert a checkbox list item. You can check/un-check checkboxes in the preview.
 :::
 </p>
 
@@ -513,4 +624,16 @@ description: 일부 설명
 
 <p spaces-before="0">
   이 예제 노트의 파일 이름은 `Note headline starts here.md`입니다.
+</p>
+
+<p spaces-before="0">
+  To edit simple YAML front matter, open <strong x-id="1">Window → Panels → Show Note properties panel</strong>. Use <strong x-id="1">Add</strong>, <strong x-id="1">Edit</strong>, or <strong x-id="1">Remove</strong> to change a property in the [Note properties panel](/panels/note-properties.html). The panel supports text, decimal numbers, booleans (`true` or `false`), dates (`YYYY-MM-DD`), and lists of these values. Choose <strong x-id="1">List</strong> and use <strong x-id="1">Add item</strong> to enter each value separately. Changes go into the Markdown source and can be undone in the note editor.
+</p>
+
+<p spaces-before="0">
+  You can still edit the YAML directly in the note editor. If the panel encounters malformed YAML or other constructs, such as nested mappings, it leaves the front matter untouched.
+</p>
+
+<p spaces-before="0">
+  To browse and filter multiple notes by their properties, see the [Saved property views panel](/panels/saved-property-views.html).
 </p>

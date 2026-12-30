@@ -123,7 +123,7 @@ graph TB
 
 - QOwnNotes **stocke les notes** dans votre dossier de notes **sous forme de fichiers Markdown**
 - Il peut parler à votre serveur Nextcloud / ownCloud **pour partager publiquement des notes** avec d'autres personnes
-- You can also **access your note history and trash** on your Nextcloud / ownCloud server via the [QOwnNotes Nextcloud App](#qownnotes-nextcloud-app)
+- Vous pouvez aussi **accéder à votre historique de notes et à votre corbeille** sur votre serveur Nextcloud / ownCloud via l’[Application Nextcloud QOwnNotes](#qownnotes-nextcloud-app)
 - Les listes de tâches sur votre serveur Nextcloud / ownCloud sont accessibles depuis QOwnNotes
 - **QOwnNotes ne synchronise pas vos notes** et vos fichiers multimédias / pièces jointes !
   - La synchronisation de fichiers est une entreprise complexe, il existe déjà d'excellentes solutions de synchronisation de fichiers (voir [Client de synchronisation de bureau Nextcloud](#nextcloud-desktop-sync-client))
@@ -134,6 +134,20 @@ graph TB
 - Vos notes sont stockées sous forme de **fichiers Markdown en texte brut** sur votre ordinateur de bureau
 - Vous pouvez utiliser n'importe quel éditeur de texte que vous aimez à côté de QOwnNotes pour afficher ou modifier vos fichiers de notes
 - **Synchronisez vos notes** avec d'autres appareils (bureau et mobile) avec votre client de synchronisation [Nextcloud](https://nextcloud.com/) ou [ownCloud](https://owncloud.org/) sur votre serveur
+
+### Symlinks to external notes and folders
+
+By default, notes and subfolders linked to locations outside the note folder are hidden. Links whose targets stay inside the note folder continue to work.
+
+To edit external Markdown files through symlinks, select the note folder in **Settings → Note folders** and enable **Allow external symlinks (unsafe)**. For linked directories, also enable **Use note subfolders**. The permission applies only to that note folder and takes effect after closing settings.
+
+::: warning
+Enable this only for trusted note folders. Editing or renaming a note inside a linked
+directory modifies the external files. Links received through syncing or shared repositories
+can point to sensitive files. Other path security checks remain enabled.
+:::
+
+Deleting a symlinked subfolder removes only the link, not the target directory. Broken links and recursive directory links are not shown.
 
 ## Extension de navigateur QOwnNotes
 
@@ -238,19 +252,19 @@ Il existe une [liste de fournisseurs Nextcloud gérée par la communauté](https
 Bien sûr, d'autres solutions comme **Dropbox**, **Syncthing**, **Seafile** ou BitTorrent Sync peuvent également être utilisées pour héberger vos notes ou d'autres fichiers.
 :::
 
-## QOwnNotes Nextcloud App
+## Application Nextcloud QOwnNotes
 
-[**QOwnNotes for Nextcloud**](https://github.com/qownnotes/qownnotes-nextcloud) lets you **edit your notes in the web**, including **note subfolders** and **tags**, and provides the server APIs for QOwnNotes Desktop and QOwnNotes Android.
+[**QOwnNotes pour Nextcloud**](https://github.com/qownnotes/qownnotes-nextcloud) vous permet de **modifier vos notes depuis le Web**, y compris les **sous-dossiers de notes** et les **tags**, et fournit les API serveur pour les applications QOwnNotes pour bureau et pour Android.
 
-- Notes stay **plain Markdown files** in your Nextcloud
-- Tags are shared with QOwnNotes Desktop and Android through the note folder's `notes.sqlite`
-- Access to your server-side **trashed notes** and **note versions**
+- Les notes restent des **fichiers Markdown ordinaires** dans votre Nextcloud
+- Les tags sont partagés avec les applications QOwnNotes pour bureau et pour Android à travers le `notes.sqlite` du dossier de notes
+- Accès à vos **notes de la corbeille** et vos **versions de notes** côté-serveur
 
 ::: tip
-Please visit [QOwnNotes Nextcloud App](qownnotes-nextcloud.md) for more information.
+Pour plus d’informations, visitez [Application Nextcloud QOwnNotes](qownnotes-nextcloud.md).
 :::
 
-<small>The QOwnNotes Nextcloud App replaces the former [QOwnNotesAPI](https://github.com/pbek/qownnotesapi) app and, for QOwnNotes Android, the [Nextcloud Notes](https://github.com/nextcloud/notes) server app. QOwnNotesAPI is still available for ownCloud servers.</small>
+<small>L’application Nextcloud QOwnNotes remplace l’ancienne application [QOwnNotesAPI](https://github.com/pbek/qownnotesapi) et, pour QOwnNotes Android, l’application serveur [Nextcloud Notes](https://github.com/nextcloud/notes). QOwnNotesAPI reste disponible pour les serveurs ownCloud.</small>
 
 ## Application serveur Nextcloud Deck
 
@@ -260,10 +274,10 @@ Vous pouvez utiliser QOwnNotes pour rapidement créer des **cartes** dans [**Nex
 
 [QOwnNotes pour Android](https://github.com/qownnotes/qownnotes-android) est l’application recommandée pour accéder à vos notes Nextcloud / ownCloud depuis votre **appareil mobile**.
 
-It is an **offline-capable Markdown notes app** for Android that synchronizes with your Nextcloud server through the [QOwnNotes Nextcloud App](#qownnotes-nextcloud-app).
+C’est une **application de notes Markdown pouvant fonctionner hors-ligne** pour Android qui se synchronise avec votre serveur Nextcloud à travers l’[application Nextcloud QOwnNotes](#qownnotes-nextcloud-app).
 
 - Elle utilise **Room** comme source de vérité locale, les modifications étant immédiatement mises en cache et synchronisées dès que le serveur est atteignable
-- It talks to the **QOwnNotes Nextcloud App** on your server, giving you access to **note version history** and the **server-side trash bin**
+- Elle interagit avec l’**application Nextcloud QOwnNotes** sur votre serveur, vous donnant accès à votre **historique de versions de notes** et à la **corbeille distante**
 - Elle supporte l’importation du **Single Sign-On** depuis l’application Android de Nextcloud Files
 - Elle peut faire une prévisualisation des **Markdown CommonMark et GitHub Flavored**, des listes de cases à cocher à trois états (non fait, fait et partiel), les liens-wiki, les tableaux, le code délimité, et les images distantes
 - Elle fournit un **éditeur Markdown** avec des actions de formattage, annuler/refaire, une préservation de curseur, et une persistance des brouillons locaux

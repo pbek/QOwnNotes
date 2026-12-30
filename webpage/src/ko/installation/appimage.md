@@ -30,6 +30,35 @@ Current QOwnNotes AppImages include the required FUSE userspace library and do n
 glibc 버전이 너무 오래되어 앱이미지를 실행하는 데 문제가 있는 경우 [OBS에서 빌드한 AppImage](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/AppImage/QOwnNotes-latest-x86_64.AppImage)를 사용해 볼 수 있으며, 이 앱이미지는 glibc 2.16으로 빌드해야 합니다.
 :::
 
+## Fcitx input on KDE Plasma Wayland
+
+If Chinese or other input through Fcitx 5 does not work in the AppImage on **KDE Plasma with native Wayland**, a global `QT_IM_MODULE=fcitx` setting may be the cause. The AppImage bundles its own Qt but currently does not include the Fcitx Qt input-method plugin. Explicitly requesting that plugin prevents Qt from using native Wayland input.
+
+Fully quit QOwnNotes first, including any instance in the system tray, then try:
+
+```bash
+env -u QT_IM_MODULE ./QOwnNotes-x86_64.AppImage
+```
+
+If you also have `QT_IM_MODULES` configured, unset both variables for this launch:
+
+```bash
+env -u QT_IM_MODULE -u QT_IM_MODULES ./QOwnNotes-x86_64.AppImage
+```
+
+Select **Fcitx 5** in Plasma's **System Settings → Virtual Keyboard** so that Plasma starts it with the required Wayland connection. See [Fcitx's Plasma/Wayland guidance](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#KDE_Plasma).
+
+These commands only change the environment for this launch. If this resolves the problem, use the same environment override in an application-specific launcher rather than changing your global input-method settings.
+
+::: warning
+This workaround is for native Wayland input on KDE Plasma, not X11/XWayland.
+Do not unset input-method variables globally: other applications may need them.
+If you need direct Fcitx Qt integration, consider the native QOwnNotes package
+from your distribution instead.
+:::
+
+For the investigation and confirmed workaround, see [issue #3849](https://github.com/pbek/QOwnNotes/issues/3849).
+
 ## 포터블 모드
 
 `--portable` 인수를 전달하여 AppImage를 **포터블 모드**에서 실행할 수 있습니다:
@@ -54,9 +83,9 @@ AppImage 파일이 포함된 디렉터리가 쓰기 가능한지 확인하여, �
 ::: tip
 If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages on your Linux distribution and restart your desktop session.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse`.
+GNOME 및 Secret Service를 사용하는 다른 데스크톱 환경에서는 `gnome-keyring`, `libsecret`, `seahorse`를 설치하세요.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+KDE Plasma에서는 `kwalletmanager`와 같은 KWallet 지원 패키지를 설치하세요.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+데스크톱 키체인을 사용할 수 없으면 QOwnNotes는 기존 암호화 방식으로 돌아갑니다.
 :::

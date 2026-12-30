@@ -135,6 +135,20 @@ graph TB
 - Sie können einen beliebigen Texteditor neben QOwnNotes verwenden, um Ihre Notizdateien anzuzeigen oder zu bearbeiten
 - **Synchronisieren Sie Ihre Notizen** auf anderen Geräten (Desktop & Mobile) mit Ihrem [Nextcloud](https://nextcloud.com/) oder [ownCloud](https://owncloud.org/)-Client auf Ihrem Server
 
+### Symlinks to external notes and folders
+
+By default, notes and subfolders linked to locations outside the note folder are hidden. Links whose targets stay inside the note folder continue to work.
+
+To edit external Markdown files through symlinks, select the note folder in **Settings → Note folders** and enable **Allow external symlinks (unsafe)**. For linked directories, also enable **Use note subfolders**. The permission applies only to that note folder and takes effect after closing settings.
+
+::: warning
+Enable this only for trusted note folders. Editing or renaming a note inside a linked
+directory modifies the external files. Links received through syncing or shared repositories
+can point to sensitive files. Other path security checks remain enabled.
+:::
+
+Deleting a symlinked subfolder removes only the link, not the target directory. Broken links and recursive directory links are not shown.
+
 ## QOwnNotes-Browsererweiterung
 
 Sie können Ihre **Browser-Lesezeichen** mit QOwnNotes verwalten oder sie als **Webclipper** verwenden.
@@ -238,7 +252,7 @@ Es gibt eine [von der Community gepflegte Liste der Nextcloud-Anbieter](https://
 Natürlich können auch andere Lösungen wie **Dropbox**, **Syncthing**, **Seafile** oder BitTorrent Sync verwendet werden, um Ihre Notizen und andere Dateien zu hosten.
 :::
 
-## QOwnNotes Nextcloud App
+## QOwnNotes-Nextcloud-App
 
 [**QOwnNotes for Nextcloud**](https://github.com/qownnotes/qownnotes-nextcloud) lets you **edit your notes in the web**, including **note subfolders** and **tags**, and provides the server APIs for QOwnNotes Desktop and QOwnNotes Android.
 
@@ -256,7 +270,7 @@ Please visit [QOwnNotes Nextcloud App](qownnotes-nextcloud.md) for more informat
 
 Sie können QOwnNotes verwenden, um **Karten** schnell in [**Nextcloud Deck**](https://github.com/nextcloud/deck) zu erstellen.
 
-## QOwnNotes Android
+## QOwnNotes für Android
 
 [QOwnNotes for Android](https://github.com/qownnotes/qownnotes-android) is the recommended app to access your Nextcloud / ownCloud notes from your **mobile device**.
 

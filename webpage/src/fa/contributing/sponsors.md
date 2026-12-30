@@ -1,5 +1,5 @@
 # حامیان مالی
 
-A big thank-you to [JetBrains](http://www.jetbrains.com) for a free license to their development products!
+از [JetBrains](http://www.jetbrains.com) بابت ارائهٔ مجوز رایگان ابزارهای توسعه‌اش صمیمانه سپاسگزاریم!
 
-[![JetBrains logo](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)
+[![نشان JetBrains](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)

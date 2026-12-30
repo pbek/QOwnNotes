@@ -1,10 +1,10 @@
-# Markdown LSP
+# 마크다운 LSP
 
 QOwnNotes supports integration with a **Markdown Language Server Protocol (LSP)** server for
 enhanced editing features such as diagnostics (linting), completions, code actions, and
 document formatting directly in the note editor.
 
-## Features
+## 기능
 
 - Colored underlines for detected Markdown issues and rule violations
 - Context-menu **code actions** for diagnostics (e.g. quick fixes suggested by the server)
@@ -26,7 +26,7 @@ Two Markdown LSP servers are known and supported out of the box:
 Any LSP-compatible Markdown server that communicates over `stdio` should also work by
 configuring the command manually.
 
-## Setup
+## 설정
 
 Open `Settings` and navigate to `Editor -> Markdown LSP`.
 
@@ -42,7 +42,7 @@ Open `Settings` and navigate to `Editor -> Markdown LSP`.
   the LSP initialization handshake against your current note folder
 - Use **Reset ignored rules** to clear all previously ignored diagnostic rule IDs
 
-## How It Works
+## 작동 방식
 
 - When you open a note, QOwnNotes sends a `textDocument/didOpen` notification to the server
 - While you type, changes are forwarded via `textDocument/didChange` using incremental sync
@@ -92,16 +92,16 @@ Pre-built binaries for Linux, macOS, and Windows are available on the
 
 After installing, set the **Command** to `rumdl` and the **Arguments** to `server`.
 
-## Notes
+## 참고
 
 - The LSP client communicates with the server over `stdio` (standard input/output)
 - The server process is started with the current note folder as the workspace root
 - Ignored rules are stored persistently and can be cleared with **Reset ignored rules**
 - If the server cannot be started, QOwnNotes shows a warning in the status area
 
-## Related
+## 관련
 
-- [Spellchecking](spellchecking.md)
+- [맞춤법](spellchecking.md)
 - [LanguageTool](languagetool.md)
 - [Harper](harper.md)
-- [Concept](../getting-started/concept.md)
+- [개념](../getting-started/concept.md)

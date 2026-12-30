@@ -1,6 +1,6 @@
 # Installer depuis Snap
 
-There is a snap `qownnotes` in the [Snap store](https://snapcraft.io/qownnotes). The current AMD64 snap uses Qt 6.
+Il existe un snap `qownnotes` dans le [Snap store](https://snapcraft.io/qownnotes). Le snap actuel pour AMD64 utilise Qt 6.
 
 Vous pouvez l'installer en tapant :
 
@@ -24,7 +24,7 @@ QOwnNotes repassera sur le chiffrement obsolète si le porte-clés de l’enviro
 :::
 
 ::: tip
-In a Wayland session the snap runs natively on Wayland, otherwise it uses X11. If you run into Wayland related issues, you can force X11 (XWayland) by starting QOwnNotes with `QOWNNOTES_SNAP_FORCE_X11=1 qownnotes`.
+Le snap exécute nativement sous Wayland dans une session Wayland, sinon il utilise X11. If you run into Wayland related issues, you can force X11 (XWayland) by starting QOwnNotes with `QOWNNOTES_SNAP_FORCE_X11=1 qownnotes`.
 :::
 
 ::: tip

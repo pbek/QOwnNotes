@@ -39,7 +39,7 @@ sudo mv /tmp/qc /usr/local/bin/qc && \
 
 ![socket-server-token](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+قبل استخدام مدير مقتطفات الأوامر، عليك تفعيل _خادم WebSocket_ ‏(2) في إعدادات _امتداد المتصفح / مقتطفات الأوامر_ ‏(1) في QOwnNotes.
 
 ثم يجب عليك إظهار رمز الأمان (3) ونسخه (4).
 

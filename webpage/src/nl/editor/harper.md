@@ -3,19 +3,19 @@
 QOwnNotes can use [Harper](https://writewithharper.com/) for optional
 **offline grammar and style checking** in the note editor.
 
-It complements the existing [spellchecking](spellchecking.md) support instead of replacing it.
+Dit vult de bestaande [spellingcontrole](spellchecking.md) aan en vervangt deze niet.
 
 ![harper-demo](/img/editor/harper.webp)
 
-## Features
+## Kenmerken
 
 - Colored underlines for detected grammar, style, punctuation, and wording issues
-- Context-menu suggestions for replacements
+- Vervangingssuggesties in het snelmenu
 - `Ignore this rule` and `Ignore word` actions in the context menu
 - A quick toggle in the **Edit** menu with `Check grammar with Harper`
 - Local checking with the `harper-ls` language server over `Stdio` or `TCP`
 
-## Setup
+## Configuratie
 
 Open `Settings` and select `Editor -> Harper`.
 
@@ -34,7 +34,7 @@ Open `Settings` and select `Editor -> Harper`.
   - `Australian`
   - `Canadian`
   - `Indian`
-- Adjust the `Check delay` to control how long QOwnNotes waits after typing before sending a request
+- Met `Check delay` stelt u in hoe lang QOwnNotes na het typen wacht voordat het een verzoek verzendt
 - Select which linters should be enabled
   - `Spell Check`
   - `Sentence Capitalization`
@@ -52,22 +52,22 @@ Open `Settings` and select `Editor -> Harper`.
 Use `Test Connection` to verify that QOwnNotes can either start `harper-ls` in `Stdio` mode or
 reach the configured server in `TCP` mode.
 
-## How It Works
+## Werking
 
-- QOwnNotes checks visible editor blocks instead of the whole document at once
-- Empty lines, headings, and code blocks are skipped
+- QOwnNotes controleert de zichtbare blokken in de editor in plaats van het hele document in één keer
+- Lege regels, koppen en codeblokken worden overgeslagen
 - Requests are debounced so Harper is not queried on every keystroke
-- Results are shown inline in the Markdown editor
+- De resultaten worden direct in de tekst van de Markdown-editor getoond
 - Harper and LanguageTool can be enabled at the same time
 
-## Notes
+## Opmerkingen
 
 - Harper support is optional and depends on the feature being enabled in your build
 - `Stdio` mode is the simplest setup for local offline checking
 - If Harper cannot be reached, QOwnNotes shows a warning and stops checking until it is available again
 
-## Related
+## Gerelateerde onderwerpen
 
-- [Spellchecking](spellchecking.md)
+- [Spellingcontrole](spellchecking.md)
 - [LanguageTool](languagetool.md)
 - [Concept](../getting-started/concept.md)

@@ -8,19 +8,19 @@ xbps-install -S qownnotes
 ```
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Falls QOwnNotes `Could not write secret to keychain` protokolliert, installieren Sie die fehlenden Secret-Service-Pakete und starten Sie Ihre Desktop-Sitzung neu.
 
-For GNOME and other Secret Service based desktops:
+Für GNOME und andere Desktopumgebungen, die Secret Service verwenden:
 
 ```bash
 sudo xbps-install -S gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+Für KDE Plasma:
 
 ```bash
 sudo xbps-install -S kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ist der Schlüsselbund der Desktopumgebung nicht verfügbar, verwendet QOwnNotes das ältere Verschlüsselungsverfahren.
 :::

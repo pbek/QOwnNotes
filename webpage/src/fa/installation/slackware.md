@@ -2,9 +2,9 @@
 
 ## Slackware 15.0
 
-First install [Qt 6 from SlackBuilds.org](https://slackbuilds.org/repository/15.0/libraries/qt6/), including its required dependencies.
+ابتدا [Qt 6 از SlackBuilds.org](https://slackbuilds.org/repository/15.0/libraries/qt6/) را همراه با وابستگی‌های لازم نصب کنید.
 
-Then check out the QOwnNotes SlackBuilds repository and build the application.
+سپس مخزن SlackBuilds مربوط به QOwnNotes را دریافت کنید و برنامه را بسازید.
 
 ```bash
 cd /tmp
@@ -18,11 +18,11 @@ cd qownnotes-slackbuilds/15.0/qownnotes
 [اسلکبیلدز QOwnNotes در گیت هاب](https://github.com/pbek/qownnotes-slackbuilds/)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install a Secret Service implementation and restart your desktop session.
+اگر QOwnNotes پیام `Could not write secret to keychain` را ثبت کرد، یکی از پیاده‌سازی‌های Secret Service را نصب کنید و نشست دسکتاپ را دوباره راه‌اندازی کنید.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse` from your Slackware repositories or SlackBuilds.
+برای GNOME و سایر محیط‌های مبتنی بر Secret Service، بسته‌های `gnome-keyring`، `libsecret` و `seahorse` را از مخزن‌های Slackware یا SlackBuilds نصب کنید.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+برای KDE Plasma، بستهٔ پشتیبانی از KWallet، مانند `kwalletmanager`، را نصب کنید.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+اگر دسته‌کلید محیط دسکتاپ در دسترس نباشد، QOwnNotes از روش قدیمی رمزگذاری استفاده می‌کند.
 :::

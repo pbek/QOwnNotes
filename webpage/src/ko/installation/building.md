@@ -4,6 +4,8 @@
 
 소스 코드에서 직접 QOwnNotes를 빌드할 수도 있습니다.
 
+Current sources require **Qt 5.13 or newer**, or **Qt 6.0 or newer**. Qt 5.13.2 is the oldest version covered by the build CI; qmake and CMake reject older Qt 5 versions.
+
 git 저장소에서 마지막 릴리스의 코드를 직접 확인하세요:
 
 ```bash

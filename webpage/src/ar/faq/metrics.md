@@ -2,7 +2,7 @@
 
 ## لماذا المقاييس مفيدة؟
 
-QOwnNotes (as in the application itself) is **developed by mostly one person in his spare time**.
+يطوّر QOwnNotes (التطبيق نفسه) **شخص واحد في الغالب خلال وقت فراغه**.
 
 يتم بناء الإصدارات للعديد من المنصات والتوزيعات (غالبا نسخ قديمة جدا منها). والحفاظ عليهم مستمرين لهُو عمل شاق.
 

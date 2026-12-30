@@ -1,5 +1,5 @@
 # Telepítse a FreeBSD-re
 
-There is a community-created package for **FreeBSD** by _Matthew Stobbs_ at [QOwnNotes FreeBSD port](https://www.freshports.org/deskutils/qownnotes).
+A **FreeBSD** közösség számára _Matthew Stobbs_ készített csomagot, amely a [QOwnNotes FreeBSD portjánál](https://www.freshports.org/deskutils/qownnotes) érhető el.
 
 Nagy köszönet Matthewnak!

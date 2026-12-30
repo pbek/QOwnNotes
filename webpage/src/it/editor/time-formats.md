@@ -1,8 +1,6 @@
 # Formati dell'ora
 
-È possibile utilizzare il proprio formato dell'ora quando si inserisce l'ora corrente in una nota.
-
-Puoi usare questa pagina per costruire un formato orario personalizzato. Puoi inserire una stringa in _Nota_ > _Impostazioni_ > _Editor_ > _Inserisci ora corrente_.
+Usa le espressioni qui sotto per creare un formato di data e ora per l’azione _Inserisci data e ora correnti_. Inserisci il formato in _Nota_ > _Impostazioni_ > _Editor_ > _Inserisci data e ora correnti_. Se lasci vuoto il formato, l’azione inserisce solo la data nel formato breve del sistema.
 
 ## Espressioni per la data
 
@@ -47,10 +45,8 @@ Puoi usare questa pagina per costruire un formato orario personalizzato. Puoi in
 | `hh:mm:ss.zzz`     | 14:13:09.042     |
 | `h:m:s ap`         | 2:13:9 pm        |
 
+Puoi usare questa pagina per costruire un formato orario personalizzato. Puoi inserire una stringa in _Nota_ > _Impostazioni_ > _Editor_ > _Inserisci ora corrente_.
+
 ::: tip Info
 Dai un'occhiata alla [documentazione Qt](http://doc.qt.io/qt-5/qdatetime.html#toString) per ulteriori informazioni sui formati dell'ora.
-:::
-
-::: tip
-Se devi eseguire operazioni più complesse per visualizzare l'ora corrente, prendi in considerazione la creazione di un'[azione personalizzata](../scripting/methods-and-objects.md#registering-a-custom-action).
 :::

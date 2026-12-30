@@ -264,33 +264,36 @@ Puede que quiera echar un vistazo al ejemplo [scribble.qml](https://github.com/p
 
 ```cpp
 /**
- * Registra una acción personalizada
+ * Registers a custom action
  *
- * @param identifier el identificador de la acción
- * @param menuText el texto que se muestra en el menú
- * @param button Envía el texto que se muestra en el botón
- * (no se verá ningún botón si está vacío)
- * @param icon la ruta del archivo del icono o el nombre de un icono de tema de freedesktop
- * encontrará una lista de iconos aquí:
- * https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html
- * @param useInNoteEditContextMenu si es verdadero, usar la acción del menú contextual
- * de la edición de la nota (por defecto: falso)
- * @param hideButtonInToolbar si es verdadero, el botón no se mostrará en el
- * barra de herramientas de acciones personalizadas (por defecto: falso)
- * @param useInNoteListContextMenu si es verdadero, usar la acción del menú contextual 
- * de la lista de la nota (por defecto: falso)
+ * @param identifier the identifier of the action
+ * @param menuText the text shown in the menu
+ * @param buttonText the text shown in the button
+ *                   (no button will be viewed if empty)
+ * @param icon the icon file path or the name of a freedesktop theme icon
+ *             you will find a list of icons here:
+ *             https://specifications.freedesktop.org/icon-naming-spec/icon-naming-spec-latest.html
+ * @param useInNoteEditContextMenu if true use the action in the note edit
+ *                                 context menu (default: false)
+ * @param hideButtonInToolbar if true the button will not be shown in the
+ *                            custom action toolbar (default: false)
+ * @param useInNoteListContextMenu if true use the action in the note list
+ *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the Tags context
+ *                                menu (default: false)
  */
-void ScriptingService:: registerCustomAction (identificador QString,
+void ScriptingService::registerCustomAction(QString identifier,
                                             QString menuText,
                                             QString buttonText,
-                                            Icono de QString,
+                                            QString icon,
                                             bool useInNoteEditContextMenu,
                                             bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu);
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu);
 ```
 
 ::: tip
-También puede asignar accesos directos locales y globales a sus acciones personalizadas en la _Configuración de accesos directos_.
+También puede asignar accesos directos locales y globales a sus acciones personalizadas en la _Configuración de accesos directos_. To jump to the custom actions section, select **Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: warning
@@ -1588,6 +1591,38 @@ script.log(script.selectedNotesIds());
 
 Puede que quiera echar un vistazo al ejemplo [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
 
+## Getting the selected tag IDs
+
+Call `script.selectedTagIds()` to get a list of the IDs of the tags currently selected in the **Tags** panel. It returns an empty list if no real tags are selected. **All notes** and **Untagged notes** are filters and are not included. Nested tags can share a name, so use `script.fetchTagById(id)` to get the corresponding `Tag` object (or `null` if the tag no longer exists). The object provides the tag's `name`, `parentId`, and linked `notes`.
+
+To show a custom action in the **Tags** context menu, set the final `useInTagListContextMenu` argument of [`registerCustomAction`](#registering-a-custom-action) to `true`. The action is shown in that context menu only when at least one real tag is selected. The `customActionInvoked` callback still receives just the action identifier.
+
+```qml
+import QtQml 2.0
+import QOwnNotesTypes 1.0
+
+Script {
+    function init() {
+        script.registerCustomAction("logSelectedTags", "Log selected tags",
+                                    "", "", false, true, false, true);
+    }
+
+    function customActionInvoked(identifier) {
+        if (identifier !== "logSelectedTags") {
+            return;
+        }
+
+        const ids = script.selectedTagIds();
+        for (let i = 0; i < ids.length; i++) {
+            const tag = script.fetchTagById(ids[i]);
+            if (tag) {
+                script.log(tag.name + " (" + tag.id + ")");
+            }
+        }
+    }
+}
+```
+
 ## Activar una acción del menú
 
 ### Llamada y parámetros del método
@@ -1705,7 +1740,7 @@ QString ScriptingService::inputDialogGetItem(
          int actual, bool editable);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+Si haces clic en `Cancel` o pulsas `Escape`, se devuelve una cadena vacía.
 
 ### Ejemplo
 
@@ -1722,7 +1757,7 @@ Puede que quiera echar un vistazo al ejemplo [input-dialogs.qml](https://github.
 
 ## Abrir un diálogo de entrada con una edición de línea
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```cpp
 /**
@@ -1769,7 +1804,7 @@ QString ScriptingService::inputDialogGetMultiLineText(
 
 Se devolverá una cadena vacía si se pulsa en `Cancelar` o se presiona `Escape`.
 
-### Example
+### Ejemplo
 
 ```js
 var resultado = script.inputDialogGetMultiLineText(
@@ -1782,7 +1817,7 @@ script.log(resultado);
 
 ## Abrir un diálogo para mostrar las diferencias entre dos textos
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```cpp
 /**
@@ -1862,7 +1897,7 @@ if(script.fileExists(rutaArchivo)){
 
 ## Escribir texto en un archivo
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```cpp
 /**
@@ -1876,7 +1911,7 @@ if(script.fileExists(rutaArchivo)){
 bool ScriptingService::writeToFile(const QString &filePath, const QString &data, bool createParentDirs);
 ```
 
-### Example
+### Ejemplo
 
 ```js
 var result = script.writeToFile(filePath, html);
@@ -1889,7 +1924,7 @@ Puede que quiera echar un vistazo al ejemplo [export-notes-as-one-html.qml](http
 
 You don't need to write your own date formatting function in your scripts. The QML engine already provides `Qt.formatDateTime`, `Qt.formatDate` and `Qt.formatTime` to format a JavaScript `Date` object with a format string.
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```js
 /**
@@ -1930,7 +1965,7 @@ For all available placeholders please take a look at the Qt documentation of [QD
 The placeholders are case-sensitive. `yyyy` is the year and `MM` is the month, while `mm` is the minute. Placeholders like `YYYY` or `DD`, which are known from other date libraries, are not supported. ISO week numbers are also not supported by the format strings.
 :::
 
-### Example
+### Ejemplo
 
 ```js
 var date = new Date();
@@ -1952,7 +1987,7 @@ var note = script.currentNote();
 script.log(Qt.formatDateTime(note.fileLastModified, "yyyy-MM-dd HH:mm:ss"));
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+Puede que quiera echar un vistazo al ejemplo [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
 
 ## Trabajar con zócalos web
 
@@ -1968,7 +2003,7 @@ Tenga en cuenta que debe tener instalada la biblioteca QML `websocket` de Qt par
 
 Puede inyectar directamente reglas de resaltado en el editor definiendo expresiones regulares y asignándolas a un estado de resaltado.
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```cpp
 /**
@@ -2023,7 +2058,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 | LinkInternal               | 34  |
 | Whitespace                 | 35  |
 
-### Example
+### Ejemplo
 
 ```js
 // Subraya una línea de texto como "BLOQUE: algún texto" como cita en bloque (estado 18)
@@ -2041,7 +2076,7 @@ También puede echar un vistazo a los ejemplos en [highlighting.qml](https://git
 
 También puede añadir reglas de resaltado con colores de primer plano/fondo personalizados y estilos de fuente, en lugar de limitarse a los estados de resaltado predefinidos. Esto permite definir sus propios esquemas de color para patrones de sintaxis personalizados.
 
-### Method call and parameters
+### Llamada y parámetros del método
 
 ```cpp
 /**
@@ -2072,7 +2107,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 Puede combinar un `estado` predefinido con propiedades de formato personalizadas. Las propiedades personalizadas sobrescribirán los valores predeterminados del estado. Utilice el estado `-1` (`NoState`) si solo desea utilizar un formato personalizado.
 :::
 
-### Example
+### Ejemplo
 
 ```js
 function init() {

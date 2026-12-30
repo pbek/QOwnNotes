@@ -13,52 +13,53 @@
 A [QOwnNotes](https://www.qownnotes.org/) a **nyílt forráskódú** (GPL) sima szövegű fájl **macOS** és **Windows**, amelyek (opcionálisan) együtt működnek a [Nextcloud](https://nextcloud.com/) és az [ownCloud](https://owncloud.org/) [**Notes alkalmazással**](https://github.com/nextcloud/notes).
 
 ::: tip
-Join our [Telegram Group](https://t.me/QOwnNotes) to discuss, learn, and connect with the QOwnNotes community.
+Csatlakozzon [Telegram-csoportunkhoz](https://t.me/QOwnNotes), ahol kérdezhet, tanulhat és kapcsolatba léphet a QOwnNotes közösségével.
 :::
 
 [Értse meg a QOwnNotes fogalmát](concept.md)
 
 ## Funkciók
 
-- You can use your **existing text or markdown files**, no need for an import
+- A **meglévő szöveg- vagy Markdown-fájlok** importálás nélkül használhatók.
 - A QOwnNotes C++ nyelven íródott, és **alacsony erőforrás-fogyasztásra** van optimalizálva (nincs CPU és memóriaéhes Electron alkalmazás)
 - **Evernote és Joplin import**
-- **Compatible** with the [Notes](https://apps.nextcloud.com/apps/notes) application of **Nextcloud / ownCloud** and **mobile** and Nextcloud Text
-- Create **[Nextcloud Deck](https://apps.nextcloud.com/apps/deck) cards** and link to them in your notes
-- Support for **sharing notes** on your **ownCloud** / **Nextcloud** server
-- Manage your Nextcloud / ownCloud **todo lists** (**Nextcloud tasks** or **Tasks Plus** / **Calendar Plus**) or use another **CalDAV server** to sync your tasks to
-- Older **versions** of your notes can be **restored** from your **Nextcloud / ownCloud** server
-- **Trashed notes** can be **restored** from your **Nextcloud / ownCloud** server
-  - There are also **local trash** and **system trash** modes
-- **External changes** of note files are **watched** (notes or note list are reloaded)
-- Support for **hierarchical note tagging** and **note subfolders**
-  - Includes moving and reorganizing subfolders with link updates and selective subfolder visibility
-- Optional **wiki-style note links** like `[[Note]]` with autocomplete, heading anchors, aliases, backlinks, and refactoring support
-- Optional **encryption** of notes, AES-256 is built in, or you can use custom encryption methods like **[Keybase.io](https://keybase.io/)** ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) or **PGP** ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml))
-- The **notes folder** can be **freely chosen** (multiple note folders can be used)
-- **Searching parts of words** in notes is possible and search results are highlighted in the notes
-- [**Browser extension**](browser-extension.md) to **add notes from the selected text**, **make screenshots** or **manage your bookmarks**
-- [**Spellchecking**](../editor/spellchecking.md), optional [**LanguageTool**](../editor/languagetool.md), optional [**Harper**](../editor/harper.md), and optional [**Markdown LSP**](../editor/markdownlsp.md) support (e.g. [Marksman](https://github.com/artempyanykh/marksman) for completions and diagnostics, or [Rumdl](https://github.com/rvben/rumdl) for linting)
-- **Portable mode** for carrying QOwnNotes around on USB sticks
-- **Scripting support** and an online [**script repository**](https://github.com/qownnotes/scripts) where you can install scripts inside the application
-- Built-in **AI support** with script integration for providers like **OpenAI** and **Groq**
-  - Includes a built-in **MCP server** so external AI agents can search and fetch notes securely
-- **Vim mode**
-- **[Web application](web-app.md)** to **insert photos from your mobile phone** into the current note in QOwnNotes on your desktop
+- **Kompatibilis** a [Notes](https://apps.nextcloud.com/apps/notes) alkalmazással **Nextcloud / ownCloud** környezetben, valamint a **mobilalkalmazásokkal** és a Nextcloud Texttel.
+- **[Nextcloud Deck](https://apps.nextcloud.com/apps/deck)-kártyákat** hozhat létre, és hivatkozhat rájuk a jegyzeteiben.
+- **Jegyzetek megosztása** az Ön **ownCloud**- vagy **Nextcloud**-kiszolgálóján.
+- Kezelheti Nextcloud / ownCloud **teendőlistáit** (**Nextcloud Tasks** vagy **Tasks Plus** / **Calendar Plus**), vagy egy másik **CalDAV-kiszolgálóval** szinkronizálhatja a feladatait.
+- A jegyzetek régebbi **verziói** **visszaállíthatók** a **Nextcloud / ownCloud** szerverről
+- A **kukába helyezett jegyzetek** **visszaállíthatók** a **Nextcloud / ownCloud** kiszolgálóról.
+  - A **helyi kuka** és a **rendszerkukát használó mód** is elérhető.
+- A jegyzetfájlok **külső módosításait** az alkalmazás **figyeli**, és újra betölti a jegyzeteket vagy a jegyzetlistát.
+- A jegyzetek **hierarchikus címkézése** és **jegyzetalmappák** használata.
+  - Az almappák áthelyezhetők és átrendezhetők a hivatkozások frissítésével, és kiválasztható, mely almappák jelenjenek meg.
+- Opcionális **wiki stílusú jegyzethivatkozások**, például `[[Note]]`, automatikus kiegészítéssel, címsorhorgonyokkal, álnevekkel, visszahivatkozásokkal és átszervezési lehetőségekkel.
+- A [**beágyazott jegyzetek**](markdown.md#note-embeds), például `![[Note]]` és `![[Note#Heading]]`, a Markdown-előnézetben jelenítik meg a forrástartalmat, a wiki stílusú hivatkozások támogatásától függetlenül. Helyezze a beágyazást külön sorba, vagy a **Beszúrás → Jegyzet beágyazása…** paranccsal válasszon jegyzetet vagy címsort. A beágyazott tartalom szerkesztéséhez nyissa meg a forráshivatkozást.
+- A jegyzetek **titkosítása** választható: használhatja a beépített AES-256-ot, vagy egyéni módszert, például a **[Keybase.io](https://keybase.io/)**-t ([encryption-keybase.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-keybase.qml)) vagy a **PGP**-t ([encryption-pgp.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/encryption-pgp.qml)).
+- A **jegyzetmappa** **szabadon megválasztható**, és több mappa is használható.
+- A jegyzetekben **szótöredékekre is kereshet**, a találatokat pedig az alkalmazás kiemeli.
+- A [**böngészőbővítménnyel**](browser-extension.md) **jegyzetet készíthet a kijelölt szövegből**, **képernyőképet készíthet**, vagy **kezelheti könyvjelzőit**.
+- [**Helyesírás-ellenőrzés**](../editor/spellchecking.md), valamint opcionális [**LanguageTool**](../editor/languagetool.md)-, [**Harper**](../editor/harper.md)- és [**Markdown LSP**](../editor/markdownlsp.md)-támogatás (például [Marksman](https://github.com/artempyanykh/marksman) kiegészítéshez és diagnosztikához, vagy [Rumdl](https://github.com/rvben/rumdl) a Markdown ellenőrzéséhez).
+- **Hordozható mód** a QOwnNotes pendrive-ról történő használatához.
+- **Szkriptkezelés** és online [**szkripttár**](https://github.com/qownnotes/scripts), ahonnan közvetlenül az alkalmazásban telepíthet szkripteket.
+- Beépített **MI-támogatás** szkriptes integrációval olyan szolgáltatókhoz, mint az **OpenAI** és a **Groq**.
+  - A beépített **MCP-kiszolgáló** lehetővé teszi, hogy külső MI-ügynökök biztonságosan keressenek és kérjenek le jegyzeteket.
+- **Vim mód**
+- A **[webalkalmazással](web-app.md)** **fotókat szúrhat be a mobiltelefonjáról** a QOwnNotes asztali alkalmazásban megnyitott jegyzetbe.
 
 ## Megjelenés
 
 - A jegyzetek **jelölésének kiemelése** és egy **jelölés előnézeti mód**
-  - Includes **inline image previews**, **Markdown heading folding**, and optional hiding of Markdown formatting syntax
-- **Dark mode theme support** with live switching and custom **color modes** with their own **accent color**
-- **Theming support** for the **Markdown syntax highlighting**
-- Minden **panel tetszőlegesen elhelyezhető**, akár **lebeghet** vagy **teljesen dokkolható**
+  - **Szövegközi képelőnézetek**, **szakaszok összecsukása Markdown-címsorok szerint** és a Markdown-formázás jelöléseinek opcionális elrejtése.
+- **Sötét téma** azonnali váltással és egyéni **színmódokkal**, amelyekhez külön **kiemelőszín** adható meg.
+- **Témák** a **Markdown szintaxiskiemeléséhez**.
+- A [panelek](/panels/) átrendezhetők, lebegővé tehetők vagy egymásra helyezhetők a munkaterületen.
 - Támogatja a **freedesktop téma ikonokat**, használhatja a QOwnNotes programot a **natív asztali ikonokkal** és a kedvenc **sötét asztali témájával**
 - **Figyelemelterelés mentes mód**, **teljes képernyős mód** és **Írógép mód**
 - **Sorszám**
-- **Block selection** and other power-user editor workflows
-- Support for **global keyboard shortcuts on Wayland**
-- **Differences** between current note and externally changed note are **shown** in a dialog
+- **Blokkos kijelölés** és egyéb haladó szerkesztési lehetőségek.
+- **Globális billentyűparancsok Wayland alatt**.
+- Az aktuális jegyzet és a külsőleg módosított változat közötti **eltérések** párbeszédablakban **jelennek meg**.
 
 ## Nyelvek
 

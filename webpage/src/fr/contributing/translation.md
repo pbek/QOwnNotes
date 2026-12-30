@@ -94,7 +94,7 @@ Quelques segments que nous ne traduisons pas dans la documentation :
 
 - Le code informatique, les liens ou les étiquettes. Ils doivent être laissés en l'état et sans espaces ajoutés comme cela arrive avec certaines traductions automatiques. Ceux ajoutés doivent être effacés
 - La date et l'heure (laissez vierge)
-- Nous ne traduisons pas non plus les références que QOwnNotes possède dans de nombreuses langues traduites, vous pouvez les ignorer
+- Les témoignages dont QOwnNotes a fait l'objet dans de nombreuses langues traduites. Vous pouvez les ignorer
 
 ## La traduction et la relecture peuvent être amusantes !
 

@@ -39,7 +39,7 @@ Standardmäßig wird `fzf` für die Suche verwendet, aber Sie können `peco` ver
 
 ![socket-server-token](/img/socket-server-token.webp)
 
-Before you are using the snippet manager you need to enable the _Web socket server_ (2) in the _Browser extension / command snippets_ (1) settings in QOwnNotes.
+Bevor Sie die Schnipselverwaltung verwenden, aktivieren Sie den _WebSocket-Server_ (2) in den Einstellungen unter _Browser-Erweiterung / Befehlsschnipsel_ (1) in QOwnNotes.
 
 Dann müssen Sie das Sicherheitstoken vorzeigen (3) und kopieren (4).
 

@@ -1,9 +1,9 @@
 # Hogyan jeleníthetem meg az előnézeti panelt a jegyzetszerkesztő panel nélkül?
 
-Open **Settings > Interface > Layouts**, select the layout, and choose **Note preview** as its **central widget**.
+Nyissa meg a **Beállítások > Felület > Elrendezések** részt, válassza ki az elrendezést, majd állítsa be a **Jegyzet előnézet** panelt **központi elemként**.
 
-You can create a new layout first with **Add from current**, or use **Add from preset...** and select the **Preview only** preset.
+Előbb létrehozhat új elrendezést a **Hozzáadás a jelenlegi alapján** lehetőséggel, vagy a **Hozzáadás kész elrendezésből…** segítségével kiválaszthatja a **Csak előnézet** elrendezést.
 
-Afterward, turn off the note edit panel in the **Window > Panels** menu. The preview will automatically use the available central area.
+Ezután rejtse el a jegyzetszerkesztő panelt az **Ablak > Panelek** menüben. Az előnézet automatikusan kitölti a rendelkezésre álló központi területet.
 
 Ne feledje, hogy az összes panelen tetszés szerint mozoghat, ha a főmenü **Ablak / panelek feloldása** elemére kattint. Az összes panel átméretezhető az Ön igényeinek megfelelően.

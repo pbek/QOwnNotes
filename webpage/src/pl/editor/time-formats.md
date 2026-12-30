@@ -1,8 +1,6 @@
 # Formaty czasu
 
-Przy dodawaniu aktualnego czasu do notatki możesz użyć własnego formatu czasu.
-
-You can use this page to build a personal default time format. You can enter that string at _Note_ > _Settings_ > _Editor_ > _Insert current time_.
+Użyj poniższych wyrażeń, aby zbudować format daty i czasu dla polecenia _Wstaw bieżącą datę i godzinę_. Wprowadź format w _Notatka_ > _Ustawienia_ > _Edytor_ > _Wstaw bieżącą datę i godzinę_. Jeśli pozostawisz pole formatu puste, polecenie wstawi tylko datę w krótkim formacie systemowym.
 
 ## Wyrażenia dla daty
 
@@ -47,10 +45,10 @@ You can use this page to build a personal default time format. You can enter tha
 | `hh:mm:ss.zzz`     | 14:13:09.042     |
 | `h:m:s ap`         | 2:13:9 pm        |
 
-::: tip Info
-Take a look at the [Qt documentation](http://doc.qt.io/qt-5/qdatetime.html#toString) for more information about time formats.
+::: tip
+Przydatna informacja Aby dowiedzieć się więcej o formatach czasu, zapoznaj się z [dokumentacją Qt](http://doc.qt.io/qt-5/qdatetime.html#toString).
 :::
 
 ::: tip
-If you need to make more complex operations to output the current time please consider creating a [custom action](../scripting/methods-and-objects.md#registering-a-custom-action).
+Jeśli potrzebujesz bardziej złożonych operacji do wyświetlania bieżącej godziny, rozważ utworzenie [akcji niestandardowej](../scripting/methods-and-objects.md#registering-a-custom-action).
 :::

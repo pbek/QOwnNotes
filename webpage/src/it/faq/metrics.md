@@ -2,7 +2,7 @@
 
 ## Perché le metriche sono utili?
 
-QOwnNotes (as in the application itself) is **developed by mostly one person in his spare time**.
+QOwnNotes, inteso come applicazione, è **sviluppato principalmente da una persona nel suo tempo libero**.
 
 I rilasci sono preparati per molte piattaforme e distribuzioni (spesso per versioni molto vecchie delle stesse). Mantenerle attive costa un sacco di lavoro.
 

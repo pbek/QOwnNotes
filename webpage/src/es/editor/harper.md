@@ -34,7 +34,7 @@ Open `Settings` and select `Editor -> Harper`.
   - `Australiano`
   - `Canadiense`
   - `Indio`
-- Adjust the `Check delay` to control how long QOwnNotes waits after typing before sending a request
+- Ajusta `Check delay` para controlar cuánto espera QOwnNotes después de que escribas antes de enviar una solicitud
 - Select which linters should be enabled
   - `Spell Check`
   - `Sentence Capitalization`
@@ -57,7 +57,7 @@ reach the configured server in `TCP` mode.
 - QOwnNotes comprueba los bloques del editor que son visibles, en lugar de todo el documento de una sola vez
 - Se omiten las líneas en blanco, los encabezados y los bloques de código
 - Requests are debounced so Harper is not queried on every keystroke
-- Results are shown inline in the Markdown editor
+- Los resultados se muestran directamente en el editor de Markdown
 - Harper and LanguageTool can be enabled at the same time
 
 ## Notas

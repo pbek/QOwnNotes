@@ -2,7 +2,7 @@
 
 ## Debian Unstable
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. قد تحتاج إلى تكرار هذه الخطوة عند انتهاء صلاحية المفتاح.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -22,14 +22,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+بُنيت هذه الحزمة باستخدام Qt6.
 :::
 
 [تنزيل مباشر](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable)
 
 ## Debian 13.0
 
-نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. You might need to repeat this step when the key expires.
+نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. قد تحتاج إلى تكرار هذه الخطوة عند انتهاء صلاحية المفتاح.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -49,14 +49,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+بُنيت هذه الحزمة باستخدام Qt6.
 :::
 
 [تنزيل مباشر](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13)
 
 ## دبيان 12.0
 
-نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. You might need to repeat this step when the key expires.
+نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. قد تحتاج إلى تكرار هذه الخطوة عند انتهاء صلاحية المفتاح.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -76,14 +76,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+بُنيت هذه الحزمة باستخدام Qt6.
 :::
 
 [تنزيل مباشر](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12)
 
 ## دبيان 11.0
 
-نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. You might need to repeat this step when the key expires.
+نفّذ الأوامر التالية في الطرفية لاستيثاق المستودع. قد تحتاج إلى تكرار هذه الخطوة عند انتهاء صلاحية المفتاح.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -108,21 +108,20 @@ sudo apt install qownnotes
 
 [تنزيل مباشر](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
-
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+إذا سجّل QOwnNotes الرسالة `Could not write secret to keychain`، فثبّت حزم Secret Service الناقصة ثم أعد تشغيل جلسة سطح المكتب.
 
-For GNOME and other Secret Service based desktops:
+لبيئة GNOME وبيئات سطح المكتب الأخرى التي تعتمد على Secret Service:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+لبيئة KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+يعود QOwnNotes إلى التشفير القديم إذا لم تتوفر سلسلة مفاتيح سطح المكتب.
 :::

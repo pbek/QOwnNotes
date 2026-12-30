@@ -1,8 +1,6 @@
 # Formats d’horodatage
 
-Vous pouvez utiliser votre propre format d'horodatage lors de l'insertion de la date et l'heure actuelle dans une note.
-
-Vous pouvez utiliser cette page pour personnaliser le format d'horodatage par défaut. Vous pouvez entrer cette chaîne dans _Note_ > _Préférences_ > _Éditeur_ > _Insertion de la date et de l'heure courantes_.
+Utilisez les expressions ci-dessous pour construire un format d’horodatage pour l’action _Insérer l’horodatage courant_. Entrez-le dans _Note_ > _Préférences_ > _Éditeur_ > _Insérer l’horodatage courant_. Si vous laissez le format vide, l’action insère uniquement la date dans le format court par défaut de votre système.
 
 ## Expressions pour la date
 
@@ -47,10 +45,8 @@ Vous pouvez utiliser cette page pour personnaliser le format d'horodatage par d�
 | `hh:mm:ss.zzz`     | 14:13:09.042     |
 | `h:m:s ap`         | 2:13:9 pm        |
 
+Vous pouvez utiliser cette page pour personnaliser le format d'horodatage par défaut. Vous pouvez entrer cette chaîne dans _Note_ > _Préférences_ > _Éditeur_ > _Insertion de la date et de l'heure courantes_.
+
 ::: tip Info
 Jetez un œil à la [documentation Qt](http://doc.qt.io/qt-5/qdatetime.html#toString) pour plus d'informations à propos des formats d'horodatage.
-:::
-
-::: tip
-Si vous devez effectuer des opérations plus complexes pour afficher la date et l'heure courantes, envisagez de créer une [action personnalisée](../scripting/methods-and-objects.md#registering-a-custom-action).
 :::

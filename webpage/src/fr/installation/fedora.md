@@ -18,7 +18,7 @@ dnf config-manager addrepo --from-repofile=https://download.opensuse.org/reposit
 dnf install qownnotes
 ```
 
-Changez la portion `Fedora_42` dans le code ci-dessus avec la version de Fedora que vous utilisez (c’est-à-dire `Fedora_41`, `Fedora_Rawhide`, etc.).
+Replace `Fedora_42` in the command with the repository for your Fedora release. For Fedora 45, use `Fedora_45` once packages are published in the [QOwnNotes repository index](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/). For Fedora Rawhide, use `Fedora_Rawhide`.
 
 ## Systèmes avec greffon config-manager dnf
 

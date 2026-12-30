@@ -18,7 +18,7 @@ dnf config-manager addrepo --from-repofile=https://download.opensuse.org/reposit
 dnf install qownnotes
 ```
 
-Change the portion `Fedora_42` in the above code with the version of Fedora you are using (i.e. `Fedora_41`, `Fedora_Rawhide` etc.).
+Replace `Fedora_42` in the command with the repository for your Fedora release. For Fedora 45, use `Fedora_45` once packages are published in the [QOwnNotes repository index](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/). For Fedora Rawhide, use `Fedora_Rawhide`.
 
 ## Op systemen met config-manager dnf plugin
 
@@ -91,19 +91,19 @@ Gedetailleerde uitleg van de opdracht is beschikbaar op GitHub in een [onderwerp
 Once the expired key has been deleted, you must then newly _import_ the **current** key manually as described in the beginning of these installation instructions.
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Als QOwnNotes `Could not write secret to keychain` vastlegt in het logboek, installeer dan de ontbrekende Secret Service-pakketten en start uw bureaubladsessie opnieuw.
 
-For GNOME and other Secret Service based desktops:
+Voor GNOME en andere bureaubladomgevingen die Secret Service gebruiken:
 
 ```bash
 sudo dnf install gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+Voor KDE Plasma:
 
 ```bash
 sudo dnf install kwalletmanager kf6-kwallet
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+QOwnNotes valt terug op de oudere versleutelingsmethode als de sleutelbos van de bureaubladomgeving niet beschikbaar is.
 :::

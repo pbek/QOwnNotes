@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: Gratis markdown-notities maken voor open source-tekstbestanden met Nextcloud / ownCloud-integratie
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: Snel aan de slag →
+    link: /nl/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: Sterk aanpasbaar en scriptbaar, u bepaalt zelf hoe u met uw notities wilt werken.
 footer: Gemaakt door Patrizio Bekerle met ❤️
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 

@@ -30,9 +30,9 @@ The Qt5 PPA is no longer updated. Existing packages remain available for older U
 
 Install the final Qt5 package on **Ubuntu Linux** (minimum 20.04) using the PPA repository.
 
-Note that there are also packages for ARM in the repository, in case you want to use QOwnNotes on a **Raspberry Pi**.
+Merk op dat er ook pakketten voor ARM in de repository zijn, voor het geval je QOwnNotes op een **Raspberry Pi** wilt gebruiken.
 
-Open a terminal and enter the following lines to add the repository and install QOwnNotes.
+Open een terminal en voer de volgende regels in om de repository toe te voegen en QOwnNotes te installeren.
 
 ```bash
 sudo add-apt-repository ppa:pbek/qownnotes
@@ -40,7 +40,7 @@ sudo apt-get update
 sudo apt-get install qownnotes
 ```
 
-[Direct Download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
+[Directe download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
 
 ## Oudere Ubuntu Linux-distributies en afgeleiden
 
@@ -60,7 +60,7 @@ Run the following shell command to trust the repository.
 wget http://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04/Release.key -O - | sudo apt-key add -
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+Voer de volgende shell-opdrachten uit om de repository toe te voegen en vanaf daar QOwnNotes te installeren.
 
 ```bash
 sudo su -
@@ -69,22 +69,22 @@ apt-get update
 apt-get install qownnotes
 ```
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04)
+[Directe download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Als QOwnNotes `Could not write secret to keychain` vastlegt in het logboek, installeer dan de ontbrekende Secret Service-pakketten en start uw bureaubladsessie opnieuw.
 
-For GNOME and other Secret Service based desktops:
+Voor GNOME en andere bureaubladomgevingen die Secret Service gebruiken:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Voor KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+QOwnNotes valt terug op de oudere versleutelingsmethode als de sleutelbos van de bureaubladomgeving niet beschikbaar is.
 :::

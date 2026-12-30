@@ -47,5 +47,5 @@ For GNOME and other Secret Service based desktops, add packages such as `gnome-k
 
 For KDE Plasma, add KWallet support such as `kdePackages.kwalletmanager` and `kdePackages.kwallet`.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+데스크톱 키체인을 사용할 수 없으면 QOwnNotes는 기존 암호화 방식으로 돌아갑니다.
 :::

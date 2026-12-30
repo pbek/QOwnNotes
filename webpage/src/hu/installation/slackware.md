@@ -2,9 +2,9 @@
 
 ## Slackware 15.0
 
-First install [Qt 6 from SlackBuilds.org](https://slackbuilds.org/repository/15.0/libraries/qt6/), including its required dependencies.
+Először telepítse a [Qt 6-ot a SlackBuilds.org oldaláról](https://slackbuilds.org/repository/15.0/libraries/qt6/) a szükséges függőségekkel együtt.
 
-Then check out the QOwnNotes SlackBuilds repository and build the application.
+Ezután töltse le a QOwnNotes SlackBuilds-tárolóját, és állítsa össze az alkalmazást.
 
 ```bash
 cd /tmp
@@ -18,11 +18,11 @@ Ezt követően telepítheti a létrehozott csomagot a `installpkg` paranccsal.
 [QOwnNotes Slackbuild a GitHubon](https://github.com/pbek/qownnotes-slackbuilds/)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install a Secret Service implementation and restart your desktop session.
+Ha a QOwnNotes naplójában a `Could not write secret to keychain` üzenet jelenik meg, telepítse a Secret Service valamelyik megvalósítását, majd indítsa újra az asztali munkamenetet.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse` from your Slackware repositories or SlackBuilds.
+GNOME és más Secret Service-t használó asztali környezetek esetén telepítse a `gnome-keyring`, `libsecret` és `seahorse` csomagokat a Slackware tárolóiból vagy a SlackBuilds oldaláról.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+KDE Plasma esetén telepítse a KWallet támogatását, például a `kwalletmanager` csomagot.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ha az asztali környezet kulcstartója nem érhető el, a QOwnNotes a korábbi titkosítási módot használja.
 :::

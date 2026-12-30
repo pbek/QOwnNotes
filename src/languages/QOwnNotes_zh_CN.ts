@@ -54,6 +54,18 @@
 <translation>API密钥</translation>
 </message>
 <message>
+<source>OpenRouter API key:</source>
+<translation>OpenRouter API 密钥：</translation>
+</message>
+<message>
+<source>Create OpenRouter API key</source>
+<translation>创建 OpenRouter API 密钥</translation>
+</message>
+<message>
+<source>OpenRouter includes a free-only model router and free models for working with notes. Free model availability and rate limits may change. Notes sent to AI are shared with OpenRouter and the selected model provider.</source>
+<translation>OpenRouter 提供仅使用免费模型的路由器，以及可用于处理笔记的免费模型。免费模型的可用性和请求频率限制可能会变化。发送给 AI 的笔记会与 OpenRouter 和所选模型的提供商共享。</translation>
+</message>
+<message>
 <source>OpenAI API key:</source>
 <translation>OpenAI API密钥：</translation>
 </message>
@@ -230,8 +242,66 @@
 <context>
 <name>BacklinkWidget</name>
 <message>
+<source>Link this mention</source>
+<translation>为此提及添加链接</translation>
+</message>
+<message>
 <source>Open note and find &lt;code&gt;%1&lt;/code&gt;</source>
 <translation>打开笔记与查找 &lt;code&gt;%1&lt;/code&gt;</translation>
+</message>
+<message>
+<source>Unlinked mentions: %1</source>
+<translation>未添加链接的提及：%1</translation>
+</message>
+<message>
+<source>No unlinked mentions</source>
+<translation>没有未添加链接的提及</translation>
+</message>
+<message>
+<source>Searching…</source>
+<translation>正在搜索……</translation>
+</message>
+</context>
+<context>
+<name>CalloutDialog</name>
+<message>
+<source>Insert callout</source>
+<translation>插入提示块</translation>
+</message>
+<message>
+<source>T&amp;ype:</source>
+<translation>类型(&amp;Y)：</translation>
+</message>
+<message>
+<source>&amp;Title:</source>
+<translation>标题(&amp;T)：</translation>
+</message>
+<message>
+<source>Optional</source>
+<translation>可选</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>备注</translation>
+</message>
+<message>
+<source>Tip</source>
+<translation>提示</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>警告</translation>
+</message>
+</context>
+<context>
+<name>ClockDialWidget</name>
+<message>
+<source>Clock face</source>
+<translation>钟面</translation>
+</message>
+<message>
+<source>Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</source>
+<translation>单击或拖动可选择数值，用鼠标滚轮或方向键微调，按 Tab 键可在小时与分钟之间切换</translation>
 </message>
 </context>
 <context>
@@ -291,6 +361,14 @@
 <message>
 <source>Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</source>
 <translation>旧版 QOwnNotesAPI 应用的版本 %1 过低，可能导致 QOwnNotes 出现问题。如果使用 Nextcloud，请改用 QOwnNotes Nextcloud 应用。ownCloud 仍需要兼容版本的 QOwnNotesAPI。</translation>
+</message>
+<message>
+<source>QOwnNotesAPI is deprecated on Nextcloud</source>
+<translation>Nextcloud 上的 QOwnNotesAPI 已弃用</translation>
+</message>
+<message>
+<source>This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href="%1"&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</source>
+<translation>此 Nextcloud 连接正在使用已弃用的 QOwnNotesAPI 应用。您暂时仍可使用它，但如果服务器支持，建议切换到 QOwnNotes for Nextcloud。&lt;br /&gt;&lt;br /&gt;移除 QOwnNotesAPI 前，请阅读&lt;a href="%1"&gt;迁移指南&lt;/a&gt;。</translation>
 </message>
 <message>
 <source>Nextcloud / ownCloud server connection error</source>
@@ -1401,6 +1479,18 @@ Connection error message: </source>
 <source>Reset code font</source>
 <translation>重置代码字体</translation>
 </message>
+<message>
+<source>Enable standard and contextual ligatures in editor text and code. Requires a font with ligature support, such as Fira Code. When unchecked, the font's default behavior is used. Restart required.</source>
+<translation>在编辑器的文本和代码中启用标准连字和上下文连字。需要支持连字的字体，例如 Fira Code。取消勾选后将使用字体的默认行为。需要重启。</translation>
+</message>
+<message>
+<source>Enable font ligatures</source>
+<translation>启用字体连字</translation>
+</message>
+<message>
+<source>Font ligature control requires Qt 6.7 or newer.</source>
+<translation>控制字体连字需要 Qt 6.7 或更高版本。</translation>
+</message>
 </context>
 <context>
 <name>EditorSettingsWidget</name>
@@ -1505,6 +1595,14 @@ Connection error message: </source>
 <translation>如果图片后面没有文本，在编辑器中显示小的Markdown预览图片</translation>
 </message>
 <message>
+<source>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</source>
+<translation>按住 Ctrl 键（macOS 上为 Command 键）并将鼠标悬停在 Markdown 图片链接上，即可预览图片</translation>
+</message>
+<message>
+<source>Show Markdown image previews on hover</source>
+<translation>悬停时预览 Markdown 图片</translation>
+</message>
+<message>
 <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
 <translation>显示Markdown标题的折叠按钮并允许折叠其内容</translation>
 </message>
@@ -1531,6 +1629,10 @@ Connection error message: </source>
 <message>
 <source>Show note filename selection when [[ is typed</source>
 <translation>输入[[时显示笔记文件名选择</translation>
+</message>
+<message>
+<source>Enable note embeds ![[note name]] in the preview</source>
+<translation>在预览中启用笔记嵌入 ![[note name]]</translation>
 </message>
 <message>
 <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
@@ -1565,16 +1667,16 @@ Connection error message: </source>
 <translation>启用Markdown列表的悬挂缩进</translation>
 </message>
 <message>
-<source>Here you can set your own time format for inserting the current time into a note.</source>
-<translation>在这里您可以设置自己的时间格式，用于在笔记中插入当前时间。</translation>
+<source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system's short format.</source>
+<translation>设置将当前日期和时间插入笔记时使用的格式。留空则仅按系统的短日期格式插入日期。</translation>
 </message>
 <message>
-<source>Insert current time</source>
-<translation>插入当前时间</translation>
+<source>Insert current date and time</source>
+<translation>插入当前日期和时间</translation>
 </message>
 <message>
-<source>Time format:</source>
-<translation>时间格式：</translation>
+<source>Date and time format:</source>
+<translation>日期和时间格式：</translation>
 </message>
 <message>
 <source>Enter your custom time format, like "dd.MM.yyyy hh:mm"</source>
@@ -2397,6 +2499,18 @@ Connection error message: </source>
 <translation>块引用</translation>
 </message>
 <message>
+<source>Callout (note)</source>
+<translation>提示块（备注）</translation>
+</message>
+<message>
+<source>Callout (tip)</source>
+<translation>提示块（提示）</translation>
+</message>
+<message>
+<source>Callout (warning)</source>
+<translation>提示块（警告）</translation>
+</message>
+<message>
 <source>Table</source>
 <translation>表</translation>
 </message>
@@ -2534,6 +2648,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Ignore all external modifications of the current note</source>
 <translation>忽略当前笔记的所有外部修改</translation>
+</message>
+<message>
+<source>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</source>
+<translation>转换新粘贴或导入并复制到笔记文件夹中的图片。动画和矢量图片保留原有格式。</translation>
+</message>
+<message>
+<source>Save inserted images as WebP</source>
+<translation>将插入的图片保存为 WebP</translation>
 </message>
 <message>
 <source>Use legacy way to link to notes, images and attachments</source>
@@ -2739,6 +2861,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</source>
 <translation>警告：重新初始化数据库将同时删除您已缓存的待办事项及已配置的笔记文件夹和脚本！</translation>
+</message>
+<message>
+<source>WebP encoding is unavailable in this installation.</source>
+<translation>此安装版本不支持 WebP 编码。</translation>
 </message>
 <message>
 <source>Do you really want to clear the local database? This will also remove your configured note folders and your cached todo items!</source>
@@ -3204,6 +3330,26 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Title (optional)</source>
 <translation>标题（可选）</translation>
+</message>
+<message>
+<source>Preview width:</source>
+<translation>预览宽度：</translation>
+</message>
+<message>
+<source>Set the width in the note preview. Auto leaves it unspecified.</source>
+<translation>设置图片在笔记预览中的宽度。选择“自动”则不指定宽度。</translation>
+</message>
+<message>
+<source>Auto</source>
+<translation>自动</translation>
+</message>
+<message>
+<source>Preview height:</source>
+<translation>预览高度：</translation>
+</message>
+<message>
+<source>Set the height in the note preview. Auto leaves it unspecified.</source>
+<translation>设置图片在笔记预览中的高度。选择“自动”则不指定高度。</translation>
 </message>
 <message>
 <source>Scaling width:</source>
@@ -4079,9 +4225,9 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>默认情况下，仅左侧的笔记列表和右侧的笔记编辑面板处于启用状态。</translation>
 </message>
 <message>
-<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the preview panel on the right are enabled by default.</source>
+<source>Most of the panels, like the note list on the left, the tagging panels, the note edit panel in the center and the document overview and preview panels on the right are enabled by default.</source>
 <comment>Layout preset description</comment>
-<translation>大多数面板默认处于启用状态，例如左侧的笔记列表、标签面板、中央的笔记编辑面板和右侧的预览面板。</translation>
+<translation>默认启用大多数面板，例如左侧的笔记列表、标签面板、中间的笔记编辑面板，以及右侧的文档概览和预览面板。</translation>
 </message>
 <message>
 <source>Most of the panels, like the note list on the left, the tagging panels, and only the preview panel on the right are enabled by default. You will need another layout to actually edit notes!</source>
@@ -4225,6 +4371,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>选择要链接到的本地文件或目录</translation>
 </message>
 <message>
+<source>Stop fetching the title of the webpage</source>
+<translation>停止获取网页标题</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>取消</translation>
+</message>
+<message>
 <source>Clear link name and fetch title of webpage again</source>
 <translation>清除链接名称并重新获取网页标题</translation>
 </message>
@@ -4288,6 +4442,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <source>&amp;Insert link</source>
 <translation>插入链接(&amp;I)</translation>
 </message>
+<message>
+<source>Search for a note to embed</source>
+<translation>搜索要嵌入的笔记</translation>
+</message>
+<message>
+<source>Search for a heading to embed</source>
+<translation>搜索要嵌入的标题</translation>
+</message>
+<message>
+<source>&amp;Insert embed</source>
+<translation>插入嵌入内容(&amp;I)</translation>
+</message>
+<message>
+<source>Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</source>
+<translation>选择整篇笔记或一个标题。内容会显示在预览中，可在源笔记中编辑。</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s)</source>
 <translation>
@@ -4299,6 +4469,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>
 <numerusform>%1 / %n 篇笔记</numerusform>
 </translation>
+</message>
+<message>
+<source>Could not fetch the title: %1</source>
+<translation>无法获取标题：%1</translation>
+</message>
+<message>
+<source>The webpage has no title</source>
+<translation>网页没有标题</translation>
 </message>
 <message>
 <source>Select file to link to</source>
@@ -4323,6 +4501,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Select directory to link to (absolute)</source>
 <translation>选择要链接到的目录（绝对路径）</translation>
+</message>
+<message>
+<source>Entire note</source>
+<translation>整篇笔记</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>无法嵌入加密笔记。</translation>
+</message>
+<message>
+<source>This note cannot be addressed by a wiki-style link.</source>
+<translation>无法通过 Wiki 风格的链接引用此笔记。</translation>
+</message>
+<message>
+<source>Fetching the title from %1…</source>
+<translation>正在从 %1 获取标题……</translation>
 </message>
 </context>
 <context>
@@ -4363,6 +4557,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>已回收</translation>
 </message>
 <message>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>选中或取消选中列表中回收站内的所有笔记</translation>
+</message>
+<message>
+<source>Select all</source>
+<translation>全选</translation>
+</message>
+<message>
 <source>Select a trashed note to see its text</source>
 <translation>选择回收站中的笔记以查看其正文</translation>
 </message>
@@ -4387,6 +4589,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>文件将还原为：%1</translation>
 </message>
 <message>
+<source>&amp;Restore</source>
+<translation>还原(&amp;R)</translation>
+</message>
+<message>
+<source>Re&amp;move</source>
+<translation>移除(&amp;M)</translation>
+</message>
+<message>
+<source>Permanently remove selected notes</source>
+<translation>永久移除所选笔记</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>清除选择</translation>
+</message>
+<message>
 <source>File &lt;strong&gt;%1&lt;/strong&gt; isn't readable and can't be restored!</source>
 <translation>文件&lt;strong&gt;%1&lt;/strong&gt;不可读，无法还原！</translation>
 </message>
@@ -4395,6 +4613,18 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>
 <numerusform>恢复&lt;strong&gt;%n&lt;/strong&gt;个选定的笔记？</numerusform>
 </translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>取消</translation>
+</message>
+<message>
+<source>Restoring notes</source>
+<translation>正在还原笔记</translation>
+</message>
+<message>
+<source>Restoring %1…</source>
+<translation>正在还原 %1……</translation>
 </message>
 <message>
 <source>Notes restored</source>
@@ -4406,11 +4636,29 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <numerusform>&lt;strong&gt;%n&lt;/strong&gt;个笔记已恢复</numerusform>
 </translation>
 </message>
+<message>
+<source>Not all notes were restored</source>
+<translation>部分笔记未能还原</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be restored:</source>
+<translation>
+<numerusform>无法还原 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记：</numerusform>
+</translation>
+</message>
 <message numerus="yes">
 <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected note(s)?</source>
 <translation>
 <numerusform>删除&lt;strong&gt;%n&lt;/strong&gt;个选定的笔记？</numerusform>
 </translation>
+</message>
+<message>
+<source>Removing notes</source>
+<translation>正在移除笔记</translation>
+</message>
+<message>
+<source>Removing %1…</source>
+<translation>正在移除 %1……</translation>
 </message>
 <message>
 <source>Notes removed</source>
@@ -4420,6 +4668,22 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <source>&lt;strong&gt;%n&lt;/strong&gt; note(s) were removed</source>
 <translation>
 <numerusform>&lt;strong&gt;%n &lt;/strong&gt;个笔记已删除</numerusform>
+</translation>
+</message>
+<message>
+<source>Not all notes were removed</source>
+<translation>部分笔记未能移除</translation>
+</message>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; note(s) couldn't be removed:</source>
+<translation>
+<numerusform>无法移除 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记：</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>……以及另外 %n 篇</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -4432,6 +4696,36 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <source>%1 of %n trashed note(s)</source>
 <translation>
 <numerusform>回收站中的笔记：%1 / %n</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · 已选中 %n 篇</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Re&amp;move %n notes</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes</source>
+<translation>
+<numerusform>还原 %n 篇笔记</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Remove %n notes</source>
+<translation>
+<numerusform>移除 %n 篇笔记</numerusform>
 </translation>
 </message>
 <message>
@@ -4543,10 +4837,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <context>
 <name>MainWindow</name>
 <message>
-<source>Add tag</source>
-<translation>添加标签</translation>
-</message>
-<message>
 <source>Navigation</source>
 <translation>导航</translation>
 </message>
@@ -4565,10 +4855,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Backlinks</source>
 <translation>反向链接</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>为当前笔记添加标签</translation>
 </message>
 <message>
 <source>&amp;Note</source>
@@ -4639,10 +4925,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>按日期排序</translation>
 </message>
 <message>
-<source>Show note &amp;versions</source>
-<translation>显示笔记版本(&amp;V)</translation>
-</message>
-<message>
 <source>Show note versions on server</source>
 <translation>显示服务器上的笔记版本</translation>
 </message>
@@ -4689,10 +4971,6 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Search or create note</source>
 <translation>搜索或新建笔记</translation>
-</message>
-<message>
-<source>New tag</source>
-<translation>新建标签</translation>
 </message>
 <message>
 <source>Export</source>
@@ -4759,6 +5037,10 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>列表操作</translation>
 </message>
 <message>
+<source>Switch to note tab</source>
+<translation>切换到笔记标签页</translation>
+</message>
+<message>
 <source>Markdown operations</source>
 <translation>Markdown 操作</translation>
 </message>
@@ -4804,8 +5086,24 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>关于 QOwnNotes(&amp;Q)…</translation>
 </message>
 <message>
+<source>Quick &amp;Open Note…</source>
+<translation>快速打开笔记(&amp;O)……</translation>
+</message>
+<message>
+<source>Open Reference Note…</source>
+<translation>打开参考笔记……</translation>
+</message>
+<message>
+<source>View a read-only note beside the editor</source>
+<translation>在编辑器旁查看只读笔记</translation>
+</message>
+<message>
 <source>Post questions, feature requests or problems with the help of the issue assistant</source>
 <translation>在议题助手的帮助下发布疑问，功能要求或问题</translation>
+</message>
+<message>
+<source>Show cloud note &amp;versions</source>
+<translation>显示云端笔记版本(&amp;V)</translation>
 </message>
 <message>
 <source>Show remote trash</source>
@@ -4868,8 +5166,8 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>基础知识(&amp;K)</translation>
 </message>
 <message>
-<source>Insert current &amp;time</source>
-<translation>插入当前时间(&amp;T)</translation>
+<source>Insert current date and &amp;time</source>
+<translation>插入当前日期和时间(&amp;T)</translation>
 </message>
 <message>
 <source>Show &amp;Todo List</source>
@@ -5233,6 +5531,46 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <translation>下一个笔记标签页</translation>
 </message>
 <message>
+<source>Open note tabs…</source>
+<translation>已打开的笔记标签页……</translation>
+</message>
+<message>
+<source>Tab 1</source>
+<translation>标签页 1</translation>
+</message>
+<message>
+<source>Tab 2</source>
+<translation>标签页 2</translation>
+</message>
+<message>
+<source>Tab 3</source>
+<translation>标签页 3</translation>
+</message>
+<message>
+<source>Tab 4</source>
+<translation>标签页 4</translation>
+</message>
+<message>
+<source>Tab 5</source>
+<translation>标签页 5</translation>
+</message>
+<message>
+<source>Tab 6</source>
+<translation>标签页 6</translation>
+</message>
+<message>
+<source>Tab 7</source>
+<translation>标签页 7</translation>
+</message>
+<message>
+<source>Tab 8</source>
+<translation>标签页 8</translation>
+</message>
+<message>
+<source>Last tab</source>
+<translation>最后一个标签页</translation>
+</message>
+<message>
 <source>Close current note tab</source>
 <translation>关闭当前笔记标签页</translation>
 </message>
@@ -5335,6 +5673,14 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <message>
 <source>Ctrl+Shift+L</source>
 <translation>Ctrl+Shift+L</translation>
+</message>
+<message>
+<source>Insert note &amp;embed…</source>
+<translation>插入嵌入笔记(&amp;E)……</translation>
+</message>
+<message>
+<source>Insert call&amp;out…</source>
+<translation>插入提示块(&amp;O)……</translation>
 </message>
 <message>
 <source>Import notes from Joplin</source>
@@ -5603,27 +5949,27 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 
 If the trash is enabled on your ownCloud server you should be able to restore them from there.</source>
 <translation>
-<numerusform>删除 &lt;strong&gt;%n&lt;/strong&gt; 所选择的笔记？
+<numerusform>要移除选中的 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记吗？
 
-如果你在 ownCloud 服务器上启用了回收站，你可以从服务器还原它们。</numerusform>
+如果 ownCloud 服务器启用了回收站，应该可以从中还原这些笔记。</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Move %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>移动%n个选定的笔记到 &lt;strong&gt;%2&lt;/strong&gt;？</numerusform>
+<numerusform>要将选中的 %n 篇笔记移动到 &lt;strong&gt;%2&lt;/strong&gt; 吗？</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>Copy %n selected note(s) to &lt;strong&gt;%2&lt;/strong&gt;?</source>
 <translation>
-<numerusform>复制%n个选定的笔记到 &lt;strong&gt;%2&lt;/strong&gt;？</numerusform>
+<numerusform>要将选中的 %n 篇笔记复制到 &lt;strong&gt;%2&lt;/strong&gt; 吗？</numerusform>
 </translation>
 </message>
 <message numerus="yes">
 <source>%n note(s) were copied to &lt;strong&gt;%2&lt;/strong&gt;.</source>
 <translation>
-<numerusform>%n个笔记已被复制到&lt;strong&gt;%2&lt;/strong&gt;。</numerusform>
+<numerusform>已将 %n 篇笔记复制到 &lt;strong&gt;%2&lt;/strong&gt;。</numerusform>
 </translation>
 </message>
 <message>
@@ -5726,6 +6072,34 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>注意：路径为&lt;b&gt;%2&lt;/b&gt;的文件夹&lt;b&gt;%1&lt;/b&gt;已不存在！</translation>
 </message>
 <message>
+<source>Reference · Read-only</source>
+<translation>参考 · 只读</translation>
+</message>
+<message>
+<source>Change…</source>
+<translation>更改……</translation>
+</message>
+<message>
+<source>Choose a different reference note</source>
+<translation>选择其他参考笔记</translation>
+</message>
+<message>
+<source>Close reference note</source>
+<translation>关闭参考笔记</translation>
+</message>
+<message>
+<source>Reference note (read-only)</source>
+<translation>参考笔记（只读）</translation>
+</message>
+<message>
+<source>This reference note is no longer available.</source>
+<translation>此参考笔记已不可用。</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be displayed in the reference pane.</source>
+<translation>无法在参考窗格中显示加密笔记。</translation>
+</message>
+<message>
 <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
 <translation>当前笔记文件夹未启用Git支持，是否要在设置中启用该功能？</translation>
 </message>
@@ -5764,16 +6138,8 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>笔记文件名 '%1' 已复制到剪切板</translation>
 </message>
 <message>
-<source>Clipboard sent successfully</source>
-<translation>剪贴板发送成功</translation>
-</message>
-<message>
 <source>Failed to send clipboard</source>
 <translation>剪贴板发送失败</translation>
-</message>
-<message>
-<source>Clipboard text sent successfully</source>
-<translation>剪贴板文本发送成功</translation>
 </message>
 <message>
 <source>Failed to send clipboard text</source>
@@ -5983,6 +6349,22 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>文档概览</translation>
 </message>
 <message>
+<source>Note properties</source>
+<translation>笔记属性</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>已保存的属性视图</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>此笔记有未保存的更改。请先保存笔记，再在此编辑其属性。</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>此笔记为只读。</translation>
+</message>
+<message>
 <source>Log</source>
 <translation>日志</translation>
 </message>
@@ -6111,6 +6493,10 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>正在从 Nextcloud / ownCloud 服务器加载已删除的笔记</translation>
 </message>
 <message>
+<source>Insert note embed</source>
+<translation>插入嵌入笔记</translation>
+</message>
+<message>
 <source>Insert note file</source>
 <translation>插入笔记文件</translation>
 </message>
@@ -6139,8 +6525,139 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>图像下载完成</translation>
 </message>
 <message>
+<source>No paired clipboard desktop is connected</source>
+<translation>没有已配对的剪贴板桌面端连接</translation>
+</message>
+<message>
+<source>Clipboard sent to paired desktop</source>
+<translation>已将剪贴板内容发送到配对的桌面端</translation>
+</message>
+<message>
+<source>Clipboard text sent to paired desktop</source>
+<translation>已将剪贴板文本发送到配对的桌面端</translation>
+</message>
+<message>
 <source>Open &amp;settings</source>
 <translation>打开设置(&amp;S)</translation>
+</message>
+</context>
+<context>
+<name>MarkdownFormatToolbar</name>
+<message>
+<source>Markdown formatting</source>
+<translation>Markdown 格式设置</translation>
+</message>
+<message>
+<source>Bold</source>
+<translation>粗体</translation>
+</message>
+<message>
+<source>Format the selected text as bold</source>
+<translation>将所选文本设为粗体</translation>
+</message>
+<message>
+<source>Italic</source>
+<translation>斜体</translation>
+</message>
+<message>
+<source>Format the selected text as italic</source>
+<translation>将所选文本设为斜体</translation>
+</message>
+<message>
+<source>Strike out</source>
+<translation>删除线</translation>
+</message>
+<message>
+<source>Strike out the selected text</source>
+<translation>为所选文本添加删除线</translation>
+</message>
+<message>
+<source>Inline code</source>
+<translation>行内代码</translation>
+</message>
+<message>
+<source>Format the selected text as inline code</source>
+<translation>将所选文本格式化为行内代码</translation>
+</message>
+<message>
+<source>Code block</source>
+<translation>代码块</translation>
+</message>
+<message>
+<source>Insert a code block or put the selected lines into one</source>
+<translation>插入代码块或将所选行放入代码块</translation>
+</message>
+<message>
+<source>Quote</source>
+<translation>引用</translation>
+</message>
+<message>
+<source>Insert a block quote or quote the selected lines</source>
+<translation>插入引用块或引用所选行</translation>
+</message>
+<message>
+<source>Bullet list</source>
+<translation>项目符号列表</translation>
+</message>
+<message>
+<source>Insert a bullet list or turn the selected lines into one</source>
+<translation>插入项目符号列表或将所选行转换为项目符号列表</translation>
+</message>
+<message>
+<source>Numbered list</source>
+<translation>编号列表</translation>
+</message>
+<message>
+<source>Insert a numbered list or turn the selected lines into one</source>
+<translation>插入编号列表或将所选行转换为编号列表</translation>
+</message>
+<message>
+<source>Checklist</source>
+<translation>核对清单</translation>
+</message>
+<message>
+<source>Insert a checklist or turn the selected lines into one</source>
+<translation>插入核对清单或将所选行转换为核对清单</translation>
+</message>
+<message>
+<source>Link</source>
+<translation>链接</translation>
+</message>
+<message>
+<source>Insert a link or link the selected text</source>
+<translation>插入链接或为所选文本添加链接</translation>
+</message>
+<message>
+<source>Markdown help</source>
+<translation>Markdown 帮助</translation>
+</message>
+<message>
+<source>Open the Markdown cheat sheet</source>
+<translation>打开 Markdown 速查表</translation>
+</message>
+<message>
+<source>Format</source>
+<translation>格式</translation>
+</message>
+<message>
+<source>Insert link</source>
+<translation>插入链接</translation>
+</message>
+<message>
+<source>URL:</source>
+<translation>URL：</translation>
+</message>
+<message>
+<source>URL for "%1":</source>
+<translation>“%1”的 URL：</translation>
+</message>
+<message>
+<source>Insert</source>
+<translation>插入</translation>
+</message>
+<message>
+<source>link text</source>
+<translation>链接文本</translation>
 </message>
 </context>
 <context>
@@ -6515,6 +7032,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
 <name>NavigationManager</name>
 <message>
+<source>Backlinks</source>
+<translation>反向链接</translation>
+</message>
+<message>
+<source>This mention changed. Please select it again.</source>
+<translation>此提及已更改，请重新选择。</translation>
+</message>
+<message>
 <source>Update backlinks</source>
 <translation>更新反向链接</translation>
 </message>
@@ -6724,8 +7249,32 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>标题：</translation>
 </message>
 <message>
+<source>Mark the card as done in Nextcloud Deck</source>
+<translation>在 Nextcloud Deck 中将卡片标为已完成</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>已完成</translation>
+</message>
+<message>
 <source>Set a due date for the card</source>
 <translation>设置卡片的截止日期</translation>
+</message>
+<message>
+<source>Due date of the card</source>
+<translation>卡片的到期日期</translation>
+</message>
+<message>
+<source>Due time of the card</source>
+<translation>卡片的到期时间</translation>
+</message>
+<message>
+<source>Move the due date earlier or later</source>
+<translation>提前或推迟到期日期</translation>
+</message>
+<message>
+<source>Shift:</source>
+<translation>调整幅度：</translation>
 </message>
 <message>
 <source>Move the due date one day earlier</source>
@@ -6752,8 +7301,52 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>将截止时间推迟一天</translation>
 </message>
 <message>
+<source>Set the due date to a common day, the time is kept</source>
+<translation>将到期日期设为常用日期，时间不变。</translation>
+</message>
+<message>
+<source>Set to:</source>
+<translation>设为：</translation>
+</message>
+<message>
+<source>Set the due date to today, the time is kept</source>
+<translation>将到期日期设为今天，时间不变。</translation>
+</message>
+<message>
+<source>Today</source>
+<translation>今天</translation>
+</message>
+<message>
+<source>Set the due date to tomorrow, the time is kept</source>
+<translation>将到期日期设为明天，时间不变。</translation>
+</message>
+<message>
+<source>Tomorrow</source>
+<translation>明天</translation>
+</message>
+<message>
+<source>Set the due date to the first day of next week, the time is kept</source>
+<translation>将到期日期设为下周第一天，时间不变。</translation>
+</message>
+<message>
+<source>Next week</source>
+<translation>下周</translation>
+</message>
+<message>
+<source>Tags of the card, they are shared with all cards of the board</source>
+<translation>卡片的标签，可供看板上的所有卡片使用。</translation>
+</message>
+<message>
+<source>Tags:</source>
+<translation>标签：</translation>
+</message>
+<message>
 <source>Add a description using Markdown</source>
 <translation>使用 Markdown 添加描述</translation>
+</message>
+<message>
+<source>Mark as done</source>
+<translation>标为已完成</translation>
 </message>
 <message>
 <source>Move card to another board or stack</source>
@@ -6790,6 +7383,18 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Create and insert link</source>
 <translation>创建并插入链接</translation>
+</message>
+<message>
+<source>Col&amp;umns</source>
+<translation>列(&amp;U)</translation>
+</message>
+<message>
+<source>Show or hide optional card columns</source>
+<translation>显示或隐藏可选的卡片列</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>标签</translation>
 </message>
 <message>
 <source>Show archived cards</source>
@@ -6858,6 +7463,42 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Insert links</source>
 <translation>插入链接</translation>
+</message>
+<message>
+<source>Card ID</source>
+<translation>卡片 ID</translation>
+</message>
+<message>
+<source>Start date</source>
+<translation>开始日期</translation>
+</message>
+<message>
+<source>Attachments</source>
+<translation>附件</translation>
+</message>
+<message>
+<source>Dependencies</source>
+<translation>依赖项</translation>
+</message>
+<message>
+<source>Assignees</source>
+<translation>受托人</translation>
+</message>
+<message>
+<source>Last modified</source>
+<translation>最后修改</translation>
+</message>
+<message>
+<source>Card color</source>
+<translation>卡片颜色</translation>
+</message>
+<message>
+<source>Add or remove tags of the card, or create new tags</source>
+<translation>添加或移除卡片标签，或创建新标签</translation>
+</message>
+<message>
+<source>New tags are created right away, the tags of the card are stored when the card is saved.</source>
+<translation>新标签会立即创建，卡片的标签在保存卡片时保存。</translation>
 </message>
 <message>
 <source>Save and insert into note</source>
@@ -6933,6 +7574,18 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <source>No due date</source>
 <translation>无截止日期</translation>
 </message>
+<message>
+<source>Tags: %1</source>
+<translation>标签：%1</translation>
+</message>
+<message>
+<source>Nextcloud Deck doesn't provide this for archived cards</source>
+<translation>Nextcloud Deck 不支持对已归档的卡片执行此操作</translation>
+</message>
+<message>
+<source>Your Nextcloud Deck version doesn't provide this</source>
+<translation>您的 Nextcloud Deck 版本不支持此功能</translation>
+</message>
 <message numerus="yes">
 <source>%n card(s)</source>
 <translation>
@@ -6970,12 +7623,28 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>创建卡片并保持对话框打开</translation>
 </message>
 <message>
+<source>Your version of Nextcloud Deck doesn't support marking cards as done</source>
+<translation>您的 Nextcloud Deck 版本不支持将卡片标为已完成</translation>
+</message>
+<message>
+<source>Cards can be marked as done after they were created</source>
+<translation>创建卡片后可将其标为已完成</translation>
+</message>
+<message>
+<source>Mark the current card as done without saving other edits</source>
+<translation>将当前卡片标为已完成，不保存其他更改</translation>
+</message>
+<message>
 <source>Do you want to delete the current Nextcloud Deck card?</source>
 <translation>您是否要删除当前的 Nextcloud Deck 卡片？</translation>
 </message>
 <message>
 <source>Do you want to archive the current Nextcloud Deck card?</source>
 <translation>您是否要归档当前的 Nextcloud Deck 卡片？</translation>
+</message>
+<message>
+<source>%1 (#%2)</source>
+<translation>%1（#%2）</translation>
 </message>
 <message>
 <source>&amp;Open card in browser</source>
@@ -6989,6 +7658,22 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <source>&amp;Search for card link in notes</source>
 <translation>在笔记中查找卡片链接(&amp;S)</translation>
 </message>
+<message>
+<source>Open dependency in browser</source>
+<translation>在浏览器中打开依赖项</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as not done</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Mar&amp;k %n card(s) as done</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
 <message numerus="yes">
 <source>&amp;Move %n card(s)…</source>
 <translation>
@@ -7000,6 +7685,38 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>
 <numerusform/>
 </translation>
+</message>
+<message>
+<source>Mark card(s) as done</source>
+<translation>将卡片标为已完成</translation>
+</message>
+<message>
+<source>Mark card(s) as not done</source>
+<translation>将卡片标为未完成</translation>
+</message>
+<message>
+<source>The current card has unsaved changes. Discard them?</source>
+<translation>当前卡片有未保存的更改。是否放弃这些更改？</translation>
+</message>
+<message>
+<source>Card(s) moved</source>
+<translation>卡片已移动</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack of the board.</source>
+<translation>
+<numerusform>Nextcloud Deck 已将 %n 张卡片移至看板的已完成列。</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Nextcloud Deck moved %n card(s) into the done stack "%1".</source>
+<translation>
+<numerusform>Nextcloud Deck 已将 %n 张卡片移至已完成列“%1”。</numerusform>
+</translation>
+</message>
+<message>
+<source>Marked as done on %1</source>
+<translation>已于 %1 标为完成</translation>
 </message>
 </context>
 <context>
@@ -7049,6 +7766,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>移动卡片失败，状态码 %1，信息：%2</translation>
 </message>
 <message>
+<source>The card could not be marked as done. %1</source>
+<translation>无法将卡片标为已完成。%1</translation>
+</message>
+<message>
+<source>The card could not be marked as not done. %1</source>
+<translation>无法将卡片标为未完成。%1</translation>
+</message>
+<message>
 <source>Deleting the card failed with status code %1 and message: %2</source>
 <translation>删除卡片失败，状态代码为%1，消息为：%2</translation>
 </message>
@@ -7075,6 +7800,42 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Loading the archived cards failed with status code %1 and message: %2</source>
 <translation>加载已归档卡片失败，状态代码为 %1，错误信息为：%2</translation>
+</message>
+<message>
+<source>The request to your Nextcloud server timed out.</source>
+<translation>向 Nextcloud 服务器发送的请求超时。</translation>
+</message>
+<message>
+<source>The request failed with status code %1 and message: %2</source>
+<translation>请求失败，状态码为 %1，消息：%2</translation>
+</message>
+<message>
+<source>unknown error</source>
+<translation>未知错误</translation>
+</message>
+<message>
+<source>Error while creating tag</source>
+<translation>创建标签时出错</translation>
+</message>
+<message>
+<source>The tag "%1" could not be created. %2</source>
+<translation>无法创建标签“%1”。%2</translation>
+</message>
+<message>
+<source>Error while adding tag</source>
+<translation>添加标签时出错</translation>
+</message>
+<message>
+<source>The tag could not be added to the card. %1</source>
+<translation>无法向卡片添加标签。%1</translation>
+</message>
+<message>
+<source>Error while removing tag</source>
+<translation>移除标签时出错</translation>
+</message>
+<message>
+<source>The tag could not be removed from the card. %1</source>
+<translation>无法从卡片移除标签。%1</translation>
 </message>
 </context>
 <context>
@@ -7226,6 +7987,37 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Ignore the external changes and overwrite the note on disk with the current text</source>
 <translation>忽略外部更改，用当前文本覆盖磁盘上的笔记</translation>
+</message>
+</context>
+<context>
+<name>NoteDragTreeWidget</name>
+<message>
+<source>Collapse all folders</source>
+<translation>折叠所有文件夹</translation>
+</message>
+<message>
+<source>Expand all folders</source>
+<translation>展开所有文件夹</translation>
+</message>
+<message>
+<source>Collapse this branch</source>
+<translation>折叠此分支</translation>
+</message>
+<message>
+<source>Expand this branch</source>
+<translation>展开此分支</translation>
+</message>
+<message>
+<source>Copy</source>
+<translation>复制</translation>
+</message>
+<message>
+<source>Move</source>
+<translation>移动</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>取消</translation>
 </message>
 </context>
 <context>
@@ -7434,6 +8226,14 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <translation>您服务器上的"Notes"路径</translation>
 </message>
 <message>
+<source>Show and edit notes and subfolders linked to locations outside this note folder. Enable only for trusted folders: saving or renaming notes can modify external files. External links are hidden when disabled.</source>
+<translation>显示和编辑链接到此笔记文件夹之外的笔记和子文件夹。仅对可信文件夹启用：保存或重命名笔记可能会修改外部文件。禁用时，外部链接将隐藏。</translation>
+</message>
+<message>
+<source>Allow external symlinks (unsafe)</source>
+<translation>允许外部符号链接（不安全）</translation>
+</message>
+<message>
 <source>This also allows note files to be renamed</source>
 <translation>这也允许重命名笔记文件</translation>
 </message>
@@ -7503,6 +8303,10 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <message>
 <source>Could not remove merged conflicted database: %1</source>
 <translation>无法移除合并的冲突数据库：%1</translation>
+</message>
+<message>
+<source>Kept conflicted database copy to avoid losing saved property views: %1</source>
+<translation>已保留数据库的冲突副本，以免丢失已保存的属性视图：%1</translation>
 </message>
 <message>
 <source>Delete conflicted database copies</source>
@@ -7579,6 +8383,13 @@ Restore current note?</source>
 <translation>
 <numerusform>已将 %n 个笔记保存到磁盘</numerusform>
 </translation>
+</message>
+</context>
+<context>
+<name>NoteLinkPreview</name>
+<message>
+<source>%1 × %2 px · %3</source>
+<translation>%1 × %2 像素 · %3</translation>
 </message>
 </context>
 <context>
@@ -7704,6 +8515,10 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
 <numerusform>是否将 %n 个选中的笔记移动到笔记子文件夹 &lt;strong&gt;%2&lt;/strong&gt;？</numerusform>
 </translation>
 </message>
+<message>
+<source>note folder</source>
+<translation>笔记文件夹</translation>
+</message>
 <message numerus="yes">
 <source>%n note(s) were moved to note subfolder "%2"</source>
 <translation>
@@ -7814,6 +8629,248 @@ Do you want to delete those files as well?</source>
 </message>
 </context>
 <context>
+<name>NotePropertiesWidget</name>
+<message>
+<source>Text</source>
+<translation>文本</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>数字</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>布尔值</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>日期</translation>
+</message>
+<message>
+<source>List</source>
+<translation>列表</translation>
+</message>
+<message>
+<source>&amp;Add…</source>
+<translation>添加(&amp;A)……</translation>
+</message>
+<message>
+<source>&amp;Edit…</source>
+<translation>编辑(&amp;E)……</translation>
+</message>
+<message>
+<source>&amp;Remove</source>
+<translation>移除(&amp;R)</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>属性</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>类型</translation>
+</message>
+<message>
+<source>Value</source>
+<translation>值</translation>
+</message>
+<message>
+<source>Note properties</source>
+<translation>笔记属性</translation>
+</message>
+<message>
+<source>No note selected.</source>
+<translation>未选择笔记。</translation>
+</message>
+<message>
+<source>Properties are unavailable for encrypted notes.</source>
+<translation>加密笔记的属性不可用。</translation>
+</message>
+<message>
+<source>This YAML front matter cannot be edited here. Edit it in the note source instead.</source>
+<translation>无法在此编辑此 YAML 前置元数据。请在笔记源文本中编辑。</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>此笔记为只读。</translation>
+</message>
+<message>
+<source>This note has no properties.</source>
+<translation>此笔记没有属性。</translation>
+</message>
+<message>
+<source>The note or its editing state changed. No property was saved.</source>
+<translation>笔记或其编辑状态已更改，未保存任何属性。</translation>
+</message>
+<message>
+<source>Add note property</source>
+<translation>添加笔记属性</translation>
+</message>
+<message>
+<source>Edit note property</source>
+<translation>编辑笔记属性</translation>
+</message>
+<message>
+<source>Editing “%1” in %2</source>
+<translation>正在编辑 %2 中的“%1”</translation>
+</message>
+<message>
+<source>Properties are stored in the note’s Markdown.</source>
+<translation>属性存储在笔记的 Markdown 文本中。</translation>
+</message>
+<message>
+<source>Choose a name used in this folder, or enter a new one.</source>
+<translation>选择此文件夹中已使用的名称，或输入新名称。</translation>
+</message>
+<message>
+<source>e.g. status</source>
+<translation>例如 status</translation>
+</message>
+<message>
+<source>False</source>
+<translation>假</translation>
+</message>
+<message>
+<source>True</source>
+<translation>真</translation>
+</message>
+<message>
+<source>&amp;Value:</source>
+<translation>值(&amp;V)：</translation>
+</message>
+<message>
+<source>&amp;Name:</source>
+<translation>名称(&amp;N)：</translation>
+</message>
+<message>
+<source>&amp;Type:</source>
+<translation>类型(&amp;T)：</translation>
+</message>
+<message>
+<source>e.g. unread</source>
+<translation>例如 unread</translation>
+</message>
+<message>
+<source>Text stays text, even if it looks like a number or a date.</source>
+<translation>即使内容看起来像数字或日期，也会保留为文本。</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>例如 3.5</translation>
+</message>
+<message>
+<source>Use a decimal point for fractions.</source>
+<translation>请使用小数点分隔小数部分。</translation>
+</message>
+<message>
+<source>Use for properties that are either true or false.</source>
+<translation>用于值为真或假的属性。</translation>
+</message>
+<message>
+<source>Type a date or choose one from the calendar.</source>
+<translation>输入日期或从日历中选择。</translation>
+</message>
+<message>
+<source>Enter a date as YYYY-MM-DD.</source>
+<translation>请输入 YYYY-MM-DD 格式的日期。</translation>
+</message>
+<message>
+<source>&amp;Add property</source>
+<translation>添加属性(&amp;A)</translation>
+</message>
+<message>
+<source>&amp;Save changes</source>
+<translation>保存更改(&amp;S)</translation>
+</message>
+<message>
+<source>Enter a property name.</source>
+<translation>请输入属性名称。</translation>
+</message>
+<message>
+<source>A property with this name already exists.</source>
+<translation>已存在同名属性。</translation>
+</message>
+<message>
+<source>Check the value of list item %1 for its selected type.</source>
+<translation>请检查列表项 %1 的值是否符合所选类型。</translation>
+</message>
+<message>
+<source>Enter a valid %1 value.</source>
+<translation>请输入有效的 %1 值。</translation>
+</message>
+<message>
+<source>Check the property name and value for the selected type.</source>
+<translation>请检查属性名称和值是否符合所选类型。</translation>
+</message>
+</context>
+<context>
+<name>NotePropertyListEditor</name>
+<message>
+<source>&amp;List items</source>
+<translation>列表项(&amp;L)</translation>
+</message>
+<message>
+<source>List items</source>
+<translation>列表项</translation>
+</message>
+<message>
+<source>Item</source>
+<translation>项</translation>
+</message>
+<message>
+<source>Type</source>
+<translation>类型</translation>
+</message>
+<message>
+<source>No items yet. Choose Add item to start.</source>
+<translation>尚无项目。请选择“添加项”开始。</translation>
+</message>
+<message>
+<source>Add item</source>
+<translation>添加项</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>移除</translation>
+</message>
+<message>
+<source>Remove selected item</source>
+<translation>移除所选项</translation>
+</message>
+<message>
+<source>Move item up</source>
+<translation>上移项目</translation>
+</message>
+<message>
+<source>Move item down</source>
+<translation>下移项目</translation>
+</message>
+<message>
+<source>Item type:</source>
+<translation>项类型：</translation>
+</message>
+<message>
+<source>Item value:</source>
+<translation>项值：</translation>
+</message>
+<message>
+<source>Enter text</source>
+<translation>输入文本</translation>
+</message>
+<message>
+<source>e.g. 3.5</source>
+<translation>例如 3.5</translation>
+</message>
+<message>
+<source>true or false</source>
+<translation>真或假</translation>
+</message>
+<message>
+<source>(empty)</source>
+<translation>（空）</translation>
+</message>
+</context>
+<context>
 <name>NoteSubFolderTree</name>
 <message>
 <source>All notes</source>
@@ -7901,6 +8958,30 @@ Do you want to delete those files as well?</source>
 <numerusform>已将 &lt;strong&gt;%n&lt;/strong&gt; 个笔记子文件夹移动到 &lt;strong&gt;%1&lt;/strong&gt;</numerusform>
 </translation>
 </message>
+<message>
+<source>Copy selected folders</source>
+<translation>复制所选文件夹</translation>
+</message>
+<message numerus="yes">
+<source>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</source>
+<translation>
+<numerusform>要将选中的 &lt;strong&gt;%n&lt;/strong&gt; 个文件夹复制到 &lt;strong&gt;%1&lt;/strong&gt; 吗？&lt;br /&gt;&lt;br /&gt;不会覆盖现有文件夹；必要时会为副本指定新名称。指向复制文件夹之外的文件的相对链接可能需要调整。</numerusform>
+</translation>
+</message>
+<message>
+<source>%1 (copy %2)</source>
+<translation>%1（副本 %2）</translation>
+</message>
+<message numerus="yes">
+<source>Copied %n note subfolder(s) to %1</source>
+<translation>
+<numerusform>已将 %n 个笔记子文件夹复制到 %1</numerusform>
+</translation>
+</message>
+<message>
+<source>Could not copy folders</source>
+<translation>无法复制文件夹</translation>
+</message>
 </context>
 <context>
 <name>NoteTabManager</name>
@@ -7915,6 +8996,30 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Close note tab</source>
 <translation>关闭笔记标签页</translation>
+</message>
+<message>
+<source>Open note tabs</source>
+<translation>已打开的笔记标签页</translation>
+</message>
+<message>
+<source>Filter open note tabs…</source>
+<translation>筛选已打开的笔记标签页……</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Note folder</source>
+<translation>笔记文件夹</translation>
+</message>
+<message>
+<source>No open note tabs</source>
+<translation>没有打开的笔记标签页</translation>
+</message>
+<message>
+<source>No matching note tabs</source>
+<translation>没有匹配的笔记标签页</translation>
 </message>
 </context>
 <context>
@@ -8004,6 +9109,10 @@ Do you want to delete those files as well?</source>
 <translation>在新窗口中打开笔记</translation>
 </message>
 <message>
+<source>Open as Reference</source>
+<translation>作为参考打开</translation>
+</message>
+<message>
 <source>Open note in Nextcloud Files</source>
 <translation>在 Nextcloud Files 中打开笔记</translation>
 </message>
@@ -8088,8 +9197,8 @@ Do you want to delete those files as well?</source>
 <translation>笔记搜索面板</translation>
 </message>
 <message>
-<source>Disable auto-completion of previous searches</source>
-<translation>禁用之前搜索的自动完成</translation>
+<source>Enable auto-completion of previous searches</source>
+<translation>启用历史搜索自动补全</translation>
 </message>
 <message>
 <source>Show the number of matches in each note</source>
@@ -8200,6 +9309,18 @@ Do you want to delete those files as well?</source>
 <translation>隐藏标签页关闭按钮</translation>
 </message>
 <message>
+<source>Show tag colors on note tabs</source>
+<translation>在笔记标签页上显示标签颜色</translation>
+</message>
+<message>
+<source>Highlight matching notes and tabs on hover</source>
+<translation>悬停时突出显示对应的笔记和标签页</translation>
+</message>
+<message>
+<source>Customize tab menu…</source>
+<translation>自定义标签页菜单……</translation>
+</message>
+<message>
 <source>Note subfolders panel</source>
 <translation>笔记子文件夹面板</translation>
 </message>
@@ -8262,6 +9383,26 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Auto-select items in navigation panel when changing cursor position</source>
 <translation>更改光标位置时自动选择导航面板中的项目</translation>
+</message>
+<message>
+<source>Customize tab menu</source>
+<translation>自定义标签页菜单</translation>
+</message>
+<message>
+<source>Choose which actions appear in the note tab context menu.</source>
+<translation>选择要在笔记标签页上下文菜单中显示的操作。</translation>
+</message>
+<message>
+<source>Note tab menu actions</source>
+<translation>笔记标签页菜单操作</translation>
+</message>
+<message>
+<source>Move up</source>
+<translation>上移</translation>
+</message>
+<message>
+<source>Move down</source>
+<translation>下移</translation>
 </message>
 </context>
 <context>
@@ -8351,6 +9492,18 @@ Do you want to delete those files as well?</source>
 <translation>渲染</translation>
 </message>
 <message>
+<source>Show note link previews</source>
+<translation>显示笔记链接预览</translation>
+</message>
+<message>
+<source>Render LaTeX math in the preview</source>
+<translation>在预览中渲染 LaTeX 公式</translation>
+</message>
+<message>
+<source>Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</source>
+<translation>无需脚本或互联网连接即可渲染以 $…$ 或 $$…$$ 分隔的公式</translation>
+</message>
+<message>
 <source>Time to wait before refreshing the preview after typing:</source>
 <translation>输入后刷新预览前等待的时间：</translation>
 </message>
@@ -8365,6 +9518,14 @@ Do you want to delete those files as well?</source>
 <message>
 <source>Use editor highlighting styles also for the preview</source>
 <translation>在预览中也使用编辑器高亮样式</translation>
+</message>
+<message>
+<source>Render Markdown callouts</source>
+<translation>渲染 Markdown 提示块</translation>
+</message>
+<message>
+<source>Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</source>
+<translation>在预览和导出的 HTML、PDF 文件中，将以 [!NOTE]、[!TIP] 或 [!WARNING] 开头的引用块显示为提示块</translation>
 </message>
 <message>
 <source>Enable underline rendering</source>
@@ -8796,6 +9957,38 @@ Click 'Cancel' to discard your changes and keep the external version.</source>
 <translation>笔记</translation>
 </message>
 <message>
+<source>Tip</source>
+<translation>提示</translation>
+</message>
+<message>
+<source>Warning</source>
+<translation>警告</translation>
+</message>
+<message>
+<source>Note embed preview limit reached.</source>
+<translation>已达到笔记嵌入的预览上限。</translation>
+</message>
+<message>
+<source>Embedded note not found.</source>
+<translation>找不到嵌入的笔记。</translation>
+</message>
+<message>
+<source>Circular note embed.</source>
+<translation>笔记嵌入存在循环引用。</translation>
+</message>
+<message>
+<source>Encrypted notes cannot be embedded.</source>
+<translation>无法嵌入加密笔记。</translation>
+</message>
+<message>
+<source>Embedded heading not found.</source>
+<translation>找不到嵌入的标题。</translation>
+</message>
+<message>
+<source>Open source note</source>
+<translation>打开源笔记</translation>
+</message>
+<message>
 <source>Could not read image file: %1</source>
 <translation>无法读取图像文件： %1</translation>
 </message>
@@ -8910,6 +10103,22 @@ Updating the interface takes a short while.</source>
 <message>
 <source>Double-click to pin note to tab</source>
 <translation>双击将笔记固定到标签页</translation>
+</message>
+<message>
+<source>Subfolder: %1</source>
+<translation>子文件夹：%1</translation>
+</message>
+<message>
+<source>Tags: %1</source>
+<translation>标签：%1</translation>
+</message>
+<message>
+<source>Created: %1</source>
+<translation>创建日期：%1</translation>
+</message>
+<message>
+<source>Last modified: %1</source>
+<translation>最后修改：%1</translation>
 </message>
 <message>
 <source>Your Linux system seems to use the dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
@@ -9135,6 +10344,34 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <source>error 0x%1: %2</source>
 <translation>错误 0x%1：%2</translation>
 </message>
+<message>
+<source>Cannot read directory: %1</source>
+<translation>无法读取目录：%1</translation>
+</message>
+<message>
+<source>Cannot copy symbolic links or special files: %1</source>
+<translation>无法复制符号链接或特殊文件：%1</translation>
+</message>
+<message>
+<source>Cannot create directory: %1</source>
+<translation>无法创建目录：%1</translation>
+</message>
+<message>
+<source>Cannot copy file: %1</source>
+<translation>无法复制文件：%1</translation>
+</message>
+<message>
+<source>Cannot copy folder to an existing or invalid destination: %1</source>
+<translation>无法将文件夹复制到已存在或无效的目标位置：%1</translation>
+</message>
+<message>
+<source>Cannot create temporary directory in: %1</source>
+<translation>无法在此位置创建临时目录：%1</translation>
+</message>
+<message>
+<source>Cannot create copied folder: %1</source>
+<translation>无法创建文件夹副本：%1</translation>
+</message>
 </context>
 <context>
 <name>QOwnNotesMarkdownTextEdit</name>
@@ -9182,6 +10419,18 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <message>
 <source>List operations</source>
 <translation>列表操作</translation>
+</message>
+<message>
+<source>Check checkboxes</source>
+<translation>勾选复选框</translation>
+</message>
+<message>
+<source>Uncheck checkboxes</source>
+<translation>取消勾选复选框</translation>
+</message>
+<message>
+<source>Disable checkboxes</source>
+<translation>禁用复选框</translation>
 </message>
 <message>
 <source>Markdown operations</source>
@@ -9508,6 +10757,494 @@ Are the folder and the file writable?</source>
 </message>
 </context>
 <context>
+<name>QuickOpenNoteDialog</name>
+<message>
+<source>Choose Reference Note</source>
+<translation>选择参考笔记</translation>
+</message>
+<message>
+<source>Quick Open Note</source>
+<translation>快速打开笔记</translation>
+</message>
+<message>
+<source>Search by title or filename…</source>
+<translation>按标题或文件名搜索……</translation>
+</message>
+<message>
+<source>Search by title or filename, or create a note…</source>
+<translation>按标题或文件名搜索，或创建笔记……</translation>
+</message>
+<message>
+<source>Search notes</source>
+<translation>搜索笔记</translation>
+</message>
+<message>
+<source>Quick Open results</source>
+<translation>快速打开结果</translation>
+</message>
+<message>
+<source>Type a title to create a note.</source>
+<translation>输入标题以创建笔记。</translation>
+</message>
+<message>
+<source>In %1</source>
+<translation>位于 %1</translation>
+</message>
+<message>
+<source>In the note folder</source>
+<translation>位于笔记文件夹</translation>
+</message>
+<message>
+<source>%1 — %2</source>
+<translation>%1 — %2</translation>
+</message>
+<message>
+<source>Recently modified</source>
+<translation>最近修改</translation>
+</message>
+<message>
+<source>Recently opened</source>
+<translation>最近打开</translation>
+</message>
+<message>
+<source>No matching notes</source>
+<translation>没有匹配的笔记</translation>
+</message>
+<message>
+<source>Top %1 of %2 results</source>
+<translation>前 %1 条结果，共 %2 条</translation>
+</message>
+<message>
+<source>Search results</source>
+<translation>搜索结果</translation>
+</message>
+<message>
+<source>Create note “%1”</source>
+<translation>创建笔记“%1”</translation>
+</message>
+<message>
+<source>No notes in this folder</source>
+<translation>此文件夹内没有笔记</translation>
+</message>
+<message>
+<source>Esc  Close</source>
+<translation>Esc  关闭</translation>
+</message>
+<message>
+<source>Enter  Create     ·     Esc  Close</source>
+<translation>Enter  创建     ·     Esc  关闭</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</source>
+<translation>↑ ↓  导航     ·     Enter  创建     ·     Esc  关闭</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</source>
+<translation>↑ ↓  导航     ·     Enter  选择     ·     Esc  关闭</translation>
+</message>
+<message>
+<source>↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</source>
+<translation>↑ ↓  导航     ·     Enter  打开     ·     Esc  关闭</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewDialog</name>
+<message>
+<source>New property view</source>
+<translation>新建属性视图</translation>
+</message>
+<message>
+<source>Edit property view</source>
+<translation>编辑属性视图</translation>
+</message>
+<message>
+<source>Name:</source>
+<translation>名称：</translation>
+</message>
+<message>
+<source>Property columns</source>
+<translation>属性列</translation>
+</message>
+<message>
+<source>Columns (drag to reorder):</source>
+<translation>列（拖动以重新排序）：</translation>
+</message>
+<message>
+<source>Note name</source>
+<translation>笔记名称</translation>
+</message>
+<message>
+<source>Descending</source>
+<translation>降序</translation>
+</message>
+<message>
+<source>Sort by:</source>
+<translation>排序依据：</translation>
+</message>
+<message>
+<source>Filters (all must match):</source>
+<translation>筛选条件（须全部匹配）：</translation>
+</message>
+<message>
+<source>Add filter</source>
+<translation>添加筛选条件</translation>
+</message>
+<message>
+<source>Property</source>
+<translation>属性</translation>
+</message>
+<message>
+<source>Operator</source>
+<translation>运算符</translation>
+</message>
+<message>
+<source>Exists</source>
+<translation>存在</translation>
+</message>
+<message>
+<source>Equals</source>
+<translation>等于</translation>
+</message>
+<message>
+<source>Contains</source>
+<translation>包含</translation>
+</message>
+<message>
+<source>Less than / before</source>
+<translation>小于 / 早于</translation>
+</message>
+<message>
+<source>Greater than / after</source>
+<translation>大于 / 晚于</translation>
+</message>
+<message>
+<source>Value type</source>
+<translation>值类型</translation>
+</message>
+<message>
+<source>Text</source>
+<translation>文本</translation>
+</message>
+<message>
+<source>Number</source>
+<translation>数字</translation>
+</message>
+<message>
+<source>Boolean</source>
+<translation>布尔值</translation>
+</message>
+<message>
+<source>Date</source>
+<translation>日期</translation>
+</message>
+<message>
+<source>Filter value</source>
+<translation>筛选值</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>移除</translation>
+</message>
+<message>
+<source>Enter a name for the view.</source>
+<translation>请输入视图名称。</translation>
+</message>
+<message>
+<source>Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</source>
+<translation>请检查“%1”的筛选条件。比较时使用数字或 ISO 日期（YYYY-MM-DD），布尔值使用 true 或 false。</translation>
+</message>
+</context>
+<context>
+<name>SavedPropertyViewsWidget</name>
+<message>
+<source>Saved view</source>
+<translation>已保存的视图</translation>
+</message>
+<message>
+<source>New</source>
+<translation>新建</translation>
+</message>
+<message>
+<source>Edit</source>
+<translation>编辑</translation>
+</message>
+<message>
+<source>Delete</source>
+<translation>删除</translation>
+</message>
+<message>
+<source>Create a saved property view</source>
+<translation>创建已保存的属性视图</translation>
+</message>
+<message>
+<source>Edit the selected view</source>
+<translation>编辑所选视图</translation>
+</message>
+<message>
+<source>Delete the selected view</source>
+<translation>删除所选视图</translation>
+</message>
+<message>
+<source>Matching notes</source>
+<translation>匹配的笔记</translation>
+</message>
+<message>
+<source>Edit property</source>
+<translation>编辑属性</translation>
+</message>
+<message>
+<source>Edit the selected property value (F2)</source>
+<translation>编辑所选属性值（F2）</translation>
+</message>
+<message>
+<source>Open note</source>
+<translation>打开笔记</translation>
+</message>
+<message>
+<source>Could not load saved views for this note folder.</source>
+<translation>无法加载此笔记文件夹的已保存视图。</translation>
+</message>
+<message>
+<source>Create a view to organize notes by their properties.</source>
+<translation>创建视图以按属性整理笔记。</translation>
+</message>
+<message>
+<source>This saved view uses an unsupported definition.</source>
+<translation>此已保存视图使用了不受支持的定义。</translation>
+</message>
+<message>
+<source>Note</source>
+<translation>笔记</translation>
+</message>
+<message>
+<source>%1 — Unsupported front matter</source>
+<translation>%1 — 不受支持的前置元数据</translation>
+</message>
+<message>
+<source>Unavailable</source>
+<translation>不可用</translation>
+</message>
+<message numerus="yes">
+<source>%n matching note(s)</source>
+<translation>
+<numerusform>%n 篇匹配的笔记</numerusform>
+</translation>
+</message>
+<message>
+<source>This note is no longer available for property editing.</source>
+<translation>此笔记已无法编辑属性。</translation>
+</message>
+<message>
+<source>This note is read-only.</source>
+<translation>此笔记为只读。</translation>
+</message>
+<message>
+<source>This note has unsaved changes. Save it before editing its property here.</source>
+<translation>此笔记有未保存的更改。请先保存笔记，再在此编辑其属性。</translation>
+</message>
+<message>
+<source>The property changed on disk or can no longer be edited here.</source>
+<translation>属性在磁盘上已更改，或无法再在此编辑。</translation>
+</message>
+<message>
+<source>The note folder changed. No property was saved.</source>
+<translation>笔记文件夹已更改。未保存任何属性。</translation>
+</message>
+<message>
+<source>The note changed while you were editing. No property was saved.</source>
+<translation>笔记在编辑期间已更改。未保存任何属性。</translation>
+</message>
+<message>
+<source>Could not save this property. The note was not changed.</source>
+<translation>无法保存此属性。笔记未更改。</translation>
+</message>
+<message>
+<source>The property was saved to the note, but the view could not be updated.</source>
+<translation>属性已保存到笔记中，但无法更新视图。</translation>
+</message>
+<message>
+<source>Property saved.</source>
+<translation>属性已保存。</translation>
+</message>
+<message>
+<source>Property saved. The note no longer matches this view.</source>
+<translation>属性已保存。此笔记不再匹配此视图。</translation>
+</message>
+<message>
+<source>Saved property views</source>
+<translation>已保存的属性视图</translation>
+</message>
+<message>
+<source>Could not save the view. The folder or view may have changed.</source>
+<translation>无法保存视图。文件夹或视图可能已更改。</translation>
+</message>
+<message>
+<source>Delete property view</source>
+<translation>删除属性视图</translation>
+</message>
+<message>
+<source>Delete the view “%1”? No notes will be deleted.</source>
+<translation>要删除视图“%1”吗？不会删除任何笔记。</translation>
+</message>
+<message>
+<source>Could not delete the view. The folder or view may have changed.</source>
+<translation>无法删除视图。文件夹或视图可能已更改。</translation>
+</message>
+</context>
+<context>
+<name>ScriptEditorDialog</name>
+<message>
+<source>A minimal QML script to build on.</source>
+<translation>可作为起点的最简 QML 脚本。</translation>
+</message>
+<message>
+<source>Give new notes a default status and creation date.</source>
+<translation>为新笔记设置默认状态和创建日期。</translation>
+</message>
+<message>
+<source>Prefix new note headings with the current date.</source>
+<translation>在新笔记的标题前添加当前日期。</translation>
+</message>
+<message>
+<source>Create a local script</source>
+<translation>创建本地脚本</translation>
+</message>
+<message>
+<source>Edit local script</source>
+<translation>编辑本地脚本</translation>
+</message>
+<message>
+<source>Start with a template or write your own QML script.</source>
+<translation>从模板开始，或编写自己的 QML 脚本。</translation>
+</message>
+<message>
+<source>Save to: %1</source>
+<translation>保存到：%1</translation>
+</message>
+<message>
+<source>Blank script</source>
+<translation>空白脚本</translation>
+</message>
+<message>
+<source>Add properties to new notes</source>
+<translation>为新笔记添加属性</translation>
+</message>
+<message>
+<source>Change the name of new notes</source>
+<translation>更改新笔记的名称</translation>
+</message>
+<message>
+<source>&amp;Template:</source>
+<translation>模板(&amp;T)：</translation>
+</message>
+<message>
+<source>The .qml extension is added automatically.</source>
+<translation>会自动添加 .qml 扩展名。</translation>
+</message>
+<message>
+<source>&amp;File name:</source>
+<translation>文件名(&amp;F)：</translation>
+</message>
+<message>
+<source>QML source</source>
+<translation>QML 源代码</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; · &lt;a href="%2"&gt;Report an issue&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;脚本文档&lt;/a&gt; · &lt;a href="%2"&gt;报告问题&lt;/a&gt;</translation>
+</message>
+<message>
+<source>&lt;a href="%1"&gt;Scripting documentation&lt;/a&gt;</source>
+<translation>&lt;a href="%1"&gt;脚本文档&lt;/a&gt;</translation>
+</message>
+<message>
+<source>Check syntax</source>
+<translation>检查语法</translation>
+</message>
+<message>
+<source>Create script</source>
+<translation>创建脚本</translation>
+</message>
+<message>
+<source>Save changes</source>
+<translation>保存更改</translation>
+</message>
+<message>
+<source>Create the script without enabling it.</source>
+<translation>创建脚本但不启用。</translation>
+</message>
+<message>
+<source>Save the script to its original file.</source>
+<translation>将脚本保存到原文件。</translation>
+</message>
+<message>
+<source>Enter a file name using letters, numbers, spaces, hyphens or underscores.</source>
+<translation>请输入由字母、数字、空格、连字符或下划线组成的文件名。</translation>
+</message>
+<message>
+<source>Could not read the script file.</source>
+<translation>无法读取脚本文件。</translation>
+</message>
+<message>
+<source>The script could not be read as UTF-8 text.</source>
+<translation>无法将脚本作为 UTF-8 文本读取。</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>未发现语法错误。脚本未运行。</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>QML 检查失败：
+%1</translation>
+</message>
+<message>
+<source>Could not create the local scripts folder.</source>
+<translation>无法创建本地脚本文件夹。</translation>
+</message>
+<message>
+<source>Could not create %1: %2</source>
+<translation>无法创建 %1：%2</translation>
+</message>
+<message>
+<source>Could not write the script: %1</source>
+<translation>无法写入脚本：%1</translation>
+</message>
+<message>
+<source>The script changed on disk. Copy your edits and reopen the editor before trying again.</source>
+<translation>磁盘上的脚本已更改。请复制您的编辑内容并重新打开编辑器，然后重试。</translation>
+</message>
+<message>
+<source>Could not save the script: %1</source>
+<translation>无法保存脚本：%1</translation>
+</message>
+<message>
+<source>Change template</source>
+<translation>更换模板</translation>
+</message>
+<message>
+<source>Replace your current edits with the selected template?</source>
+<translation>要用所选模板替换当前更改吗？</translation>
+</message>
+<message>
+<source>The selected script template could not be opened.</source>
+<translation>无法打开所选脚本模板。</translation>
+</message>
+<message>
+<source>QML  ·  Ln %1, Col %2</source>
+<translation>QML  ·  第 %1 行，第 %2 列</translation>
+</message>
+<message>
+<source>Discard changes</source>
+<translation>放弃更改</translation>
+</message>
+<message>
+<source>Discard your unsaved script edits?</source>
+<translation>要放弃未保存的脚本更改吗？</translation>
+</message>
+</context>
+<context>
 <name>ScriptRepositoryDialog</name>
 <message>
 <source>Script repository</source>
@@ -9720,8 +11457,8 @@ Do you want to install it anyway?</source>
 <context>
 <name>ScriptingService</name>
 <message>
-<source>file doesn't exist</source>
-<translation>文件不存在</translation>
+<source>Script imports are still loading.</source>
+<translation>仍在加载脚本导入项。</translation>
 </message>
 </context>
 <context>
@@ -9741,6 +11478,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Search scripts</source>
 <translation>搜索脚本</translation>
+</message>
+<message>
+<source>Shortcuts…</source>
+<translation>快捷键……</translation>
 </message>
 <message>
 <source>Description:</source>
@@ -9771,6 +11512,10 @@ Do you want to install it anyway?</source>
 <translation>脚本路径：</translation>
 </message>
 <message>
+<source>Edit source…</source>
+<translation>编辑源代码……</translation>
+</message>
+<message>
 <source>Validate script</source>
 <translation>验证脚本</translation>
 </message>
@@ -9795,16 +11540,12 @@ Do you want to install it anyway?</source>
 <translation>名称</translation>
 </message>
 <message>
+<source>New script…</source>
+<translation>新建脚本……</translation>
+</message>
+<message>
 <source>New script</source>
 <translation>新建脚本</translation>
-</message>
-<message>
-<source>Take a look at the &lt;a href="%1"&gt;Scripting documentation&lt;/a&gt; to get started fast.</source>
-<translation>查看&lt;a href="%1"&gt;脚本文档&lt;/a&gt;以快速入门。</translation>
-</message>
-<message>
-<source>If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href="%1"&gt; QOwnNotes issue page&lt;/a&gt;.</source>
-<translation>如果您需要访问QOwnNotes中的某些功能，请在&lt;a href="%1"&gt; QOwnNotes问题页面&lt;/a&gt;上提交Issue。</translation>
 </message>
 <message>
 <source>Search script repository</source>
@@ -9819,12 +11560,60 @@ Do you want to install it anyway?</source>
 <translation>检查脚本更新</translation>
 </message>
 <message>
-<source>Add local script</source>
-<translation>添加本地脚本</translation>
+<source>Add existing local script…</source>
+<translation>添加现有本地脚本……</translation>
 </message>
 <message>
-<source>Add an existing, local script</source>
-<translation>添加现有的本地脚本</translation>
+<source>Open local scripts folder</source>
+<translation>打开本地脚本文件夹</translation>
+</message>
+<message>
+<source>Local scripts</source>
+<translation>本地脚本</translation>
+</message>
+<message>
+<source>Could not open the scripts folder.</source>
+<translation>无法打开脚本文件夹。</translation>
+</message>
+<message>
+<source>Configure script shortcuts…</source>
+<translation>配置脚本快捷键……</translation>
+</message>
+<message>
+<source>No loaded scripts have registered custom actions.</source>
+<translation>没有已加载的脚本注册自定义操作。</translation>
+</message>
+<message>
+<source>No scripts yet</source>
+<translation>尚无脚本</translation>
+</message>
+<message>
+<source>No matching scripts</source>
+<translation>没有匹配的脚本</translation>
+</message>
+<message>
+<source>Create a script from an example, add a local file, or explore the script repository from the Add script menu.</source>
+<translation>从示例创建脚本、添加本地文件，或通过“添加脚本”菜单浏览脚本仓库。</translation>
+</message>
+<message>
+<source>Try a different search or clear the filter to see all scripts.</source>
+<translation>请尝试其他搜索词，或清除筛选条件以查看所有脚本。</translation>
+</message>
+<message>
+<source>Could not add %1 to your scripts. The file was not removed.</source>
+<translation>无法将 %1 添加到您的脚本。文件未被移除。</translation>
+</message>
+<message>
+<source>Script created. Check its box in the list when you are ready to enable it.</source>
+<translation>脚本已创建。准备启用时，请勾选列表中的复选框。</translation>
+</message>
+<message>
+<source>Script saved and reloaded.</source>
+<translation>脚本已保存并重新加载。</translation>
+</message>
+<message>
+<source>Script saved. It remains disabled.</source>
+<translation>脚本已保存，仍处于禁用状态。</translation>
 </message>
 <message>
 <source>Remove script</source>
@@ -9843,22 +11632,50 @@ Do you want to install it anyway?</source>
 <translation>请选择您的QML文件</translation>
 </message>
 <message>
+<source>Select an existing QML file to edit this script.</source>
+<translation>选择现有的 QML 文件以编辑此脚本。</translation>
+</message>
+<message>
+<source>No syntax errors found. The script was not run.</source>
+<translation>未发现语法错误。脚本未运行。</translation>
+</message>
+<message>
+<source>QML check failed:
+%1</source>
+<translation>QML 检查失败：
+%1</translation>
+</message>
+<message>
 <source>Open repository</source>
 <translation>打开仓库</translation>
-</message>
-<message>
-<source>Your script seems to be valid</source>
-<translation>您的脚本似乎有效</translation>
-</message>
-<message>
-<source>There were script errors:
-%1</source>
-<translation>存在脚本错误：
-%1</translation>
 </message>
 </context>
 <context>
 <name>SearchFilterManager</name>
+<message>
+<source>Search text</source>
+<translation>搜索文本</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>标签</translation>
+</message>
+<message>
+<source>Subfolders</source>
+<translation>子文件夹</translation>
+</message>
+<message>
+<source>Any text</source>
+<translation>任意文本</translation>
+</message>
+<message>
+<source>Any tag</source>
+<translation>任意标签</translation>
+</message>
+<message>
+<source>All subfolders</source>
+<translation>所有子文件夹</translation>
+</message>
 <message numerus="yes">
 <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of &lt;strong&gt;%1&lt;/strong&gt;</source>
 <translation>
@@ -9878,6 +11695,198 @@ Do you want to install it anyway?</source>
 <message>
 <source>Current note could not be stored to disk</source>
 <translation>无法将当前笔记保存到磁盘</translation>
+</message>
+<message>
+<source>Saved searches</source>
+<translation>已保存的搜索</translation>
+</message>
+<message>
+<source>Save current search…</source>
+<translation>保存当前搜索……</translation>
+</message>
+<message>
+<source>Untagged notes</source>
+<translation>无标签的笔记</translation>
+</message>
+<message>
+<source>Saved search “%1”</source>
+<translation>已保存的搜索“%1”</translation>
+</message>
+<message>
+<source>Save the search text, tags and subfolders that are active now</source>
+<translation>保存当前使用的搜索文本、标签和子文件夹</translation>
+</message>
+<message>
+<source>Enter search text or select a tag or subfolder first</source>
+<translation>请先输入搜索文本，或选择标签或子文件夹</translation>
+</message>
+<message>
+<source>No saved searches yet</source>
+<translation>尚无已保存的搜索</translation>
+</message>
+<message>
+<source>Manage saved searches…</source>
+<translation>管理已保存的搜索……</translation>
+</message>
+<message>
+<source>Note folder root</source>
+<translation>笔记文件夹根目录</translation>
+</message>
+<message>
+<source>Search text: %1
+Tags: %2
+Subfolders: %3</source>
+<translation>搜索文本：%1
+标签：%2
+子文件夹：%3</translation>
+</message>
+<message>
+<source>Rename saved search</source>
+<translation>重命名已保存的搜索</translation>
+</message>
+<message>
+<source>Save search</source>
+<translation>保存搜索</translation>
+</message>
+<message>
+<source>Save current search</source>
+<translation>保存当前搜索</translation>
+</message>
+<message>
+<source>Only the name changes. The search text and filters stay the same.</source>
+<translation>仅更改名称。搜索文本和筛选条件保持不变。</translation>
+</message>
+<message>
+<source>Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</source>
+<translation>为此搜索命名，以便从“已保存的搜索”菜单再次运行。它始终搜索“%1”中的当前笔记。</translation>
+</message>
+<message>
+<source>&amp;Name</source>
+<translation>名称(&amp;N)</translation>
+</message>
+<message>
+<source>For example, Project meetings</source>
+<translation>例如：项目会议</translation>
+</message>
+<message>
+<source>A saved search with this name already exists in this note folder.</source>
+<translation>此笔记文件夹中已存在同名的已保存搜索。</translation>
+</message>
+<message>
+<source>Saved search</source>
+<translation>已保存的搜索</translation>
+</message>
+<message>
+<source>What will be saved</source>
+<translation>将保存的内容</translation>
+</message>
+<message>
+<source>Rename</source>
+<translation>重命名</translation>
+</message>
+<message>
+<source>Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</source>
+<translation>为“%1”保存的搜索。双击搜索即可运行，拖动可更改菜单中的顺序。</translation>
+</message>
+<message>
+<source>&amp;Open</source>
+<translation>打开(&amp;O)</translation>
+</message>
+<message>
+<source>Run this search and close the dialog</source>
+<translation>运行此搜索并关闭对话框</translation>
+</message>
+<message>
+<source>Re&amp;name…</source>
+<translation>重命名(&amp;N)……</translation>
+</message>
+<message>
+<source>Change the name of this saved search</source>
+<translation>更改此已保存搜索的名称</translation>
+</message>
+<message>
+<source>&amp;Update to current search…</source>
+<translation>更新为当前搜索(&amp;U)……</translation>
+</message>
+<message>
+<source>No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</source>
+<translation>此笔记文件夹中已没有已保存的搜索。
+
+请在“已保存的搜索”菜单中选择“保存当前搜索……”以添加搜索。</translation>
+</message>
+<message>
+<source>&amp;Remove…</source>
+<translation>移除(&amp;R)……</translation>
+</message>
+<message>
+<source>Remove the selected saved search. No notes are deleted.</source>
+<translation>移除所选的已保存搜索。不会删除笔记。</translation>
+</message>
+<message>
+<source>Keep the name, but use the search text and filters that are active now</source>
+<translation>保留名称，但改用当前使用的搜索文本和筛选条件</translation>
+</message>
+<message>
+<source>There is no active search to use. Enter search text or select a tag or subfolder first.</source>
+<translation>当前没有正在使用的搜索。请先输入搜索文本，或选择标签或子文件夹。</translation>
+</message>
+<message>
+<source>Update saved search</source>
+<translation>更新已保存的搜索</translation>
+</message>
+<message>
+<source>Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</source>
+<translation>要将“%1”更新为当前搜索吗？
+
+当前保存的内容：
+%2
+
+更新后的内容：
+%3</translation>
+</message>
+<message>
+<source>Update</source>
+<translation>更新</translation>
+</message>
+<message>
+<source>Remove saved search</source>
+<translation>移除已保存的搜索</translation>
+</message>
+<message>
+<source>Remove “%1” from saved searches?
+
+No notes will be deleted.</source>
+<translation>要从已保存的搜索中移除“%1”吗？
+
+不会删除任何笔记。</translation>
+</message>
+<message>
+<source>Remove</source>
+<translation>移除</translation>
+</message>
+<message>
+<source>Cannot open saved search</source>
+<translation>无法打开已保存的搜索</translation>
+</message>
+<message>
+<source>This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</source>
+<translation>此已保存的搜索使用子文件夹筛选条件，但当前笔记文件夹视图未使用“子文件夹”面板。</translation>
+</message>
+<message>
+<source>The saved subfolder “%1” is no longer available.</source>
+<translation>已保存的子文件夹“%1”已不可用。</translation>
+</message>
+<message>
+<source>The saved tag “%1” is no longer available.</source>
+<translation>已保存的标签“%1”已不可用。</translation>
 </message>
 </context>
 <context>
@@ -10126,16 +12135,16 @@ Do you want to install it anyway?</source>
 <translation>处于便携模式时</translation>
 </message>
 <message>
-<source>the internal sqlite database and the settings will be stored inside a &lt;code&gt;Data&lt;/code&gt; folder at the binary's location</source>
-<translation>内部 sqlite 数据和设置将会存储在二进制位置 &lt;code&gt;Data&lt;/code&gt; 文件夹</translation>
+<source>The internal SQLite database and settings are stored in a &lt;code&gt;Data&lt;/code&gt; folder next to the executable.</source>
+<translation>内部 SQLite 数据库和设置存储在可执行文件旁的 &lt;code&gt;Data&lt;/code&gt; 文件夹中。</translation>
 </message>
 <message>
-<source>the settings will be stored in an ini file</source>
-<translation>设置将会存储在一个 ini 文件中</translation>
+<source>The settings are stored in an INI file.</source>
+<translation>设置存储在 INI 文件中。</translation>
 </message>
 <message>
-<source>the note folders, script paths and path to an external editor will be automatically stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so that the correct note folders, scripts and external editor will be loaded regardless where your QOwnNotes installation is currently located</source>
-<translation>笔记文件夹、脚本路径和外部编辑器路径会自动存储在相对的 &lt;code&gt;Data&lt;/code&gt; 文件夹，无论你的 QOwnNotes 当前安装位置在哪里都能正确加载笔记文件夹、脚本和外部编辑器</translation>
+<source>Paths to note folders, scripts, and the external editor are stored relative to the &lt;code&gt;Data&lt;/code&gt; folder so they still work if you move your QOwnNotes installation.</source>
+<translation>笔记文件夹、脚本和外部编辑器的路径相对于 &lt;code&gt;Data&lt;/code&gt; 文件夹保存，因此移动 QOwnNotes 安装目录后仍可使用。</translation>
 </message>
 <message>
 <source>It will be activated if you run QOwnNotes with the parameter &lt;code&gt;--portable&lt;/code&gt;.</source>
@@ -10700,6 +12709,10 @@ Do you want to install it anyway?</source>
 <translation>最近的任务</translation>
 </message>
 <message>
+<source>Recent Deck cards</source>
+<translation>最近使用的 Deck 卡片</translation>
+</message>
+<message>
 <source>Quit</source>
 <translation>退出</translation>
 </message>
@@ -10819,6 +12832,49 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TagChipsWidget</name>
+<message>
+<source>Add or remove tags, or create new tags</source>
+<translation>添加、移除或创建标签</translation>
+</message>
+<message>
+<source>Remove tag "%1"</source>
+<translation>移除标签“%1”</translation>
+</message>
+<message>
+<source>Add tag</source>
+<translation>添加标签</translation>
+</message>
+<message>
+<source>Tags</source>
+<translation>标签</translation>
+</message>
+<message>
+<source>Search or create tag…</source>
+<translation>搜索或创建标签……</translation>
+</message>
+<message>
+<source>Color:</source>
+<translation>颜色：</translation>
+</message>
+<message>
+<source>Use the color #%1 for the new tag</source>
+<translation>为新标签使用颜色 #%1</translation>
+</message>
+<message>
+<source>Create tag "%1"</source>
+<translation>创建标签“%1”</translation>
+</message>
+<message>
+<source>There are no tags yet. Type a name to create one.</source>
+<translation>尚无标签。输入名称以创建标签。</translation>
+</message>
+<message>
+<source>No matching tags</source>
+<translation>没有匹配的标签</translation>
+</message>
+</context>
+<context>
 <name>TagManager</name>
 <message>
 <source>Show all notes (%1)</source>
@@ -10839,14 +12895,6 @@ Do you want to install it anyway?</source>
 <message>
 <source>Show all notes tagged with '%1' (%2)</source>
 <translation>显示所有标记为 '%1' 的笔记 (%2)</translation>
-</message>
-<message>
-<source>Add a tag to the current note</source>
-<translation>为当前笔记添加标签</translation>
-</message>
-<message>
-<source>Add a tag to the selected notes</source>
-<translation>为选中的笔记添加标签</translation>
 </message>
 <message>
 <source>%1 and %2</source>
@@ -10871,12 +12919,30 @@ Do you want to install it anyway?</source>
 </translation>
 </message>
 <message>
-<source>Remove tag '%1' from the current note</source>
-<translation>从当前笔记移除标签 '%1'</translation>
+<source>Click to show all notes tagged with "%1"</source>
+<translation>单击以显示带有“%1”标签的所有笔记</translation>
 </message>
 <message>
-<source>Remove tag '%1' from the selected notes</source>
-<translation>从选中的笔记移除标签 '%1'</translation>
+<source>Remove tag "%1"</source>
+<translation>移除标签“%1”</translation>
+</message>
+<message>
+<source>Only some of the selected notes have this tag</source>
+<translation>仅部分所选笔记带有此标签</translation>
+</message>
+<message>
+<source>Add or remove tags of the current note</source>
+<translation>为当前笔记添加或移除标签</translation>
+</message>
+<message>
+<source>Add or remove tags of the selected notes</source>
+<translation>为所选笔记添加或移除标签</translation>
+</message>
+<message numerus="yes">
+<source>%n item(s):</source>
+<translation>
+<numerusform>%n 项：</numerusform>
+</translation>
 </message>
 <message>
 <source>&amp;Add tag</source>
@@ -10998,6 +13064,60 @@ Do you want to install it anyway?</source>
 </message>
 </context>
 <context>
+<name>TimePickerButton</name>
+<message>
+<source>Pick a time</source>
+<translation>选择时间</translation>
+</message>
+</context>
+<context>
+<name>TimePickerPopup</name>
+<message>
+<source>Pick the hour</source>
+<translation>选择小时</translation>
+</message>
+<message>
+<source>Pick the minute</source>
+<translation>选择分钟</translation>
+</message>
+<message>
+<source>Morning</source>
+<translation>上午</translation>
+</message>
+<message>
+<source>Noon</source>
+<translation>中午</translation>
+</message>
+<message>
+<source>Afternoon</source>
+<translation>下午</translation>
+</message>
+<message>
+<source>Evening</source>
+<translation>晚上</translation>
+</message>
+<message>
+<source>%1: set the time to %2</source>
+<translation>%1：将时间设为 %2</translation>
+</message>
+<message>
+<source>Now</source>
+<translation>现在</translation>
+</message>
+<message>
+<source>Set the current time</source>
+<translation>设为当前时间</translation>
+</message>
+<message>
+<source>Done</source>
+<translation>完成</translation>
+</message>
+<message>
+<source>Use the selected time (Enter), Escape restores the previous time</source>
+<translation>使用所选时间（Enter）；按 Esc 恢复之前的时间</translation>
+</message>
+</context>
+<context>
 <name>TodoDialog</name>
 <message>
 <source>Todo</source>
@@ -11022,6 +13142,10 @@ Do you want to install it anyway?</source>
 <message>
 <source>Summary</source>
 <translation>摘要</translation>
+</message>
+<message>
+<source>Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</source>
+<translation>此处的 Nextcloud Deck 卡片为只读。若要更改，请使用“管理 Nextcloud Deck 卡片”。</translation>
 </message>
 <message>
 <source>Reminder:</source>
@@ -11148,6 +13272,10 @@ Do you want to install it anyway?</source>
 <translation>清理日历缓存并从服务器重新载入任务</translation>
 </message>
 <message>
+<source>Search todo items</source>
+<translation>搜索待办事项</translation>
+</message>
+<message>
 <source>The due date is in the past</source>
 <translation>已过截止日期</translation>
 </message>
@@ -11196,6 +13324,10 @@ This cannot be undone!</source>
 <translation>
 <numerusform>%1 / %n 项待办事项</numerusform>
 </translation>
+</message>
+<message>
+<source>View Deck item</source>
+<translation>查看 Deck 卡片</translation>
 </message>
 <message>
 <source>Edit completed todo item</source>
@@ -11467,36 +13599,60 @@ This cannot be undone!</source>
 <translation>搜索笔记名称或正文</translation>
 </message>
 <message>
-<source>&amp;Restore selected note on server</source>
-<translation>在服务器上恢复选择笔记(&amp;D)</translation>
+<source>Select or deselect all trashed notes in the list</source>
+<translation>选中或取消选中列表中回收站内的所有笔记</translation>
 </message>
 <message>
-<source>&amp;Download selected note</source>
-<translation>下载选择的笔记(&amp;D)</translation>
-</message>
-<message>
-<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The note will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until it is synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;较慢，但保留笔记版本&lt;/h3&gt;&lt;p&gt;笔记及其所有版本将在 Nextcloud / ownCloud 服务器上恢复。&lt;/p&gt;&lt;p&gt;您需要等待 Nextcloud / ownCloud 同步客户端将其同步到 QOwnNotes。&lt;/p&gt;</translation>
+<source>Select all</source>
+<translation>全选</translation>
 </message>
 <message>
 <source>Select a trashed note to see its text</source>
 <translation>选择回收站中的笔记以查看其正文</translation>
 </message>
 <message>
-<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The note will be created with the text from the preview.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the note will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the note and its versions later.&lt;/p&gt;</source>
-<translation>&lt;h3&gt;较快，但不保留版本&lt;/h3&gt;&lt;p&gt;将使用预览中的文本创建笔记。&lt;/p&gt;&lt;p&gt;Nextcloud / ownCloud 服务器上的笔记版本不会恢复，原笔记将保留在回收站中。&lt;/p&gt;&lt;p&gt;您随时可以稍后恢复笔记及其版本。&lt;/p&gt;</translation>
-</message>
-<message>
 <source>&amp;Delete</source>
 <translation>删除(&amp;D)</translation>
 </message>
 <message>
-<source>Delete selected note on server</source>
-<translation>删除服务器上的选定笔记</translation>
+<source>&amp;Restore on server</source>
+<translation>在服务器上还原(&amp;R)</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Slower, but with note versions&lt;/h3&gt;&lt;p&gt;The selected notes will be restored on your Nextcloud / ownCloud server with all versions.&lt;/p&gt;&lt;p&gt;You will have to wait until they are synced to QOwnNotes by Nextcloud / ownCloud sync.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;速度较慢，但会保留笔记版本&lt;/h3&gt;&lt;p&gt;所选笔记及其所有版本将还原到您的 Nextcloud / ownCloud 服务器。&lt;/p&gt;&lt;p&gt;您需要等待 Nextcloud / ownCloud 将它们同步到 QOwnNotes。&lt;/p&gt;</translation>
+</message>
+<message>
+<source>&amp;Download</source>
+<translation>下载(&amp;D)</translation>
+</message>
+<message>
+<source>&lt;h3&gt;Faster, but without versions&lt;/h3&gt;&lt;p&gt;The selected notes will be created with the text from the trash.&lt;/p&gt;&lt;p&gt;The note versions on your Nextcloud / ownCloud server will not be restored and the notes will remain in the trash.&lt;/p&gt;&lt;p&gt;You can always restore the notes and their versions later.&lt;/p&gt;</source>
+<translation>&lt;h3&gt;速度较快，但不保留版本&lt;/h3&gt;&lt;p&gt;将使用回收站中的文本创建所选笔记。&lt;/p&gt;&lt;p&gt;不会还原 Nextcloud / ownCloud 服务器上的笔记版本，笔记将留在回收站中。&lt;/p&gt;&lt;p&gt;您之后仍可随时还原笔记及其版本。&lt;/p&gt;</translation>
+</message>
+<message>
+<source>Permanently delete selected notes on server</source>
+<translation>在服务器上永久删除所选笔记</translation>
 </message>
 <message>
 <source>&amp;Cancel</source>
 <translation>取消(&amp;C)</translation>
+</message>
+<message>
+<source>Restore on server</source>
+<translation>在服务器上还原</translation>
+</message>
+<message>
+<source>Download</source>
+<translation>下载</translation>
+</message>
+<message>
+<source>Delete on server</source>
+<translation>在服务器上删除</translation>
+</message>
+<message>
+<source>Clear selection</source>
+<translation>清除选择</translation>
 </message>
 <message numerus="yes">
 <source>%n trashed note(s)</source>
@@ -11508,6 +13664,48 @@ This cannot be undone!</source>
 <source>%1 of %n trashed note(s)</source>
 <translation>
 <numerusform>回收站中的笔记：%1 / %n</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%1 · %n selected</source>
+<translation>
+<numerusform>%1 · 已选中 %n 篇</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Restore %n notes on server</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Download %n notes</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>&amp;Delete %n notes</source>
+<translation>
+<numerusform/>
+</translation>
+</message>
+<message numerus="yes">
+<source>Restore %n notes on server</source>
+<translation>
+<numerusform>在服务器上还原 %n 篇笔记</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Download %n notes</source>
+<translation>
+<numerusform>下载 %n 篇笔记</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>Delete %n notes on server</source>
+<translation>
+<numerusform>在服务器上删除 %n 篇笔记</numerusform>
 </translation>
 </message>
 <message>
@@ -11527,20 +13725,66 @@ This cannot be undone!</source>
 <translation>未选择回收站中的笔记</translation>
 </message>
 <message>
-<source>Delete note on server</source>
-<translation>删除服务器上的笔记</translation>
+<source>Restore notes on server</source>
+<translation>在服务器上还原笔记</translation>
+</message>
+<message numerus="yes">
+<source>Restore &lt;strong&gt;%n&lt;/strong&gt; selected note(s) on the server?</source>
+<translation>
+<numerusform>要在服务器上还原选中的 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记吗？</numerusform>
+</translation>
 </message>
 <message>
-<source>Delete selected trashed note on server?</source>
-<translation>删除服务器上选定的已回收笔记？</translation>
+<source>Download notes</source>
+<translation>下载笔记</translation>
+</message>
+<message numerus="yes">
+<source>Create &lt;strong&gt;%n&lt;/strong&gt; new note(s) from the selected trashed note(s)?</source>
+<translation>
+<numerusform>要从回收站中选中的笔记创建 &lt;strong&gt;%n&lt;/strong&gt; 篇新笔记吗？</numerusform>
+</translation>
 </message>
 <message>
-<source>Error while deleting note</source>
+<source>Delete notes on server</source>
+<translation>在服务器上删除笔记</translation>
+</message>
+<message numerus="yes">
+<source>Permanently delete &lt;strong&gt;%n&lt;/strong&gt; selected trashed note(s) on the server?</source>
+<translation>
+<numerusform>要从服务器回收站中永久删除选中的 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记吗？</numerusform>
+</translation>
+</message>
+<message>
+<source>Cancel</source>
+<translation>取消</translation>
+</message>
+<message>
+<source>Deleting notes on server</source>
+<translation>正在服务器上删除笔记</translation>
+</message>
+<message>
+<source>Deleting %1…</source>
+<translation>正在删除 %1……</translation>
+</message>
+<message>
+<source>%1 (status code: %2)</source>
+<translation>%1（状态码：%2）</translation>
+</message>
+<message>
+<source>Error while deleting notes</source>
 <translation>删除笔记时出错</translation>
 </message>
-<message>
-<source>Deleting trashed note failed with status code: %1</source>
-<translation>删除回收站中的笔记失败，状态码为：%1</translation>
+<message numerus="yes">
+<source>&lt;strong&gt;%n&lt;/strong&gt; trashed note(s) couldn't be deleted:</source>
+<translation>
+<numerusform>无法从回收站删除 &lt;strong&gt;%n&lt;/strong&gt; 篇笔记：</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>…and %n more</source>
+<translation>
+<numerusform>……以及另外 %n 篇</numerusform>
+</translation>
 </message>
 </context>
 <context>
@@ -11807,6 +14051,24 @@ This cannot be undone!</source>
 <translation>取消(&amp;C)</translation>
 </message>
 <message>
+<source>Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</source>
+<translation>本地编辑器文本（含未保存的更改）→ 所选服务器版本
+带删除线的文本仅存在于本地；高亮的新增内容来自服务器版本。</translation>
+</message>
+<message>
+<source>Select a server version to compare</source>
+<translation>选择要比较的服务器版本</translation>
+</message>
+<message>
+<source>Compare with local note</source>
+<translation>与本地笔记比较</translation>
+</message>
+<message>
+<source>Current note</source>
+<translation>当前笔记</translation>
+</message>
+<message>
 <source>Version from %1</source>
 <translation>%1 的版本</translation>
 </message>
@@ -11822,10 +14084,28 @@ This cannot be undone!</source>
 <source>No version selected</source>
 <translation>未选择版本</translation>
 </message>
+<message>
+<source>Historical versions are compared with this snapshot.</source>
+<translation>历史版本将与此快照比较。</translation>
+</message>
+<message>
+<source>The selected server version could not be decrypted for comparison.</source>
+<translation>无法解密所选服务器版本以进行比较。</translation>
+</message>
+<message>
+<source>No differences from the local editor text.</source>
+<translation>与本地编辑器中的文本没有差异。</translation>
+</message>
 <message numerus="yes">
 <source>%n version(s)</source>
 <translation>
 <numerusform>%n 个版本</numerusform>
+</translation>
+</message>
+<message numerus="yes">
+<source>%n historical version(s)</source>
+<translation>
+<numerusform>%n 个历史版本</numerusform>
 </translation>
 </message>
 <message numerus="yes">
@@ -11834,24 +14114,38 @@ This cannot be undone!</source>
 <numerusform>%1 / %n 个版本</numerusform>
 </translation>
 </message>
+<message numerus="yes">
+<source>%1 of %n historical version(s)</source>
+<translation>
+<numerusform>%1，共 %n 个历史版本</numerusform>
+</translation>
+</message>
 </context>
 <context>
 <name>WebAppClientService</name>
-<message>
-<source>QOwnNotes is now connected via websocket to %1</source>
-<translation>QOwnNotes 现已通过 websocket 连接到 %1</translation>
-</message>
-<message>
-<source>QOwnNotes is now disconnected from websocket to %1</source>
-<translation>QOwnNotes 现已与到 %1 的 websocket 断开连接</translation>
-</message>
 <message>
 <source>Image received</source>
 <translation>图片已收到</translation>
 </message>
 <message>
-<source>Insert image received from QOwnNotes web application?</source>
-<translation>插入从 QOwnNotes Web 应用收到的图像？</translation>
+<source>QOwnNotes is now connected to the web application relay</source>
+<translation>QOwnNotes 现已连接到 Web 应用中继</translation>
+</message>
+<message>
+<source>QOwnNotes is now disconnected from the web application relay</source>
+<translation>QOwnNotes 已断开与 Web 应用中继的连接</translation>
+</message>
+<message>
+<source>Insert an image from a device connected to the web application relay?</source>
+<translation>要插入来自已连接到 Web 应用中继的设备的图片吗？</translation>
+</message>
+<message>
+<source>Clipboard content received</source>
+<translation>已接收剪贴板内容</translation>
+</message>
+<message>
+<source>Replace your clipboard with content from the paired desktop?</source>
+<translation>要用已配对桌面端的内容替换您的剪贴板内容吗？</translation>
 </message>
 <message>
 <source>Text received from web app and copied to clipboard</source>
@@ -11929,6 +14223,26 @@ This cannot be undone!</source>
 <translation>刷新</translation>
 </message>
 <message>
+<source>Clipboard pairing</source>
+<translation>剪贴板配对</translation>
+</message>
+<message>
+<source>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</source>
+<translation>生成配对令牌，并将其复制到使用此中继的另一台 QOwnNotes 桌面端，仅限一台。留空可禁用剪贴板传输。请勿使用照片令牌。</translation>
+</message>
+<message>
+<source>Clipboard pairing token</source>
+<translation>剪贴板配对令牌</translation>
+</message>
+<message>
+<source>Show</source>
+<translation>显示</translation>
+</message>
+<message>
+<source>Generate token</source>
+<translation>生成令牌</translation>
+</message>
+<message>
 <source>Server URL:</source>
 <translation>服务器URL：</translation>
 </message>
@@ -11947,6 +14261,10 @@ This cannot be undone!</source>
 <message>
 <source>Show QR code</source>
 <translation>显示二维码</translation>
+</message>
+<message>
+<source>Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</source>
+<translation>无法保存剪贴板配对令牌。请生成令牌，或粘贴另一桌面端完整的 32 字符令牌。请使用与照片令牌不同的令牌。</translation>
 </message>
 <message>
 <source>Connection test</source>
@@ -12199,6 +14517,10 @@ This cannot be undone!</source>
 <translation>笔记文件夹</translation>
 </message>
 <message>
+<source>If you already use QOwnNotes or Nextcloud Notes on another device or on the web, select the folder that contains these notes in your locally synchronized Nextcloud folder. Depending on your language, it may be named "Notes", "Notizen" or something else.</source>
+<translation>如果您已在其他设备或网页上使用 QOwnNotes 或 Nextcloud Notes，请在本地同步的 Nextcloud 文件夹中选择存放这些笔记的文件夹。根据语言设置，它可能名为“Notes”“Notizen”或其他名称。</translation>
+</message>
+<message>
 <source>Create note folder if not existing</source>
 <translation>如果不存在，创建笔记文件夹</translation>
 </message>
@@ -12209,6 +14531,14 @@ This cannot be undone!</source>
 <message>
 <source>Select folder</source>
 <translation>选择文件夹</translation>
+</message>
+<message>
+<source>Existing note folders found</source>
+<translation>找到了现有笔记文件夹</translation>
+</message>
+<message>
+<source>These folders already seem to contain notes. Click one to use it, so your notes are not split between different folders.</source>
+<translation>这些文件夹似乎已包含笔记。单击其中一个以使用它，避免笔记分散在不同文件夹中。</translation>
 </message>
 <message>
 <source>If you want to be able to access your note versions and your trashed notes on your Nextcloud / ownCloud server, you can configure QOwnNotes for it now. You can also do it at a later time.</source>
@@ -12278,6 +14608,48 @@ This cannot be undone!</source>
 <source>Keep in mind that the note folder will be stored relative to the directory where QOwnNotes resides in portable mode! So you need to stay on the same drive.</source>
 <translation>请记住，在便携模式下，笔记文件夹将以相对 QOwnNotes 的相对目录进行存储！ 因此，您需要保持在同一驱动器上。</translation>
 </message>
+<message>
+<source>%1+ notes</source>
+<translation>%1+ 篇笔记</translation>
+</message>
+<message>
+<source>1 note</source>
+<translation>1 篇笔记</translation>
+</message>
+<message numerus="yes">
+<source>%n notes</source>
+<translation>
+<numerusform>%n 篇笔记</numerusform>
+</translation>
+</message>
+<message>
+<source>with subfolders</source>
+<translation>包含子文件夹</translation>
+</message>
+<message>
+<source>used by QOwnNotes</source>
+<translation>由 QOwnNotes 使用</translation>
+</message>
+<message>
+<source>The folder &lt;strong&gt;%1&lt;/strong&gt; on your computer already seems to contain notes.</source>
+<translation>您计算机上的文件夹 &lt;strong&gt;%1&lt;/strong&gt; 似乎已包含笔记。</translation>
+</message>
+<message>
+<source>Some folders on your computer already seem to contain notes, for example &lt;strong&gt;%1&lt;/strong&gt;.</source>
+<translation>您计算机上的一些文件夹似乎已包含笔记，例如 &lt;strong&gt;%1&lt;/strong&gt;。</translation>
+</message>
+<message>
+<source>Creating the new note folder &lt;strong&gt;%1&lt;/strong&gt; will keep your notes separate. If you already use QOwnNotes or Nextcloud Notes on another device or on the web, you probably want to use the existing folder instead.</source>
+<translation>创建新笔记文件夹 &lt;strong&gt;%1&lt;/strong&gt; 后，您的笔记将分开存放。如果您已在其他设备或网页上使用 QOwnNotes 或 Nextcloud Notes，建议改用现有文件夹。</translation>
+</message>
+<message>
+<source>Use existing folder</source>
+<translation>使用现有文件夹</translation>
+</message>
+<message>
+<source>Create new folder</source>
+<translation>创建新文件夹</translation>
+</message>
 </context>
 <context>
 <name>main</name>
@@ -12300,6 +14672,10 @@ This cannot be undone!</source>
 <message>
 <source>Allows multiple instances of QOwnNotes to be started even if disallowed in the settings.</source>
 <translation>即使设置不允许，也允许启动多个QOwnNotes实例。</translation>
+</message>
+<message>
+<source>Prints startup phase timings to standard error.</source>
+<translation>将各启动阶段的耗时输出到标准错误流。</translation>
 </message>
 <message>
 <source>Clears the settings and runs the application.</source>

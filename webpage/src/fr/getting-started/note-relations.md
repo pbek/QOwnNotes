@@ -6,6 +6,8 @@ image: /screenshots/screenshot-note-relations.webp
 
 Le panneau de relation entre les notes montre les **relations entre la note courante et les notes qui lui sont liées** sur plusieurs niveaux de profondeur.
 
+See the [Note relations panel guide](../panels/note-relations.md) for when to use the graph instead of backlinks.
+
 ![note-relations](/screenshots/screenshot-note-relations.webp)
 
 - Des relations entre notes peuvent être créées en **créant des liens vers d’autres notes**, par exemple avec la boîte de dialogue _Lier une note_

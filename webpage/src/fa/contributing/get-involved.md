@@ -4,17 +4,17 @@
 
 - [ به QOwnNotes در ** گیت هاب **](https://github.com/pbek/QOwnNotes) ستاره دهید
 - به [ گروه ** تلگرام QOwnNotes ** ](https://t.me/QOwnNotes) بپیوندید
-- Join the [**QOwnNotes Matrix** room](https://matrix.to/#/#qownnotes:matrix.org)
+- به [اتاق **QOwnNotes در Matrix**](https://matrix.to/#/#qownnotes:matrix.org) بپیوندید
 - به [ کانال ** #qownnotes IRC ** ](https://web.libera.chat/#qownnotes) در Libera.Chat بپیوندید
-- Follow [QOwnNotes on **Mastodon**](https://social.qownnotes.org/@qownnotes)
+- [QOwnNotes را در **Mastodon**](https://social.qownnotes.org/@qownnotes) دنبال کنید
 - [ ** خبرخوان وبلاگ ** QOwnNotes ](https://feeds.feedburner.com/QOwnNotesBlog) را اشتراک گذاری کنید
 - [ ** پخش خبرخوان ** QOwnNotes ](https://feeds.feedburner.com/QOwnNotesReleases) را اشتراک گذاری کنید
-- Read how [**code contributions** work](code-contributions.md)
+- با شیوهٔ [**مشارکت در کد**](code-contributions.md) آشنا شوید
 - در [ ** ترجمه های ** QOwnNotes ](translation.md) سهیم شوید
 - در [ صفحه ** مسائل گیت هاب ** QOwnNotes ](https://github.com/pbek/QOwnNotes/issues) مشکلات را گزارش دهید و ایده های مربوط به ویژگی های جدید را به اشتراک بگذارید
 - اگر طرحواره ویرایشگر بزرگی ساخته اید، لطفاً آن را در [ صفحه ** مسائل گیت هاب ** ](https://github.com/pbek/QOwnNotes/issues) هم پست کنید
 - اسکریپت های خود را در [ صفحه گیت هاب ** اسکریپت های QOwnNotes ** ](https://github.com/qownnotes/scripts) به اشتراک بگذارید
 
-::: tip Important
-Read the [code of conduct](./code-of-conduct.md) before you get involved!
+::: tip
+مهم پیش از مشارکت، [آیین‌نامهٔ رفتاری](./code-of-conduct.md) را بخوانید!
 :::

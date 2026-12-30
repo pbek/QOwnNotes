@@ -30,9 +30,9 @@ The Qt5 PPA is no longer updated. Existing packages remain available for older U
 
 Install the final Qt5 package on **Ubuntu Linux** (minimum 20.04) using the PPA repository.
 
-Note that there are also packages for ARM in the repository, in case you want to use QOwnNotes on a **Raspberry Pi**.
+W repozytorium dostępne są także pakiety dla ARM, jeżeli chciałbyś korzystać z QOwnNotes na **Raspberry Pi**.
 
-Open a terminal and enter the following lines to add the repository and install QOwnNotes.
+Otwórz terminal i wprowadź następujące linie aby dodać repozytorium i zainstalować QOwnNotes.
 
 ```bash
 sudo add-apt-repository ppa:pbek/qownnotes
@@ -40,7 +40,7 @@ sudo apt-get update
 sudo apt-get install qownnotes
 ```
 
-[Direct Download](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
+[Bezpośrednie Pobieranie](https://launchpad.net/~pbek/+archive/ubuntu/qownnotes/+packages)
 
 ## Older Ubuntu Linux distributions and derivatives
 
@@ -72,19 +72,19 @@ apt-get install qownnotes
 [Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/xUbuntu_24.04)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Jeśli QOwnNotes zapisze w dzienniku komunikat `Could not write secret to keychain`, zainstaluj brakujące pakiety Secret Service i uruchom ponownie sesję graficzną.
 
-For GNOME and other Secret Service based desktops:
+Dla GNOME i innych środowisk graficznych korzystających z Secret Service:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+Dla KDE Plasma:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Jeśli pęk kluczy środowiska graficznego jest niedostępny, QOwnNotes użyje starszej metody szyfrowania.
 :::

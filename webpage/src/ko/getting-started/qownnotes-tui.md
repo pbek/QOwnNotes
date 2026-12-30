@@ -19,7 +19,7 @@ working with your existing notes right away.
 - It supports **configurable themes**, **mouse controls**, **Nix**, and a **Home Manager module**
 - Shell completions can be generated for **Bash, Fish, Zsh**, and more
 
-## Installation
+## 설치
 
 Visit the [latest release page](https://github.com/qownnotes/qownnotes-tui/releases/latest)
 and download the version you need.
@@ -34,7 +34,7 @@ nix run github:qownnotes/qownnotes-tui -- --notes-dir ~/Notes
 The Nix package installs shell completions for Bash, Fish, and Zsh automatically.
 :::
 
-## Usage
+## 사용법
 
 Open a note folder from the command line:
 
@@ -47,7 +47,7 @@ QOwnNotes and initially opens the current folder.
 
 Some of the most important keys:
 
-| Key             | Action                                |
+| Key             | 동작                                    |
 | --------------- | ------------------------------------- |
 | `j`, `k`        | Move selection or scroll the viewer   |
 | `h`, `l`, `Tab` | Switch panes                          |

@@ -1,4 +1,4 @@
-# QOwnNotes Nextcloud App
+# Application Nextcloud QOwnNotes
 
 ![QOwnNotes for Nextcloud with Markdown editor, note subfolders and tags](/img/qownnotes-nextcloud-editor.webp)
 
@@ -13,7 +13,7 @@ It also provides the server APIs for [QOwnNotes Desktop](concept.md#qownnotes)
 [QOwnNotesAPI](https://github.com/pbek/qownnotesapi) app and, for QOwnNotes Android, the
 Nextcloud Notes app.
 
-## Features
+## Fonctionnalités
 
 - Notes stay **plain Markdown files** in your Nextcloud, organized in note
   subfolders like in QOwnNotes Desktop
@@ -31,7 +31,7 @@ Nextcloud Notes app.
 - **API-only mode**: administrators can disable the web interface and only
   provide the APIs
 
-## Requirements
+## Prérequis
 
 - Nextcloud 32 to 35
 - PHP 8.2 to 8.5
@@ -55,7 +55,7 @@ files in your Nextcloud as QOwnNotesAPI and Nextcloud Notes, and all three apps
 can be installed at the same time.
 :::
 
-## Note folder
+## Dossier de notes
 
 If you never set a note folder in the app, it uses the note folder of the
 Nextcloud Notes app, or `Notes`. You can change it in **QOwnNotes settings** in
@@ -169,7 +169,7 @@ Please read the
 [migration guide](https://github.com/qownnotes/qownnotes-nextcloud/blob/main/docs/migration.md)
 for all the details.
 
-## More information
+## Informations complémentaires
 
 - [Nextcloud App Store](https://apps.nextcloud.com/apps/qownnotes)
 - [GitHub repository](https://github.com/qownnotes/qownnotes-nextcloud)

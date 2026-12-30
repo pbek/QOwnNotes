@@ -11,6 +11,7 @@
 | `‪--dump-settings`                         | يطبع تفريغ الإعدادات ومعلومات أخرى عن التطبيق والبيئة، بصيغة ماركداون GitHub ويخرج من التطبيق |
 | `‪--session <اسم>`                   | يشغل التطبيق في سياق مختلف للإعدادات والملفات الداخلية                                        |
 | `‪--allow-multiple-instances`              | يسمح بتشغيل عدة نسخ من تطبيق QOwnNotes حتى في حالة منع ذلك في الإعدادات                       |
+| `--startup-timing`                         | Prints a startup timing summary to standard error when opening a new main window              |
 | `‪--action <اسم>`                    | ينفذ إجراء قائمة بعد تشغيل التطبيق (انظر بالأسفل)                                             |
 | `‪--completion <الصدفة>`             | يولّد أوامر الإكمال الملائمة للصَدفة. يقبل `fish` و&nbsp;`bash`.                              |
 | `--decrypt-note <file>`              | Prints the decrypted text of an encrypted note file to the command line and exits             |
@@ -51,6 +52,18 @@ QOwnNotes --dump-settings | clip
 ```
 
 :::
+
+## Diagnose slow startup
+
+Quit QOwnNotes, then start it from a terminal:
+
+```bash
+QOwnNotes --startup-timing
+```
+
+Share only the line starting with `QOwnNotes startup timing (ms):` when reporting a slow launch. It contains phase durations and the total elapsed time from application entry until QOwnNotes shows its main window. It does not include note names, paths, or contents, and does not measure when the desktop first paints the window.
+
+`note-index` is the total time spent indexing. The `index-scan`, `index-file-read`, `index-db`, and `index-other` fields break that total down into directory enumeration, reading note contents, database work, and the remaining indexing work, respectively.
 
 ## Print decrypted encrypted note text
 

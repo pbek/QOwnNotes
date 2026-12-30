@@ -1,9 +1,9 @@
 # ¿Cómo puedo mostrar el panel de vista previa sin el panel de edición de notas?
 
-Open **Settings > Interface > Layouts**, select the layout, and choose **Note preview** as its **central widget**.
+Abre **Ajustes > Interfaz > Diseños**, selecciona el diseño y elige **Vista previa de notas** como **componente central**.
 
-You can create a new layout first with **Add from current**, or use **Add from preset...** and select the **Preview only** preset.
+Puedes crear primero un diseño con **Añadir a partir del actual** o usar **Añadir a partir de un diseño predefinido…** y seleccionar **Solo vista previa**.
 
-Afterward, turn off the note edit panel in the **Window > Panels** menu. The preview will automatically use the available central area.
+Después, oculta el panel de edición de notas desde el menú **Ventana > Paneles**. La vista previa ocupará automáticamente la zona central disponible.
 
 Tenga en cuenta que puede moverse por todos los paneles a su gusto haciendo clic en **Ventana / Desbloquear paneles** en el menú principal. También puede cambiar el tamaño de todos los paneles para adaptarlos a sus necesidades.

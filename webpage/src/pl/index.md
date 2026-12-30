@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: Bezpłatna notatka z otwartym kodem tekstowym w postaci zwykłego tekstu z integracją Nextcloud / ownCloud
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: Szybki start →
+    link: /pl/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: Dzięki możliwości dostosowania i skryptowania, masz kontrolę nad tym, jak chcesz pracować z notatkami.
 footer: Wykonane przez Patrizio Bekerle z ❤️
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 

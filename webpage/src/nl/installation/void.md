@@ -7,19 +7,19 @@ Er is een door de community gemaakt pakket voor **Void Linux** in [qownnotes src
 ```
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Als QOwnNotes `Could not write secret to keychain` vastlegt in het logboek, installeer dan de ontbrekende Secret Service-pakketten en start uw bureaubladsessie opnieuw.
 
-For GNOME and other Secret Service based desktops:
+Voor GNOME en andere bureaubladomgevingen die Secret Service gebruiken:
 
 ```bash
 sudo xbps-install -S gnome-keyring libsecret seahorse
 ```
 
-For KDE Plasma:
+Voor KDE Plasma:
 
 ```bash
 sudo xbps-install -S kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+QOwnNotes valt terug op de oudere versleutelingsmethode als de sleutelbos van de bureaubladomgeving niet beschikbaar is.
 :::

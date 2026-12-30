@@ -279,6 +279,8 @@ You may want to take a look at the example [scribble.qml](https://github.com/pbe
  *                            custom action toolbar (default: false)
  * @param useInNoteListContextMenu if true use the action in the note list
  *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the Tags context
+ *                                menu (default: false)
  */
 void ScriptingService::registerCustomAction(QString identifier,
                                             QString menuText,
@@ -286,11 +288,12 @@ void ScriptingService::registerCustomAction(QString identifier,
                                             QString icon,
                                             bool useInNoteEditContextMenu,
                                             bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu);
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu);
 ```
 
 ::: tip
-You can also assign local and global shortcuts to your custom actions in the _Shortcuts settings_.
+You can also assign local and global shortcuts to your custom actions in the _Shortcuts settings_. To jump to the custom actions section, select **Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: warning
@@ -975,7 +978,7 @@ NoteApi* ScriptingService::fetchNoteById(int id);
 script.fetchNoteById(243);
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+می‌توانید نمونهٔ [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml) را ببینید.
 
 ## بررسی امکان وجود یادداشت براساس نام پرونده آن
 
@@ -1051,7 +1054,7 @@ script.setCurrentNote(note);
 script.setCurrentNote(note, true);
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+می‌توانید نمونهٔ [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml) را ببینید.
 
 ## پرش به زیر پوشه یادداشت
 
@@ -1106,7 +1109,7 @@ script.informationMessageBox("The text I want to show", "Some optional title");
 
 ## Showing a desktop notification
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1156,7 +1159,7 @@ int ScriptingService::questionMessageBox(
         QString text, QString title, int buttons, int defaultButton);
 ```
 
-### Example
+### مثال
 
 ```js
 // show a question message box with an apply and a help button
@@ -1191,7 +1194,7 @@ QString ScriptingService::getOpenFileName(QString caption, QString dir,
                                             QString filter);
 ```
 
-### Example
+### مثال
 
 ```js
 // show an open file dialog
@@ -1230,7 +1233,7 @@ var fileName = script.getSaveFileName(
 );
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+می‌توانید نمونهٔ [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml) را ببینید.
 
 ## Registering script settings variables
 
@@ -1340,7 +1343,7 @@ You may also want to take a look at the example [variables.qml](https://github.c
 
 ## Storing and loading persistent variables
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1586,7 +1589,39 @@ QList<int> ScriptingService::selectedNotesIds();
 script.log(script.selectedNotesIds());
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+می‌توانید نمونهٔ [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml) را ببینید.
+
+## Getting the selected tag IDs
+
+Call `script.selectedTagIds()` to get a list of the IDs of the tags currently selected in the **Tags** panel. It returns an empty list if no real tags are selected. **All notes** and **Untagged notes** are filters and are not included. Nested tags can share a name, so use `script.fetchTagById(id)` to get the corresponding `Tag` object (or `null` if the tag no longer exists). The object provides the tag's `name`, `parentId`, and linked `notes`.
+
+To show a custom action in the **Tags** context menu, set the final `useInTagListContextMenu` argument of [`registerCustomAction`](#registering-a-custom-action) to `true`. The action is shown in that context menu only when at least one real tag is selected. The `customActionInvoked` callback still receives just the action identifier.
+
+```qml
+import QtQml 2.0
+import QOwnNotesTypes 1.0
+
+Script {
+    function init() {
+        script.registerCustomAction("logSelectedTags", "Log selected tags",
+                                    "", "", false, true, false, true);
+    }
+
+    function customActionInvoked(identifier) {
+        if (identifier !== "logSelectedTags") {
+            return;
+        }
+
+        const ids = script.selectedTagIds();
+        for (let i = 0; i < ids.length; i++) {
+            const tag = script.fetchTagById(ids[i]);
+            if (tag) {
+                script.log(tag.name + " (" + tag.id + ")");
+            }
+        }
+    }
+}
+```
 
 ## راه اندازی منو اکشن
 
@@ -1705,7 +1740,7 @@ QString ScriptingService::inputDialogGetItem(
         int current, bool editable);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+اگر روی `Cancel` کلیک کنید یا `Escape` را بزنید، رشته‌ای خالی بازگردانده می‌شود.
 
 ### مثال
 
@@ -1722,7 +1757,7 @@ You may want to take a look at the example [input-dialogs.qml](https://github.co
 
 ## گشودن کادر گفتگوی ورود با ویرایش خط
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1737,7 +1772,7 @@ QString ScriptingService::inputDialogGetText(
         const QString &title, const QString &label, const QString &text);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+اگر روی `Cancel` کلیک کنید یا `Escape` را بزنید، رشته‌ای خالی بازگردانده می‌شود.
 
 ### مثال
 
@@ -1752,7 +1787,7 @@ script.log(result);
 
 ## Opening an input dialog with a multi-line text edit
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1767,9 +1802,9 @@ QString ScriptingService::inputDialogGetMultiLineText(
         const QString &title, const QString &label, const QString &text);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+اگر روی `Cancel` کلیک کنید یا `Escape` را بزنید، رشته‌ای خالی بازگردانده می‌شود.
 
-### Example
+### مثال
 
 ```js
 var result = script.inputDialogGetMultiLineText(
@@ -1782,7 +1817,7 @@ script.log(result);
 
 ## Opening a dialog to show the differences between two texts
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1798,9 +1833,9 @@ script.log(result);
                                            const QString &text1, const QString &text2);
 ```
 
-`text2` is the text you will be able to edit in the dialog. An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+`text2` is the text you will be able to edit in the dialog. اگر روی `Cancel` کلیک کنید یا `Escape` را بزنید، رشته‌ای خالی بازگردانده می‌شود.
 
-### Example
+### مثال
 
 ```js
 const text = script.noteTextEditSelectedText();
@@ -1818,7 +1853,7 @@ script.log(result);
 
 ## بررسی امکان وجود پرونده
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1829,7 +1864,7 @@ script.log(result);
 bool ScriptingService::fileExists(QString &filePath);
 ```
 
-### Example
+### مثال
 
 ```js
 var result = script.fileExists(filePath);
@@ -1838,7 +1873,7 @@ script.log(result);
 
 ## خواندن متن از پرونده
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1851,7 +1886,7 @@ script.log(result);
 QString ScriptingService::readFromFile(const QString &filePath, const QString &codec)
 ```
 
-### Example
+### مثال
 
 ```js
 if (script.fileExists(filePath)) {
@@ -1862,7 +1897,7 @@ if (script.fileExists(filePath)) {
 
 ## نوشتن متن در پرونده
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -1876,20 +1911,20 @@ if (script.fileExists(filePath)) {
 bool ScriptingService::writeToFile(const QString &filePath, const QString &data, bool createParentDirs);
 ```
 
-### Example
+### مثال
 
 ```js
 var result = script.writeToFile(filePath, html);
 script.log(result);
 ```
 
-You may want to take a look at the example [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml).
+می‌توانید نمونهٔ [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml) را ببینید.
 
 ## Formatting dates and times
 
 You don't need to write your own date formatting function in your scripts. The QML engine already provides `Qt.formatDateTime`, `Qt.formatDate` and `Qt.formatTime` to format a JavaScript `Date` object with a format string.
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```js
 /**
@@ -1930,7 +1965,7 @@ For all available placeholders please take a look at the Qt documentation of [QD
 The placeholders are case-sensitive. `yyyy` is the year and `MM` is the month, while `mm` is the minute. Placeholders like `YYYY` or `DD`, which are known from other date libraries, are not supported. ISO week numbers are also not supported by the format strings.
 :::
 
-### Example
+### مثال
 
 ```js
 var date = new Date();
@@ -1952,7 +1987,7 @@ var note = script.currentNote();
 script.log(Qt.formatDateTime(note.fileLastModified, "yyyy-MM-dd HH:mm:ss"));
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+می‌توانید نمونهٔ [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml) را ببینید.
 
 ## کار با وب سوکت ها
 
@@ -1968,7 +2003,7 @@ Please take a look at the example [websocket-server.qml](https://github.com/pbek
 
 You can directly inject highlighting rules into the editor by defining regular expressions and assigning them to a highlighting state.
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -2023,7 +2058,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 | LinkInternal           | 34    |
 | Whitespace             | 35    |
 
-### Example
+### مثال
 
 ```js
 // Highlight a text line like "BLOCK: some text" as blockquote (state 18)
@@ -2041,7 +2076,7 @@ You can also take a look at the examples in [highlighting.qml](https://github.co
 
 You can also add highlighting rules with custom foreground/background colors and font styles, instead of being limited to the predefined highlighting states. This allows you to define your own color schemes for custom syntax patterns.
 
-### Method call and parameters
+### فراخوانی شگرد و پارامترها
 
 ```cpp
 /**
@@ -2072,7 +2107,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 You can combine a predefined `state` with custom format properties. The custom properties will override the state's defaults. Use state `-1` (`NoState`) if you only want to use custom formatting.
 :::
 
-### Example
+### مثال
 
 ```js
 function init() {

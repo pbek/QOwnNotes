@@ -10,7 +10,7 @@ image: /img/blog/web-application-settings.webp
 
 برنامه تحت وب در تلفن شما از طریق اینترنت با برنامه دسکتاپ QOwnNotes ارتباط برقرار می کند. ارتباط بین QOwnNotes و خدمات وب به صورت **انتقال رمزنگاری شده** می باشد. هیچ تصویری در سرور ذخیره نمی شود.
 
-There is a settings page **Web application** to add support for the web application.
+برای افزودن پشتیبانی از برنامهٔ وب، از صفحهٔ **برنامهٔ وب** در تنظیمات استفاده کنید.
 
 ![تنظیمات برنامه تحت وب QOwnNotes](/img/blog/web-application-settings.webp "ارتباط راه اندازی با برنامه تحت وب")
 

@@ -17,10 +17,10 @@ Il existe différentes manières de rechercher des notes :
 La recherche commence après avoir tapé au moins deux caractères.
 :::
 
-## Ignoring accents
+## Ignorer les accents
 
-If you turn on _Ignore accents in search_ in the _Panels settings_, searches without accented letters will also find text with accented letters. For example, `avion` will also find `Avión`, and `strasse` will also find `Straße`.
+Si vous activez _Ignorer les accents dans la recherche_ dans les _Préférences des panneaux_, les recherches sans lettres accentuées trouveront également du texte avec des lettres accentuées. Par exemple, `avion` trouvera également `Avión`, et `strasse` trouvera aussi `Straße`.
 
-- Searches that contain accented letters still only find exact matches, so `schön` will not find `schon`
-- Only Latin letters are affected, characters of other scripts are always matched exactly
-- The setting is used for the note search, the highlighting of the found text in the note editor and preview, and for the filters of the tag, note subfolder and navigation panels
+- Les recherches qui contiennent des lettres accentuées continueront à trouver des correspondances exactes, donc `schön` ne trouvera pas `schon`
+- Seules les lettres latines sont affectées, les caractères des autres systèmes d’écriture sont toujours recherchés exactement
+- La préférence est utilisée pour la recherche de notes, la surbrillance du texte trouvé dans l’éditeur de note et l’aperçu, et pour les filtres des panneaux des tags, des sous-dossiers de notes et de navigation

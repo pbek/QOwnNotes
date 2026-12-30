@@ -108,7 +108,6 @@ Si vous utilisez ce dépôt pour d'autres versions de Debian Linux, veuillez vou
 
 [Téléchargement direct](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
-
 ::: tip
 Si QOwnNotes affiche `Could not write secret to keychain`, installez les paquets Secret Service manquants et redémarrez votre session de bureau.
 

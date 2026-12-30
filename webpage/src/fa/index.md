@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: یادداشت برداری مارک داون پرونده با متن ساده و به صورت متن باز و رایگان که به انضمام نکست کلود یا اون کلود بکار می رود
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: شروع سریع ←
+    link: /fa/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: با توجه به کاملاً قابل سفارشی سازی و قابل اسکریپت نویسی بودن، می توانید نحوه کار خود با یادداشت هایتان را تحت کنترل داشته باشید.
 footer: ارائه شده توسط پاتریزیو بکرله همراه با ❤️
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 

@@ -2,7 +2,7 @@
 
 ## Debian Unstable
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+A csomagtároló megbízhatóként való felvételéhez futtassa a következő parancsokat. A kulcs lejáratakor előfordulhat, hogy meg kell ismételnie ezt a lépést.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -22,14 +22,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+A csomag Qt6 használatával készült.
 :::
 
 [Közvetlen letöltés](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_Unstable)
 
 ## Debian 13.0
 
-Futtassa a következő shell parancsokat, hogy megbízhasson az adattárban. You might need to repeat this step when the key expires.
+Futtassa a következő shell parancsokat, hogy megbízhasson az adattárban. A kulcs lejáratakor előfordulhat, hogy meg kell ismételnie ezt a lépést.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -49,14 +49,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+A csomag Qt6 használatával készült.
 :::
 
 [Közvetlen letöltés](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_13)
 
 ## Debian 12.0
 
-Futtassa a következő shell parancsokat, hogy megbízhasson az adattárban. You might need to repeat this step when the key expires.
+Futtassa a következő shell parancsokat, hogy megbízhasson az adattárban. A kulcs lejáratakor előfordulhat, hogy meg kell ismételnie ezt a lépést.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -76,14 +76,14 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-This package is built with Qt6.
+A csomag Qt6 használatával készült.
 :::
 
 [Közvetlen letöltés](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_12)
 
 ## Debian 11.0
 
-Run the following shell commands to trust the repository. You might need to repeat this step when the key expires.
+A csomagtároló megbízhatóként való felvételéhez futtassa a következő parancsokat. A kulcs lejáratakor előfordulhat, hogy meg kell ismételnie ezt a lépést.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -92,7 +92,7 @@ curl --fail --silent --show-error --location --proto-redir '=https' https://down
 sudo chmod u=rw,go=r "${SIGNED_BY}"
 ```
 
-Run the following shell commands to add the repository and install QOwnNotes from there.
+Futtassa a következő shell parancsokat az adattár hozzáadásához és a QOwnNotes onnan való telepítéséhez.
 
 ```bash
 SIGNED_BY='/etc/apt/keyrings/qownnotes.gpg'
@@ -103,26 +103,25 @@ sudo apt install qownnotes
 ```
 
 ::: tip
-If you use this repository for other Debian Linux versions please make sure that you have **Qt** installed at least at **version 5.11**.
+Ha a tárolót más Debian Linux-verziókhoz használja, győződjön meg arról, hogy a **Qt** legalább **5.11-es verziója** telepítve van.
 :::
 
-[Direct Download](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
-
+[Közvetlen letöltés](https://download.opensuse.org/repositories/home:/pbek:/QOwnNotes/Debian_11)
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages and restart your desktop session.
+Ha a QOwnNotes naplójában a `Could not write secret to keychain` üzenet jelenik meg, telepítse a hiányzó Secret Service-csomagokat, majd indítsa újra az asztali munkamenetet.
 
-For GNOME and other Secret Service based desktops:
+GNOME és a Secret Service-t használó más asztali környezetek esetén:
 
 ```bash
 sudo apt install gnome-keyring libsecret-1-0 seahorse
 ```
 
-For KDE Plasma:
+KDE Plasma esetén:
 
 ```bash
 sudo apt install kwalletmanager
 ```
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+Ha az asztali környezet kulcstartója nem érhető el, a QOwnNotes a korábbi titkosítási módot használja.
 :::

@@ -264,7 +264,7 @@ script.regenerateNotePreview();
 
 ```cpp
 /**
- * 사용자 지정 작업을 등록
+ * Registers a custom action
  *
  * @param identifier the identifier of the action
  * @param menuText the text shown in the menu
@@ -279,6 +279,8 @@ script.regenerateNotePreview();
  *                            custom action toolbar (default: false)
  * @param useInNoteListContextMenu if true use the action in the note list
  *                                 context menu (default: false)
+ * @param useInTagListContextMenu if true use the action in the Tags context
+ *                                menu (default: false)
  */
 void ScriptingService::registerCustomAction(QString identifier,
                                             QString menuText,
@@ -286,11 +288,12 @@ void ScriptingService::registerCustomAction(QString identifier,
                                             QString icon,
                                             bool useInNoteEditContextMenu,
                                             bool hideButtonInToolbar,
-                                            bool useInNoteListContextMenu);
+                                            bool useInNoteListContextMenu,
+                                            bool useInTagListContextMenu);
 ```
 
 ::: tip
-_ 단축키 설정_에서 사용자 지정 작업에 로컬 및 글로벌 바로 가기를 할당할 수도 있습니다.
+_ 단축키 설정_에서 사용자 지정 작업에 로컬 및 글로벌 바로 가기를 할당할 수도 있습니다. To jump to the custom actions section, select **Shortcuts…** next to **Search scripts** in the _Scripting settings_.
 :::
 
 ::: warning
@@ -1661,6 +1664,38 @@ script.log(script.selectedNotesIds());
 
 [export-notes-as-one-html.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/export-notes-as-one-html.qml) 예시를 살펴보는 것이 좋습니다.
 
+## Getting the selected tag IDs
+
+Call `script.selectedTagIds()` to get a list of the IDs of the tags currently selected in the **Tags** panel. It returns an empty list if no real tags are selected. **All notes** and **Untagged notes** are filters and are not included. Nested tags can share a name, so use `script.fetchTagById(id)` to get the corresponding `Tag` object (or `null` if the tag no longer exists). The object provides the tag's `name`, `parentId`, and linked `notes`.
+
+To show a custom action in the **Tags** context menu, set the final `useInTagListContextMenu` argument of [`registerCustomAction`](#registering-a-custom-action) to `true`. The action is shown in that context menu only when at least one real tag is selected. The `customActionInvoked` callback still receives just the action identifier.
+
+```qml
+import QtQml 2.0
+import QOwnNotesTypes 1.0
+
+Script {
+    function init() {
+        script.registerCustomAction("logSelectedTags", "Log selected tags",
+                                    "", "", false, true, false, true);
+    }
+
+    function customActionInvoked(identifier) {
+        if (identifier !== "logSelectedTags") {
+            return;
+        }
+
+        const ids = script.selectedTagIds();
+        for (let i = 0; i < ids.length; i++) {
+            const tag = script.fetchTagById(ids[i]);
+            if (tag) {
+                script.log(tag.name + " (" + tag.id + ")");
+            }
+        }
+    }
+}
+```
+
 ## 메뉴 작업 트리거
 
 ### 메서드 호출 및 매개 변수
@@ -1778,7 +1813,7 @@ QString ScriptingService::inputDialogGetItem(
         int current, bool editable);
 ```
 
-An empty string will be returned, if `Cancel` was clicked or `Escape` was pressed.
+`Cancel`을 클릭하거나 `Escape`를 누르면 빈 문자열을 반환합니다.
 
 ### 예제
 
@@ -1795,7 +1830,7 @@ script.log(result);
 
 ## 줄 편집을 사용하여 입력 대화 상자 열기
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```cpp
 /**
@@ -1842,7 +1877,7 @@ QString ScriptingService::inputDialogGetMultiLineText(
 
 `취소`를 클릭하거나 `Escape`을 누르면 빈 문자열이 반환됩니다.
 
-### Example
+### 예제
 
 ```js
 var result = script.inputDialogGetMultiLineText(
@@ -1855,7 +1890,7 @@ script.log(result);
 
 ## 두 텍스트의 차이점을 표시하는 대화 상자 열기
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```cpp
 /**
@@ -1935,7 +1970,7 @@ if (script.fileExists(filePath)) {
 
 ## 파일에 텍스트 쓰기
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```cpp
 /**
@@ -1949,7 +1984,7 @@ if (script.fileExists(filePath)) {
 bool ScriptingService::writeToFile(const QString &filePath, const QString &data, bool createParentDirs);
 ```
 
-### Example
+### 예제
 
 ```js
 var result = script.writeToFile(filePath, html);
@@ -1962,7 +1997,7 @@ script.log(result);
 
 You don't need to write your own date formatting function in your scripts. The QML engine already provides `Qt.formatDateTime`, `Qt.formatDate` and `Qt.formatTime` to format a JavaScript `Date` object with a format string.
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```js
 /**
@@ -2003,7 +2038,7 @@ For all available placeholders please take a look at the Qt documentation of [QD
 The placeholders are case-sensitive. `yyyy` is the year and `MM` is the month, while `mm` is the minute. Placeholders like `YYYY` or `DD`, which are known from other date libraries, are not supported. ISO week numbers are also not supported by the format strings.
 :::
 
-### Example
+### 예제
 
 ```js
 var date = new Date();
@@ -2025,7 +2060,7 @@ var note = script.currentNote();
 script.log(Qt.formatDateTime(note.fileLastModified, "yyyy-MM-dd HH:mm:ss"));
 ```
 
-You may want to take a look at the example [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml).
+예제 [journal-entry.qml](https://github.com/pbek/QOwnNotes/blob/main/docs/scripting/examples/journal-entry.qml)를 참고하세요.
 
 ## 웹 소켓 작업
 
@@ -2041,7 +2076,7 @@ You may want to take a look at the example [journal-entry.qml](https://github.co
 
 정규식을 정의하고 강조 표시 상태에 할당하여 강조 표시 규칙을 편집기에 직접 주입할 수 있습니다.
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```cpp
 /**
@@ -2096,7 +2131,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 | LinkInternal   | 34 |
 | Whitespace     | 35 |
 
-### Example
+### 예제
 
 ```js
 // 블록: 일부 텍스트와 같은 텍스트 줄을 블록 따옴표 (상태 18)로 강조 표시
@@ -2114,7 +2149,7 @@ script.addHighlightingRule("^.{32}(.+)", "", 24, 1, -1);
 
 미리 정의된 강조 상태에 국한되지 않고 사용자 지정 전경/배경 색상 및 글꼴 스타일로 강조 규칙을 추가할 수도 있습니다. 이를 통해 사용자 지정 구문 패턴에 대한 자신만의 색상 체계를 정의할 수 있습니다.
 
-### Method call and parameters
+### 메서드 호출 및 매개 변수
 
 ```cpp
 /**
@@ -2145,7 +2180,7 @@ void ScriptingService::addHighlightingRule(const QString &pattern,
 미리 정의된 `상태`을 사용자 지정 형식 속성과 결합할 수 있습니다. 사용자 지정 속성은 주 기본값을 재정의합니다. 사용자 지정 형식만 사용하려면 state `-1` (`NoState`)을 사용합니다.
 :::
 
-### Example
+### 예제
 
 ```js
 function init() {

@@ -15,13 +15,13 @@ Afterward you should be able to run QOwnNotes with the command `qownnotes`.
 :::
 
 ::: tip
-If QOwnNotes logs `Could not write secret to keychain`, install the missing Secret Service packages on the host system and restart your desktop session.
+اگر QOwnNotes پیام `Could not write secret to keychain` را ثبت کرد، بسته‌های لازم Secret Service را روی سیستم میزبان نصب کنید و نشست دسکتاپ را دوباره راه‌اندازی کنید.
 
-For GNOME and other Secret Service based desktops, install `gnome-keyring`, `libsecret` and `seahorse`.
+برای GNOME و سایر محیط‌های دسکتاپ مبتنی بر Secret Service، بسته‌های `gnome-keyring`، `libsecret` و `seahorse` را نصب کنید.
 
-For KDE Plasma, install KWallet support such as `kwalletmanager`.
+برای KDE Plasma، بستهٔ پشتیبانی از KWallet، مانند `kwalletmanager`، را نصب کنید.
 
-QOwnNotes will fall back to legacy encryption if the desktop keychain is unavailable.
+اگر دسته‌کلید محیط دسکتاپ در دسترس نباشد، QOwnNotes از روش قدیمی رمزگذاری استفاده می‌کند.
 :::
 
 ::: tip

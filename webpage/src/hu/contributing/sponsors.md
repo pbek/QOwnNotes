@@ -1,5 +1,5 @@
 # Sponzorok
 
-A big thank-you to [JetBrains](http://www.jetbrains.com) for a free license to their development products!
+Köszönjük a [JetBrains](http://www.jetbrains.com) csapatának, hogy ingyenes licencet biztosított a fejlesztőeszközeihez!
 
-[![JetBrains logo](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)
+[![JetBrains-embléma](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSource)

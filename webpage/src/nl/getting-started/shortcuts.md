@@ -5,6 +5,7 @@
 ### In het hoofdvenster
 
 - <kbd>Ctrl</kbd> + <kbd>N</kbd> maakt een nieuwe notitie met de huidige datum en tijd in de naam
+- <kbd>Ctrl</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> doorloopt de gevallen van de geselecteerde tekst
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> laat je naar noten zoeken (in de naam van de notitie en de inhoud ervan)
 - <kbd>Alt</kbd> + <kbd>F</kbd> laat je zoeken naar notities in alle tags / submappen
@@ -49,7 +50,7 @@
 ### In de notitie-zoekbalk
 
 - <kbd>Down</kbd> or <kbd>Tab</kbd> stelt de focus in op de notitielijst
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> maakt een nieuwe notitie aan met de tekst uit de zoekbalk als kop
 
 ### In de notitielijst
 
@@ -61,7 +62,7 @@
 
 - <kbd>Ctrl</kbd> + <kbd>Click</kbd> op een link om het te openen
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> laat je zoeken in de huidige notitie
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - ga met <kbd>Up</kbd> en <kbd>Down</kbd> of met <kbd>F3</kbd> en <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> naar de vorige en volgende zoekresultaten
   - <kbd>Esc</kbd> sluit de zoekbalk
 - <kbd>Ctrl</kbd> + <kbd>R</kbd> laat je zoeken en vervangen in de huidige notitie
 - <kbd>Ctrl</kbd> + <kbd>D</kbd> dupliceert de huidige regel of de geselecteerde tekst
@@ -83,9 +84,9 @@
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> doorloopt de gevallen van de geselecteerde tekst
 - <kbd>Tab</kbd> laat de geselecteerde tekst inspringen (werkt ook op meerdere regels)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> un-indents the selected text
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> na een opsommingsteken laat het lijstitem inspringen
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> na een opsommingsteken vermindert de inspringing van het lijstitem
+- <kbd>Return</kbd> maakt in een lijst een nieuw lijstitem aan
 - <kbd>Alt</kbd> + <kbd>Links</kbd> springt terug in de notitiegeschiedenis
   - <kbd>Alt</kbd> + <kbd>Rechts</kbd> springt vooruit in de notitiegeschiedenis
 - <kbd>Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>1..9</kbd> zet een notitiebladwijzer op bladwijzervak 1..9
@@ -106,7 +107,7 @@
 ### In het notitievoorbeeldpaneel
 
 - <kbd>Ctrl</kbd> + <kbd>F</kbd> laat je zoeken in de huidige notitie
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - ga met <kbd>Up</kbd> en <kbd>Down</kbd> of met <kbd>F3</kbd> en <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> naar de vorige en volgende zoekresultaten
   - <kbd>Esc</kbd> sluit de zoekbalk
 
 ### In de Todo-lijst
@@ -120,6 +121,7 @@
 ### In het hoofdvenster
 
 - <kbd>⌘ Cmd</kbd> + <kbd>N</kbd> maakt een nieuwe notitie met de huidige datum en tijd in de naam
+- <kbd>⌘ Cmd</kbd> + <kbd>O</kbd> opens **Quick Open Note** for recent notes and fuzzy title or filename search across subfolders
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>N</kbd> erstellt eine neue Notiz in einem neuen Tab
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>F</kbd> laat je naar noten zoeken (in de naam van de notitie en de inhoud ervan)
 - <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> laat je zoeken naar notities in alle tags / submappen
@@ -164,7 +166,7 @@
 ### In de notitie-zoekbalk
 
 - <kbd>Down</kbd> or <kbd>Tab</kbd> stelt de focus in op de notitielijst
-- <kbd>Return</kbd> creates a new note with the text from the search bar as headline
+- <kbd>Return</kbd> maakt een nieuwe notitie aan met de tekst uit de zoekbalk als kop
 
 ### In de notitielijst
 
@@ -176,7 +178,7 @@
 
 - <kbd>⌘ Cmd</kbd> + <kbd>Click</kbd> op een link om het te openen
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> laat je zoeken in de huidige notitie
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - ga met <kbd>Up</kbd> en <kbd>Down</kbd> of met <kbd>F3</kbd> en <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> naar de vorige en volgende zoekresultaten
   - <kbd>Esc</kbd> sluit de zoekbalk
 - <kbd>⌘ Cmd</kbd> + <kbd>R</kbd> kunt u zoeken en vervangen in de huidige notitie
 - <kbd>⌘ Cmd</kbd> + <kbd>D</kbd> dupliceert de huidige regel of de geselecteerde tekst
@@ -198,9 +200,9 @@
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>U</kbd> bladert door de hoofdletters van de geselecteerde tekst
 - <kbd>Tab</kbd> laat de geselecteerde tekst inspringen (werkt ook op meerdere regels)
   - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> maakt het inspringen van de geselecteerde tekst ongedaan
-- <kbd>Tab</kbd> after an unordered list character indents the list item
-  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> after an unordered list character un-indents the list item
-- <kbd>Return</kbd> in lists creates a new list item
+- <kbd>Tab</kbd> na een opsommingsteken laat het lijstitem inspringen
+  - <kbd>⇧ Shift</kbd> + <kbd>Tab</kbd> na een opsommingsteken vermindert de inspringing van het lijstitem
+- <kbd>Return</kbd> maakt in een lijst een nieuw lijstitem aan
 - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Links</kbd> springt terug in de notengeschiedenis
   - <kbd>⌘ Cmd</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>Rechts</kbd> springt vooruit in de notengeschiedenis
 - <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>1..9</kbd> stelt een notitiebladwijzer in op bladwijzersleuf 1..9
@@ -221,7 +223,7 @@
 ### In het notitievoorbeeldpaneel
 
 - <kbd>⌘ Cmd</kbd> + <kbd>F</kbd> laat je zoeken in de huidige noot
-  - use the <kbd>Up</kbd> and <kbd>Down</kbd> keys or <kbd>F3</kbd> and <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> keys to jump to the previous and next matches
+  - ga met <kbd>Up</kbd> en <kbd>Down</kbd> of met <kbd>F3</kbd> en <kbd>⇧ Shift</kbd> + <kbd>F3</kbd> naar de vorige en volgende zoekresultaten
   - <kbd>Esc</kbd> sluit de zoekbalk
 
 ### In de Todo-lijst

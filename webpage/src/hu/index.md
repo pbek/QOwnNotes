@@ -6,8 +6,8 @@ heroText: QOwnNotes
 tagline: Ingyenes, nyílt forráskódú, egyszerű szöveges fájl markdown jegyzetelés Nextcloud / ownCloud integrációval
 actions:
   - 
-    text: Quick Start →
-    link: /getting-started/overview
+    text: Első lépések →
+    link: /hu/getting-started/overview
     type: primary
 features:
   - 
@@ -21,6 +21,8 @@ features:
     details: Erősen testreszabható és szkriptelhető, Ön irányíthatja, hogy miként dolgozzon a jegyzeteivel.
 footer: Patrizio Bekerle készítette ❤️-vel
 ---
+
+<ScreenshotCarousel featured />
 
 <RssBlock />
 
