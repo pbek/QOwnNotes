@@ -176,22 +176,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/aitoolbarmanager.cpp" line="189"/>
+        <location filename="../managers/aitoolbarmanager.cpp" line="191"/>
         <source>AI backends</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/aitoolbarmanager.cpp" line="198"/>
+        <location filename="../managers/aitoolbarmanager.cpp" line="200"/>
         <source>AI models</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/aitoolbarmanager.cpp" line="206"/>
+        <location filename="../managers/aitoolbarmanager.cpp" line="208"/>
         <source>AI backend selector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/aitoolbarmanager.cpp" line="212"/>
+        <location filename="../managers/aitoolbarmanager.cpp" line="214"/>
         <source>AI model selector</source>
         <translation type="unfinished"></translation>
     </message>
@@ -302,185 +302,266 @@
 <context>
     <name>BacklinkWidget</name>
     <message>
-        <location filename="../widgets/backlinkwidget.cpp" line="91"/>
+        <location filename="../widgets/backlinkwidget.cpp" line="106"/>
+        <source>Link this mention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/backlinkwidget.cpp" line="148"/>
         <source>Open note and find &lt;code&gt;%1&lt;/code&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/backlinkwidget.cpp" line="159"/>
+        <source>Unlinked mentions: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/backlinkwidget.cpp" line="167"/>
+        <source>No unlinked mentions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/backlinkwidget.cpp" line="167"/>
+        <source>Searching…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CalloutDialog</name>
+    <message>
+        <location filename="../dialogs/calloutdialog.ui" line="14"/>
+        <source>Insert callout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.ui" line="20"/>
+        <source>T&amp;ype:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.ui" line="33"/>
+        <source>&amp;Title:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.ui" line="43"/>
+        <source>Optional</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.cpp" line="9"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.cpp" line="10"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/calloutdialog.cpp" line="11"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ClockDialWidget</name>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="79"/>
+        <source>Clock face</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="81"/>
+        <source>Click or drag to pick a value, use the mouse wheel or the arrow keys for fine adjustments and Tab to switch between hours and minutes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CloudService</name>
     <message>
-        <location filename="../services/cloudservice.cpp" line="284"/>
+        <location filename="../services/cloudservice.cpp" line="295"/>
         <source>incorrect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="285"/>
-        <location filename="../services/cloudservice.cpp" line="544"/>
+        <location filename="../services/cloudservice.cpp" line="296"/>
+        <location filename="../services/cloudservice.cpp" line="556"/>
         <source>not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="298"/>
+        <location filename="../services/cloudservice.cpp" line="309"/>
         <source>Username / password error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="299"/>
+        <location filename="../services/cloudservice.cpp" line="310"/>
         <source>Your calendar username or password is incorrect!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="378"/>
-        <location filename="../services/cloudservice.cpp" line="379"/>
-        <location filename="../services/cloudservice.cpp" line="387"/>
-        <location filename="../services/cloudservice.cpp" line="388"/>
-        <location filename="../services/cloudservice.cpp" line="435"/>
-        <location filename="../services/cloudservice.cpp" line="517"/>
-        <location filename="../services/cloudservice.cpp" line="523"/>
-        <location filename="../services/cloudservice.cpp" line="537"/>
+        <location filename="../services/cloudservice.cpp" line="390"/>
+        <location filename="../services/cloudservice.cpp" line="391"/>
+        <location filename="../services/cloudservice.cpp" line="399"/>
+        <location filename="../services/cloudservice.cpp" line="400"/>
+        <location filename="../services/cloudservice.cpp" line="447"/>
+        <location filename="../services/cloudservice.cpp" line="529"/>
+        <location filename="../services/cloudservice.cpp" line="535"/>
+        <location filename="../services/cloudservice.cpp" line="549"/>
         <source>ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="381"/>
+        <location filename="../services/cloudservice.cpp" line="393"/>
         <source>not correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="390"/>
+        <location filename="../services/cloudservice.cpp" line="402"/>
         <source>not detected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="437"/>
-        <location filename="../services/cloudservice.cpp" line="539"/>
+        <location filename="../services/cloudservice.cpp" line="449"/>
+        <location filename="../services/cloudservice.cpp" line="551"/>
         <source>not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="495"/>
-        <location filename="../services/cloudservice.cpp" line="496"/>
+        <location filename="../services/cloudservice.cpp" line="507"/>
+        <location filename="../services/cloudservice.cpp" line="508"/>
         <source>unknown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="503"/>
+        <location filename="../services/cloudservice.cpp" line="515"/>
         <source>version %1 too low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="506"/>
+        <location filename="../services/cloudservice.cpp" line="518"/>
         <source>%1: ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="519"/>
-        <location filename="../services/cloudservice.cpp" line="525"/>
+        <location filename="../services/cloudservice.cpp" line="531"/>
+        <location filename="../services/cloudservice.cpp" line="537"/>
         <source>not enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="589"/>
+        <location filename="../services/cloudservice.cpp" line="596"/>
         <source>API app version too low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="590"/>
+        <location filename="../services/cloudservice.cpp" line="597"/>
         <source>Your legacy QOwnNotesAPI app version %1 is too low and may cause problems in QOwnNotes. On Nextcloud, please switch to the QOwnNotes Nextcloud app. On ownCloud, a compatible QOwnNotesAPI version is required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1358"/>
-        <location filename="../services/cloudservice.cpp" line="2083"/>
+        <location filename="../services/cloudservice.cpp" line="630"/>
+        <source>QOwnNotesAPI is deprecated on Nextcloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/cloudservice.cpp" line="631"/>
+        <source>This Nextcloud connection is using the deprecated QOwnNotesAPI app. You can keep using it for now, but we recommend switching to QOwnNotes for Nextcloud if your server supports it.&lt;br /&gt;&lt;br /&gt;Read the &lt;a href=&quot;%1&quot;&gt;migration guide&lt;/a&gt; before removing QOwnNotesAPI.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/cloudservice.cpp" line="1399"/>
+        <location filename="../services/cloudservice.cpp" line="2124"/>
         <source>Nextcloud / ownCloud server connection error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1362"/>
+        <location filename="../services/cloudservice.cpp" line="1403"/>
         <source>Nextcloud / ownCloud server error: &lt;strong&gt;%1&lt;/strong&gt;&lt;br /&gt;Please check your Nextcloud / ownCloud configuration.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1379"/>
+        <location filename="../services/cloudservice.cpp" line="1420"/>
         <source>You need to setup your Nextcloud / ownCloud server!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1452"/>
+        <location filename="../services/cloudservice.cpp" line="1493"/>
         <source>Done with loading note versions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1507"/>
+        <location filename="../services/cloudservice.cpp" line="1548"/>
         <source>No versions found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1508"/>
+        <location filename="../services/cloudservice.cpp" line="1549"/>
         <source>There are no versions for this note or the note wasn&apos;t found on the server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1530"/>
+        <location filename="../services/cloudservice.cpp" line="1571"/>
         <source>Done with loading trashed notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1588"/>
+        <location filename="../services/cloudservice.cpp" line="1629"/>
         <source>No trashed notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1589"/>
+        <location filename="../services/cloudservice.cpp" line="1630"/>
         <source>No trashed notes were found on the server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1609"/>
-        <location filename="../services/cloudservice.cpp" line="1643"/>
+        <location filename="../services/cloudservice.cpp" line="1650"/>
+        <location filename="../services/cloudservice.cpp" line="1684"/>
         <source>Error while loading todo lists!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1610"/>
+        <location filename="../services/cloudservice.cpp" line="1651"/>
         <source>Your CalDAV server didn&apos;t reply anything!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="1644"/>
+        <location filename="../services/cloudservice.cpp" line="1685"/>
         <source>Error message from your CalDAV server: &lt;strong&gt;%1&lt;/strong&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2084"/>
+        <location filename="../services/cloudservice.cpp" line="2125"/>
         <source>Nextcloud / ownCloud server error: &lt;strong&gt;%1&lt;/strong&gt;&lt;br /&gt;&lt;br /&gt;If your server requires a password for shared links, please enter one in the password field of the share dialog and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2343"/>
+        <location filename="../services/cloudservice.cpp" line="2384"/>
         <source>Unexpected HTTP response: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2370"/>
+        <location filename="../services/cloudservice.cpp" line="2411"/>
         <source>Task could not be saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2371"/>
+        <location filename="../services/cloudservice.cpp" line="2412"/>
         <source>Could not save the task on the server. The cached task has not been changed.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2500"/>
+        <location filename="../services/cloudservice.cpp" line="2541"/>
         <source>No bookmarks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2501"/>
+        <location filename="../services/cloudservice.cpp" line="2542"/>
         <source>No bookmarks were found on the server.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1924,101 +2005,116 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="206"/>
-        <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
+        <source>Hold Ctrl (Command on macOS) and hover over a Markdown image link to preview it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="209"/>
-        <source>Enable heading folding in the editor</source>
+        <source>Show Markdown image previews on hover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="216"/>
-        <source>Hides markdown formatting syntax (like **, *, #) on lines that are not being edited</source>
+        <source>Shows fold buttons for Markdown headings and allows collapsing their contents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="219"/>
-        <source>Hide markdown formatting syntax on inactive lines</source>
+        <source>Enable heading folding in the editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="226"/>
-        <source>Enable wiki-style link support [[note name]]</source>
+        <source>Hides markdown formatting syntax (like **, *, #) on lines that are not being edited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="233"/>
-        <source>Show the note filename selection when [[ is typed</source>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="229"/>
+        <source>Hide markdown formatting syntax on inactive lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="236"/>
-        <source>Show note filename selection when [[ is typed</source>
+        <source>Enable wiki-style link support [[note name]]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="243"/>
-        <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
+        <source>Show the note filename selection when [[ is typed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="246"/>
-        <source>Insert autocompletion directly if there is only one result</source>
+        <source>Show note filename selection when [[ is typed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/editorsettingswidget.ui" line="253"/>
+        <source>Enable note embeds ![[note name]] in the preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="260"/>
+        <source>Applies to word, wiki-link, equation, script and Markdown LSP completions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="263"/>
+        <source>Insert autocompletion directly if there is only one result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="270"/>
         <source>Do not append a space after autocompletion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="256"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="273"/>
         <source>Do not insert a space after autocompletion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="266"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="283"/>
         <source>Tabs and Indents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="274"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="291"/>
         <source>Use tab character instead of spaces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="281"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="298"/>
         <source>Indent:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="311"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="328"/>
         <source>Enable hanging indentation for Markdown lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="323"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="340"/>
         <source>Set the format for inserting the current date and time into a note. Leave it empty to insert only the date in your system&apos;s short format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="326"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="343"/>
         <source>Insert current date and time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="332"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="349"/>
         <source>Date and time format:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="339"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="356"/>
         <source>Enter your custom time format, like &quot;dd.MM.yyyy hh:mm&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/editorsettingswidget.ui" line="349"/>
+        <location filename="../widgets/settings/editorsettingswidget.ui" line="366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You might want to take a look at all available &lt;a href=&quot;http://docs.qownnotes.org/en/latest/editor/time-formats/&quot;&gt;time formats&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2295,12 +2391,12 @@ Connection error message: </source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/exportprintmanager.cpp" line="441"/>
+        <location filename="../managers/exportprintmanager.cpp" line="442"/>
         <source>HTML files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/exportprintmanager.cpp" line="442"/>
+        <location filename="../managers/exportprintmanager.cpp" line="443"/>
         <source>Export current note as HTML file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2485,57 +2581,57 @@ Connection error message: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="2857"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="2888"/>
         <source>Recursive mapping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3638"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3669"/>
         <source>%1%2%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3640"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3671"/>
         <source>%1All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3652"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="3683"/>
         <source>Not implemented in FakeVim.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="4299"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="4330"/>
         <source>Type Meta-Shift-Y, Meta-Shift-Y to quit FakeVim mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="4301"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="4332"/>
         <source>Type Alt-Y, Alt-Y to quit FakeVim mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5846"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5877"/>
         <source>Unknown option:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5860"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5891"/>
         <source>Invalid argument:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5862"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5893"/>
         <source>Trailing characters:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5935"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5966"/>
         <source>Move lines into themselves.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="5973"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6004"/>
         <source>%n lines moved.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2543,37 +2639,37 @@ Connection error message: </source>
         </translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6026"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6057"/>
         <source>File &quot;%1&quot; exists (add ! to override)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6038"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6069"/>
         <source>Cannot open file &quot;%1&quot; for writing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6044"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6075"/>
         <source>&quot;%1&quot; %2 %3L, %4C written.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6046"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6077"/>
         <source> [New] </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6059"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6090"/>
         <source>Cannot open file &quot;%1&quot; for reading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6092"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6123"/>
         <source>&quot;%1&quot; %2L, %3C</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6117"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6148"/>
         <source>%n lines filtered.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2581,47 +2677,47 @@ Connection error message: </source>
         </translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6224"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6255"/>
         <source>Cannot open file %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6292"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6323"/>
         <source>Not an editor command: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6371"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6402"/>
         <source>Invalid regular expression: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6404"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6435"/>
         <source>Pattern not found: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6407"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6438"/>
         <source>Search hit BOTTOM, continuing at TOP.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6408"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6439"/>
         <source>Search hit TOP, continuing at BOTTOM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6412"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6443"/>
         <source>Search hit BOTTOM without match for: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6413"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6444"/>
         <source>Search hit TOP without match for: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6509"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6540"/>
         <source>%n lines indented.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2629,7 +2725,7 @@ Connection error message: </source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6558"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="6589"/>
         <source>%n lines %1ed %2 time.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2637,7 +2733,7 @@ Connection error message: </source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7025"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7056"/>
         <source>%n lines yanked.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2645,12 +2741,12 @@ Connection error message: </source>
         </translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7830"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7862"/>
         <source>Already at oldest change.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7830"/>
+        <location filename="../libraries/fakevim/fakevim/fakevimhandler.cpp" line="7862"/>
         <source>Already at newest change.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2817,7 +2913,7 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/fontcolorwidget.ui" line="173"/>
-        <location filename="../widgets/fontcolorwidget.cpp" line="770"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="774"/>
         <source>Export schema</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2843,7 +2939,7 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/fontcolorwidget.ui" line="145"/>
-        <location filename="../widgets/fontcolorwidget.cpp" line="814"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="818"/>
         <source>Import schema</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2908,7 +3004,7 @@ Connection error message: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="247"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="250"/>
         <source>(HTML) Comment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3044,17 +3140,32 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/fontcolorwidget.cpp" line="246"/>
-        <source>Table</source>
+        <source>Callout (note)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/fontcolorwidget.cpp" line="247"/>
+        <source>Callout (tip)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/fontcolorwidget.cpp" line="248"/>
+        <source>Callout (warning)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/fontcolorwidget.cpp" line="249"/>
+        <source>Table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/fontcolorwidget.cpp" line="251"/>
         <source>Masked syntax</source>
         <comment>text that will highlighted in a way that it&apos;s barely visible</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="254"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="257"/>
         <source>Broken link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3064,54 +3175,54 @@ Connection error message: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="252"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="255"/>
         <source>Current line background color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="255"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="258"/>
         <source>Trailing space</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="256"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="259"/>
         <source>Whitespace marker</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="269"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="272"/>
         <source>This item will be used to preset colors for the other items</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="592"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="596"/>
         <source>Copy color schema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="592"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="596"/>
         <source>Color schema name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="593"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="597"/>
         <source>Copy</source>
         <comment>as noun</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="712"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="716"/>
         <source>Remove schema</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="713"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="717"/>
         <source>Remove current schema? This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/fontcolorwidget.cpp" line="769"/>
-        <location filename="../widgets/fontcolorwidget.cpp" line="813"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="773"/>
+        <location filename="../widgets/fontcolorwidget.cpp" line="817"/>
         <source>INI files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3150,7 +3261,7 @@ Connection error message: </source>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="91"/>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="262"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="272"/>
         <source>Do this at your own risk!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3216,357 +3327,372 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="208"/>
-        <source>Use legacy way to link to notes, images and attachments</source>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="205"/>
+        <source>Convert newly pasted or imported images that are copied into the note folder. Animated and vector images keep their original format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="215"/>
-        <source>When the note title starts with an emoji, the emoji will not be stored in the note filename</source>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="208"/>
+        <source>Save inserted images as WebP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="218"/>
-        <source>Don&apos;t use leading emojis in note filename</source>
+        <source>Use legacy way to link to notes, images and attachments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="225"/>
-        <source>When opening notes the cursor position inside the note will now be restored to the position when the note was last visited in the current session</source>
+        <source>When the note title starts with an emoji, the emoji will not be stored in the note filename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="228"/>
-        <source>Restore cursor position when opening a note</source>
+        <source>Don&apos;t use leading emojis in note filename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="235"/>
-        <source>Automatically close the note folder database to prevent problems with sync tools</source>
+        <source>When opening notes the cursor position inside the note will now be restored to the position when the note was last visited in the current session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="238"/>
-        <source>Automatically close the note folder database</source>
+        <source>Restore cursor position when opening a note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="245"/>
-        <source>Scale images down when inserted into notes</source>
+        <source>Automatically close the note folder database to prevent problems with sync tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="252"/>
-        <source>Disable this if you want to launch the application without opening a note</source>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="248"/>
+        <source>Automatically close the note folder database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="255"/>
-        <source>Open last accessed note at application startup</source>
+        <source>Scale images down when inserted into notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="262"/>
+        <source>Disable this if you want to launch the application without opening a note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="265"/>
-        <source>Use checksums to detect external modifications to unsaved notes</source>
+        <source>Open last accessed note at application startup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="275"/>
+        <source>Use checksums to detect external modifications to unsaved notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="285"/>
         <source>Read-only mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="281"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="291"/>
         <source>Enable or disable the read-only mode feature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="284"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="294"/>
         <source>Enable read-only mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="312"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="322"/>
         <source>Start application in read-only mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="319"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="329"/>
         <source>When inactive, enter read-only mode automatically after:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="326"/>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="393"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="336"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="403"/>
         <source> sec</source>
         <extracomment>short for seconds</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="358"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="368"/>
         <source>App instance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="364"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="374"/>
         <source>Only allow one app instance at the same time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="374"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="384"/>
         <source>Keychain</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="380"/>
         <location filename="../widgets/settings/generalsettingswidget.ui" line="390"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="400"/>
         <source>Maximum time to wait for the system keychain before falling back to SimpleCrypt legacy encryption</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="383"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="393"/>
         <source>Keychain access timeout:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="425"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="435"/>
         <source>Update dialog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="431"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="441"/>
         <source>Don&apos;t show the update dialog automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="447"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="457"/>
         <source>Search engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="518"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="528"/>
         <source>Note file extensions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="556"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="566"/>
         <source>Files with the listed file extensions will be recognized as notes, the selected file extension will be used for new notes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="566"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="576"/>
         <source>Add a new note file extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="580"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="590"/>
         <source>Remove selected note file extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="597"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="607"/>
         <source>External tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="610"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="620"/>
         <source>Path to external editor, leave empty for default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="603"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="613"/>
         <source>Path to external editor:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="469"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="479"/>
         <source>Dialog preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="475"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="485"/>
         <source>QOwnNotes remembers answers selected with &quot;Don&apos;t ask again&quot; and warnings hidden with &quot;Don&apos;t show again&quot;. Reset these preferences to show those dialogs again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="485"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="495"/>
         <source>Forget all &quot;Don&apos;t ask again&quot; and &quot;Don&apos;t show again&quot; choices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="488"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="516"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="498"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="527"/>
         <source>Reset dialog preferences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="620"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="630"/>
         <source>set external editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="634"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="644"/>
         <source>Path to external diff tool:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="641"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="651"/>
         <source>Path to external diff tool, leave empty for default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="651"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="661"/>
         <source>set external diff tool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="668"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="678"/>
         <source>Clear application data and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="674"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="684"/>
         <source>This button allows you to clear all settings, remove the local todo database and exit QOwnNotes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="684"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="329"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="694"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="340"/>
         <source>Clear app data and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="700"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="710"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="706"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="570"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="589"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="716"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="581"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="600"/>
         <source>Import settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="713"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="536"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="723"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="547"/>
         <source>Export settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="729"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="297"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="307"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="315"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="319"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="739"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="308"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="318"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="326"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="330"/>
         <source>Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="735"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="745"/>
         <source>Reinitialize Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="742"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="752"/>
         <source>Checks the disk database integrity and fixes problems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="745"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="755"/>
         <source>Check integrity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.ui" line="752"/>
+        <location filename="../widgets/settings/generalsettingswidget.ui" line="762"/>
         <source>Be warned that reinitializing the database will also remove your cached todo items and configured note folders and scripts!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="298"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="87"/>
+        <source>WebP encoding is unavailable in this installation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="309"/>
         <source>Do you really want to clear the local database? This will also remove your configured note folders and your cached todo items!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="308"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="319"/>
         <source>The Database was reinitialized. Please restart the application now!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="316"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="327"/>
         <source>The integrity of the disk database is valid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="320"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="331"/>
         <source>The integrity of the disk database is not valid!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="330"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="341"/>
         <source>Do you really want to clear all settings, remove the database and exit QOwnNotes?
 
 Your notes will stay intact!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="354"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="365"/>
         <source>Select editor application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="367"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="378"/>
         <source>Select diff tool application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="426"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="437"/>
         <source>File extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="427"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="438"/>
         <source>Please enter a new note file extension:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="458"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="469"/>
         <source>Markdown file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="460"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="471"/>
         <source>Plain text file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="478"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="489"/>
         <source>Remove note file extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="479"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="490"/>
         <source>Do you really want to remove the note file extension &lt;strong&gt;%1&lt;/strong&gt;? You will not see files with this extension in the note list any more!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="517"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="528"/>
         <source>Do you really want to forget all saved dialog choices and show suppressed dialogs again?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="535"/>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="588"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="546"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="599"/>
         <source>INI files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="571"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="582"/>
         <source>Do you really want to import settings? Your current settings will get removed and not every setting may get restored, like the note folder settings and which scripts you were using. You also will need to adjust some settings, especially across platforms, but your notes will stay intact!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/generalsettingswidget.cpp" line="578"/>
+        <location filename="../widgets/settings/generalsettingswidget.cpp" line="589"/>
         <source>The application will be restarted after the import.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4009,42 +4135,42 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
 <context>
     <name>HtmlPreviewWidgetInternal</name>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="74"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="91"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="91"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="108"/>
         <source>Copy image file path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="92"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="109"/>
         <source>Copy image to clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="98"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="115"/>
         <source>Copy link location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="106"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="123"/>
         <source>Export generated raw HTML</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="108"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="125"/>
         <source>Reset zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="173"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="166"/>
         <source>HTML files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/htmlpreviewwidget.cpp" line="175"/>
+        <location filename="../widgets/htmlpreviewwidget.cpp" line="168"/>
         <source>Export preview as raw HTML file</source>
         <comment>&quot;Raw&quot; means that actually the html that was fed to the preview will be stored (the QTextBrowser modifies the html that it is showing)</comment>
         <translation type="unfinished"></translation>
@@ -4068,17 +4194,43 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.ui" line="131"/>
+        <location filename="../dialogs/imagedialog.ui" line="81"/>
+        <source>Preview width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/imagedialog.ui" line="91"/>
+        <source>Set the width in the note preview. Auto leaves it unspecified.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/imagedialog.ui" line="94"/>
+        <location filename="../dialogs/imagedialog.ui" line="120"/>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/imagedialog.ui" line="107"/>
+        <source>Preview height:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/imagedialog.ui" line="117"/>
+        <source>Set the height in the note preview. Auto leaves it unspecified.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/imagedialog.ui" line="194"/>
         <source>Scaling width:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.ui" line="227"/>
+        <location filename="../dialogs/imagedialog.ui" line="290"/>
         <source>Crop image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.ui" line="230"/>
+        <location filename="../dialogs/imagedialog.ui" line="293"/>
         <source>&amp;Crop</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4118,53 +4270,53 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="85"/>
+        <location filename="../dialogs/imagedialog.cpp" line="103"/>
         <source>Image files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="88"/>
+        <location filename="../dialogs/imagedialog.cpp" line="106"/>
         <source>Any files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="94"/>
+        <location filename="../dialogs/imagedialog.cpp" line="112"/>
         <source>Select image to insert</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="223"/>
+        <location filename="../dialogs/imagedialog.cpp" line="241"/>
         <source>This is not a valid path or URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="232"/>
+        <location filename="../dialogs/imagedialog.cpp" line="250"/>
         <source>The image couldn&apos;t be downloaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="240"/>
+        <location filename="../dialogs/imagedialog.cpp" line="258"/>
         <source>The downloaded file isn&apos;t an image that can be shown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="246"/>
-        <location filename="../dialogs/imagedialog.cpp" line="281"/>
+        <location filename="../dialogs/imagedialog.cpp" line="264"/>
+        <location filename="../dialogs/imagedialog.cpp" line="299"/>
         <source>%1 × %2 pixels, %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="264"/>
+        <location filename="../dialogs/imagedialog.cpp" line="282"/>
         <source>The file doesn&apos;t exist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="269"/>
+        <location filename="../dialogs/imagedialog.cpp" line="287"/>
         <source>The file is empty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/imagedialog.cpp" line="276"/>
+        <location filename="../dialogs/imagedialog.cpp" line="294"/>
         <source>The file isn&apos;t an image that can be shown</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5069,28 +5221,28 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/layoutmanager.cpp" line="462"/>
+        <location filename="../managers/layoutmanager.cpp" line="464"/>
         <source>Create new layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/layoutmanager.cpp" line="462"/>
-        <location filename="../managers/layoutmanager.cpp" line="516"/>
+        <location filename="../managers/layoutmanager.cpp" line="464"/>
+        <location filename="../managers/layoutmanager.cpp" line="518"/>
         <source>Layout name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/layoutmanager.cpp" line="494"/>
+        <location filename="../managers/layoutmanager.cpp" line="496"/>
         <source>Remove current layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/layoutmanager.cpp" line="495"/>
+        <location filename="../managers/layoutmanager.cpp" line="497"/>
         <source>Remove the current layout?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/layoutmanager.cpp" line="516"/>
+        <location filename="../managers/layoutmanager.cpp" line="518"/>
         <source>Rename layout</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5429,17 +5581,37 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="740"/>
+        <location filename="../dialogs/linkdialog.cpp" line="820"/>
         <source>Fetching the title of the webpage…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="75"/>
+        <location filename="../dialogs/linkdialog.cpp" line="78"/>
         <source>&amp;Insert link</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="102"/>
+        <source>Search for a note to embed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="103"/>
+        <source>Search for a heading to embed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="104"/>
+        <source>&amp;Insert embed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="105"/>
+        <source>Choose the entire note or a heading. The content appears in the preview and is edited in the source note.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../dialogs/linkdialog.cpp" line="252"/>
+        <location filename="../dialogs/linkdialog.cpp" line="276"/>
         <source>%n note(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -5447,7 +5619,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/linkdialog.cpp" line="263"/>
+        <location filename="../dialogs/linkdialog.cpp" line="287"/>
         <source>%1 of %n note(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -5455,47 +5627,62 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         </translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="495"/>
+        <location filename="../dialogs/linkdialog.cpp" line="536"/>
         <source>Could not fetch the title: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="500"/>
+        <location filename="../dialogs/linkdialog.cpp" line="541"/>
         <source>The webpage has no title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="517"/>
+        <location filename="../dialogs/linkdialog.cpp" line="558"/>
         <source>Select file to link to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="568"/>
+        <location filename="../dialogs/linkdialog.cpp" line="609"/>
         <source>Select directory to link to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="629"/>
+        <location filename="../dialogs/linkdialog.cpp" line="670"/>
         <source>Select file to link to (relative)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="635"/>
+        <location filename="../dialogs/linkdialog.cpp" line="676"/>
         <source>Select file to link to (absolute)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="642"/>
+        <location filename="../dialogs/linkdialog.cpp" line="683"/>
         <source>Select directory to link to (relative)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="650"/>
+        <location filename="../dialogs/linkdialog.cpp" line="691"/>
         <source>Select directory to link to (absolute)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/linkdialog.cpp" line="736"/>
+        <location filename="../dialogs/linkdialog.cpp" line="731"/>
+        <source>Entire note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="745"/>
+        <source>Encrypted notes cannot be embedded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="746"/>
+        <source>This note cannot be addressed by a wiki-style link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/linkdialog.cpp" line="816"/>
         <source>Fetching the title from %1…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5913,7 +6100,7 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <location filename="../mainwindow.ui" line="436"/>
         <location filename="../mainwindow.ui" line="504"/>
         <location filename="../mainwindow.ui" line="962"/>
-        <location filename="../mainwindow.cpp" line="1373"/>
+        <location filename="../mainwindow.cpp" line="1454"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5930,13 +6117,12 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
     <message>
         <location filename="../mainwindow.ui" line="445"/>
         <location filename="../mainwindow.ui" line="470"/>
-        <location filename="../managers/navigationmanager.cpp" line="98"/>
+        <location filename="../managers/navigationmanager.cpp" line="169"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="479"/>
-        <location filename="../managers/navigationmanager.cpp" line="151"/>
         <source>Backlinks</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5956,117 +6142,112 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1116"/>
+        <location filename="../mainwindow.ui" line="1134"/>
         <source>&amp;Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1315"/>
+        <location filename="../mainwindow.ui" line="1335"/>
         <source>Editor width in distraction free mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1318"/>
+        <location filename="../mainwindow.ui" line="1338"/>
         <source>Editor width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1353"/>
+        <location filename="../mainwindow.ui" line="1373"/>
         <source>Layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1407"/>
+        <location filename="../mainwindow.ui" line="1427"/>
         <source>Custom actions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1429"/>
+        <location filename="../mainwindow.ui" line="1449"/>
         <source>main toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1464"/>
+        <location filename="../mainwindow.ui" line="1484"/>
         <source>&amp;Quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1527"/>
+        <location filename="../mainwindow.ui" line="1571"/>
         <source>&amp;New note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1539"/>
+        <location filename="../mainwindow.ui" line="1583"/>
         <source>Check for &amp;updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1551"/>
+        <location filename="../mainwindow.ui" line="1595"/>
         <source>Post questions, feature requests or issues</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1562"/>
+        <location filename="../mainwindow.ui" line="1606"/>
         <source>Alphabetical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1565"/>
+        <location filename="../mainwindow.ui" line="1609"/>
         <source>Sort alphabetical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1573"/>
+        <location filename="../mainwindow.ui" line="1617"/>
         <source>By date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1576"/>
+        <location filename="../mainwindow.ui" line="1620"/>
         <source>Sort by date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1600"/>
-        <source>Show note &amp;versions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="1603"/>
+        <location filename="../mainwindow.ui" line="1647"/>
         <source>Show note versions on server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1615"/>
+        <location filename="../mainwindow.ui" line="1659"/>
         <source>Show trashed notes on server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1620"/>
+        <location filename="../mainwindow.ui" line="1664"/>
         <source>Select &amp;all notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1652"/>
+        <location filename="../mainwindow.ui" line="1696"/>
         <source>&amp;Find in current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1655"/>
+        <location filename="../mainwindow.ui" line="1699"/>
         <source>Find text in current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1668"/>
+        <location filename="../mainwindow.ui" line="1712"/>
         <source>&amp;Duplicate text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1680"/>
+        <location filename="../mainwindow.ui" line="1724"/>
         <source>&amp;Back in note history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1585"/>
+        <location filename="../mainwindow.ui" line="1629"/>
         <source>&amp;Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6101,976 +6282,1061 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="993"/>
+        <location filename="../mainwindow.ui" line="1009"/>
         <source>Store note bookmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1011"/>
+        <location filename="../mainwindow.ui" line="1027"/>
         <source>Go to note bookmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1030"/>
+        <location filename="../mainwindow.ui" line="1046"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1041"/>
+        <location filename="../mainwindow.ui" line="1057"/>
         <source>View note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1053"/>
+        <location filename="../mainwindow.ui" line="1070"/>
         <source>Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1148"/>
+        <location filename="../mainwindow.ui" line="1166"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1152"/>
+        <location filename="../mainwindow.ui" line="1170"/>
         <source>Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1166"/>
+        <location filename="../mainwindow.ui" line="1184"/>
         <source>Select</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1064"/>
+        <location filename="../mainwindow.ui" line="1081"/>
         <source>Versioning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1076"/>
+        <location filename="../mainwindow.ui" line="1093"/>
         <source>Encryption</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1276"/>
+        <location filename="../mainwindow.ui" line="1296"/>
         <source>Languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1271"/>
+        <location filename="../mainwindow.ui" line="1291"/>
         <source>Spelling backend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1281"/>
+        <location filename="../mainwindow.ui" line="1301"/>
         <source>AI model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1188"/>
+        <location filename="../mainwindow.ui" line="1206"/>
         <source>List operations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1200"/>
+        <location filename="../mainwindow.ui" line="995"/>
+        <source>Switch to note tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1218"/>
         <source>Markdown operations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1302"/>
+        <location filename="../mainwindow.ui" line="1322"/>
         <source>To&amp;do</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1311"/>
+        <location filename="../mainwindow.ui" line="1331"/>
         <source>&amp;Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1328"/>
+        <location filename="../mainwindow.ui" line="1348"/>
         <source>Panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1333"/>
+        <location filename="../mainwindow.ui" line="1353"/>
         <source>Toolbars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1338"/>
+        <location filename="../mainwindow.ui" line="1358"/>
         <source>Show</source>
         <extracomment>To show or hide stuff</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1371"/>
+        <location filename="../mainwindow.ui" line="1391"/>
         <source>Jump to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1403"/>
+        <location filename="../mainwindow.ui" line="1423"/>
         <source>&amp;Scripting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1479"/>
+        <location filename="../mainwindow.ui" line="1499"/>
         <source>&amp;Setup note folders / subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1482"/>
+        <location filename="../mainwindow.ui" line="1502"/>
         <source>Setup note folders / subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1515"/>
+        <location filename="../mainwindow.ui" line="1535"/>
         <source>About &amp;QOwnNotes…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1554"/>
+        <location filename="../mainwindow.ui" line="1547"/>
+        <source>Quick &amp;Open Note…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1559"/>
+        <source>Open Reference Note…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1562"/>
+        <source>View a read-only note beside the editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1598"/>
         <source>Post questions, feature requests or problems with the help of the issue assistant</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1612"/>
+        <location filename="../mainwindow.ui" line="1644"/>
+        <source>Show cloud note &amp;versions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1656"/>
         <source>Show remote trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1625"/>
+        <location filename="../mainwindow.ui" line="1669"/>
         <source>Select enclosed &amp;text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1628"/>
+        <location filename="../mainwindow.ui" line="1672"/>
         <source>Select the innermost text around the current cursor position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1640"/>
+        <location filename="../mainwindow.ui" line="1684"/>
         <source>Insert text &amp;link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1643"/>
+        <location filename="../mainwindow.ui" line="1687"/>
         <source>Ctrl+L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1660"/>
-        <location filename="../mainwindow.ui" line="1663"/>
+        <location filename="../mainwindow.ui" line="1704"/>
+        <location filename="../mainwindow.ui" line="1707"/>
         <source>Auto format table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1692"/>
+        <location filename="../mainwindow.ui" line="1736"/>
         <source>Forward in note history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1704"/>
+        <location filename="../mainwindow.ui" line="1748"/>
         <source>Previous &amp;heading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1716"/>
+        <location filename="../mainwindow.ui" line="1760"/>
         <source>Next heading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1728"/>
+        <location filename="../mainwindow.ui" line="1772"/>
         <source>Fold all headings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1731"/>
+        <location filename="../mainwindow.ui" line="1775"/>
         <source>Fold all headings in the current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1740"/>
+        <location filename="../mainwindow.ui" line="1784"/>
         <source>Unfold all headings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1743"/>
+        <location filename="../mainwindow.ui" line="1787"/>
         <source>Unfold all headings in the current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1752"/>
+        <location filename="../mainwindow.ui" line="1796"/>
         <source>Show shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1761"/>
+        <location filename="../mainwindow.ui" line="1805"/>
         <source>&amp;Knowledge base</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1770"/>
+        <location filename="../mainwindow.ui" line="1814"/>
         <source>Insert current date and &amp;time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1782"/>
+        <location filename="../mainwindow.ui" line="1826"/>
         <source>Show &amp;Todo List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1794"/>
+        <location filename="../mainwindow.ui" line="1838"/>
         <source>&amp;Export note as PDF (preview)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1797"/>
+        <location filename="../mainwindow.ui" line="1841"/>
         <source>Export note as PDF (preview)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1806"/>
+        <location filename="../mainwindow.ui" line="1850"/>
         <source>&amp;Export note as PDF (text)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1815"/>
+        <location filename="../mainwindow.ui" line="1859"/>
         <source>&amp;Print note (text)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1839"/>
+        <location filename="../mainwindow.ui" line="1883"/>
         <source>Insert &amp;image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1842"/>
+        <location filename="../mainwindow.ui" line="1886"/>
         <source>Insert image (the image will be copied to the `media` folder in the current notes folder)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1854"/>
+        <location filename="../mainwindow.ui" line="1898"/>
         <source>Show &amp;changelog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1863"/>
+        <location filename="../mainwindow.ui" line="1907"/>
         <source>&amp;Encrypt note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1872"/>
+        <location filename="../mainwindow.ui" line="1916"/>
         <source>Edit encrypted note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1884"/>
+        <location filename="../mainwindow.ui" line="1928"/>
         <source>Decrypt note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1893"/>
+        <location filename="../mainwindow.ui" line="1937"/>
         <source>&amp;Open note in external editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1914"/>
+        <location filename="../mainwindow.ui" line="1958"/>
         <source>&amp;Get involved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1923"/>
+        <location filename="../mainwindow.ui" line="1967"/>
         <source>Insert &amp;code block</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1959"/>
+        <location filename="../mainwindow.ui" line="2003"/>
         <source>&amp;Distraction free mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1962"/>
+        <location filename="../mainwindow.ui" line="2006"/>
         <source>Distraction free mode, you can leave it with a button on the bottom right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1973"/>
+        <location filename="../mainwindow.ui" line="2017"/>
         <source>Show &amp;toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1981"/>
+        <location filename="../mainwindow.ui" line="2025"/>
         <source>Narrow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1992"/>
+        <location filename="../mainwindow.ui" line="2036"/>
         <source>Medium</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2003"/>
+        <location filename="../mainwindow.ui" line="2047"/>
         <source>Wide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2014"/>
+        <location filename="../mainwindow.ui" line="2058"/>
         <source>Full</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2026"/>
+        <location filename="../mainwindow.ui" line="2070"/>
         <source>Paste html or media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2029"/>
-        <location filename="../mainwindow.ui" line="2032"/>
+        <location filename="../mainwindow.ui" line="2073"/>
+        <location filename="../mainwindow.ui" line="2076"/>
         <source>Paste images, notes and html from the clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2044"/>
+        <location filename="../mainwindow.ui" line="2088"/>
         <source>Show note in &amp;file manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2056"/>
+        <location filename="../mainwindow.ui" line="2100"/>
         <source>Format text &amp;bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2068"/>
+        <location filename="../mainwindow.ui" line="2112"/>
         <source>Format text &amp;italic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2080"/>
+        <location filename="../mainwindow.ui" line="2124"/>
         <source>&amp;Increase note text size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2092"/>
+        <location filename="../mainwindow.ui" line="2136"/>
         <source>&amp;Decrease note text size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2104"/>
+        <location filename="../mainwindow.ui" line="2148"/>
         <source>&amp;Reset note text size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2128"/>
+        <location filename="../mainwindow.ui" line="2172"/>
         <source>&amp;Reload note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2200"/>
+        <location filename="../mainwindow.ui" line="2244"/>
         <source>Show log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2209"/>
+        <location filename="../mainwindow.ui" line="2253"/>
         <source>Export note as HTML</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2221"/>
-        <location filename="../mainwindow.ui" line="2224"/>
+        <location filename="../mainwindow.ui" line="2265"/>
+        <location filename="../mainwindow.ui" line="2268"/>
         <source>Open the #qownnotes IRC (Kiwi) channel, you have to stay online to get a response</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2247"/>
+        <location filename="../mainwindow.ui" line="2291"/>
         <source>Use softwrap in note editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2288"/>
+        <location filename="../mainwindow.ui" line="2332"/>
         <source>Cycle text case</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2361"/>
+        <location filename="../mainwindow.ui" line="2405"/>
         <source>Show note list under tag panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2400"/>
+        <location filename="../mainwindow.ui" line="2444"/>
         <source>Import notes from text files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2421"/>
-        <location filename="../mainwindow.ui" line="2424"/>
+        <location filename="../mainwindow.ui" line="2465"/>
+        <location filename="../mainwindow.ui" line="2468"/>
         <source>Open the Telegram group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2436"/>
-        <location filename="../mainwindow.ui" line="2439"/>
+        <location filename="../mainwindow.ui" line="2480"/>
+        <location filename="../mainwindow.ui" line="2483"/>
         <source>Open the QOwnNotes Matrix (Element) room</source>
         <extracomment>&quot;Element&quot; as in the chat service</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2466"/>
+        <location filename="../mainwindow.ui" line="2510"/>
         <source>Unlock panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2471"/>
+        <location filename="../mainwindow.ui" line="2515"/>
         <source>Reattach floating panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2474"/>
+        <location filename="../mainwindow.ui" line="2518"/>
         <source>Reattaches all floating panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2483"/>
+        <location filename="../mainwindow.ui" line="2527"/>
         <source>Remove current layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2492"/>
+        <location filename="../mainwindow.ui" line="2536"/>
         <source>Add new layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2501"/>
+        <location filename="../mainwindow.ui" line="2545"/>
         <source>Rename current layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2510"/>
+        <location filename="../mainwindow.ui" line="2554"/>
         <source>Switch to previous layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2522"/>
+        <location filename="../mainwindow.ui" line="2566"/>
         <source>Manage layouts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2527"/>
+        <location filename="../mainwindow.ui" line="2571"/>
         <source>Show all panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2536"/>
+        <location filename="../mainwindow.ui" line="2580"/>
         <source>Find action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2539"/>
-        <location filename="../mainwindow.ui" line="2542"/>
+        <location filename="../mainwindow.ui" line="2583"/>
+        <location filename="../mainwindow.ui" line="2586"/>
         <source>Find an action from the menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2554"/>
+        <location filename="../mainwindow.ui" line="2598"/>
         <source>Redo last action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2557"/>
-        <location filename="../mainwindow.ui" line="2560"/>
+        <location filename="../mainwindow.ui" line="2601"/>
+        <location filename="../mainwindow.ui" line="2604"/>
         <source>Redo the last action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2572"/>
+        <location filename="../mainwindow.ui" line="2616"/>
         <source>Insert table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2584"/>
+        <location filename="../mainwindow.ui" line="2628"/>
         <source>Insert block &amp;quote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2596"/>
+        <location filename="../mainwindow.ui" line="2640"/>
         <source>Insert checkbox list item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2604"/>
+        <location filename="../mainwindow.ui" line="2652"/>
         <source>Insert &amp;footnote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2609"/>
-        <location filename="../mainwindow.ui" line="2612"/>
+        <location filename="../mainwindow.ui" line="2657"/>
+        <location filename="../mainwindow.ui" line="2660"/>
         <source>Search selected text on the web</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2620"/>
+        <location filename="../mainwindow.ui" line="2668"/>
         <source>Delete line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2628"/>
+        <location filename="../mainwindow.ui" line="2676"/>
         <source>Delete word</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2636"/>
+        <location filename="../mainwindow.ui" line="2684"/>
         <source>Copy note headline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2648"/>
+        <location filename="../mainwindow.ui" line="2696"/>
         <source>Open note in different window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2660"/>
+        <location filename="../mainwindow.ui" line="2708"/>
         <source>Save modified notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2671"/>
+        <location filename="../mainwindow.ui" line="2719"/>
         <source>Ascending</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2679"/>
+        <location filename="../mainwindow.ui" line="2727"/>
         <source>Descending</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2688"/>
+        <location filename="../mainwindow.ui" line="2736"/>
         <source>Show note git versions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2697"/>
+        <location filename="../mainwindow.ui" line="2745"/>
         <source>Show note git versions externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2706"/>
+        <location filename="../mainwindow.ui" line="2754"/>
         <source>Find scripts in script repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2718"/>
+        <location filename="../mainwindow.ui" line="2766"/>
         <source>Script settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2727"/>
+        <location filename="../mainwindow.ui" line="2775"/>
         <source>Insert attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2754"/>
+        <location filename="../mainwindow.ui" line="2802"/>
         <source>Check for script updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2763"/>
+        <location filename="../mainwindow.ui" line="2811"/>
         <source>Show local trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2768"/>
-        <location filename="../mainwindow.ui" line="2771"/>
+        <location filename="../mainwindow.ui" line="2816"/>
+        <location filename="../mainwindow.ui" line="2819"/>
         <source>Jump to note edit panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2783"/>
+        <location filename="../mainwindow.ui" line="2831"/>
         <source>Manage stored attachments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2788"/>
+        <location filename="../mainwindow.ui" line="2836"/>
         <source>Jump to note subfolder panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2796"/>
+        <location filename="../mainwindow.ui" line="2844"/>
         <source>Jump to tags panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2804"/>
+        <location filename="../mainwindow.ui" line="2852"/>
         <source>Jump to note list panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2812"/>
+        <location filename="../mainwindow.ui" line="2860"/>
         <source>Activate context menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2820"/>
+        <location filename="../mainwindow.ui" line="2868"/>
         <source>Import bookmarks from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2825"/>
-        <location filename="../mainwindow.ui" line="2828"/>
+        <location filename="../mainwindow.ui" line="2873"/>
+        <location filename="../mainwindow.ui" line="2876"/>
         <source>Toggle full-screen mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2839"/>
+        <location filename="../mainwindow.ui" line="2887"/>
         <source>Typewriter mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2852"/>
+        <location filename="../mainwindow.ui" line="2900"/>
         <source>Check spelling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2860"/>
+        <location filename="../mainwindow.ui" line="2908"/>
         <source>Automatically detect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2865"/>
+        <location filename="../mainwindow.ui" line="2913"/>
         <source>Manage dictionaries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2873"/>
+        <location filename="../mainwindow.ui" line="2921"/>
         <source>Check grammar with LanguageTool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2881"/>
+        <location filename="../mainwindow.ui" line="2929"/>
         <source>Check grammar with Harper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2889"/>
+        <location filename="../mainwindow.ui" line="2937"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2892"/>
+        <location filename="../mainwindow.ui" line="2940"/>
         <source>5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2897"/>
+        <location filename="../mainwindow.ui" line="2945"/>
         <source>Show/Hide application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2906"/>
+        <location filename="../mainwindow.ui" line="2954"/>
         <source>Previous note tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2918"/>
+        <location filename="../mainwindow.ui" line="2966"/>
         <source>Next note tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2930"/>
-        <source>Close current note tab</source>
+        <location filename="../mainwindow.ui" line="2974"/>
+        <source>Open note tabs…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2942"/>
-        <source>New note in new tab</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2950"/>
-        <source>Toggle note pinning of current tab</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2955"/>
-        <source>Store bookmark at slot 1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2963"/>
-        <source>Store bookmark at slot 2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2971"/>
-        <source>Store bookmark at slot 3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2979"/>
-        <source>Store bookmark at slot 4</source>
+        <location filename="../mainwindow.ui" line="2982"/>
+        <source>Tab 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2987"/>
-        <source>Store bookmark at slot 5</source>
+        <source>Tab 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2995"/>
-        <source>Store bookmark at slot 6</source>
+        <location filename="../mainwindow.ui" line="2992"/>
+        <source>Tab 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3003"/>
-        <source>Store bookmark at slot 7</source>
+        <location filename="../mainwindow.ui" line="2997"/>
+        <source>Tab 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3011"/>
-        <source>Store bookmark at slot 8</source>
+        <location filename="../mainwindow.ui" line="3002"/>
+        <source>Tab 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3019"/>
-        <source>Store bookmark at slot 9</source>
+        <location filename="../mainwindow.ui" line="3007"/>
+        <source>Tab 6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3027"/>
-        <source>Go to bookmark at slot 1</source>
+        <location filename="../mainwindow.ui" line="3012"/>
+        <source>Tab 7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3035"/>
-        <source>Go to bookmark at slot 2</source>
+        <location filename="../mainwindow.ui" line="3017"/>
+        <source>Tab 8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3022"/>
+        <source>Last tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3031"/>
+        <source>Close current note tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3043"/>
-        <source>Go to bookmark at slot 3</source>
+        <source>New note in new tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3051"/>
-        <source>Go to bookmark at slot 4</source>
+        <source>Toggle note pinning of current tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3059"/>
-        <source>Go to bookmark at slot 5</source>
+        <location filename="../mainwindow.ui" line="3056"/>
+        <source>Store bookmark at slot 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3067"/>
-        <source>Go to bookmark at slot 6</source>
+        <location filename="../mainwindow.ui" line="3064"/>
+        <source>Store bookmark at slot 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3075"/>
-        <source>Go to bookmark at slot 7</source>
+        <location filename="../mainwindow.ui" line="3072"/>
+        <source>Store bookmark at slot 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3083"/>
-        <source>Go to bookmark at slot 8</source>
+        <location filename="../mainwindow.ui" line="3080"/>
+        <source>Store bookmark at slot 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3091"/>
-        <source>Go to bookmark at slot 9</source>
+        <location filename="../mainwindow.ui" line="3088"/>
+        <source>Store bookmark at slot 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3099"/>
-        <source>Note bookmarks</source>
+        <location filename="../mainwindow.ui" line="3096"/>
+        <source>Store bookmark at slot 6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3108"/>
-        <source>Format text underline</source>
+        <location filename="../mainwindow.ui" line="3104"/>
+        <source>Store bookmark at slot 7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3116"/>
-        <source>Jump to navigation panel</source>
+        <location filename="../mainwindow.ui" line="3112"/>
+        <source>Store bookmark at slot 8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3120"/>
+        <source>Store bookmark at slot 9</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3128"/>
-        <source>Insert &amp;note link</source>
+        <source>Go to bookmark at slot 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3131"/>
-        <source>Ctrl+Shift+L</source>
+        <location filename="../mainwindow.ui" line="3136"/>
+        <source>Go to bookmark at slot 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3140"/>
-        <source>Import notes from Joplin</source>
+        <location filename="../mainwindow.ui" line="3144"/>
+        <source>Go to bookmark at slot 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3145"/>
-        <source>Toggle always-on-top mode</source>
+        <location filename="../mainwindow.ui" line="3152"/>
+        <source>Go to bookmark at slot 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3154"/>
-        <source>&amp;Load Todo List items</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="3163"/>
-        <source>Insert Nextcloud Deck card link</source>
+        <location filename="../mainwindow.ui" line="3160"/>
+        <source>Go to bookmark at slot 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3168"/>
-        <source>Copy absolute path of note</source>
+        <source>Go to bookmark at slot 6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3177"/>
-        <source>Move up in subfolder list</source>
+        <location filename="../mainwindow.ui" line="3176"/>
+        <source>Go to bookmark at slot 7</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3186"/>
-        <source>Move down in subfolder list</source>
+        <location filename="../mainwindow.ui" line="3184"/>
+        <source>Go to bookmark at slot 8</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3195"/>
-        <source>Move up in tag list</source>
+        <location filename="../mainwindow.ui" line="3192"/>
+        <source>Go to bookmark at slot 9</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3204"/>
-        <source>Move down in tag list</source>
+        <location filename="../mainwindow.ui" line="3200"/>
+        <source>Note bookmarks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3209"/>
+        <source>Format text underline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3217"/>
-        <source>Enable AI support</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="3226"/>
-        <source>Manage Nextcloud Deck cards</source>
+        <source>Jump to navigation panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3229"/>
-        <source>Ctrl+Alt+D</source>
+        <source>Insert &amp;note link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3238"/>
-        <source>Send clipboard</source>
+        <location filename="../mainwindow.ui" line="3232"/>
+        <source>Ctrl+Shift+L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3247"/>
-        <source>Send clipboard as text</source>
+        <location filename="../mainwindow.ui" line="3241"/>
+        <source>Insert note &amp;embed…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3252"/>
-        <source>Toggle checkbox(es)</source>
+        <location filename="../mainwindow.ui" line="3250"/>
+        <source>Insert call&amp;out…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3257"/>
-        <source>1. 2. 3. list</source>
+        <location filename="../mainwindow.ui" line="3259"/>
+        <source>Import notes from Joplin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3262"/>
-        <source>a. b. c. list</source>
+        <location filename="../mainwindow.ui" line="3264"/>
+        <source>Toggle always-on-top mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3267"/>
-        <source>- list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="3272"/>
-        <source>Create checkbox list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="3277"/>
-        <source>Clear list formatting</source>
+        <location filename="../mainwindow.ui" line="3273"/>
+        <source>&amp;Load Todo List items</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3282"/>
-        <source>Order checkboxes</source>
+        <source>Insert Nextcloud Deck card link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="3287"/>
+        <source>Copy absolute path of note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3296"/>
+        <source>Move up in subfolder list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3305"/>
+        <source>Move down in subfolder list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3314"/>
+        <source>Move up in tag list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3323"/>
+        <source>Move down in tag list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3336"/>
+        <source>Enable AI support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3345"/>
+        <source>Manage Nextcloud Deck cards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3348"/>
+        <source>Ctrl+Alt+D</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3357"/>
+        <source>Send clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3366"/>
+        <source>Send clipboard as text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3371"/>
+        <source>Toggle checkbox(es)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3376"/>
+        <source>1. 2. 3. list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3381"/>
+        <source>a. b. c. list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3386"/>
+        <source>- list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3391"/>
+        <source>Create checkbox list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3396"/>
+        <source>Clear list formatting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3401"/>
+        <source>Order checkboxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="3406"/>
         <source>Increase heading depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3292"/>
+        <location filename="../mainwindow.ui" line="3411"/>
         <source>Decrease heading depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="3297"/>
+        <location filename="../mainwindow.ui" line="3416"/>
         <source>Copy code block</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2139"/>
+        <location filename="../mainwindow.ui" line="2183"/>
         <source>Use &amp;vertical preview layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2142"/>
-        <location filename="../mainwindow.ui" line="2145"/>
+        <location filename="../mainwindow.ui" line="2186"/>
+        <location filename="../mainwindow.ui" line="2189"/>
         <source>The note edit panel will be above the preview panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2154"/>
+        <location filename="../mainwindow.ui" line="2198"/>
         <source>Replace in current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2162"/>
+        <location filename="../mainwindow.ui" line="2206"/>
         <source>Autocomplete, solve equation or open URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2165"/>
+        <location filename="../mainwindow.ui" line="2209"/>
         <source>Solve a simple equation like &apos;(2+3)*6=&apos; in the current line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2173"/>
+        <location filename="../mainwindow.ui" line="2217"/>
         <source>Select note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2188"/>
+        <location filename="../mainwindow.ui" line="2232"/>
         <source>Reload scripting engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2409"/>
+        <location filename="../mainwindow.ui" line="2453"/>
         <source>Manage stored image files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2451"/>
-        <location filename="../mainwindow.ui" line="2454"/>
+        <location filename="../mainwindow.ui" line="2495"/>
+        <location filename="../mainwindow.ui" line="2498"/>
         <source>Open the qownnotes Gitter room, you need a GitHub or Twitter account to login, but you can get offline messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1120"/>
+        <location filename="../mainwindow.ui" line="1138"/>
         <source>Open chat</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7080,136 +7346,136 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1172"/>
+        <location filename="../mainwindow.ui" line="1190"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1184"/>
+        <location filename="../mainwindow.ui" line="1202"/>
         <source>Editor context menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1236"/>
+        <location filename="../mainwindow.ui" line="1254"/>
         <source>&amp;Insert</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1255"/>
+        <location filename="../mainwindow.ui" line="1275"/>
         <source>Se&amp;arch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1267"/>
+        <location filename="../mainwindow.ui" line="1287"/>
         <source>&amp;Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1357"/>
+        <location filename="../mainwindow.ui" line="1377"/>
         <source>Switch layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1491"/>
+        <location filename="../mainwindow.ui" line="1511"/>
         <source>Find text in &amp;notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1503"/>
+        <location filename="../mainwindow.ui" line="1523"/>
         <source>Re&amp;move current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1827"/>
+        <location filename="../mainwindow.ui" line="1871"/>
         <source>&amp;Print note (preview)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1905"/>
+        <location filename="../mainwindow.ui" line="1949"/>
         <source>&amp;Export note as Markdown file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1935"/>
+        <location filename="../mainwindow.ui" line="1979"/>
         <source>Move down in note list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1947"/>
+        <location filename="../mainwindow.ui" line="1991"/>
         <source>Move up in note list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2116"/>
+        <location filename="../mainwindow.ui" line="2160"/>
         <source>Add &amp;tag to note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2233"/>
+        <location filename="../mainwindow.ui" line="2277"/>
         <source>Insert headline from note filename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2255"/>
+        <location filename="../mainwindow.ui" line="2299"/>
         <source>Show status bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2270"/>
+        <location filename="../mainwindow.ui" line="2314"/>
         <source>Share note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2300"/>
+        <location filename="../mainwindow.ui" line="2344"/>
         <source>Markdown cheatsheet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2309"/>
+        <location filename="../mainwindow.ui" line="2353"/>
         <source>Strike out text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2320"/>
+        <location filename="../mainwindow.ui" line="2364"/>
         <source>Use one column mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2323"/>
-        <location filename="../mainwindow.ui" line="2326"/>
+        <location filename="../mainwindow.ui" line="2367"/>
+        <location filename="../mainwindow.ui" line="2370"/>
         <source>Use a one column minimal mode (like NVAlt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2338"/>
+        <location filename="../mainwindow.ui" line="2382"/>
         <source>Show menu bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2350"/>
+        <location filename="../mainwindow.ui" line="2394"/>
         <source>Split note at cursor position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2370"/>
+        <location filename="../mainwindow.ui" line="2414"/>
         <source>Donate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2379"/>
+        <location filename="../mainwindow.ui" line="2423"/>
         <source>Find text in notes in all tags / subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2391"/>
+        <location filename="../mainwindow.ui" line="2435"/>
         <source>Import notes from Evernote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4873"/>
-        <location filename="../mainwindow.cpp" line="4900"/>
-        <location filename="../mainwindow.cpp" line="6180"/>
-        <location filename="../mainwindow.cpp" line="7955"/>
+        <location filename="../mainwindow.cpp" line="5103"/>
+        <location filename="../mainwindow.cpp" line="5130"/>
+        <location filename="../mainwindow.cpp" line="6422"/>
+        <location filename="../mainwindow.cpp" line="8432"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7221,17 +7487,17 @@ Just test yourself if you get sync conflicts and set a higher value if so.</sour
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3508"/>
+        <location filename="../mainwindow.cpp" line="3676"/>
         <source>new version %1 available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3642"/>
+        <location filename="../mainwindow.cpp" line="3810"/>
         <source>Please select the folder where your notes will get stored</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3666"/>
+        <location filename="../mainwindow.cpp" line="3838"/>
         <source>No folder was selected</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7270,97 +7536,97 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4676"/>
+        <location filename="../mainwindow.cpp" line="4906"/>
         <source>Restart application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4677"/>
+        <location filename="../mainwindow.cpp" line="4907"/>
         <source>You may need to restart the application to let the changes take effect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4866"/>
+        <location filename="../mainwindow.cpp" line="5096"/>
         <source>Todo lists disabled!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4867"/>
+        <location filename="../mainwindow.cpp" line="5097"/>
         <source>You have disabled the todo lists.&lt;br /&gt;Please check your &lt;strong&gt;Todo&lt;/strong&gt; configuration in the settings!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5610"/>
+        <location filename="../mainwindow.cpp" line="5847"/>
         <source>File extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5610"/>
+        <location filename="../mainwindow.cpp" line="5847"/>
         <source>Extension of file attachment:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5618"/>
+        <location filename="../mainwindow.cpp" line="5855"/>
         <source>File base name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5619"/>
+        <location filename="../mainwindow.cpp" line="5856"/>
         <source>Base name of file attachment:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5620"/>
+        <location filename="../mainwindow.cpp" line="5857"/>
         <source>Leave empty for automatic name</source>
         <comment>Leave the base name empty for automatic name</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5669"/>
+        <location filename="../mainwindow.cpp" line="5906"/>
         <source>Inserted text as text attachment file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5828"/>
+        <location filename="../mainwindow.cpp" line="6070"/>
         <source>Bookmarked note position at slot %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5884"/>
+        <location filename="../mainwindow.cpp" line="6126"/>
         <source>Jumped to bookmark position at slot %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6053"/>
+        <location filename="../mainwindow.cpp" line="6295"/>
         <source>Redo action: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6214"/>
-        <location filename="../mainwindow.cpp" line="6293"/>
+        <location filename="../mainwindow.cpp" line="6456"/>
+        <location filename="../mainwindow.cpp" line="6535"/>
         <source>Inserting image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6219"/>
-        <location filename="../mainwindow.cpp" line="6297"/>
+        <location filename="../mainwindow.cpp" line="6461"/>
+        <location filename="../mainwindow.cpp" line="6539"/>
         <source>Done inserting image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6205"/>
-        <location filename="../mainwindow.cpp" line="6221"/>
+        <location filename="../mainwindow.cpp" line="6447"/>
+        <location filename="../mainwindow.cpp" line="6463"/>
         <source>Inserting attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6207"/>
-        <location filename="../mainwindow.cpp" line="6226"/>
+        <location filename="../mainwindow.cpp" line="6449"/>
+        <location filename="../mainwindow.cpp" line="6468"/>
         <source>Done inserting attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="6238"/>
+        <location filename="../mainwindow.cpp" line="6480"/>
         <source>Copied %n note(s) to %1</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7368,7 +7634,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="6248"/>
+        <location filename="../mainwindow.cpp" line="6490"/>
         <source>Failed to copy %n note(s) (most likely already existing)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7376,7 +7642,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="6267"/>
+        <location filename="../mainwindow.cpp" line="6509"/>
         <source>Skipped inserting %n file(s) because the current note is read-only</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7384,42 +7650,77 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6281"/>
+        <location filename="../mainwindow.cpp" line="6523"/>
         <source>Saving temporary image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6470"/>
+        <location filename="../mainwindow.cpp" line="6705"/>
         <source>Note folder does not exist!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6471"/>
+        <location filename="../mainwindow.cpp" line="6706"/>
         <source>Note folder &lt;b&gt;%1&lt;/b&gt; with path &lt;b&gt;%2&lt;/b&gt; does not exist anymore!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7950"/>
-        <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
+        <location filename="../mainwindow.cpp" line="7997"/>
+        <source>Reference · Read-only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8008"/>
-        <source>%1 of up to %2 versions found</source>
+        <location filename="../mainwindow.cpp" line="8005"/>
+        <source>Change…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8009"/>
+        <source>Choose a different reference note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8019"/>
+        <source>Close reference note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="8039"/>
+        <source>Reference note (read-only)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8130"/>
+        <source>This reference note is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8132"/>
+        <source>Encrypted notes cannot be displayed in the reference pane.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8427"/>
+        <source>Git support is not enabled for the current note folder, do you want to enable it in the settings?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8490"/>
+        <source>%1 of up to %2 versions found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="8521"/>
         <source>No versions available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8040"/>
+        <location filename="../mainwindow.cpp" line="8522"/>
         <source>No versions are available for this note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="8242"/>
+        <location filename="../mainwindow.cpp" line="8720"/>
         <source>%n script update(s) were installed</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7427,104 +7728,94 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8504"/>
+        <location filename="../mainwindow.cpp" line="8982"/>
         <source>Loading bookmarks…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8505"/>
+        <location filename="../mainwindow.cpp" line="8983"/>
         <source>Bookmarks are currently loaded from your Nextcloud server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8799"/>
+        <location filename="../mainwindow.cpp" line="9280"/>
         <source>Note path &apos;%1&apos; was copied to the clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8808"/>
+        <location filename="../mainwindow.cpp" line="9289"/>
         <source>Note filename &apos;%1&apos; was copied to the clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8863"/>
-        <source>Clipboard sent successfully</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="8865"/>
+        <location filename="../mainwindow.cpp" line="9350"/>
         <source>Failed to send clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8878"/>
-        <source>Clipboard text sent successfully</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="8881"/>
+        <location filename="../mainwindow.cpp" line="9369"/>
         <source>Failed to send clipboard text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5638"/>
-        <location filename="../mainwindow.cpp" line="6299"/>
+        <location filename="../mainwindow.cpp" line="5875"/>
+        <location filename="../mainwindow.cpp" line="6541"/>
         <source>Temporary file can&apos;t be opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6342"/>
+        <location filename="../mainwindow.cpp" line="6584"/>
         <source>Downloading %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6450"/>
+        <location filename="../mainwindow.cpp" line="6685"/>
         <source>Reset font size to %1 pt</source>
         <comment>Will be shown after the font size is reset by &apos;Reset note text size&apos;</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6936"/>
+        <location filename="../mainwindow.cpp" line="7173"/>
         <source>The scripting engine was reloaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8235"/>
+        <location filename="../mainwindow.cpp" line="8713"/>
         <source>A script update was found!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8248"/>
+        <location filename="../mainwindow.cpp" line="8726"/>
         <source>Script updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8249"/>
+        <location filename="../mainwindow.cpp" line="8727"/>
         <source>Updates to your scripts were found in the script repository! Do you want to update them?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8223"/>
+        <location filename="../mainwindow.cpp" line="8701"/>
         <source>No script updates were found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1876"/>
+        <location filename="../mainwindow.cpp" line="2027"/>
         <source>Layout selector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4645"/>
+        <location filename="../mainwindow.cpp" line="4875"/>
         <source>AI toolbar disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4646"/>
+        <location filename="../mainwindow.cpp" line="4876"/>
         <source>An AI backend is configured, but the AI toolbar is currently disabled. Do you want to turn it on?</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="6257"/>
+        <location filename="../mainwindow.cpp" line="6499"/>
         <source>Skipped copying of %n note(s) (no Markdown or text file or not readable)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7532,12 +7823,12 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6315"/>
+        <location filename="../mainwindow.cpp" line="6557"/>
         <source>Paste &amp;HTML as Markdown</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="7990"/>
+        <location filename="../mainwindow.cpp" line="8471"/>
         <source>Latest %n note versions are currently gathered from your local git repository</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7545,7 +7836,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../mainwindow.cpp" line="7987"/>
+        <location filename="../mainwindow.cpp" line="8468"/>
         <source>Latest %n git versions of note: %1</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7553,380 +7844,421 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8147"/>
+        <location filename="../mainwindow.cpp" line="8625"/>
         <source>Disallow all note editing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8165"/>
+        <location filename="../mainwindow.cpp" line="8643"/>
         <source>Note editing disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8166"/>
+        <location filename="../mainwindow.cpp" line="8644"/>
         <source>Note editing is currently disabled, do you want to allow it again?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8354"/>
+        <location filename="../mainwindow.cpp" line="8832"/>
         <source>Select text files to import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8383"/>
+        <location filename="../mainwindow.cpp" line="8861"/>
         <source>Importing: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8449"/>
+        <location filename="../mainwindow.cpp" line="8927"/>
         <source>Note headline &apos;%1&apos; was copied to the clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2742"/>
-        <location filename="../mainwindow.cpp" line="8148"/>
+        <location filename="../mainwindow.ui" line="2790"/>
+        <location filename="../mainwindow.cpp" line="8626"/>
         <source>Allow all note editing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4551"/>
+        <location filename="../mainwindow.cpp" line="4781"/>
         <source>Current notes folder: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4552"/>
+        <location filename="../mainwindow.cpp" line="4782"/>
         <source>Set the notes folder. Current notes folder: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4894"/>
+        <location filename="../mainwindow.cpp" line="5124"/>
         <source>You have not selected any todo lists.&lt;br /&gt;Please check your &lt;strong&gt;Todo&lt;/strong&gt; configuration in the settings!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="316"/>
-        <location filename="../mainwindow.cpp" line="1346"/>
+        <location filename="../mainwindow.cpp" line="1427"/>
         <source>Note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8368"/>
+        <location filename="../mainwindow.cpp" line="8846"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7147"/>
+        <location filename="../mainwindow.cpp" line="7386"/>
         <source>Create a new folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7147"/>
+        <location filename="../mainwindow.cpp" line="7386"/>
         <source>Folder name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1852"/>
+        <location filename="../mainwindow.cpp" line="2003"/>
         <source>quit toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4844"/>
+        <location filename="../mainwindow.cpp" line="5074"/>
         <source>QOwnNotes will track anonymous usage data, that helps to decide what parts of QOwnNotes to improve next and to find and fix bugs. You can disable that behaviour in the settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4849"/>
+        <location filename="../mainwindow.cpp" line="5079"/>
         <source>&amp;Ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1769"/>
+        <location filename="../mainwindow.cpp" line="1920"/>
         <source>Your tasks are being loaded from your server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4893"/>
+        <location filename="../mainwindow.cpp" line="5123"/>
         <source>No selected todo lists!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="808"/>
+        <location filename="../mainwindow.cpp" line="886"/>
         <source>Action not found!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="809"/>
+        <location filename="../mainwindow.cpp" line="887"/>
         <source>Could not find menu action &lt;code&gt;%1&lt;/code&gt;! Did you spell it correctly?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1319"/>
+        <location filename="../mainwindow.cpp" line="1400"/>
         <source>Subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1328"/>
+        <location filename="../mainwindow.cpp" line="1409"/>
         <source>Tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1337"/>
+        <location filename="../mainwindow.cpp" line="1418"/>
         <source>Note search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1364"/>
+        <location filename="../mainwindow.cpp" line="1445"/>
         <source>Note list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1491"/>
+        <location filename="../mainwindow.cpp" line="1642"/>
         <source>Note edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1390"/>
+        <location filename="../mainwindow.cpp" line="1471"/>
         <source>Note tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1509"/>
+        <location filename="../mainwindow.cpp" line="1660"/>
         <source>Note preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1404"/>
+        <location filename="../mainwindow.cpp" line="1485"/>
         <source>Note relations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1186"/>
+        <location filename="../mainwindow.cpp" line="1264"/>
         <source>Note folder &quot;%1&quot; does not exist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1188"/>
+        <location filename="../mainwindow.cpp" line="1266"/>
         <source>Switched to note folder &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1205"/>
+        <location filename="../mainwindow.cpp" line="1283"/>
         <source>Switched to layout &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1214"/>
+        <location filename="../mainwindow.cpp" line="1292"/>
         <source>KDE Plasma activity changed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1414"/>
+        <location filename="../mainwindow.cpp" line="1495"/>
         <source>Document overview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1422"/>
+        <location filename="../mainwindow.cpp" line="1503"/>
+        <source>Note properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1510"/>
+        <source>Saved property views</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1522"/>
+        <source>This note has unsaved changes. Save it before editing its property here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1525"/>
+        <source>This note is read-only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1573"/>
         <source>Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1431"/>
+        <location filename="../mainwindow.cpp" line="1582"/>
         <source>Scripting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1812"/>
+        <location filename="../mainwindow.cpp" line="1963"/>
         <source>formatting toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1821"/>
+        <location filename="../mainwindow.cpp" line="1972"/>
         <source>inserting toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1828"/>
+        <location filename="../mainwindow.cpp" line="1979"/>
         <source>encryption toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1835"/>
+        <location filename="../mainwindow.cpp" line="1986"/>
         <source>AI toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1842"/>
+        <location filename="../mainwindow.cpp" line="1993"/>
         <source>window toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1847"/>
+        <location filename="../mainwindow.cpp" line="1998"/>
         <source>custom action toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1955"/>
+        <location filename="../mainwindow.cpp" line="2106"/>
         <source>Show %1 panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1999"/>
+        <location filename="../mainwindow.cpp" line="2150"/>
         <source>Show %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2539"/>
+        <location filename="../mainwindow.cpp" line="2694"/>
         <source>Switch to note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2598"/>
+        <location filename="../mainwindow.cpp" line="2753"/>
         <source>Could not switch note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2599"/>
+        <location filename="../mainwindow.cpp" line="2754"/>
         <source>Modified notes could not be written to disk. Please resolve the problem and try switching note folders again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2993"/>
+        <location filename="../mainwindow.cpp" line="3152"/>
         <source>Toolbar could not be loaded without name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3382"/>
+        <location filename="../mainwindow.cpp" line="3550"/>
         <source>Read-only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3384"/>
+        <location filename="../mainwindow.cpp" line="3552"/>
         <source>Note editing is disabled, click to enable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3399"/>
+        <location filename="../mainwindow.cpp" line="3567"/>
         <source>Line numbers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3420"/>
+        <location filename="../mainwindow.cpp" line="3588"/>
         <source>Click here to see what has changed and to be able to update to the latest version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3433"/>
+        <location filename="../mainwindow.cpp" line="3601"/>
         <source>Web</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3463"/>
+        <location filename="../mainwindow.cpp" line="3631"/>
         <source>Web app is connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3464"/>
+        <location filename="../mainwindow.cpp" line="3632"/>
         <source>Web app is not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3487"/>
+        <location filename="../mainwindow.cpp" line="3655"/>
         <source>Web app connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3487"/>
+        <location filename="../mainwindow.cpp" line="3655"/>
         <source>Web app disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3490"/>
+        <location filename="../mainwindow.cpp" line="3658"/>
         <source>Connected systems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3492"/>
+        <location filename="../mainwindow.cpp" line="3660"/>
         <source>No connected systems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3667"/>
+        <location filename="../mainwindow.cpp" line="3839"/>
         <source>You have to select your Nextcloud / ownCloud notes folder to make this software work!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4419"/>
-        <location filename="../mainwindow.cpp" line="4453"/>
+        <location filename="../mainwindow.cpp" line="4646"/>
+        <location filename="../mainwindow.cpp" line="4680"/>
         <source>Send note to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4426"/>
-        <location filename="../mainwindow.cpp" line="4452"/>
+        <location filename="../mainwindow.cpp" line="4653"/>
+        <location filename="../mainwindow.cpp" line="4679"/>
         <source>Send notes to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5268"/>
-        <location filename="../mainwindow.cpp" line="7989"/>
+        <location filename="../mainwindow.cpp" line="5499"/>
+        <location filename="../mainwindow.cpp" line="8470"/>
         <source>Loading note versions…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5269"/>
+        <location filename="../mainwindow.cpp" line="5500"/>
         <source>Note versions are currently loaded from your Nextcloud / ownCloud server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5292"/>
+        <location filename="../mainwindow.cpp" line="5523"/>
         <source>Loading trashed notes…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5293"/>
+        <location filename="../mainwindow.cpp" line="5524"/>
         <source>Trashed notes are currently loaded from your Nextcloud / ownCloud server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6172"/>
+        <location filename="../mainwindow.cpp" line="5553"/>
+        <source>Insert note embed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="6414"/>
         <source>Insert note file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6173"/>
+        <location filename="../mainwindow.cpp" line="6415"/>
         <source>How should the file &lt;strong&gt;%1&lt;/strong&gt; be handled?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6177"/>
+        <location filename="../mainwindow.cpp" line="6419"/>
         <source>Add as &amp;new note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6179"/>
+        <location filename="../mainwindow.cpp" line="6421"/>
         <source>Insert as &amp;attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="6428"/>
         <source>The current note is read-only and cannot accept attachments.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6316"/>
+        <location filename="../mainwindow.cpp" line="6558"/>
         <source>Paste as &amp;text file attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6345"/>
+        <location filename="../mainwindow.cpp" line="6587"/>
         <source>Downloading images finished</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4851"/>
-        <location filename="../mainwindow.cpp" line="4872"/>
-        <location filename="../mainwindow.cpp" line="4899"/>
-        <location filename="../mainwindow.cpp" line="7954"/>
+        <location filename="../mainwindow.cpp" line="9344"/>
+        <location filename="../mainwindow.cpp" line="9363"/>
+        <source>No paired clipboard desktop is connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="9347"/>
+        <source>Clipboard sent to paired desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="9366"/>
+        <source>Clipboard text sent to paired desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="5081"/>
+        <location filename="../mainwindow.cpp" line="5102"/>
+        <location filename="../mainwindow.cpp" line="5129"/>
+        <location filename="../mainwindow.cpp" line="8431"/>
         <source>Open &amp;settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8432,66 +8764,66 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>MediaInsertionManager</name>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="160"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="156"/>
         <source>File extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="161"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="157"/>
         <source>Extension of file attachment:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="169"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="165"/>
         <source>File base name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="170"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="166"/>
         <source>Base name of file attachment:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="171"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="167"/>
         <source>Leave empty for automatic name</source>
         <comment>Leave the base name empty for automatic name</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="189"/>
-        <location filename="../managers/mediainsertionmanager.cpp" line="427"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="185"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="423"/>
         <source>Temporary file can&apos;t be opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="221"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="217"/>
         <source>Inserted text as text attachment file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="338"/>
-        <location filename="../managers/mediainsertionmanager.cpp" line="420"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="334"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="416"/>
         <source>Inserting image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="344"/>
-        <location filename="../managers/mediainsertionmanager.cpp" line="424"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="340"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="420"/>
         <source>Done inserting image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="347"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="343"/>
         <source>Inserting attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="353"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="349"/>
         <source>Done inserting attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/mediainsertionmanager.cpp" line="365"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="361"/>
         <source>Copied %n note(s) to %1</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8499,7 +8831,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/mediainsertionmanager.cpp" line="375"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="371"/>
         <source>Failed to copy %n note(s) (most likely already existing)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8507,7 +8839,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/mediainsertionmanager.cpp" line="384"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="380"/>
         <source>Skipped copying of %n note(s) (no Markdown or text file or not readable)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8515,7 +8847,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/mediainsertionmanager.cpp" line="394"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="390"/>
         <source>Skipped inserting %n file(s) because the current note is read-only</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8523,27 +8855,27 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="408"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="404"/>
         <source>Saving temporary image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="443"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="439"/>
         <source>Paste &amp;HTML as Markdown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="444"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="440"/>
         <source>Paste as &amp;text file attachment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="470"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="466"/>
         <source>Downloading %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/mediainsertionmanager.cpp" line="473"/>
+        <location filename="../managers/mediainsertionmanager.cpp" line="469"/>
         <source>Downloading images finished</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8551,12 +8883,23 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>NavigationManager</name>
     <message>
-        <location filename="../managers/navigationmanager.cpp" line="370"/>
+        <location filename="../managers/navigationmanager.cpp" line="211"/>
+        <location filename="../managers/navigationmanager.cpp" line="223"/>
+        <source>Backlinks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/navigationmanager.cpp" line="328"/>
+        <source>This mention changed. Please select it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/navigationmanager.cpp" line="577"/>
         <source>Update backlinks</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/navigationmanager.cpp" line="371"/>
+        <location filename="../managers/navigationmanager.cpp" line="578"/>
         <source>The heading &quot;%1&quot; is referenced in %n note(s). Do you want to update the link to use the new heading &quot;%2&quot;?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8564,7 +8907,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/navigationmanager.cpp" line="460"/>
+        <location filename="../managers/navigationmanager.cpp" line="667"/>
         <source>Updated heading links in %n note(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8572,18 +8915,18 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../managers/navigationmanager.cpp" line="498"/>
+        <location filename="../managers/navigationmanager.cpp" line="704"/>
         <source>Ln %1, Col %2</source>
         <comment>Line / Column</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/navigationmanager.cpp" line="501"/>
+        <location filename="../managers/navigationmanager.cpp" line="707"/>
         <source>Line %1, Column %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/navigationmanager.cpp" line="507"/>
+        <location filename="../managers/navigationmanager.cpp" line="713"/>
         <source>%n selected</source>
         <comment>Characters selected</comment>
         <translation type="unfinished">
@@ -8592,13 +8935,13 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../managers/navigationmanager.cpp" line="561"/>
+        <location filename="../managers/navigationmanager.cpp" line="773"/>
         <source>Ch %1, W %2, L %3</source>
         <comment>Characters / Words / Lines</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/navigationmanager.cpp" line="564"/>
+        <location filename="../managers/navigationmanager.cpp" line="775"/>
         <source>Characters %1, Words %2, Lines %3</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8606,22 +8949,22 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>NavigationWidget</name>
     <message>
-        <location filename="../widgets/navigationwidget.cpp" line="504"/>
+        <location filename="../widgets/navigationwidget.cpp" line="521"/>
         <source>headline %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/navigationwidget.cpp" line="565"/>
+        <location filename="../widgets/navigationwidget.cpp" line="582"/>
         <source>Expand all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/navigationwidget.cpp" line="571"/>
+        <location filename="../widgets/navigationwidget.cpp" line="588"/>
         <source>Collapse all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/navigationwidget.cpp" line="579"/>
+        <location filename="../widgets/navigationwidget.cpp" line="596"/>
         <source>&amp;Rename heading</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8775,28 +9118,28 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>NextcloudDeckDialog</name>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="151"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="195"/>
         <source>-10min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="177"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="221"/>
         <source>+10min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="197"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="241"/>
         <source>+1d</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="131"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="175"/>
         <source>-1d</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../dialogs/nextclouddeckdialog.ui" line="41"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="874"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1066"/>
         <source>New card</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8811,172 +9154,258 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="78"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="80"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1089"/>
+        <source>Mark the card as done in Nextcloud Deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="83"/>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="92"/>
         <source>Set a due date for the card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="128"/>
-        <source>Move the due date one day earlier</source>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="107"/>
+        <source>Due date of the card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="123"/>
+        <source>Due time of the card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../dialogs/nextclouddeckdialog.ui" line="138"/>
-        <source>Move the due date one hour earlier</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="148"/>
-        <source>Move the due date ten minutes earlier</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="174"/>
-        <source>Move the due date ten minutes later</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="184"/>
-        <source>Move the due date one hour later</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="194"/>
-        <source>Move the due date one day later</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="220"/>
-        <source>Tags of the card, they are shared with all cards of the board</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="223"/>
-        <source>Tags:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="248"/>
-        <source>Add a description using Markdown</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="278"/>
-        <source>Move card to another board or stack</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="281"/>
-        <source>Move…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="292"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1085"/>
-        <source>Archive card</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="295"/>
-        <source>Archive</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="306"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1069"/>
-        <source>Delete card</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="309"/>
-        <source>Delete</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="333"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="875"/>
-        <source>Create card</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="347"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="880"/>
-        <source>Create card, insert a link to it into the current note and close the dialog</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="350"/>
-        <source>Create and insert link</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="440"/>
-        <source>Tags</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="463"/>
-        <source>Show archived cards</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="470"/>
-        <source>This doesn&apos;t work for sub-items, because they may be hidden by the parent item!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="473"/>
-        <source>Show only items due today</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="503"/>
-        <source>Reload</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="430"/>
-        <source>Summary</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="401"/>
-        <source>Search or create card</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="388"/>
-        <source>Select the board and stack to work with</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="336"/>
-        <source>&amp;Save</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="187"/>
-        <source>+1h</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="68"/>
-        <source>Title</source>
+        <source>Move the due date earlier or later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../dialogs/nextclouddeckdialog.ui" line="141"/>
+        <source>Shift:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="172"/>
+        <source>Move the due date one day earlier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="182"/>
+        <source>Move the due date one hour earlier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="192"/>
+        <source>Move the due date ten minutes earlier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="218"/>
+        <source>Move the due date ten minutes later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="228"/>
+        <source>Move the due date one hour later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="238"/>
+        <source>Move the due date one day later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="264"/>
+        <source>Set the due date to a common day, the time is kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="267"/>
+        <source>Set to:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="298"/>
+        <source>Set the due date to today, the time is kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="301"/>
+        <source>Today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="308"/>
+        <source>Set the due date to tomorrow, the time is kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="311"/>
+        <source>Tomorrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="318"/>
+        <source>Set the due date to the first day of next week, the time is kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="321"/>
+        <source>Next week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="344"/>
+        <source>Tags of the card, they are shared with all cards of the board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="347"/>
+        <source>Tags:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="372"/>
+        <source>Add a description using Markdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="402"/>
+        <source>Mark as done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="416"/>
+        <source>Move card to another board or stack</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="419"/>
+        <source>Move…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="430"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1304"/>
+        <source>Archive card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="433"/>
+        <source>Archive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="444"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1288"/>
+        <source>Delete card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="447"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="471"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1067"/>
+        <source>Create card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="485"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1072"/>
+        <source>Create card, insert a link to it into the current note and close the dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="488"/>
+        <source>Create and insert link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="551"/>
+        <source>Col&amp;umns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="554"/>
+        <source>Show or hide optional card columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="592"/>
+        <source>Tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="615"/>
+        <source>Show archived cards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="622"/>
+        <source>This doesn&apos;t work for sub-items, because they may be hidden by the parent item!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="625"/>
+        <source>Show only items due today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="655"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="582"/>
+        <source>Summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="541"/>
+        <source>Search or create card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="526"/>
+        <source>Select the board and stack to work with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="474"/>
+        <source>&amp;Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="231"/>
+        <source>+1h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="70"/>
+        <source>Title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="185"/>
         <source>-1h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="236"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="360"/>
         <source>Description:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="81"/>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="435"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="95"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="587"/>
         <source>Due date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8986,64 +9415,99 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="52"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="74"/>
         <source>Insert Nextcloud Deck card links</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="56"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="78"/>
         <source>Search cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="60"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="82"/>
         <source>Insert links</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="112"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="136"/>
+        <source>Card ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="136"/>
+        <source>Start date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="136"/>
+        <source>Attachments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="137"/>
+        <source>Dependencies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="137"/>
+        <source>Assignees</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="137"/>
+        <source>Last modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="138"/>
+        <source>Card color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="185"/>
         <source>Add or remove tags of the card, or create new tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="114"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="187"/>
         <source>New tags are created right away, the tags of the card are stored when the card is saved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="146"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="219"/>
         <source>Save and insert into note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="150"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="223"/>
         <source>Save the current card item and insert a link to it into the current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.ui" line="500"/>
+        <location filename="../dialogs/nextclouddeckdialog.ui" line="652"/>
         <source>Reload boards, stacks and cards from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="173"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="549"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="719"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="246"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="663"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="833"/>
         <source>Loading Nextcloud Deck cards…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="199"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="272"/>
         <source>Data is currently loaded from your Nextcloud server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="334"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="410"/>
         <source>Do you want to delete the selected Nextcloud Deck card?</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="335"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="411"/>
         <source>Do you want to delete %n Nextcloud Deck card(s)?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9051,69 +9515,79 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="337"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="413"/>
         <source>Delete card(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="381"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="391"/>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="417"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="457"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="467"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="493"/>
         <source>Move card(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="382"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="458"/>
         <source>The current card has unsaved changes. Discard them and move the saved card?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="394"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="470"/>
         <source>Destination board / stack:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="418"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="494"/>
         <source>There is no other board or stack available. Reload the boards and stacks and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="424"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="500"/>
         <source>Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="572"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="686"/>
         <source>Loading Nextcloud Deck boards…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="596"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="710"/>
         <source>%1 / %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="768"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="902"/>
         <source>The due date is in the past</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="774"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="908"/>
         <source>The card is due today</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="777"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="911"/>
         <source>No due date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="790"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="924"/>
         <source>Tags: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="947"/>
+        <source>Nextcloud Deck doesn&apos;t provide this for archived cards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="948"/>
+        <source>Your Nextcloud Deck version doesn&apos;t provide this</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="833"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1025"/>
         <source>%n card(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9121,7 +9595,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="844"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1036"/>
         <source>%1 of %n card(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9129,62 +9603,103 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="866"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1058"/>
         <source>Edit archived card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="867"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1059"/>
         <source>Edit card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="868"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1060"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="870"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1062"/>
         <source>Save the changes to the card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="874"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1066"/>
         <source>No card selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="877"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1069"/>
         <source>Create card and keep the dialog open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1070"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1085"/>
+        <source>Your version of Nextcloud Deck doesn&apos;t support marking cards as done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1091"/>
+        <source>Cards can be marked as done after they were created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1096"/>
+        <source>Mark the current card as done without saving other edits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1289"/>
         <source>Do you want to delete the current Nextcloud Deck card?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1086"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1305"/>
         <source>Do you want to archive the current Nextcloud Deck card?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1137"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1341"/>
+        <source>%1 (#%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1362"/>
         <source>&amp;Open card in browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1140"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1365"/>
         <source>&amp;Add card link to note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1143"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1368"/>
         <source>&amp;Search for card link in notes</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1376"/>
+        <source>Open dependency in browser</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1154"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1408"/>
+        <source>Mar&amp;k %n card(s) as not done</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1409"/>
+        <source>Mar&amp;k %n card(s) as done</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1414"/>
         <source>&amp;Move %n card(s)…</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9192,148 +9707,200 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1163"/>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1423"/>
         <source>&amp;Delete %n card(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1469"/>
+        <source>Mark card(s) as done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1469"/>
+        <source>Mark card(s) as not done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1470"/>
+        <source>The current card has unsaved changes. Discard them?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1527"/>
+        <source>Card(s) moved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1529"/>
+        <source>Nextcloud Deck moved %n card(s) into the done stack of the board.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1531"/>
+        <source>Nextcloud Deck moved %n card(s) into the done stack &quot;%1&quot;.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../dialogs/nextclouddeckdialog.cpp" line="1554"/>
+        <source>Marked as done on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>NextcloudDeckService</name>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="237"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="254"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="450"/>
         <source>Error while updating card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="238"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="255"/>
         <source>Updating card failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="242"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="259"/>
         <source>Error while creating card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="243"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="260"/>
         <source>Creating card failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="384"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="401"/>
         <source>Error while archiving card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="496"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="553"/>
         <source>Error while deleting card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="385"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="402"/>
         <source>Archiving the card failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="335"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="352"/>
         <source>Error while moving card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="322"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="339"/>
         <source>Moving the card timed out. Reload the cards to check its location.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="325"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="342"/>
         <source>The server did not confirm that the card was moved to the destination stack. Reload the cards to check its location.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="330"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="347"/>
         <source>Moving the card failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="497"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="451"/>
+        <source>The card could not be marked as done. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/nextclouddeckservice.cpp" line="452"/>
+        <source>The card could not be marked as not done. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/nextclouddeckservice.cpp" line="554"/>
         <source>Deleting the card failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="620"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="681"/>
         <source>Error while loading boards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="621"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="682"/>
         <source>Loading the boards failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="722"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="783"/>
         <source>Error while loading cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="723"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="784"/>
         <source>Loading the cards failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="818"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="879"/>
         <source>Error while loading archived cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="819"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="880"/>
         <source>Loading the archived cards failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="976"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1074"/>
         <source>The request to your Nextcloud server timed out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="983"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1081"/>
         <source>The request failed with status code %1 and message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="985"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1083"/>
         <source>unknown error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1019"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1117"/>
         <source>Error while creating tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1020"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1118"/>
         <source>The tag &quot;%1&quot; could not be created. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1043"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1141"/>
         <source>Error while adding tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1044"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1142"/>
         <source>The tag could not be added to the card. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1067"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1165"/>
         <source>Error while removing tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/nextclouddeckservice.cpp" line="1068"/>
+        <location filename="../services/nextclouddeckservice.cpp" line="1166"/>
         <source>The tag could not be removed from the card. %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9529,17 +10096,37 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>NoteDragTreeWidget</name>
     <message>
-        <location filename="../widgets/notedragtreewidget.cpp" line="149"/>
+        <location filename="../widgets/notedragtreewidget.cpp" line="67"/>
+        <source>Collapse all folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notedragtreewidget.cpp" line="69"/>
+        <source>Expand all folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notedragtreewidget.cpp" line="75"/>
+        <source>Collapse this branch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notedragtreewidget.cpp" line="81"/>
+        <source>Expand this branch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notedragtreewidget.cpp" line="206"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notedragtreewidget.cpp" line="150"/>
+        <location filename="../widgets/notedragtreewidget.cpp" line="207"/>
         <source>Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notedragtreewidget.cpp" line="152"/>
+        <location filename="../widgets/notedragtreewidget.cpp" line="209"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9577,47 +10164,47 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="172"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="173"/>
         <source>Decrypt note and store it as plain text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="173"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="174"/>
         <source>Your note will be decrypted and stored as plain text again. Keep in mind that the unencrypted note will possibly be synced to your server and sensitive text may be exposed!&lt;br /&gt;Do you want to decrypt your note?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="178"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="179"/>
         <source>&amp;Decrypt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="179"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="180"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="216"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="217"/>
         <source>&lt;br /&gt;You will be able to edit your encrypted note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="258"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="259"/>
         <source>Markdown files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="259"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="260"/>
         <source>Export current note as Markdown file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="274"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="275"/>
         <source>Export attached files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteencryptionmanager.cpp" line="275"/>
+        <location filename="../managers/noteencryptionmanager.cpp" line="276"/>
         <source>Do you also want to export media files and attachments of the note? Files may be overwritten in the destination folder!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9862,47 +10449,52 @@ If the trash is enabled on your ownCloud server you should be able to restore th
 <context>
     <name>NoteIndexManager</name>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="182"/>
+        <location filename="../managers/noteindexmanager.cpp" line="258"/>
         <source>Loading notes…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="182"/>
+        <location filename="../managers/noteindexmanager.cpp" line="258"/>
         <source>Abort</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="466"/>
+        <location filename="../managers/noteindexmanager.cpp" line="565"/>
         <source>Note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="646"/>
+        <location filename="../managers/noteindexmanager.cpp" line="754"/>
         <source>Removed duplicate conflicted database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="647"/>
+        <location filename="../managers/noteindexmanager.cpp" line="755"/>
         <source>Could not remove duplicate conflicted database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="652"/>
+        <location filename="../managers/noteindexmanager.cpp" line="761"/>
         <source>Removed merged conflicted database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="653"/>
+        <location filename="../managers/noteindexmanager.cpp" line="762"/>
         <source>Could not remove merged conflicted database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="667"/>
+        <location filename="../managers/noteindexmanager.cpp" line="767"/>
+        <source>Kept conflicted database copy to avoid losing saved property views: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/noteindexmanager.cpp" line="782"/>
         <source>Delete conflicted database copies</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteindexmanager.cpp" line="668"/>
+        <location filename="../managers/noteindexmanager.cpp" line="783"/>
         <source>Proceed with automatic deletion of &lt;strong&gt;%n&lt;/strong&gt; conflicted database copies that may block your Nextcloud / ownCloud sync process?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9910,7 +10502,7 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteindexmanager.cpp" line="686"/>
+        <location filename="../managers/noteindexmanager.cpp" line="801"/>
         <source>Removed %n conflicted database copies</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9918,78 +10510,86 @@ If the trash is enabled on your ownCloud server you should be able to restore th
         </translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="776"/>
+        <location filename="../managers/noteindexmanager.cpp" line="867"/>
         <source>Current note was modified externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="797"/>
+        <location filename="../managers/noteindexmanager.cpp" line="889"/>
         <source>Note was modified externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="798"/>
+        <location filename="../managers/noteindexmanager.cpp" line="890"/>
         <source>The current note was modified outside of QOwnNotes. Please review the changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="800"/>
+        <location filename="../managers/noteindexmanager.cpp" line="892"/>
         <source>Review changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="815"/>
+        <location filename="../managers/noteindexmanager.cpp" line="907"/>
         <source>Overwriting external changes of: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="828"/>
+        <location filename="../managers/noteindexmanager.cpp" line="924"/>
         <source>Loading external changes from: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="849"/>
+        <location filename="../managers/noteindexmanager.cpp" line="945"/>
         <source>Note was removed externally!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="850"/>
+        <location filename="../managers/noteindexmanager.cpp" line="946"/>
         <source>Current note was removed outside of this application!
 Restore current note?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="862"/>
+        <location filename="../managers/noteindexmanager.cpp" line="958"/>
         <source>Stored current note to disk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="863"/>
+        <location filename="../managers/noteindexmanager.cpp" line="959"/>
         <source>Current note could not be stored to disk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="885"/>
+        <location filename="../managers/noteindexmanager.cpp" line="981"/>
         <source>Note was modified externally: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="928"/>
+        <location filename="../managers/noteindexmanager.cpp" line="1057"/>
         <source>Notes directory was modified externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteindexmanager.cpp" line="1030"/>
+        <location filename="../managers/noteindexmanager.cpp" line="1349"/>
         <source>Notes database reloaded after external change</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteindexmanager.cpp" line="1171"/>
+        <location filename="../managers/noteindexmanager.cpp" line="1495"/>
         <source>Stored %n note(s) to disk</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>NoteLinkPreview</name>
+    <message>
+        <location filename="../widgets/notelinkpreview.cpp" line="282"/>
+        <source>%1 × %2 px · %3</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10107,7 +10707,7 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
     </message>
     <message>
         <location filename="../managers/noteoperationsmanager.cpp" line="401"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="731"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="733"/>
         <source>Copy selected notes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10149,12 +10749,12 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
     </message>
     <message>
         <location filename="../managers/noteoperationsmanager.cpp" line="595"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="729"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="731"/>
         <source>note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="689"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="691"/>
         <source>%n note(s) were moved to note subfolder &quot;%2&quot;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10162,7 +10762,7 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="726"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="728"/>
         <source>Copy %n selected note(s) to note subfolder &lt;strong&gt;%2&lt;/strong&gt;?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10170,7 +10770,7 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="785"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="791"/>
         <source>%n note(s) were copied to note subfolder &quot;%2&quot;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10178,48 +10778,48 @@ If the trash is enabled on your Nextcloud / ownCloud server you should be able t
         </translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="831"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="903"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="837"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="909"/>
         <source>Copy to note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="831"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="903"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="837"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="909"/>
         <source>Move to note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="832"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="904"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="838"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="910"/>
         <source>Copy to this subfolder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="832"/>
-        <location filename="../managers/noteoperationsmanager.cpp" line="904"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="838"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="910"/>
         <source>Move to this subfolder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="919"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="925"/>
         <source>Split note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="920"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="926"/>
         <source>Split note at current cursor position? The text after the cursor will be moved to a new note. The new note will be linked to the old note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="1089"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="1095"/>
         <source>The deleted note(s) had &lt;strong&gt;%1 image(s)&lt;/strong&gt; and &lt;strong&gt;%2 attachment(s)&lt;/strong&gt; that are not used in any other note.
 
 Do you want to delete those files as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="1096"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="1102"/>
         <source>The deleted note(s) had &lt;strong&gt;%n image(s)&lt;/strong&gt; that are not used in any other note.
 
 Do you want to delete those files as well?</source>
@@ -10229,7 +10829,7 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="1102"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="1108"/>
         <source>The deleted note(s) had &lt;strong&gt;%n attachment(s)&lt;/strong&gt; that are not used in any other note.
 
 Do you want to delete those files as well?</source>
@@ -10239,12 +10839,12 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/noteoperationsmanager.cpp" line="1120"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="1126"/>
         <source>Delete orphaned images and attachments</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/noteoperationsmanager.cpp" line="1145"/>
+        <location filename="../managers/noteoperationsmanager.cpp" line="1151"/>
         <source>Removed %n orphaned file(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10255,34 +10855,336 @@ Do you want to delete those files as well?</source>
 <context>
     <name>NotePreviewWidget</name>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="373"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="374"/>
         <source>Copy image file path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="374"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="375"/>
         <source>Copy image to clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="393"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="394"/>
         <source>Copy link location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="396"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="397"/>
         <source>Export generated raw HTML</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="465"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="466"/>
         <source>HTML files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notepreviewwidget.cpp" line="467"/>
+        <location filename="../widgets/notepreviewwidget.cpp" line="468"/>
         <source>Export preview as raw HTML file</source>
         <comment>&quot;Raw&quot; means that actually the html that was fed to the preview will be stored (the QTextBrowser modifies the html that it is showing)</comment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NotePropertiesWidget</name>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="41"/>
+        <source>Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="43"/>
+        <source>Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="45"/>
+        <source>Boolean</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="47"/>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="49"/>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="312"/>
+        <source>&amp;Add…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="317"/>
+        <source>&amp;Edit…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="321"/>
+        <source>&amp;Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="324"/>
+        <source>Property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="324"/>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="324"/>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="331"/>
+        <location filename="../widgets/notepropertieswidget.cpp" line="492"/>
+        <source>Note properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="457"/>
+        <source>No note selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="459"/>
+        <source>Properties are unavailable for encrypted notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="462"/>
+        <source>This YAML front matter cannot be edited here. Edit it in the note source instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="465"/>
+        <source>This note is read-only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="467"/>
+        <source>This note has no properties.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="493"/>
+        <source>The note or its editing state changed. No property was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="505"/>
+        <source>Add note property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="505"/>
+        <source>Edit note property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="513"/>
+        <source>Editing “%1” in %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="514"/>
+        <source>Properties are stored in the note’s Markdown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="538"/>
+        <source>Choose a name used in this folder, or enter a new one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="541"/>
+        <source>e.g. status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="558"/>
+        <source>False</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="559"/>
+        <source>True</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="584"/>
+        <source>&amp;Value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="591"/>
+        <source>&amp;Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="592"/>
+        <source>&amp;Type:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="630"/>
+        <source>e.g. unread</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="631"/>
+        <source>Text stays text, even if it looks like a number or a date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="635"/>
+        <source>e.g. 3.5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="636"/>
+        <source>Use a decimal point for fractions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="640"/>
+        <source>Use for properties that are either true or false.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="645"/>
+        <source>Type a date or choose one from the calendar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="649"/>
+        <source>Enter a date as YYYY-MM-DD.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="675"/>
+        <source>&amp;Add property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="675"/>
+        <source>&amp;Save changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="686"/>
+        <source>Enter a property name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="711"/>
+        <source>A property with this name already exists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="715"/>
+        <source>Check the value of list item %1 for its selected type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="719"/>
+        <source>Enter a valid %1 value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="720"/>
+        <source>Check the property name and value for the selected type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NotePropertyListEditor</name>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="62"/>
+        <source>&amp;List items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="68"/>
+        <source>List items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="69"/>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="69"/>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="82"/>
+        <source>No items yet. Choose Add item to start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="108"/>
+        <source>Add item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="111"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="112"/>
+        <source>Remove selected item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="128"/>
+        <source>Move item up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="131"/>
+        <source>Move item down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="142"/>
+        <source>Item type:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="143"/>
+        <source>Item value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="245"/>
+        <source>Enter text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="247"/>
+        <source>e.g. 3.5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="249"/>
+        <source>true or false</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/notepropertieswidget.cpp" line="265"/>
+        <source>(empty)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10325,7 +11227,7 @@ Do you want to delete those files as well?</source>
     </message>
     <message>
         <location filename="../widgets/notesubfoldertree.cpp" line="551"/>
-        <location filename="../widgets/notesubfoldertree.cpp" line="649"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="650"/>
         <source>Remove selected folders</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10345,12 +11247,12 @@ Do you want to delete those files as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="604"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="605"/>
         <source>Move to this subfolder</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/notesubfoldertree.cpp" line="650"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="651"/>
         <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected folder(s)?&lt;ul&gt;&lt;li&gt;%1&lt;/li&gt;&lt;/ul&gt;All files and folders in these folders will be removed as well!</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10358,23 +11260,23 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="662"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="663"/>
         <source>Removed note subfolder: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="752"/>
-        <location filename="../widgets/notesubfoldertree.cpp" line="881"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="753"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="884"/>
         <source>note folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="754"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="755"/>
         <source>Move selected folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/notesubfoldertree.cpp" line="755"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="756"/>
         <source>Move &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10382,17 +11284,17 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="764"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="765"/>
         <source>Migrate relative links</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="765"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="766"/>
         <source>Do you want to migrate relative note links, media file links and attachment links for moved notes?&lt;br /&gt;&lt;br /&gt;If you choose &lt;strong&gt;No&lt;/strong&gt;, those relative links may break after moving the folders.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/notesubfoldertree.cpp" line="855"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="858"/>
         <source>Moved &lt;strong&gt;%n&lt;/strong&gt; note subfolder(s) to &lt;strong&gt;%1&lt;/strong&gt;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10400,12 +11302,12 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="883"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="886"/>
         <source>Copy selected folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/notesubfoldertree.cpp" line="884"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="887"/>
         <source>Copy &lt;strong&gt;%n&lt;/strong&gt; selected folder(s) to &lt;strong&gt;%1&lt;/strong&gt;?&lt;br /&gt;&lt;br /&gt;Existing folders will not be overwritten; copies get a new name if needed. Relative links to files outside the copied folders may need adjustment.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10413,12 +11315,12 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="909"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="912"/>
         <source>%1 (copy %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../widgets/notesubfoldertree.cpp" line="953"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="956"/>
         <source>Copied %n note subfolder(s) to %1</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10426,7 +11328,7 @@ Do you want to delete those files as well?</source>
         </translation>
     </message>
     <message>
-        <location filename="../widgets/notesubfoldertree.cpp" line="957"/>
+        <location filename="../widgets/notesubfoldertree.cpp" line="960"/>
         <source>Could not copy folders</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10434,197 +11336,232 @@ Do you want to delete those files as well?</source>
 <context>
     <name>NoteTabManager</name>
     <message>
-        <location filename="../managers/notetabmanager.cpp" line="297"/>
+        <location filename="../helpers/notetabmenu.h" line="18"/>
         <source>Toggle note pinning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetabmanager.cpp" line="302"/>
+        <location filename="../helpers/notetabmenu.h" line="21"/>
         <source>Close other note tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetabmanager.cpp" line="317"/>
+        <location filename="../helpers/notetabmenu.h" line="24"/>
         <source>Close note tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="135"/>
+        <source>Open note tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="139"/>
+        <source>Filter open note tabs…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="202"/>
+        <source>%1 — %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="202"/>
+        <source>Note folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="216"/>
+        <source>No open note tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetabmanager.cpp" line="217"/>
+        <source>No matching note tabs</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>NoteTreeManager</name>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="57"/>
-        <location filename="../managers/notetreemanager.cpp" line="73"/>
+        <location filename="../managers/notetreemanager.cpp" line="58"/>
+        <location filename="../managers/notetreemanager.cpp" line="74"/>
         <source>External diff tool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="58"/>
+        <location filename="../managers/notetreemanager.cpp" line="59"/>
         <source>Please select at least two notes to diff.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="74"/>
+        <location filename="../managers/notetreemanager.cpp" line="75"/>
         <source>The external diff tool &lt;strong&gt;%1&lt;/strong&gt; could not be started.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="475"/>
+        <location filename="../managers/notetreemanager.cpp" line="535"/>
         <source>New note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="483"/>
-        <location filename="../managers/notetreemanager.cpp" line="776"/>
+        <location filename="../managers/notetreemanager.cpp" line="543"/>
+        <location filename="../managers/notetreemanager.cpp" line="847"/>
         <source>Rename note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="485"/>
+        <location filename="../managers/notetreemanager.cpp" line="545"/>
         <source>Allows you to rename the filename of the note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="492"/>
+        <location filename="../managers/notetreemanager.cpp" line="552"/>
         <source>&amp;Remove notes and folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="494"/>
+        <location filename="../managers/notetreemanager.cpp" line="554"/>
         <source>&amp;Remove folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="496"/>
+        <location filename="../managers/notetreemanager.cpp" line="556"/>
         <source>&amp;Remove notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="508"/>
+        <location filename="../managers/notetreemanager.cpp" line="568"/>
         <source>&amp;Move notes to…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="509"/>
+        <location filename="../managers/notetreemanager.cpp" line="569"/>
         <source>&amp;Copy notes to…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="549"/>
+        <location filename="../managers/notetreemanager.cpp" line="609"/>
         <source>Jump to the note&apos;s subfolder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="552"/>
+        <location filename="../managers/notetreemanager.cpp" line="612"/>
         <source>Move notes to subfolder…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="555"/>
+        <location filename="../managers/notetreemanager.cpp" line="615"/>
         <source>Copy notes to subfolder…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="563"/>
+        <location filename="../managers/notetreemanager.cpp" line="623"/>
         <source>&amp;Tag selected notes with…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="593"/>
+        <location filename="../managers/notetreemanager.cpp" line="653"/>
         <source>&amp;Remove tag from selected notes…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="623"/>
+        <location filename="../managers/notetreemanager.cpp" line="683"/>
         <source>Open selected notes in tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="633"/>
+        <location filename="../managers/notetreemanager.cpp" line="693"/>
         <source>Diff selected notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="637"/>
+        <location filename="../managers/notetreemanager.cpp" line="697"/>
         <source>Export selected notes to individual PDFs…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="650"/>
+        <location filename="../managers/notetreemanager.cpp" line="710"/>
         <source>Open note in external editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="652"/>
+        <location filename="../managers/notetreemanager.cpp" line="712"/>
         <source>Open note in different window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="658"/>
+        <location filename="../managers/notetreemanager.cpp" line="716"/>
+        <source>Open as Reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/notetreemanager.cpp" line="726"/>
         <source>Open note in Nextcloud Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="660"/>
+        <location filename="../managers/notetreemanager.cpp" line="728"/>
         <source>Open note in Nextcloud Notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="663"/>
+        <location filename="../managers/notetreemanager.cpp" line="731"/>
         <source>Show note in file manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="665"/>
+        <location filename="../managers/notetreemanager.cpp" line="733"/>
         <source>Copy absolute path of note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="666"/>
+        <location filename="../managers/notetreemanager.cpp" line="734"/>
         <source>Copy note filename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="671"/>
+        <location filename="../managers/notetreemanager.cpp" line="738"/>
         <source>Show note git versions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="680"/>
+        <location filename="../managers/notetreemanager.cpp" line="747"/>
         <source>Unmark as favorite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="686"/>
+        <location filename="../managers/notetreemanager.cpp" line="753"/>
         <source>Mark as favorite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="707"/>
+        <location filename="../managers/notetreemanager.cpp" line="774"/>
         <source>Select &amp;all notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="776"/>
+        <location filename="../managers/notetreemanager.cpp" line="847"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="787"/>
+        <location filename="../managers/notetreemanager.cpp" line="858"/>
         <source>Note renaming not enabled!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="788"/>
+        <location filename="../managers/notetreemanager.cpp" line="859"/>
         <source>If you want to rename your note you have to enable the option to allow the note filename to be different from the headline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="793"/>
+        <location filename="../managers/notetreemanager.cpp" line="864"/>
         <source>Open &amp;settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/notetreemanager.cpp" line="794"/>
+        <location filename="../managers/notetreemanager.cpp" line="865"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10662,7 +11599,7 @@ Do you want to delete those files as well?</source>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="18"/>
-        <source>Disable auto-completion of previous searches</source>
+        <source>Enable auto-completion of previous searches</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10758,42 +11695,42 @@ Do you want to delete those files as well?</source>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="201"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="320"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="425"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="341"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="446"/>
         <source>Sort</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="207"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="326"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="431"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="347"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="452"/>
         <source>Alphabetical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="214"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="333"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="354"/>
         <source>By last change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="227"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="343"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="448"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="364"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="469"/>
         <source>Order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="236"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="349"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="454"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="370"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="475"/>
         <source>Ascending</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/panelssettingswidget.ui" line="243"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="356"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="461"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="377"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="482"/>
         <source>Descending</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10813,84 +11750,124 @@ Do you want to delete those files as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="279"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="276"/>
+        <source>Show tag colors on note tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="283"/>
+        <source>Highlight matching notes and tabs on hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="290"/>
+        <source>Customize tab menu…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="300"/>
         <source>Note subfolders panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="285"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="306"/>
         <source>Hide &apos;Find or create note subfolder&apos; search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="292"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="313"/>
         <source>Display note subfolders as full tree</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="299"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="320"/>
         <source>Show root folder name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="306"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="327"/>
         <source>Show with full path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="313"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="334"/>
         <source>Clicking a note tab unsets &apos;All notes&apos; selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="366"/>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="375"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="387"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="396"/>
         <source>Regular expressions of note subfolders to ignore, separated by &quot;;&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="369"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="390"/>
         <source>Ignored subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="385"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="406"/>
         <source>Reset ignored subfolders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="405"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="426"/>
         <source>Tags panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="411"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="432"/>
         <source>Hide &apos;Find or create tag&apos; search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="418"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="439"/>
         <source>Hide &apos;Note count&apos; with tags (increases performance)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="438"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="459"/>
         <source>By last change / use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="474"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="495"/>
         <source>Navigation panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="480"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="501"/>
         <source>Hide navigation item search bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/panelssettingswidget.ui" line="487"/>
+        <location filename="../widgets/settings/panelssettingswidget.ui" line="508"/>
         <source>Auto-select items in navigation panel when changing cursor position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.cpp" line="313"/>
+        <source>Customize tab menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.cpp" line="316"/>
+        <source>Choose which actions appear in the note tab context menu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.cpp" line="321"/>
+        <source>Note tab menu actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.cpp" line="334"/>
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/panelssettingswidget.cpp" line="335"/>
+        <source>Move down</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11001,80 +11978,105 @@ Do you want to delete those files as well?</source>
     </message>
     <message>
         <location filename="../widgets/settings/previewfontsettingswidget.ui" line="54"/>
-        <source>Time to wait before refreshing the preview after typing:</source>
+        <source>Show note link previews</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../widgets/settings/previewfontsettingswidget.ui" line="61"/>
+        <source>Render LaTeX math in the preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="64"/>
+        <source>Render formulas delimited by $…$ or $$…$$ without a script or an internet connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="71"/>
+        <source>Time to wait before refreshing the preview after typing:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="78"/>
         <source>Reset the debounce time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="75"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="92"/>
         <source>0ms means don&apos;t wait for the typing to stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="107"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="124"/>
         <source>Use editor highlighting styles also for the preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="114"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="131"/>
+        <source>Render Markdown callouts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="134"/>
+        <source>Show blockquotes that start with [!NOTE], [!TIP] or [!WARNING] as callouts in the preview and in HTML and PDF exports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="141"/>
         <source>Enable underline rendering</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="121"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="148"/>
         <source>View text right to left (RTL)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="128"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="155"/>
         <source>Ignore code font size to allow zooming</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="138"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="165"/>
         <source>Exporting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="146"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="173"/>
         <source>Export font:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="190"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="217"/>
         <source>Use internal export styling for the PDF export and printing of the preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="206"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="233"/>
         <source>Fonts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="219"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="246"/>
         <source>Code font:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="160"/>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="229"/>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="257"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="187"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="256"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="284"/>
         <source>Set a new font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="174"/>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="243"/>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="288"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="201"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="270"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="315"/>
         <source>Reset font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="278"/>
+        <location filename="../widgets/settings/previewfontsettingswidget.ui" line="305"/>
         <source>Default font:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11520,12 +12522,12 @@ Do you want to delete those files as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="2767"/>
+        <location filename="../entities/note.cpp" line="3166"/>
         <source>Note file was modified externally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="2768"/>
+        <location filename="../entities/note.cpp" line="3167"/>
         <source>The note file &apos;%1&apos; was modified externally while you had unsaved changes.
 
 The editor below shows YOUR version. The differences view shows changes between the external file (in red) and your version (in green).
@@ -11535,39 +12537,82 @@ Click &apos;Cancel&apos; to discard your changes and keep the external version.<
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="2890"/>
-        <location filename="../entities/note.cpp" line="2897"/>
+        <location filename="../entities/note.cpp" line="3289"/>
+        <location filename="../entities/note.cpp" line="3296"/>
         <source>Could not store note file: %1 - Error message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="2957"/>
+        <location filename="../entities/note.cpp" line="3356"/>
         <source>Renamed note-file was removed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="2960"/>
+        <location filename="../entities/note.cpp" line="3359"/>
         <source>Could not remove renamed note-file: %1 - Error message: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="3112"/>
+        <location filename="../entities/note.cpp" line="3505"/>
+        <location filename="../entities/note.cpp" line="4896"/>
         <source>Note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="4908"/>
+        <location filename="../entities/note.cpp" line="4894"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="4896"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5596"/>
+        <location filename="../entities/note.cpp" line="5616"/>
+        <location filename="../entities/note.cpp" line="5645"/>
+        <source>Note embed preview limit reached.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5606"/>
+        <source>Embedded note not found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5609"/>
+        <source>Circular note embed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5612"/>
+        <source>Encrypted notes cannot be embedded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5635"/>
+        <source>Embedded heading not found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="5666"/>
+        <source>Open source note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../entities/note.cpp" line="6000"/>
         <source>Could not read image file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="6132"/>
-        <location filename="../entities/note.cpp" line="6218"/>
+        <location filename="../entities/note.cpp" line="7275"/>
+        <location filename="../entities/note.cpp" line="7361"/>
         <source>Note file path changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../entities/note.cpp" line="6133"/>
+        <location filename="../entities/note.cpp" line="7276"/>
         <source>A change of the note path was detected. Would you like to replace all occurrences of &lt;strong&gt;%1&lt;/strong&gt; links with &lt;strong&gt;%2&lt;/strong&gt; and links with filename &lt;strong&gt;%3&lt;/strong&gt; with &lt;strong&gt;%4&lt;/strong&gt; in &lt;strong&gt;%n&lt;/strong&gt; note file(s)?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -11575,7 +12620,7 @@ Click &apos;Cancel&apos; to discard your changes and keep the external version.<
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../entities/note.cpp" line="6219"/>
+        <location filename="../entities/note.cpp" line="7362"/>
         <source>A change of the note path was detected. Would you like to replace all outgoing links to &lt;strong&gt;%n&lt;/strong&gt; note file(s)?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -11583,12 +12628,12 @@ Click &apos;Cancel&apos; to discard your changes and keep the external version.<
         </translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="6426"/>
+        <location filename="../entities/note.cpp" line="7569"/>
         <source>Subfolder path changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../entities/note.cpp" line="6427"/>
+        <location filename="../entities/note.cpp" line="7570"/>
         <source>The subfolder was renamed from &lt;strong&gt;%1&lt;/strong&gt; to &lt;strong&gt;%2&lt;/strong&gt;. Would you like to update all relative Markdown links that point into this subfolder in &lt;strong&gt;%n&lt;/strong&gt; note file(s)?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -11596,17 +12641,17 @@ Click &apos;Cancel&apos; to discard your changes and keep the external version.<
         </translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="6545"/>
+        <location filename="../entities/note.cpp" line="7789"/>
         <source>Image file exists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../entities/note.cpp" line="6546"/>
+        <location filename="../entities/note.cpp" line="7790"/>
         <source>Image file already exists in the media folder, do you want to use the existing one instead of creating a new file?</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../entities/note.cpp" line="7113"/>
+        <location filename="../entities/note.cpp" line="8345"/>
         <source>…and %n more note(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -11625,110 +12670,130 @@ Click &apos;Cancel&apos; to discard your changes and keep the external version.<
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="729"/>
+        <location filename="../utils/gui.cpp" line="791"/>
         <source>Don&apos;t ask again!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="730"/>
+        <location filename="../utils/gui.cpp" line="792"/>
         <source>Don&apos;t show again!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1469"/>
+        <location filename="../utils/gui.cpp" line="1852"/>
         <source>&lt;strong&gt;%1&lt;/strong&gt;&lt;br /&gt;last modified: %3&lt;br /&gt;created: %2&lt;br /&gt;file size: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1476"/>
+        <location filename="../utils/gui.cpp" line="1860"/>
         <source>&lt;br /&gt;path: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="165"/>
-        <location filename="../utils/gui.cpp" line="1509"/>
-        <location filename="../utils/gui.cpp" line="1599"/>
+        <location filename="../utils/gui.cpp" line="175"/>
+        <location filename="../utils/gui.cpp" line="1893"/>
+        <location filename="../utils/gui.cpp" line="1983"/>
         <source>Dark mode detected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1510"/>
+        <location filename="../utils/gui.cpp" line="1894"/>
         <source>Your Windows system seems to be in dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1522"/>
+        <location filename="../utils/gui.cpp" line="1906"/>
         <source>Your Windows system seems to be in light mode. Do you also want to turn off dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="171"/>
-        <location filename="../utils/gui.cpp" line="1521"/>
-        <location filename="../utils/gui.cpp" line="1612"/>
+        <location filename="../utils/gui.cpp" line="181"/>
+        <location filename="../utils/gui.cpp" line="1905"/>
+        <location filename="../utils/gui.cpp" line="1996"/>
         <source>Light mode detected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="144"/>
+        <location filename="../utils/gui.cpp" line="154"/>
         <source>Your system switched to dark mode. Do you also want to turn on dark mode in QOwnNotes?
 
 Updating the interface takes a short while.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="149"/>
+        <location filename="../utils/gui.cpp" line="159"/>
         <source>Your system seems to be in dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="154"/>
+        <location filename="../utils/gui.cpp" line="164"/>
         <source>Your system switched to light mode. Do you also want to turn off dark mode in QOwnNotes?
 
 Updating the interface takes a short while.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="159"/>
+        <location filename="../utils/gui.cpp" line="169"/>
         <source>Your system seems to be in light mode. Do you also want to turn off dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1429"/>
+        <location filename="../utils/gui.cpp" line="1382"/>
         <source>Double-click to unpin note from tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1430"/>
+        <location filename="../utils/gui.cpp" line="1383"/>
         <source>Double-click to pin note to tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1600"/>
+        <location filename="../utils/gui.cpp" line="1415"/>
+        <source>Subfolder: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../utils/gui.cpp" line="1419"/>
+        <source>Tags: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../utils/gui.cpp" line="1424"/>
+        <source>Created: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../utils/gui.cpp" line="1429"/>
+        <source>Last modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../utils/gui.cpp" line="1984"/>
         <source>Your Linux system seems to use the dark mode. Do you also want to turn on dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1613"/>
+        <location filename="../utils/gui.cpp" line="1997"/>
         <source>Your Linux system seems to use the light mode. Do you also want to turn off dark mode in QOwnNotes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1755"/>
+        <location filename="../utils/gui.cpp" line="2156"/>
         <source>Panel disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/gui.cpp" line="1756"/>
+        <location filename="../utils/gui.cpp" line="2157"/>
         <source>Panel &lt;strong&gt;%1&lt;/strong&gt; is currently disabled, do you want to turn it on again for this action to work?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/git.cpp" line="91"/>
+        <location filename="../utils/git.cpp" line="92"/>
         <source>Command failed!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/git.cpp" line="92"/>
+        <location filename="../utils/git.cpp" line="93"/>
         <source>The command &lt;code&gt;%1&lt;/code&gt; with arguments &lt;code&gt;%2&lt;/code&gt; failed!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11753,29 +12818,29 @@ Updating the interface takes a short while.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="452"/>
+        <location filename="../main.cpp" line="459"/>
         <source>Secure password storage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="453"/>
+        <location filename="../main.cpp" line="460"/>
         <source>QOwnNotes needs to move your stored passwords and API keys to your operating system&apos;s secure credential store.
 
 Your system may now ask you to unlock the keychain, possibly more than once. This is expected. QOwnNotes does not receive your keychain password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="484"/>
+        <location filename="../main.cpp" line="491"/>
         <source>Note folder not found!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="485"/>
+        <location filename="../main.cpp" line="492"/>
         <source>Your note folder &lt;b&gt;%1&lt;/b&gt; was not found any more! Do you want to select a new one?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="492"/>
+        <location filename="../main.cpp" line="499"/>
         <source>Please select the folder where your notes will get stored to</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11818,60 +12883,60 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
         </translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2615"/>
-        <location filename="../services/cloudservice.cpp" line="2629"/>
+        <location filename="../services/cloudservice.cpp" line="2656"/>
+        <location filename="../services/cloudservice.cpp" line="2670"/>
         <source>Login flow failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2616"/>
+        <location filename="../services/cloudservice.cpp" line="2657"/>
         <source>Nextcloud login flow v2 could not be initiated. Make sure the server url is correct and you are using a Nextcloud server!&lt;br /&gt;&lt;br /&gt;If your are still having issues please create an app password by hand on your server&apos;s admin page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/cloudservice.cpp" line="2630"/>
+        <location filename="../services/cloudservice.cpp" line="2671"/>
         <source>Could not parse login url!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="180"/>
+        <location filename="../utils/urlhandler.cpp" line="193"/>
         <source>Note &apos;%1&apos; does not exist. Create it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="182"/>
+        <location filename="../utils/urlhandler.cpp" line="195"/>
         <source>Note &apos;%1&apos; does not exist in &apos;%2&apos;. Create it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="186"/>
-        <location filename="../utils/urlhandler.cpp" line="359"/>
-        <location filename="../utils/urlhandler.cpp" line="383"/>
+        <location filename="../utils/urlhandler.cpp" line="199"/>
+        <location filename="../utils/urlhandler.cpp" line="349"/>
+        <location filename="../utils/urlhandler.cpp" line="373"/>
         <source>Note was not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="360"/>
+        <location filename="../utils/urlhandler.cpp" line="350"/>
         <source>Could not find note.&lt;br /&gt;Unable to automatically create note at location, because subfolders are disabled for the current note folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="370"/>
+        <location filename="../utils/urlhandler.cpp" line="360"/>
         <source>Note was not found, create new note &lt;strong&gt;%1&lt;/strong&gt;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="375"/>
+        <location filename="../utils/urlhandler.cpp" line="365"/>
         <source>Note was not found, create new note &lt;strong&gt;%1&lt;/strong&gt; at path &lt;strong&gt;%2&lt;/strong&gt;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="421"/>
+        <location filename="../utils/urlhandler.cpp" line="411"/>
         <source>Failed to create note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/urlhandler.cpp" line="422"/>
+        <location filename="../utils/urlhandler.cpp" line="412"/>
         <source>Note creation failed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11881,12 +12946,12 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8742"/>
+        <location filename="../mainwindow.cpp" line="9223"/>
         <source>Nextcloud Deck support disabled!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8743"/>
+        <location filename="../mainwindow.cpp" line="9224"/>
         <source>Nextcloud Deck support is not enabled or the settings are invalid.&lt;br /&gt;Please check your &lt;strong&gt;Nextcloud&lt;/strong&gt; configuration in the settings!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12024,225 +13089,240 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <context>
     <name>QOwnNotesMarkdownTextEdit</name>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="852"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="914"/>
         <source>Increased font size to %1 pt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="855"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="917"/>
         <source>Decreased font size to %1 pt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1384"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1399"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1421"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1437"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1452"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1474"/>
         <source>An url was opened at the current cursor position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1714"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1767"/>
         <source>No equation was found in front of the cursor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1735"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="1788"/>
         <source>Result for equation: %1 = %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2842"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2922"/>
         <source>&amp;Link selected text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2842"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2922"/>
         <source>Insert &amp;link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2849"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2929"/>
         <source>Block &amp;quote selected text</source>
         <comment>Action to apply a block quote formatting to the selected text</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2852"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2932"/>
         <source>Insert block &amp;quote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2858"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2938"/>
         <source>Insert &amp;footnote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2863"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2956"/>
         <source>List operations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2874"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2987"/>
+        <source>Check checkboxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2988"/>
+        <source>Uncheck checkboxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2989"/>
+        <source>Disable checkboxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3001"/>
         <source>Markdown operations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2889"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3016"/>
         <source>Copy code block</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2916"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3043"/>
         <source>Markdown LSP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2917"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3044"/>
         <source>Format document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2922"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3049"/>
         <source>Format selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2932"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3059"/>
         <source>Add table column left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2937"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3064"/>
         <source>Add table column right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2942"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3069"/>
         <source>Add table row above</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2947"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3074"/>
         <source>Add table row below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2952"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3079"/>
         <source>Edit table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2964"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3091"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2971"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3098"/>
         <source>Print selected text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2983"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3110"/>
         <source>Print selected text (preview)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="2999"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3126"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3009"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3136"/>
         <source>Export selected text as PDF</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3021"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3148"/>
         <source>Export selected text as PDF (preview)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3041"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3168"/>
         <source>Select</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3055"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3182"/>
         <source>Custom actions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3156"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3283"/>
         <source>No suggestions for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3175"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3302"/>
         <source>Ignore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3177"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3304"/>
         <source>Add to Dictionary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3092"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3139"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3187"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3219"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3266"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3314"/>
         <source>Spelling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3268"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3395"/>
         <source>Ignore this rule globally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3269"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3396"/>
         <source>Ignore rule %1 globally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3303"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3430"/>
         <source>LanguageTool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3316"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3412"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3443"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3539"/>
         <source>No suggestions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3329"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3456"/>
         <source>More info...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3334"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3424"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3461"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3551"/>
         <source>Ignore this rule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3344"/>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3433"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3471"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3560"/>
         <source>Ignore word &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3400"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="3527"/>
         <source>Harper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="4047"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="4186"/>
         <source>Markdown LSP server connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="4141"/>
+        <location filename="../widgets/qownnotesmarkdowntextedit.cpp" line="4280"/>
         <source>Filter completions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12449,41 +13529,651 @@ Your system may now ask you to unlock the keychain, possibly more than once. Thi
 <context>
     <name>QWidget</name>
     <message>
-        <location filename="../services/databaseservice.cpp" line="304"/>
+        <location filename="../services/databaseservice.cpp" line="305"/>
         <source>Cannot open memory database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="305"/>
+        <location filename="../services/databaseservice.cpp" line="306"/>
         <source>Unable to establish a memory database connection.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="321"/>
+        <location filename="../services/databaseservice.cpp" line="322"/>
         <source>Cannot open disk database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="322"/>
-        <location filename="../services/databaseservice.cpp" line="344"/>
+        <location filename="../services/databaseservice.cpp" line="323"/>
+        <location filename="../services/databaseservice.cpp" line="345"/>
         <source>Unable to establish a database connection with file &apos;%1&apos;.
 Are the folder and the file writable?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="1219"/>
+        <location filename="../services/databaseservice.cpp" line="1235"/>
         <source>Unable to establish a database connection with note folder database to merge &apos;%1&apos;.
 Are the folder and the file writable?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="343"/>
+        <location filename="../services/databaseservice.cpp" line="344"/>
         <source>Cannot open note folder database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/databaseservice.cpp" line="1218"/>
+        <location filename="../services/databaseservice.cpp" line="1234"/>
         <source>Cannot open database</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>QuickOpenNoteDialog</name>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="122"/>
+        <source>Choose Reference Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="122"/>
+        <source>Quick Open Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="131"/>
+        <source>Search by title or filename…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="132"/>
+        <source>Search by title or filename, or create a note…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="133"/>
+        <source>Search notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="149"/>
+        <source>Quick Open results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="162"/>
+        <source>Type a title to create a note.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="187"/>
+        <source>In %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="188"/>
+        <source>In the note folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="249"/>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="311"/>
+        <source>%1 — %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="255"/>
+        <source>Recently modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="260"/>
+        <source>Recently opened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="299"/>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="318"/>
+        <source>No matching notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="302"/>
+        <source>Top %1 of %2 results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="303"/>
+        <source>Search results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="307"/>
+        <source>Create note “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="317"/>
+        <source>No notes in this folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="332"/>
+        <source>Esc  Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="335"/>
+        <source>Enter  Create     ·     Esc  Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="336"/>
+        <source>↑ ↓  Navigate     ·     Enter  Create     ·     Esc  Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="339"/>
+        <source>↑ ↓  Navigate     ·     Enter  Select     ·     Esc  Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/quickopennotedialog.cpp" line="340"/>
+        <source>↑ ↓  Navigate     ·     Enter  Open     ·     Esc  Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SavedPropertyViewDialog</name>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="64"/>
+        <source>New property view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="64"/>
+        <source>Edit property view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="70"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="73"/>
+        <source>Property columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="81"/>
+        <source>Columns (drag to reorder):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="84"/>
+        <source>Note name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="87"/>
+        <source>Descending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="92"/>
+        <source>Sort by:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="94"/>
+        <source>Filters (all must match):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="106"/>
+        <source>Add filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="150"/>
+        <source>Property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="154"/>
+        <source>Operator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="155"/>
+        <source>Exists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="155"/>
+        <source>Equals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="155"/>
+        <source>Contains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="155"/>
+        <source>Less than / before</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="156"/>
+        <source>Greater than / after</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="158"/>
+        <source>Value type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="159"/>
+        <source>Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="159"/>
+        <source>Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="159"/>
+        <source>Boolean</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="159"/>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="162"/>
+        <source>Filter value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="167"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="205"/>
+        <source>Enter a name for the view.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="224"/>
+        <source>Check the filter for “%1”. Use numbers or ISO dates (YYYY-MM-DD) for comparisons, and true or false for booleans.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SavedPropertyViewsWidget</name>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="241"/>
+        <source>Saved view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="249"/>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="253"/>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="257"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="258"/>
+        <source>Create a saved property view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="259"/>
+        <source>Edit the selected view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="260"/>
+        <source>Delete the selected view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="266"/>
+        <source>Matching notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="281"/>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="293"/>
+        <source>Edit property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="299"/>
+        <source>Edit the selected property value (F2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="340"/>
+        <source>Open note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="429"/>
+        <source>Could not load saved views for this note folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="430"/>
+        <source>Create a view to organize notes by their properties.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="431"/>
+        <source>This saved view uses an unsupported definition.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="435"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="463"/>
+        <source>%1 — Unsupported front matter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="469"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="484"/>
+        <source>%n matching note(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="513"/>
+        <source>This note is no longer available for property editing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="516"/>
+        <source>This note is read-only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="519"/>
+        <source>This note has unsaved changes. Save it before editing its property here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="536"/>
+        <source>The property changed on disk or can no longer be edited here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="547"/>
+        <source>The note folder changed. No property was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="564"/>
+        <source>The note changed while you were editing. No property was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="568"/>
+        <source>Could not save this property. The note was not changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="573"/>
+        <source>The property was saved to the note, but the view could not be updated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="600"/>
+        <source>Property saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="601"/>
+        <source>Property saved. The note no longer matches this view.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="641"/>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="666"/>
+        <source>Saved property views</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="642"/>
+        <source>Could not save the view. The folder or view may have changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="654"/>
+        <source>Delete property view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="655"/>
+        <source>Delete the view “%1”? No notes will be deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/savedpropertyviewswidget.cpp" line="667"/>
+        <source>Could not delete the view. The folder or view may have changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ScriptEditorDialog</name>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="200"/>
+        <source>A minimal QML script to build on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="202"/>
+        <source>Give new notes a default status and creation date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="204"/>
+        <source>Prefix new note headings with the current date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="211"/>
+        <source>Create a local script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="211"/>
+        <source>Edit local script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="219"/>
+        <source>Start with a template or write your own QML script.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="230"/>
+        <source>Save to: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="242"/>
+        <source>Blank script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="242"/>
+        <source>Add properties to new notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="243"/>
+        <source>Change the name of new notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="244"/>
+        <source>&amp;Template:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="250"/>
+        <source>The .qml extension is added automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="251"/>
+        <source>&amp;File name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="256"/>
+        <source>QML source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="262"/>
+        <source>&lt;a href=&quot;%1&quot;&gt;Scripting documentation&lt;/a&gt; · &lt;a href=&quot;%2&quot;&gt;Report an issue&lt;/a&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="266"/>
+        <source>&lt;a href=&quot;%1&quot;&gt;Scripting documentation&lt;/a&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="284"/>
+        <source>Check syntax</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="285"/>
+        <source>Create script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="285"/>
+        <source>Save changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="287"/>
+        <source>Create the script without enabling it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="288"/>
+        <source>Save the script to its original file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="311"/>
+        <source>Enter a file name using letters, numbers, spaces, hyphens or underscores.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="340"/>
+        <source>Could not read the script file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="350"/>
+        <source>The script could not be read as UTF-8 text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="399"/>
+        <source>No syntax errors found. The script was not run.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="400"/>
+        <source>QML check failed:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="412"/>
+        <source>Could not create the local scripts folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="419"/>
+        <source>Could not create %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="423"/>
+        <source>Could not write the script: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="436"/>
+        <source>The script changed on disk. Copy your edits and reopen the editor before trying again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="443"/>
+        <source>Could not save the script: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="453"/>
+        <source>Change template</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="454"/>
+        <source>Replace your current edits with the selected template?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="467"/>
+        <source>The selected script template could not be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="480"/>
+        <source>QML  ·  Ln %1, Col %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="501"/>
+        <source>Discard changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/scripteditordialog.cpp" line="501"/>
+        <source>Discard your unsaved script edits?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12742,12 +14432,12 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/scriptsettingwidget.cpp" line="224"/>
+        <location filename="../widgets/scriptsettingwidget.cpp" line="221"/>
         <source>Please select a directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/scriptsettingwidget.cpp" line="225"/>
+        <location filename="../widgets/scriptsettingwidget.cpp" line="222"/>
         <source>Please select a file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12755,8 +14445,8 @@ Do you want to install it anyway?</source>
 <context>
     <name>ScriptingService</name>
     <message>
-        <location filename="../services/scriptingservice.cpp" line="358"/>
-        <source>file doesn&apos;t exist</source>
+        <location filename="../services/scriptingservice.cpp" line="376"/>
+        <source>Script imports are still loading.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12778,158 +14468,263 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="151"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="153"/>
         <source>Search scripts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="249"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="166"/>
+        <source>Shortcuts…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="270"/>
         <source>Description:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="269"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="290"/>
         <source>Author(s):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="292"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="313"/>
         <source>Repository:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="331"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="352"/>
         <source>Version:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="381"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="402"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="388"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="409"/>
         <source>Script name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="423"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="447"/>
         <source>Script path:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="430"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="454"/>
+        <source>Edit source…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="468"/>
         <source>Validate script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="437"/>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="512"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="475"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="540"/>
         <source>You need to reload the scripting engine if you modify a script file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="440"/>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="515"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="478"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="543"/>
         <source>Reload scripting engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="447"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="485"/>
         <source>Click here to select your QML script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="474"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="502"/>
         <source>Path to your QML file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="566"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="594"/>
         <source>The name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="44"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.ui" line="638"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="49"/>
+        <source>New script…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="401"/>
         <source>New script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="53"/>
-        <source>Take a look at the &lt;a href=&quot;%1&quot;&gt;Scripting documentation&lt;/a&gt; to get started fast.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="57"/>
-        <source>If you need access to a certain functionality in QOwnNotes please open an issue on the &lt;a href=&quot;%1&quot;&gt; QOwnNotes issue page&lt;/a&gt;.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="65"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="69"/>
         <source>Search script repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="68"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="72"/>
         <source>Find a script in the script repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="72"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="76"/>
         <source>Check for script updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="77"/>
-        <source>Add local script</source>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="55"/>
+        <source>Add existing local script…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="80"/>
-        <source>Add an existing, local script</source>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="58"/>
+        <source>Open local scripts folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="286"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="63"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="297"/>
+        <source>Local scripts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="64"/>
+        <source>Could not open the scripts folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="88"/>
+        <source>Configure script shortcuts…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="89"/>
+        <source>No loaded scripts have registered custom actions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="144"/>
+        <source>No scripts yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="145"/>
+        <source>No matching scripts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="147"/>
+        <source>Create a script from an example, add a local file, or explore the script repository from the Add script menu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="149"/>
+        <source>Try a different search or clear the filter to see all scripts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="298"/>
+        <source>Could not add %1 to your scripts. The file was not removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="312"/>
+        <source>Script created. Check its box in the list when you are ready to enable it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="331"/>
+        <source>Script saved and reloaded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="332"/>
+        <source>Script saved. It remains disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="344"/>
         <source>Remove script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="287"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="345"/>
         <source>Remove the current script &lt;strong&gt;%1&lt;/strong&gt;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="337"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="385"/>
         <source>QML files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="338"/>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="386"/>
         <source>Please select your QML file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="200"/>
-        <source>Open repository</source>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="470"/>
+        <source>Select an existing QML file to edit this script.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="486"/>
-        <source>Your script seems to be valid</source>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="526"/>
+        <source>No syntax errors found. The script was not run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="487"/>
-        <source>There were script errors:
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="527"/>
+        <source>QML check failed:
 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/scriptingsettingswidget.cpp" line="223"/>
+        <source>Open repository</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>SearchFilterManager</name>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="170"/>
+        <source>Search text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="171"/>
+        <source>Tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="172"/>
+        <source>Subfolders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="188"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1017"/>
+        <source>Any text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="189"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1018"/>
+        <source>Any tag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="190"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1019"/>
+        <source>All subfolders</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../managers/searchfiltermanager.cpp" line="141"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="317"/>
         <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of &lt;strong&gt;%1&lt;/strong&gt;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -12937,7 +14732,7 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/searchfiltermanager.cpp" line="145"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="321"/>
         <source>Found &lt;strong&gt;%n&lt;/strong&gt; occurrence(s) of any term of &lt;strong&gt;%1&lt;/strong&gt;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -12945,13 +14740,242 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/searchfiltermanager.cpp" line="585"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="738"/>
         <source>Stored current note to disk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/searchfiltermanager.cpp" line="586"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="739"/>
         <source>Current note could not be stored to disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="867"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="914"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1153"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1158"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1169"/>
+        <source>Saved searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="887"/>
+        <source>Save current search…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="894"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1004"/>
+        <source>Untagged notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="905"/>
+        <source>Saved search “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="911"/>
+        <source>Save the search text, tags and subfolders that are active now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="912"/>
+        <source>Enter search text or select a tag or subfolder first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="916"/>
+        <source>No saved searches yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="937"/>
+        <source>Manage saved searches…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1008"/>
+        <source>Note folder root</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1016"/>
+        <source>Search text: %1
+Tags: %2
+Subfolders: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1067"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1073"/>
+        <source>Rename saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1067"/>
+        <location filename="../managers/searchfiltermanager.cpp" line="1117"/>
+        <source>Save search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1073"/>
+        <source>Save current search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1074"/>
+        <source>Only the name changes. The search text and filters stay the same.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1075"/>
+        <source>Name this search to run it again from the Saved searches menu. It always searches your current notes in “%1”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1080"/>
+        <source>&amp;Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1083"/>
+        <source>For example, Project meetings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1100"/>
+        <source>A saved search with this name already exists in this note folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1108"/>
+        <source>Saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1108"/>
+        <source>What will be saved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1117"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1159"/>
+        <source>Searches saved for “%1”. Double-click a search to run it, or drag it to change the menu order.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1200"/>
+        <source>&amp;Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1201"/>
+        <source>Run this search and close the dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1203"/>
+        <source>Re&amp;name…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1204"/>
+        <source>Change the name of this saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1206"/>
+        <source>&amp;Update to current search…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1215"/>
+        <source>No saved searches are left in this note folder.
+
+Use “Save current search…” in the Saved searches menu to add one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1227"/>
+        <source>&amp;Remove…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1228"/>
+        <source>Remove the selected saved search. No notes are deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1248"/>
+        <source>Keep the name, but use the search text and filters that are active now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1249"/>
+        <source>There is no active search to use. Enter search text or select a tag or subfolder first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1295"/>
+        <source>Update saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1296"/>
+        <source>Update “%1” to use the current search?
+
+Currently saved:
+%2
+
+Will become:
+%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1299"/>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1314"/>
+        <source>Remove saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1315"/>
+        <source>Remove “%1” from saved searches?
+
+No notes will be deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1317"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1344"/>
+        <source>Cannot open saved search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1351"/>
+        <source>This saved search uses subfolder filters, but the Subfolders panel is not used in the current note folder view.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1359"/>
+        <source>The saved subfolder “%1” is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../managers/searchfiltermanager.cpp" line="1374"/>
+        <source>The saved tag “%1” is no longer available.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13193,75 +15217,75 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="755"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="823"/>
         <source>Shortcut already assigned</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="596"/>
-        <location filename="../dialogs/settingsdialog.cpp" line="663"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="655"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="727"/>
         <source>Undefined shortcut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="599"/>
-        <location filename="../dialogs/settingsdialog.cpp" line="666"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="658"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="730"/>
         <source>Assign a new shortcut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="599"/>
-        <location filename="../dialogs/settingsdialog.cpp" line="667"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="658"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="731"/>
         <source>Reset to default shortcut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="642"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="706"/>
         <source>Clear shortcut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="756"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="824"/>
         <source>The shortcut &lt;strong&gt;%1&lt;/strong&gt; is already assigned to &lt;strong&gt;%2&lt;/strong&gt;! Do you want to jump to the shortcut?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="1500"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="1567"/>
         <source>Reset toolbars and exit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="1501"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="1568"/>
         <source>Do you really want to reset all toolbars? The application will be closed in the process, the default toolbars will be restored when you start it again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="311"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="368"/>
         <source>enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="108"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="112"/>
         <source>No settings match your search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="144"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="159"/>
         <source>KDE Plasma activities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="311"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="368"/>
         <source>disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="314"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="371"/>
         <source>Portable mode is currently:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="316"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="373"/>
         <source>In portable mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13281,12 +15305,12 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="331"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="384"/>
         <source>It will be activated if you run QOwnNotes with the parameter &lt;code&gt;--portable&lt;/code&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/settingsdialog.cpp" line="337"/>
+        <location filename="../dialogs/settingsdialog.cpp" line="390"/>
         <source>You will find a &lt;code&gt;QOwnNotesPortable.bat&lt;/code&gt; in your release path to start QOwnNotes in portable mode.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13349,7 +15373,7 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/sharedialog.cpp" line="103"/>
+        <location filename="../dialogs/sharedialog.cpp" line="116"/>
         <source>Keep in mind that you still have to sync your notes with your server by using the Nextcloud / ownCloud desktop sync tool to be able to share notes with others!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14196,27 +16220,27 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="176"/>
+        <location filename="../managers/tagmanager.cpp" line="175"/>
         <source>show all untagged notes (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="178"/>
+        <location filename="../managers/tagmanager.cpp" line="177"/>
         <source>Untagged notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="316"/>
+        <location filename="../managers/tagmanager.cpp" line="317"/>
         <source>Show all notes tagged with &apos;%1&apos; (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="744"/>
+        <location filename="../managers/tagmanager.cpp" line="745"/>
         <source>%1 and %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="745"/>
+        <location filename="../managers/tagmanager.cpp" line="746"/>
         <source>%n note(s) selected</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14224,8 +16248,8 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="746"/>
-        <location filename="../managers/tagmanager.cpp" line="748"/>
+        <location filename="../managers/tagmanager.cpp" line="747"/>
+        <location filename="../managers/tagmanager.cpp" line="749"/>
         <source>%n folder(s) selected</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14233,7 +16257,7 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="750"/>
+        <location filename="../managers/tagmanager.cpp" line="751"/>
         <source>%n notes selected</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14256,17 +16280,17 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="712"/>
+        <location filename="../managers/tagmanager.cpp" line="713"/>
         <source>Add or remove tags of the current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="713"/>
+        <location filename="../managers/tagmanager.cpp" line="714"/>
         <source>Add or remove tags of the selected notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="753"/>
+        <location filename="../managers/tagmanager.cpp" line="754"/>
         <source>%n item(s):</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14274,73 +16298,73 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="970"/>
+        <location filename="../managers/tagmanager.cpp" line="984"/>
         <source>&amp;Add tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="978"/>
+        <location filename="../managers/tagmanager.cpp" line="992"/>
         <source>Rename tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="979"/>
+        <location filename="../managers/tagmanager.cpp" line="993"/>
         <source>Assign color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="980"/>
+        <location filename="../managers/tagmanager.cpp" line="994"/>
         <source>Disable color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="981"/>
+        <location filename="../managers/tagmanager.cpp" line="995"/>
         <source>&amp;Remove tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="984"/>
+        <location filename="../managers/tagmanager.cpp" line="998"/>
         <source>&amp;Move tags to…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1018"/>
+        <location filename="../managers/tagmanager.cpp" line="1038"/>
         <source>Tag could not be created!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1195"/>
+        <location filename="../managers/tagmanager.cpp" line="1219"/>
         <source>Move to the root</source>
         <comment>to move a tag to the current tag in the tag context menu</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1196"/>
+        <location filename="../managers/tagmanager.cpp" line="1220"/>
         <source>Move to this tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1230"/>
+        <location filename="../managers/tagmanager.cpp" line="1254"/>
         <source>Tag this</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1254"/>
+        <location filename="../managers/tagmanager.cpp" line="1278"/>
         <source>Cannot move tag &apos;%1&apos; to this tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1297"/>
+        <location filename="../managers/tagmanager.cpp" line="1321"/>
         <source>Moved tag &apos;%1&apos; to new tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1339"/>
+        <location filename="../managers/tagmanager.cpp" line="1363"/>
         <source>Tag selected notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="1340"/>
+        <location filename="../managers/tagmanager.cpp" line="1364"/>
         <source>Tag %n selected note(s) with &lt;strong&gt;%2&lt;/strong&gt;?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14348,7 +16372,7 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="1396"/>
+        <location filename="../managers/tagmanager.cpp" line="1420"/>
         <source>%n note(s) were tagged with &quot;%2&quot;</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14356,12 +16380,12 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1422"/>
+        <location filename="../managers/tagmanager.cpp" line="1446"/>
         <source>Remove tag from selected notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="1423"/>
+        <location filename="../managers/tagmanager.cpp" line="1447"/>
         <source>Remove tag &lt;strong&gt;%1&lt;/strong&gt; from %n selected note(s)?</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14369,12 +16393,12 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1479"/>
+        <location filename="../managers/tagmanager.cpp" line="1503"/>
         <source>Done</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="1480"/>
+        <location filename="../managers/tagmanager.cpp" line="1504"/>
         <source>Tag &lt;strong&gt;%1&lt;/strong&gt; was removed from %n note(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14382,12 +16406,12 @@ Do you want to install it anyway?</source>
         </translation>
     </message>
     <message>
-        <location filename="../managers/tagmanager.cpp" line="1499"/>
+        <location filename="../managers/tagmanager.cpp" line="1523"/>
         <source>Remove selected tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../managers/tagmanager.cpp" line="1500"/>
+        <location filename="../managers/tagmanager.cpp" line="1524"/>
         <source>Remove &lt;strong&gt;%n&lt;/strong&gt; selected tag(s)? No notes will be removed in this process.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14424,6 +16448,72 @@ Do you want to install it anyway?</source>
     </message>
 </context>
 <context>
+    <name>TimePickerButton</name>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="697"/>
+        <source>Pick a time</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TimePickerPopup</name>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="539"/>
+        <source>Pick the hour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="541"/>
+        <source>Pick the minute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="567"/>
+        <source>Morning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="568"/>
+        <source>Noon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="569"/>
+        <source>Afternoon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="570"/>
+        <source>Evening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="577"/>
+        <source>%1: set the time to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="596"/>
+        <source>Now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="598"/>
+        <source>Set the current time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="601"/>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/timepickerbutton.cpp" line="603"/>
+        <source>Use the selected time (Enter), Escape restores the previous time</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>TodoDialog</name>
     <message>
         <location filename="../dialogs/tododialog.ui" line="14"/>
@@ -14431,237 +16521,248 @@ Do you want to install it anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="215"/>
+        <location filename="../dialogs/tododialog.ui" line="253"/>
         <source>Select a todo item from the list, or type a summary into the search field and press Enter to create a new todo item.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="239"/>
+        <location filename="../dialogs/tododialog.ui" line="277"/>
         <source>Summary:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="262"/>
+        <location filename="../dialogs/tododialog.ui" line="300"/>
         <source>Priority:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="299"/>
-        <location filename="../dialogs/tododialog.ui" line="302"/>
+        <location filename="../dialogs/tododialog.ui" line="337"/>
+        <location filename="../dialogs/tododialog.ui" line="340"/>
         <source>Priority</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="80"/>
-        <location filename="../dialogs/tododialog.ui" line="252"/>
+        <location filename="../dialogs/tododialog.ui" line="118"/>
+        <location filename="../dialogs/tododialog.ui" line="290"/>
         <source>Summary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="353"/>
+        <location filename="../dialogs/tododialog.ui" line="51"/>
+        <source>Nextcloud Deck cards are read-only here. To make changes, use “Manage Nextcloud Deck cards”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/tododialog.ui" line="391"/>
         <source>Reminder:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="378"/>
+        <location filename="../dialogs/tododialog.ui" line="416"/>
         <source>Set a reminder for the todo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="411"/>
+        <location filename="../dialogs/tododialog.ui" line="449"/>
         <source>Tags:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="474"/>
+        <location filename="../dialogs/tododialog.ui" line="512"/>
         <source>Description:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="489"/>
+        <location filename="../dialogs/tododialog.ui" line="527"/>
         <source>Add a description using Markdown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="529"/>
+        <location filename="../dialogs/tododialog.ui" line="567"/>
         <source>Insert a link to the todo item into the current note or import it as a note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="543"/>
+        <location filename="../dialogs/tododialog.ui" line="581"/>
         <source>Remove the current todo item (Ctrl+R)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="570"/>
+        <location filename="../dialogs/tododialog.ui" line="608"/>
         <source>Save the current todo item (Ctrl+S)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="573"/>
+        <location filename="../dialogs/tododialog.ui" line="611"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="532"/>
+        <location filename="../dialogs/tododialog.ui" line="570"/>
         <source>Note…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="47"/>
+        <location filename="../dialogs/tododialog.ui" line="85"/>
         <source>Select your todo list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="125"/>
+        <location filename="../dialogs/tododialog.ui" line="163"/>
         <source>This doesn&apos;t work for sub-items, because they may be hidden by the parent item!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="128"/>
+        <location filename="../dialogs/tododialog.ui" line="166"/>
         <source>Show only items due today</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="149"/>
+        <location filename="../dialogs/tododialog.cpp" line="160"/>
         <source>Save and insert into note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="546"/>
+        <location filename="../dialogs/tododialog.ui" line="584"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="118"/>
+        <location filename="../dialogs/tododialog.ui" line="156"/>
         <source>Show completed items</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="155"/>
+        <location filename="../dialogs/tododialog.ui" line="193"/>
         <source>Reload the todo list from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="158"/>
+        <location filename="../dialogs/tododialog.ui" line="196"/>
         <source>Reload…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="54"/>
+        <location filename="../dialogs/tododialog.ui" line="92"/>
+        <location filename="../dialogs/tododialog.cpp" line="291"/>
         <source>Search or create todo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="448"/>
+        <location filename="../dialogs/tododialog.ui" line="486"/>
         <source>Add new tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="85"/>
+        <location filename="../dialogs/tododialog.ui" line="123"/>
         <source>Due date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="153"/>
+        <location filename="../dialogs/tododialog.cpp" line="164"/>
         <source>Save the current todo item and insert a link to it into the current note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="161"/>
+        <location filename="../dialogs/tododialog.cpp" line="173"/>
         <source>Import the current todo item as new note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="157"/>
+        <location filename="../dialogs/tododialog.cpp" line="169"/>
         <source>Import as note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.ui" line="93"/>
+        <location filename="../dialogs/tododialog.ui" line="131"/>
         <source>Todo list items are being loaded from the server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="77"/>
-        <location filename="../dialogs/tododialog.cpp" line="600"/>
+        <location filename="../dialogs/tododialog.cpp" line="82"/>
+        <location filename="../dialogs/tododialog.cpp" line="630"/>
         <source>Task could not be saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="78"/>
-        <location filename="../dialogs/tododialog.cpp" line="601"/>
+        <location filename="../dialogs/tododialog.cpp" line="83"/>
+        <location filename="../dialogs/tododialog.cpp" line="631"/>
         <source>Could not load the task from the server. Please try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="171"/>
+        <location filename="../dialogs/tododialog.cpp" line="183"/>
         <source>Reload from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="174"/>
+        <location filename="../dialogs/tododialog.cpp" line="186"/>
         <source>Reload tasks from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="177"/>
+        <location filename="../dialogs/tododialog.cpp" line="189"/>
         <source>Clear cache and reload</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="181"/>
+        <location filename="../dialogs/tododialog.cpp" line="193"/>
         <source>Clear calendar cache and reload tasks from server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="366"/>
+        <location filename="../dialogs/tododialog.cpp" line="290"/>
+        <source>Search todo items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/tododialog.cpp" line="395"/>
         <source>The due date is in the past</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="369"/>
+        <location filename="../dialogs/tododialog.cpp" line="398"/>
         <source>The todo item is due today</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="561"/>
+        <location filename="../dialogs/tododialog.cpp" line="587"/>
         <source>Not set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="567"/>
+        <location filename="../dialogs/tododialog.cpp" line="593"/>
         <source>Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="570"/>
+        <location filename="../dialogs/tododialog.cpp" line="596"/>
         <source>Medium</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="576"/>
+        <location filename="../dialogs/tododialog.cpp" line="602"/>
         <source>High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="581"/>
+        <location filename="../dialogs/tododialog.cpp" line="607"/>
         <source>Priority: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="694"/>
+        <location filename="../dialogs/tododialog.cpp" line="735"/>
         <source>Remove todo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="695"/>
+        <location filename="../dialogs/tododialog.cpp" line="736"/>
         <source>Remove the selected todo item?
 This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/tododialog.cpp" line="801"/>
+        <location filename="../dialogs/tododialog.cpp" line="842"/>
         <source>%n todo item(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14669,7 +16770,7 @@ This cannot be undone!</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/tododialog.cpp" line="803"/>
+        <location filename="../dialogs/tododialog.cpp" line="844"/>
         <source>%1 of %n todo item(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -14677,37 +16778,42 @@ This cannot be undone!</source>
         </translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="815"/>
+        <location filename="../dialogs/tododialog.cpp" line="869"/>
+        <source>View Deck item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/tododialog.cpp" line="872"/>
         <source>Edit completed todo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="816"/>
+        <location filename="../dialogs/tododialog.cpp" line="873"/>
         <source>Edit todo item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="818"/>
+        <location filename="../dialogs/tododialog.cpp" line="867"/>
         <source>No todo item selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="1020"/>
+        <location filename="../dialogs/tododialog.cpp" line="1080"/>
         <source>Create sub-task</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="1026"/>
+        <location filename="../dialogs/tododialog.cpp" line="1086"/>
         <source>Create new sub-task</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="1026"/>
+        <location filename="../dialogs/tododialog.cpp" line="1086"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/tododialog.cpp" line="1027"/>
+        <location filename="../dialogs/tododialog.cpp" line="1087"/>
         <source>New sub-task</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15542,12 +17648,12 @@ This cannot be undone!</source>
 <context>
     <name>Utils::Misc</name>
     <message>
-        <location filename="../utils/misc.cpp" line="251"/>
+        <location filename="../utils/misc.cpp" line="265"/>
         <source>Open folder in file manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../utils/misc.cpp" line="252"/>
+        <location filename="../utils/misc.cpp" line="266"/>
         <source>Do you want to show this item in your file manager?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15575,52 +17681,88 @@ This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="34"/>
+        <location filename="../dialogs/versiondialog.cpp" line="38"/>
         <source>Select a version to see its changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="35"/>
+        <location filename="../dialogs/versiondialog.cpp" line="39"/>
         <source>Select a version to see its note text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="40"/>
+        <location filename="../dialogs/versiondialog.cpp" line="44"/>
         <source>&amp;Restore selected version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="44"/>
+        <location filename="../dialogs/versiondialog.cpp" line="48"/>
         <source>Replace the text of the current note with the selected version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="50"/>
+        <location filename="../dialogs/versiondialog.cpp" line="54"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="203"/>
+        <location filename="../dialogs/versiondialog.cpp" line="88"/>
+        <source>Local editor text (including unsaved edits) → Selected server version
+Struck-through text is local only; highlighted additions are in the server version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="95"/>
+        <source>Select a server version to compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="97"/>
+        <source>Compare with local note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="129"/>
+        <source>Current note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="264"/>
         <source>Version from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="205"/>
+        <location filename="../dialogs/versiondialog.cpp" line="266"/>
         <source>No versions loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="207"/>
+        <location filename="../dialogs/versiondialog.cpp" line="268"/>
         <source>No version matches the search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/versiondialog.cpp" line="209"/>
+        <location filename="../dialogs/versiondialog.cpp" line="270"/>
         <source>No version selected</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="274"/>
+        <source>Historical versions are compared with this snapshot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="312"/>
+        <source>The selected server version could not be decrypted for comparison.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/versiondialog.cpp" line="320"/>
+        <source>No differences from the local editor text.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../dialogs/versiondialog.cpp" line="232"/>
+        <location filename="../dialogs/versiondialog.cpp" line="341"/>
         <source>%n version(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -15628,8 +17770,24 @@ This cannot be undone!</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../dialogs/versiondialog.cpp" line="243"/>
+        <location filename="../dialogs/versiondialog.cpp" line="342"/>
+        <source>%n historical version(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/versiondialog.cpp" line="354"/>
         <source>%1 of %n version(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../dialogs/versiondialog.cpp" line="355"/>
+        <source>%1 of %n historical version(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
@@ -15639,37 +17797,47 @@ This cannot be undone!</source>
 <context>
     <name>WebAppClientService</name>
     <message>
-        <location filename="../services/webappclientservice.cpp" line="334"/>
-        <source>QOwnNotes is now connected via websocket to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../services/webappclientservice.cpp" line="349"/>
-        <source>QOwnNotes is now disconnected from websocket to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../services/webappclientservice.cpp" line="390"/>
+        <location filename="../services/webappclientservice.cpp" line="571"/>
         <source>Image received</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/webappclientservice.cpp" line="391"/>
-        <source>Insert image received from QOwnNotes web application?</source>
+        <location filename="../services/webappclientservice.cpp" line="505"/>
+        <source>QOwnNotes is now connected to the web application relay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/webappclientservice.cpp" line="420"/>
+        <location filename="../services/webappclientservice.cpp" line="519"/>
+        <source>QOwnNotes is now disconnected from the web application relay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/webappclientservice.cpp" line="572"/>
+        <source>Insert an image from a device connected to the web application relay?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/webappclientservice.cpp" line="619"/>
+        <source>Clipboard content received</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/webappclientservice.cpp" line="620"/>
+        <source>Replace your clipboard with content from the paired desktop?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../services/webappclientservice.cpp" line="630"/>
         <source>Text received from web app and copied to clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/webappclientservice.cpp" line="430"/>
+        <location filename="../services/webappclientservice.cpp" line="640"/>
         <source>HTML received from web app and copied to clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/webappclientservice.cpp" line="438"/>
+        <location filename="../services/webappclientservice.cpp" line="662"/>
         <source>Image received from web app and copied to clipboard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15752,6 +17920,32 @@ This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="315"/>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="73"/>
+        <source>Clipboard pairing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="321"/>
+        <source>Generate a pairing token and copy it to exactly one other QOwnNotes desktop using this relay. Leave it empty to disable clipboard transfers. Do not use the photo token.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="334"/>
+        <source>Clipboard pairing token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="341"/>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="351"/>
+        <source>Generate token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../widgets/settings/webapplicationsettingswidget.ui" line="86"/>
         <source>Server URL:</source>
         <translation type="unfinished"></translation>
@@ -15777,18 +17971,23 @@ This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="130"/>
-        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="133"/>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="74"/>
+        <source>Could not save the clipboard pairing token. Generate a token or paste the complete 32-character token from the other desktop. Use a different token from the photo token.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="149"/>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="152"/>
         <source>Connection test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="131"/>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="150"/>
         <source>Successfully connected to the web application server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="134"/>
+        <location filename="../widgets/settings/webapplicationsettingswidget.cpp" line="153"/>
         <source>Not connected to the web application server. Please check the server URL and your network connection.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16050,7 +18249,7 @@ This cannot be undone!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/websockettokendialog.cpp" line="58"/>
+        <location filename="../dialogs/websockettokendialog.cpp" line="59"/>
         <source>The token was copied to the clipboard.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16268,72 +18467,77 @@ This cannot be undone!</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="244"/>
+        <location filename="../main.cpp" line="246"/>
         <source>Displays help on commandline options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="248"/>
+        <location filename="../main.cpp" line="250"/>
         <source>Runs the application in portable mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="254"/>
+        <location filename="../main.cpp" line="256"/>
         <source>Prints out a dump of the settings and other information about the application and environment in GitHub Markdown and exits the application.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="262"/>
+        <location filename="../main.cpp" line="264"/>
         <source>Prints out the version number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="266"/>
+        <location filename="../main.cpp" line="268"/>
         <source>Allows multiple instances of QOwnNotes to be started even if disallowed in the settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="272"/>
-        <source>Clears the settings and runs the application.</source>
+        <location filename="../main.cpp" line="274"/>
+        <source>Prints startup phase timings to standard error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../main.cpp" line="278"/>
+        <source>Clears the settings and runs the application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="284"/>
         <source>Runs the application in a different context for settings and internal files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="286"/>
+        <location filename="../main.cpp" line="292"/>
         <source>Triggers a menu action after the application was started.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="293"/>
+        <location filename="../main.cpp" line="299"/>
         <source>Generate shell completion code. Supports `fish`, `bash`.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="300"/>
+        <location filename="../main.cpp" line="306"/>
         <source>Prints the decrypted text of an encrypted note file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="306"/>
+        <location filename="../main.cpp" line="312"/>
         <source>Password for --decrypt-note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="919"/>
+        <location filename="../main.cpp" line="929"/>
         <source>Single application mode is not supported on your system!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="955"/>
+        <location filename="../main.cpp" line="994"/>
         <source>Another instance of QOwnNotes was already started! You can turn off the single instance mode in the settings or use the parameter --allow-multiple-instances.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="1028"/>
+        <location filename="../main.cpp" line="1068"/>
         <source>A second instance of QOwnNotes was attempted to be started!</source>
         <translation type="unfinished"></translation>
     </message>
