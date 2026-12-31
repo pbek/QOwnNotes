@@ -1,6 +1,6 @@
 # QOwnNotes Changelog
 
-## 26.12.12
+## 27.1.0
 
 - Fixed a bug that could remove text between links on the same line when
   moving or copying notes or exporting them as Markdown with attached files.
