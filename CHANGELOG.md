@@ -14,6 +14,8 @@
   **`aliases` list** in the YAML front matter of your notes. For example, typing
   `[[AI` can insert `[[Artificial Intelligence|AI]]`
   (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
+- Choosing a note from the suggestions that open when you type `[[` no longer
+  leaves an extra `]` behind the link if automatic bracket closing is enabled.
 - Added more Swedish, French, Russian, German, Dutch, Italian, Chinese Simplified,
   Spanish, Hungarian, Chinese Traditional, Korean, Croatian translation (thank you,
   yeagersthlm, jd-develop, pbek, VenusGirl, milotype)

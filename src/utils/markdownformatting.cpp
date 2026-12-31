@@ -95,8 +95,16 @@ void Utils::MarkdownFormatting::completeWikiLink(QPlainTextEdit *editor, int sta
     cursor.setPosition(end, QTextCursor::KeepAnchor);
     cursor.insertText(addDisplayText ? target + QLatin1Char('|') + displayText : target);
     if (!closedLink.hasMatch()) {
-        cursor.insertText(QStringLiteral("]]"));
-        cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, 2);
+        // Automatic bracket closing only adds one bracket if "[[" was typed. If there is an
+        // open bracket before the link, the closing bracket can belong to that one.
+        static const QRegularExpression closedBracketsRegex(
+            QStringLiteral(R"(\[\[[^\[\]\\`]*\]\]|\[[^\[\]\\`]*\])"));
+        const bool hasOpenBracket =
+            textBefore.chopped(2).remove(closedBracketsRegex).contains(QLatin1Char('['));
+        const int missingBrackets =
+            textAfter.startsWith(QLatin1Char(']')) && !hasOpenBracket ? 1 : 2;
+        cursor.insertText(QString(missingBrackets, QLatin1Char(']')));
+        cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, missingBrackets);
     }
     cursor.endEditBlock();
     editor->setTextCursor(cursor);

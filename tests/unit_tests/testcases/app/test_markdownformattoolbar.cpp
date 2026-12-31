@@ -181,6 +181,10 @@ void TestMarkdownFormatToolbar::testCompleteWikiLink_data() {
     }
     QTest::newRow("formatted display text")
         << "[[AI^|\\*`x` <b>y</b>]]" << "AI" << "[[Artificial Intelligence^|\\*`x` <b>y</b>]]";
+    QTest::newRow("one automatic bracket")
+        << "- [ ] 1] [[A]] [[^]" << "AI" << "- [ ] 1] [[A]] [[Artificial Intelligence|AI^]]";
+    QTest::newRow("bracket of outer text")
+        << "[see \\] [[^]" << "AI" << "[see \\] [[Artificial Intelligence|AI^]]]";
     QTest::newRow("table cell") << "|[[AI^|[[B]]|" << "AI"
                                 << "|[[Artificial Intelligence|AI^]]|[[B]]|";
     QTest::newRow("second line") << "[[A]]\n[[AI^\n]]" << "AI"
