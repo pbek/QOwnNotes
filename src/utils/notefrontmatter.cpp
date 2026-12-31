@@ -450,6 +450,27 @@ int NoteFrontMatter::indexOf(const QString &key) const {
     return -1;
 }
 
+QStringList NoteFrontMatter::aliases() const {
+    const int i = indexOf(QStringLiteral("aliases"));
+    if (i < 0 || _properties.at(i).type != Type::List) {
+        return {};
+    }
+    // Brackets, pipes, backticks and HTML tags can break up a wiki link or hide its
+    // text, a URL becomes a link of its own, and a trailing backslash escapes the
+    // closing bracket.
+    static const QRegularExpression unsafe(QStringLiteral(R"([\[\]|`<]|://|\\\z)"));
+    QStringList aliases;
+    const auto items = listItems(_properties.at(i).value);
+    for (const auto &item : items) {
+        const QString alias = item.value.trimmed();
+        if (item.type == Type::Text && !alias.isEmpty() && !alias.contains(unsafe) &&
+            !aliases.contains(alias, Qt::CaseInsensitive)) {
+            aliases.append(alias);
+        }
+    }
+    return aliases;
+}
+
 NoteFrontMatter::Edit NoteFrontMatter::setProperty(const QString &oldKey,
                                                    const Property &property) const {
     if (_status == Status::Unsupported || property.key.trimmed().isEmpty() ||

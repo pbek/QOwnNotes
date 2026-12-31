@@ -182,6 +182,36 @@ note stores only the embed markup.
 
 ![Weekly review in QOwnNotes, with Markdown for a whole-note embed and a section embed on the left and both rendered on the right](/screenshots/screenshot-note-embeds.webp)
 
+### Wiki-link aliases
+
+If you know a note by more than one name, add an `aliases` list to its
+[YAML front matter](#frontmatter). In the
+[Note properties](../panels/note-properties.md) panel, add a property named
+`aliases` of the type **List** with one text entry for each name:
+
+```markdown
+---
+aliases:
+  - AI
+  - Machine intelligence
+---
+
+# Artificial Intelligence
+```
+
+Turn on **Enable wiki-style link support [[note name]]** in **Settings → Editor**.
+Then type `[[AI` in any note, press <kbd>Ctrl</kbd> + <kbd>Space</kbd> and choose
+**AI → Artificial Intelligence**. This inserts `[[Artificial Intelligence|AI]]`,
+which links to the note and shows the alias. If you also enable
+**Show note filename selection when [[ is typed**, the suggestions open without
+the shortcut. When several notes have the same alias, the suggestions show the
+path of each note.
+
+Aliases only add suggestions. `[[AI]]` by itself doesn't lead to the note, and
+changing an alias doesn't rewrite links that you have already inserted. An alias
+that could break the link, like one with a `[`, a `|` or a web address, isn't
+suggested.
+
 ### Footnotes
 
 You can add numeric or named footnotes to link to another position in the same note:

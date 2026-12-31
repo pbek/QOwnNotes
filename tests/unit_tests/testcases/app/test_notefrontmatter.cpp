@@ -226,6 +226,33 @@ void TestNoteFrontMatter::unsupportedYaml() {
     QVERIFY(!parsed.removeProperty(QStringLiteral("status")).isValid());
 }
 
+void TestNoteFrontMatter::aliases_data() {
+    QTest::addColumn<QString>("yaml");
+    QTest::addColumn<QStringList>("expected");
+    QTest::newRow("block list") << "aliases:\n  - AI\n  - Machine intelligence\n"
+                                << QStringList{"AI", "Machine intelligence"};
+    QTest::newRow("flow list") << "tags: [a]\naliases: [AI, 'ML, DL', C#]\n"
+                               << QStringList{"AI", "ML, DL", "C#"};
+    QTest::newRow("trimmed and unique") << "aliases: [\" AI \", ai, \"  \", \"\", ML, Ai]\n"
+                                        << QStringList{"AI", "ML"};
+    QTest::newRow("only text") << "aliases: [2026, true, 2026-12-31, \"1984\"]\n"
+                               << QStringList{"1984"};
+    QTest::newRow("unsafe display text")
+        << "aliases: ['a|b', '[a', 'a]', 'a`b', '<!--a-->', 'https://a.b', 'a\\', 'a\\b']\n"
+        << QStringList{"a\\b"};
+    QTest::newRow("line break") << "aliases: [AI, \"a\\nb\"]\n" << QStringList();
+    QTest::newRow("not a list") << "aliases: AI\n" << QStringList();
+    QTest::newRow("other key") << "Aliases: [AI]\nalias: [ML]\n" << QStringList();
+    QTest::newRow("unsupported YAML") << "aliases: [AI]\nother: {a: b}\n" << QStringList();
+}
+
+void TestNoteFrontMatter::aliases() {
+    QFETCH(QString, yaml);
+    QFETCH(QStringList, expected);
+    const QString source = QStringLiteral("---\n") + yaml + QStringLiteral("---\n# Note\n");
+    QCOMPARE(FrontMatter(source).aliases(), expected);
+}
+
 void TestNoteFrontMatter::panelEdits() {
     const QString original = QStringLiteral("# Body\nA\u00a0B");
     QPlainTextEdit editor;

@@ -159,6 +159,54 @@ void TestMarkdownFormatToolbar::testCodeAndLinks() {
     QCOMPARE(editor.toPlainText(), QStringLiteral("label"));
 }
 
+void TestMarkdownFormatToolbar::testCompleteWikiLink_data() {
+    // The "^" marks the cursor position
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<QString>("displayText");
+    QTest::addColumn<QString>("expected");
+
+    QTest::newRow("title") << "See [[Arti^" << "" << "See [[Artificial Intelligence^]]";
+    QTest::newRow("alias") << "See [[ai^" << "AI" << "See [[Artificial Intelligence|AI^]]";
+    QTest::newRow("closed link") << "[[^]] now" << "AI" << "[[Artificial Intelligence|AI^]] now";
+    QTest::newRow("inside a target") << "[[A^I ]]" << "AI" << "[[Artificial Intelligence|AI^]]";
+    QTest::newRow("embed") << "![[AI^" << "AI" << "![[Artificial Intelligence^]]";
+    QTest::newRow("existing display text")
+        << "[[A^I|robots]]" << "AI" << "[[Artificial Intelligence^|robots]]";
+    QTest::newRow("existing heading")
+        << "[[AI^#Uses]]" << "AI" << "[[Artificial Intelligence^#Uses]]";
+    for (const char *text : {" x|\\]]", " `]]`", "|``]]``", " <!-- ]] -->", "|<!-- ]] -->"}) {
+        QTest::addRow("bracket that doesn't close the link: %s", text)
+            << QStringLiteral("[[AI^") + text << "AI"
+            << QStringLiteral("[[Artificial Intelligence|AI^]]") + text;
+    }
+    QTest::newRow("formatted display text")
+        << "[[AI^|\\*`x` <b>y</b>]]" << "AI" << "[[Artificial Intelligence^|\\*`x` <b>y</b>]]";
+    QTest::newRow("table cell") << "|[[AI^|[[B]]|" << "AI"
+                                << "|[[Artificial Intelligence|AI^]]|[[B]]|";
+    QTest::newRow("second line") << "[[A]]\n[[AI^\n]]" << "AI"
+                                 << "[[A]]\n[[Artificial Intelligence|AI^]]\n]]";
+}
+
+void TestMarkdownFormatToolbar::testCompleteWikiLink() {
+    QFETCH(QString, text);
+    QFETCH(QString, displayText);
+    QFETCH(QString, expected);
+
+    const int position = int(text.indexOf(QLatin1Char('^')));
+    text.remove(position, 1);
+    const int start = int(text.lastIndexOf(QStringLiteral("[["), position - 1)) + 2;
+    QPlainTextEdit editor;
+    editor.setPlainText(text);
+    selectText(editor, position, position);
+    Utils::MarkdownFormatting::completeWikiLink(
+        &editor, start, QStringLiteral("Artificial Intelligence"), displayText);
+    QString result = editor.toPlainText();
+    result.insert(editor.textCursor().position(), QLatin1Char('^'));
+    QCOMPARE(result, expected);
+    editor.undo();
+    QCOMPARE(editor.toPlainText(), text);
+}
+
 void TestMarkdownFormatToolbar::testInsertCallout_data() {
     QTest::addColumn<QString>("text");
     QTest::addColumn<int>("start");

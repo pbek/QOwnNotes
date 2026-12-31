@@ -71,6 +71,37 @@ void Utils::MarkdownFormatting::applyFormatter(QPlainTextEdit *editor, const QSt
     editor->setTextCursor(cursor);
 }
 
+void Utils::MarkdownFormatting::completeWikiLink(QPlainTextEdit *editor, int start,
+                                                 const QString &target,
+                                                 const QString &displayText) {
+    QTextCursor cursor = editor->textCursor();
+    const QTextBlock block = cursor.block();
+    const QString textBefore = block.text().left(start - block.position());
+    const QString textAfter = block.text().mid(cursor.positionInBlock());
+
+    // Replace the whole target of a closed link, but keep its heading and display text.
+    // Closing brackets in an escape, code, math or HTML don't close the link.
+    static const QRegularExpression closedLinkRegex(QStringLiteral(
+        R"(^([^\[\]#|\\`$<]*)([#|](?:[^\[\]\\`<]|\\.|`[^\[\]`]+`|<[^\[\]<>]*>)*)?\]\])"));
+    const auto closedLink = closedLinkRegex.match(textAfter);
+    const int end = cursor.position() + int(closedLink.capturedLength(1));
+    // Embeds don't have a display text
+    const bool isEmbed = textBefore.endsWith(QStringLiteral("![["));
+    const bool addDisplayText =
+        !displayText.isEmpty() && !isEmbed && closedLink.capturedLength(2) == 0;
+
+    cursor.beginEditBlock();
+    cursor.setPosition(start);
+    cursor.setPosition(end, QTextCursor::KeepAnchor);
+    cursor.insertText(addDisplayText ? target + QLatin1Char('|') + displayText : target);
+    if (!closedLink.hasMatch()) {
+        cursor.insertText(QStringLiteral("]]"));
+        cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, 2);
+    }
+    cursor.endEditBlock();
+    editor->setTextCursor(cursor);
+}
+
 QTextCursor Utils::MarkdownFormatting::fullLineSelectionCursor(const QPlainTextEdit *editor) {
     QTextCursor cursor = editor->textCursor();
     if (!cursor.hasSelection()) {

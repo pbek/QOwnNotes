@@ -492,6 +492,11 @@ static QString stripNoteExtension(const QString &fileName) {
     return QFileInfo(fileName).completeBaseName();
 }
 
+static QString wikiLinkPath(const QString &subFolderPath, const QString &noteName) {
+    const QString path = QLatin1Char('/') + noteName;
+    return subFolderPath.isEmpty() ? path : QLatin1Char('/') + subFolderPath + path;
+}
+
 static WikiLinkParts parseWikiLinkTarget(QString target, int currentNoteSubFolderId,
                                          const QString &connectionName = QStringLiteral("memory")) {
     WikiLinkParts parts;
@@ -1962,23 +1967,144 @@ Note Note::resolveNoteLinkTarget(const QString &target, int currentNoteSubFolder
     return selectBestWikiLinkMatch(parts.noteName, -1, connectionName);
 }
 
-QString Note::wikiEmbedTarget(const Note &source) const {
-    if (!isFetched() || !source.isFetched() || isSameFile(source) || hasEncryptedNoteText()) {
-        return {};
-    }
+/**
+ * Returns a wiki link target that leads to this note from the subfolder, or an empty
+ * string if a wiki link can't address the note
+ */
+QString Note::wikiLinkTarget(int currentNoteSubFolderId) const {
     static const QRegularExpression invalidTarget(QStringLiteral(R"([\[\]#|\r\n])"));
-    const QString folder = relativeNoteSubFolderPath();
-    const QString qualifiedPrefix =
-        folder.isEmpty() ? QStringLiteral("/") : QStringLiteral("/") + folder + QLatin1Char('/');
+    const QString subFolderPath = relativeNoteSubFolderPath();
     for (const QString &name : {getName(), stripNoteExtension(getFileName())}) {
-        for (const QString &target : {name, qualifiedPrefix + name}) {
+        for (const QString &target : {name, wikiLinkPath(subFolderPath, name)}) {
             if (!target.contains(invalidTarget) &&
-                resolveNoteLinkTarget(target, source.getNoteSubFolderId()).getId() == getId()) {
+                resolveNoteLinkTarget(target, currentNoteSubFolderId).getId() == getId()) {
                 return target;
             }
         }
     }
     return {};
+}
+
+/**
+ * Returns the names of the note and then their paths, which can lead to the note if they
+ * are the target of a wiki link
+ */
+static QStringList wikiLinkTargets(const Note &note, const QString &subFolderPath) {
+    QStringList names;
+    for (const QString &name : {note.getName(), stripNoteExtension(note.getFileName())}) {
+        if (name == name.trimmed() && !name.contains(QLatin1Char('/')) &&
+            !names.contains(name, Qt::CaseInsensitive)) {
+            names.append(name);
+        }
+    }
+    QStringList targets = names;
+    for (const QString &name : Utils::asConst(names)) {
+        targets.append(wikiLinkPath(subFolderPath, name));
+    }
+    return targets;
+}
+
+/**
+ * Finds the note names, paths and YAML aliases that contain the filter text
+ */
+QVector<WikiLinkCompletion> Note::wikiLinkCompletions(const QString &filterText,
+                                                      int currentNoteSubFolderId) {
+    // Reuse the aliases of unchanged front matter. The text itself is the key, so
+    // edited, moved or removed notes and other note folders can't leave stale aliases.
+    static QHash<QString, QStringList> aliasCache;
+    QHash<QString, QStringList> currentAliases;
+    QHash<QString, int> aliasCounts;
+    QHash<QString, int> targetCounts;
+    QVector<QPair<const Note *, QString>> aliasMatches;
+    QSet<QString> names;
+
+    const QVector<Note> notes = fetchAll();
+    for (const Note &note : notes) {
+        const QString subfolderPath = note.relativeNoteSubFolderPath();
+        names.insert(note.getName());
+        if (!subfolderPath.isEmpty()) {
+            names.insert(subfolderPath + QLatin1Char('/') + note.getName());
+        }
+        const QStringList targets = wikiLinkTargets(note, subfolderPath);
+        for (const QString &target : targets) {
+            ++targetCounts[target.toCaseFolded()];
+        }
+
+        const int bodyStart = Utils::NoteFrontMatter::bodyStart(note._noteText);
+        if (bodyStart == 0) {
+            continue;
+        }
+        const QString frontMatter = note._noteText.left(bodyStart);
+        const auto cached = aliasCache.constFind(frontMatter);
+        const QStringList aliases = cached == aliasCache.constEnd()
+                                        ? Utils::NoteFrontMatter(frontMatter).aliases()
+                                        : cached.value();
+        currentAliases.insert(frontMatter, aliases);
+        const QStringList matches = aliases.filter(filterText, Qt::CaseInsensitive);
+        if (matches.isEmpty() || note.hasEncryptedNoteText()) {
+            continue;
+        }
+        for (const QString &alias : matches) {
+            ++aliasCounts[alias.toCaseFolded()];
+            aliasMatches.append({&note, alias});
+        }
+    }
+    aliasCache = std::move(currentAliases);
+
+    QVector<WikiLinkCompletion> completions;
+    for (const QString &name : Utils::asConst(names)) {
+        if (name != filterText && name.contains(filterText, Qt::CaseInsensitive)) {
+            completions.append({name, name, QString()});
+        }
+    }
+    // A link trims the names in its target, the preview decodes "%"
+    static const QRegularExpression unsafeTarget(QStringLiteral(R"([\[\]#|%\r\n]|\s/|/\s)"),
+                                                 QRegularExpression::UseUnicodePropertiesOption);
+    for (const auto &match : Utils::asConst(aliasMatches)) {
+        const Note &note = *match.first;
+        const QString subfolderPath = note.relativeNoteSubFolderPath();
+        const bool isInCurrentSubFolder = note.getNoteSubFolderId() == currentNoteSubFolderId;
+        QString target;
+        // A target that no other note has always leads to the note, while a shared name leads
+        // to the note that was modified last. A name in the current subfolder comes first.
+        const QStringList candidates = wikiLinkTargets(note, subfolderPath);
+        for (const QString &candidate : candidates) {
+            // MD4C ignores wiki links with a target of more than 100 bytes
+            if (candidate.contains(unsafeTarget) || candidate.toUtf8().size() > 100) {
+                continue;
+            }
+            const QString path = wikiLinkPath(subfolderPath, candidate);
+            if (targetCounts.value(candidate.toCaseFolded()) == 1 ||
+                (isInCurrentSubFolder && targetCounts.value(path.toCaseFolded()) == 1)) {
+                target = candidate;
+                break;
+            }
+        }
+        if (target.isEmpty()) {
+            target = note.wikiLinkTarget(currentNoteSubFolderId);
+        }
+        if (target.isEmpty()) {
+            continue;
+        }
+        const bool isSharedAlias = aliasCounts.value(match.second.toCaseFolded()) > 1;
+        completions.append(
+            {match.second + QStringLiteral(" → ") +
+                 (isSharedAlias ? note.relativeNoteFilePath(QStringLiteral("/")) : note.getName()),
+             target, match.second});
+    }
+    std::sort(completions.begin(), completions.end(),
+              [](const WikiLinkCompletion &a, const WikiLinkCompletion &b) {
+                  const int order = a.label.compare(b.label, Qt::CaseInsensitive);
+                  return order == 0 ? a.label < b.label : order < 0;
+              });
+    return completions;
+}
+
+QString Note::wikiEmbedTarget(const Note &source) const {
+    if (!isFetched() || !source.isFetched() || isSameFile(source) || hasEncryptedNoteText()) {
+        return {};
+    }
+    return wikiLinkTarget(source.getNoteSubFolderId());
 }
 
 int Note::fetchNoteIdByName(const QString &name, int noteSubFolderId) {

@@ -10,6 +10,10 @@
 - The note editor’s **List operations** context menu now lets you check (`[x]`),
   uncheck (`[ ]`), or disable (`[-]`) checkboxes on selected lines. You can also
   right-click a single checkbox line without selecting it.
+- The wiki-link suggestions in the note editor now include the names from an
+  **`aliases` list** in the YAML front matter of your notes. For example, typing
+  `[[AI` can insert `[[Artificial Intelligence|AI]]`
+  (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
 - Added more Swedish, French, Russian, German, Dutch, Italian, Chinese Simplified,
   Spanish, Hungarian, Chinese Traditional, Korean, Croatian translation (thank you,
   yeagersthlm, jd-develop, pbek, VenusGirl, milotype)
