@@ -10,6 +10,9 @@
 - The note editor’s **List operations** context menu now lets you check (`[x]`),
   uncheck (`[ ]`), or disable (`[-]`) checkboxes on selected lines. You can also
   right-click a single checkbox line without selecting it.
+- The macOS Qt 6 build now uses Qt 6.10.3, which fixes a crash when pasting
+  images copied from a browser
+  (for [#3920](https://github.com/pbek/QOwnNotes/issues/3920), thank you, @NivMiz0).
 - Added more Swedish, French, Russian, German, Dutch, Italian, Chinese Simplified,
   Spanish, Hungarian, Chinese Traditional, Korean, Croatian translation (thank you,
   yeagersthlm, jd-develop, pbek, VenusGirl, milotype)
