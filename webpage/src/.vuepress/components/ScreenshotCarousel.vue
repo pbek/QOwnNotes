@@ -2,6 +2,7 @@
   <v-carousel
     v-if="isMounted"
     :key="carouselKey"
+    :class="{ 'featured-carousel': featured }"
     cycle
     show-arrows-on-hover
     height="auto"
@@ -222,25 +223,34 @@ onMounted(() => {
 .v-carousel img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   display: block;
 }
 
+.featured-carousel img {
+  aspect-ratio: 16 / 10;
+}
+
 .v-carousel-item {
-  position: relative;
   padding-bottom: 50px; /* Space for controls */
 }
 
 .sheet {
   background: rgba(0, 0, 0, 0.7);
   color: white;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
+  /* Reserve the same space for single-line and wrapped captions. */
+  min-height: calc(2lh + 1rem);
+  display: grid;
+  place-items: center;
   text-align: center;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
-  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .sheet {
+    min-height: calc(3lh + 1rem);
+  }
 }
 
 /* Ensure carousel controls don't overlap with text */
