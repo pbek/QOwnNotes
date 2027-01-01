@@ -169,26 +169,70 @@ void TestMarkdownFormatToolbar::testCompleteWikiLink_data() {
     QTest::newRow("alias") << "See [[ai^" << "AI" << "See [[Artificial Intelligence|AI^]]";
     QTest::newRow("closed link") << "[[^]] now" << "AI" << "[[Artificial Intelligence|AI^]] now";
     QTest::newRow("inside a target") << "[[A^I ]]" << "AI" << "[[Artificial Intelligence|AI^]]";
+    QTest::newRow("target with brackets")
+        << "[[^[2026] AI [a [b]]]]" << "AI" << "[[Artificial Intelligence|AI^]]";
+    QTest::newRow("target with escaped brackets")
+        << "[[AI^ \\[\u00E9 & \\x \\\\\\]|y]]" << "AI" << "[[Artificial Intelligence^|y]]";
+    QTest::newRow("target of 100 bytes") << "[[^/" + QString(99, QLatin1Char('x')) + "|y]]" << "AI"
+                                         << "[[Artificial Intelligence^|y]]";
     QTest::newRow("embed") << "![[AI^" << "AI" << "![[Artificial Intelligence^]]";
+    QTest::newRow("closed embed") << "![[A^I]]" << "AI" << "![[Artificial Intelligence^]]";
+    QTest::newRow("closed embed with heading")
+        << "![[AI^#Uses]]" << "AI" << "![[Artificial Intelligence^#Uses]]";
     QTest::newRow("existing display text")
         << "[[A^I|robots]]" << "AI" << "[[Artificial Intelligence^|robots]]";
     QTest::newRow("existing heading")
         << "[[AI^#Uses]]" << "AI" << "[[Artificial Intelligence^#Uses]]";
-    for (const char *text : {" x|\\]]", " `]]`", "|``]]``", " <!-- ]] -->", "|<!-- ]] -->"}) {
-        QTest::addRow("bracket that doesn't close the link: %s", text)
+    // Headings and display texts that stay in a closed link
+    for (const char *text :
+         {"|\\*`x` <b>y</b>", "|supports [drafts]", "|[a [b]] c", "|`array[i]` x", "|`a[` x",
+          "|`C:\\`", "|\\[ \u00E9\U0001F600", "|![a](b)", "#Uses [x]|y"}) {
+        QTest::addRow("closed link: %s", text)
+            << QStringLiteral("[[AI^") + QString::fromUtf8(text) + QStringLiteral("]]") << "AI"
+            << QStringLiteral("[[Artificial Intelligence^") + QString::fromUtf8(text) +
+                   QStringLiteral("]]");
+    }
+    QTest::newRow("display text on two lines")
+        << "> [[AI^|two\n> lines]]" << "AI" << "> [[Artificial Intelligence^|two\n> lines]]";
+    QTest::newRow("closed link in a table") << "|a|b|\n|-|-|\n|[[AI^|x]]|y|" << "AI"
+                                            << "|a|b|\n|-|-|\n|[[Artificial Intelligence^|x]]|y|";
+    QTest::newRow("closed link in code") << "```\n[[AI^ (x)#a > b|`c` > d]]\n```" << "AI"
+                                         << "```\n[[Artificial Intelligence^#a > b|`c` > d]]\n```";
+    QTest::newRow("closed link in a footnote")
+        << "[^1]: [[AI^|`[x`]]" << "AI" << "[^1]: [[Artificial Intelligence^|`[x`]]";
+    // Brackets that don't close the link
+    for (const char *text : {" x|\\]]", " `]]`", "|``]]``", " <!-- ]] -->", "|<!-- ]] -->",
+                             " and [[B]]", "|[[B]]|", "\n]]", "|a\n\n]]", "|a\n- ]]"}) {
+        QTest::addRow("open link: %s", QByteArray(text).replace('\n', "\\n").constData())
             << QStringLiteral("[[AI^") + text << "AI"
             << QStringLiteral("[[Artificial Intelligence|AI^]]") + text;
     }
-    QTest::newRow("formatted display text")
-        << "[[AI^|\\*`x` <b>y</b>]]" << "AI" << "[[Artificial Intelligence^|\\*`x` <b>y</b>]]";
-    QTest::newRow("one automatic bracket")
-        << "- [ ] 1] [[A]] [[^]" << "AI" << "- [ ] 1] [[A]] [[Artificial Intelligence|AI^]]";
-    QTest::newRow("bracket of outer text")
-        << "[see \\] [[^]" << "AI" << "[see \\] [[Artificial Intelligence|AI^]]]";
-    QTest::newRow("table cell") << "|[[AI^|[[B]]|" << "AI"
-                                << "|[[Artificial Intelligence|AI^]]|[[B]]|";
-    QTest::newRow("second line") << "[[A]]\n[[AI^\n]]" << "AI"
-                                 << "[[A]]\n[[Artificial Intelligence|AI^]]\n]]";
+    QTest::newRow("open link with a link in the display text")
+        << "[[AI^ x|[y]]]\n\n[y]: z" << "AI"
+        << "[[Artificial Intelligence|AI^]] x|[y]]]\n\n[y]: z";
+    QTest::newRow("open link in code")
+        << "Start with `[[AI^`, end with `]]`" << "AI"
+        << "Start with `[[Artificial Intelligence|AI^]]`, end with `]]`";
+    QTest::newRow("open link in HTML") << "<b x=\"[[AI^\" y=\"]]\">" << "AI"
+                                       << "<b x=\"[[Artificial Intelligence|AI^]]\" y=\"]]\">";
+    QTest::newRow("open link in a table")
+        << "|a|b|\n|-|-|\n|[[AI^ x|y|\n|a|]]|" << "AI"
+        << "|a|b|\n|-|-|\n|[[Artificial Intelligence|AI^]] x|y|\n|a|]]|";
+    // Automatic bracket closing adds one bracket if "[[" is typed
+    for (const char *text : {"See", "- [ ] 1] [[A]]", "Use `items[` then", "Use `a\nitems[` then",
+                             "\\[", "\\\\[x]", "$[0, 1)$", "<b title=\"[\">", "[x](y \"[\")",
+                             "[a [b] c]", "[![a](b)](c)", "- [0, 1)\n- x"}) {
+        QTest::addRow("automatic bracket: %s", QByteArray(text).replace('\n', "\\n").constData())
+            << QString::fromUtf8(text) + QStringLiteral(" [[^]") << "AI"
+            << QString::fromUtf8(text) + QStringLiteral(" [[Artificial Intelligence|AI^]]");
+    }
+    for (const char *text : {"[see \\]", "\\\\[", "[see `]`", "[see [a](b) and", "[see\nthe"}) {
+        QTest::addRow("bracket of outer text: %s",
+                      QByteArray(text).replace('\n', "\\n").constData())
+            << QString::fromUtf8(text) + QStringLiteral(" [[^]\n\n# AI") << "AI"
+            << QString::fromUtf8(text) +
+                   QStringLiteral(" [[Artificial Intelligence|AI^]]]\n\n# AI");
+    }
 }
 
 void TestMarkdownFormatToolbar::testCompleteWikiLink() {
@@ -196,9 +240,10 @@ void TestMarkdownFormatToolbar::testCompleteWikiLink() {
     QFETCH(QString, displayText);
     QFETCH(QString, expected);
 
-    const int position = int(text.indexOf(QLatin1Char('^')));
+    // The first "^" can belong to a footnote
+    const int position = int(text.lastIndexOf(QLatin1Char('^')));
     text.remove(position, 1);
-    const int start = int(text.lastIndexOf(QStringLiteral("[["), position - 1)) + 2;
+    const int start = int(text.left(position).lastIndexOf(QStringLiteral("[["))) + 2;
     QPlainTextEdit editor;
     editor.setPlainText(text);
     selectText(editor, position, position);
