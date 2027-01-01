@@ -76,6 +76,7 @@ namespace {
 // The state of a wiki link before its completion
 struct WikiLinkInfo {
     int targetEnd = -1;    // -1 if the link isn't closed
+    QString heading;
     bool isInBrackets = false;    // There is an open bracket before the link
 };
 }    // namespace
@@ -179,8 +180,13 @@ static WikiLinkInfo inspectWikiLink(const QPlainTextEdit *editor, int start) {
     if (end >= 0) {
         const int headingStart = int(text.indexOf(QLatin1Char('#'), cursorPosition));
         link.targetEnd = headingStart < 0 ? end : qMin(headingStart, end);
+        link.heading = text.mid(link.targetEnd, end - link.targetEnd);
     }
     return link;
+}
+
+QString Utils::MarkdownFormatting::wikiLinkHeading(const QPlainTextEdit *editor, int start) {
+    return inspectWikiLink(editor, start).heading;
 }
 
 void Utils::MarkdownFormatting::completeWikiLink(QPlainTextEdit *editor, int start,

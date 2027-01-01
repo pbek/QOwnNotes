@@ -14,6 +14,7 @@ class TestMarkdownFormatToolbar : public QObject {
     void testCodeAndLinks();
     void testCompleteWikiLink_data();
     void testCompleteWikiLink();
+    void testWikiLinkHeading();
     void testInsertCallout_data();
     void testInsertCallout();
     void testActionStateAndMenu();

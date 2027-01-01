@@ -129,7 +129,8 @@ class Note {
     static Note resolveNoteEmbed(const QString &target, int currentNoteSubFolderId);
     static QRegularExpressionMatch matchNoteEmbedLine(const QString &line);
     static QVector<WikiLinkCompletion> wikiLinkCompletions(const QString &filterText,
-                                                           int currentNoteSubFolderId);
+                                                           int currentNoteSubFolderId,
+                                                           const QString &heading = QString());
     QString wikiEmbedTarget(const Note &source) const;
     QStringList wikiEmbedHeadings();
     static QString wikiHeadingLabel(const QString &markdown);
@@ -597,7 +598,6 @@ class Note {
     class NoteEmbedRenderer;
     static Note resolveNoteLinkTarget(const QString &target, int currentNoteSubFolderId,
                                       const QString &connectionName = QStringLiteral("memory"));
-    QString wikiLinkTarget(int currentNoteSubFolderId) const;
     MarkdownBody renderMarkdownBody(QString str, const QString &notesPath, bool forExport,
                                     bool embedded, bool wikiLinks, bool noteEmbeds);
     QString renderMarkdownHtml(QString str, const QString &notesPath, int maxImageWidth,

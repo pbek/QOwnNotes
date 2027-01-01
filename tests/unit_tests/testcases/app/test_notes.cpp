@@ -3922,10 +3922,12 @@ void TestNotes::testWikiLinkCompletions() {
              (QStringList{alias + QStringLiteral(" → ") + name, name, path,
                           secondAlias + QStringLiteral(" → ") + name}));
 
-    // A wiki link can't address a note with a "#" in its name
-    const QString sharpAlias = uniqueTestName(QStringLiteral("CSharp"));
-    createTestNote(uniqueTestName(QStringLiteral("C# basics")), 0, textWithAliases({sharpAlias}));
-    QVERIFY(Note::wikiLinkCompletions(sharpAlias, 0).isEmpty());
+    // A wiki link can't address a note with a "#" in its name or with a very long name
+    for (const QString &noteName : {QStringLiteral("C# basics"), QString(101, QLatin1Char('x'))}) {
+        const QString noteAlias = uniqueTestName(QStringLiteral("Alias"));
+        createTestNote(uniqueTestName(noteName), 0, textWithAliases({noteAlias}));
+        QVERIFY(Note::wikiLinkCompletions(noteAlias, 0).isEmpty());
+    }
 }
 
 void TestNotes::testWikiLinkAliasCompletionsForSharedNames() {
@@ -3988,6 +3990,54 @@ void TestNotes::testWikiLinkAliasCompletionsForSharedNames() {
         QVERIFY(longTitle.store());
         QCOMPARE(Note::wikiLinkCompletions(longAlias, nested.getId()).at(0).target, fileName);
     }
+}
+
+void TestNotes::testWikiLinkAliasCompletionsInPreview_data() {
+    QTest::addColumn<QString>("title");
+    QTest::addColumn<QString>("heading");
+    QTest::addColumn<bool>("isUsable");
+
+    QTest::newRow("100 bytes") << QString(100, QLatin1Char('x')) << "" << true;
+    QTest::newRow("101 bytes") << QString(101, QLatin1Char('x')) << "" << false;
+    QTest::newRow("102 bytes") << QString(51, QChar(0xE9)) << "" << false;
+    QTest::newRow("101 bytes with heading") << QString(96, QLatin1Char('x')) << "#Uses" << false;
+    QTest::newRow("percent sign at the end") << "Up 50%" << "" << true;
+    QTest::newRow("percent sign before a heading") << "Up 50%" << "#Uses" << false;
+    QTest::newRow("percent sign") << "100% sure" << "" << false;
+    QTest::newRow("percent sign in the heading") << "AI" << "#100% sure" << true;
+    QTest::newRow("ampersand") << "R&D" << "" << true;
+    QTest::newRow("entity") << "R&amp;D" << "" << false;
+    QTest::newRow("backslash") << "a\\b" << "" << true;
+    QTest::newRow("escape") << "a\\_b" << "" << false;
+    QTest::newRow("backslash at the end") << "C:\\" << "" << false;
+    QTest::newRow("brackets") << "AI [draft]" << "" << false;
+    QTest::newRow("pipe in code") << "`a | b`" << "" << false;
+    QTest::newRow("angle brackets") << "List<T> <a@example.com>" << "" << true;
+    QTest::newRow("file link") << "Using <stdio.h>" << "" << false;
+}
+
+void TestNotes::testWikiLinkAliasCompletionsInPreview() {
+    QFETCH(QString, title);
+    QFETCH(QString, heading);
+    QFETCH(bool, isUsable);
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+
+    // The file name is used if the preview can't link to the title
+    const QString fileName = uniqueTestName(QStringLiteral("file"));
+    const QString alias = uniqueTestName(QStringLiteral("Alias"));
+    Note note = createTestNote(fileName, 0, textWithAliases({alias}));
+    note.setName(title);
+    QVERIFY(note.store());
+    const auto completions = Note::wikiLinkCompletions(alias, 0, heading);
+    QCOMPARE(completions.size(), 1);
+    const QString target = completions.at(0).target;
+    QCOMPARE(target, isUsable ? title : fileName);
+
+    Note host;
+    host.setNoteText(QStringLiteral("[[%1%2|%3]]").arg(target, heading, alias));
+    const QString html = host.toMarkdownHtml(QString(), 980, true);
+    QVERIFY(html.contains(QStringLiteral("<a class=\"wikilink\" href=\"wikilink:") +
+                          QString::fromUtf8(QUrl::toPercentEncoding(target))));
 }
 
 void TestNotes::testWikiLinkAliasCompletionsAfterChanges() {

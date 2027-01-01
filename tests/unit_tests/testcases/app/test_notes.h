@@ -135,6 +135,8 @@ class TestNotes : public QObject {
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
     void testWikiLinkCompletions();
     void testWikiLinkAliasCompletionsForSharedNames();
+    void testWikiLinkAliasCompletionsInPreview_data();
+    void testWikiLinkAliasCompletionsInPreview();
     void testWikiLinkAliasCompletionsAfterChanges();
     void testCalloutRendering_data();
     void testCalloutRendering();

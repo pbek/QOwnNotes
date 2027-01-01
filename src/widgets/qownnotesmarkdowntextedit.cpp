@@ -1698,7 +1698,8 @@ bool QOwnNotesMarkdownTextEdit::wikiLinkAutoComplete(
 
     auto *mainWindow = MainWindow::instance();
     completions = Note::wikiLinkCompletions(
-        context.filterText, mainWindow ? mainWindow->getCurrentNote().getNoteSubFolderId() : -1);
+        context.filterText, mainWindow ? mainWindow->getCurrentNote().getNoteSubFolderId() : -1,
+        Utils::MarkdownFormatting::wikiLinkHeading(this, context.startPosition));
     return !completions.isEmpty();
 }
 

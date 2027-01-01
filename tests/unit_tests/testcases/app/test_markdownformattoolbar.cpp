@@ -256,6 +256,19 @@ void TestMarkdownFormatToolbar::testCompleteWikiLink() {
     QCOMPARE(editor.toPlainText(), text);
 }
 
+void TestMarkdownFormatToolbar::testWikiLinkHeading() {
+    QPlainTextEdit editor;
+    const auto heading = [&editor](const QString &text) {
+        editor.setPlainText(text);
+        selectText(editor, 4, 4);
+        return Utils::MarkdownFormatting::wikiLinkHeading(&editor, 2);
+    };
+    QCOMPARE(heading(QStringLiteral("[[AI#Uses]]")), QStringLiteral("#Uses"));
+    QCOMPARE(heading(QStringLiteral("[[AI x#Uses [y]|z]]")), QStringLiteral("#Uses [y]"));
+    QVERIFY(heading(QStringLiteral("[[AI|x#y]]")).isEmpty());
+    QVERIFY(heading(QStringLiteral("[[AI #tag")).isEmpty());
+}
+
 void TestMarkdownFormatToolbar::testInsertCallout_data() {
     QTest::addColumn<QString>("text");
     QTest::addColumn<int>("start");
