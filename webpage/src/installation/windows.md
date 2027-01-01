@@ -24,6 +24,11 @@ like `C:\Program Files (x86)` or `C:\Program Files`.
 
 You can then directly run `QOwnNotes.exe` from your `QOwnNotes` folder, no installation is required.
 
+### Windows on ARM
+
+For PCs with an ARM processor there is a native archive called `QOwnNotes-arm64.zip`.
+It has no **automatic updater**, the update dialog opens the download page instead.
+
 ### Portable mode
 
 Use `QOwnNotesPortable.bat` to run QOwnNotes in **portable mode** where everything (including your notes) will only be

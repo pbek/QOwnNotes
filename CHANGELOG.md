@@ -1,5 +1,11 @@
 # QOwnNotes Changelog
 
+## 27.1.1
+
+- There now is a native **Windows ARM64** build, `QOwnNotes-arm64.zip`. It opens the
+  download page for updates instead of using the in-app updater
+  (for [#3922](https://github.com/pbek/QOwnNotes/issues/3922)).
+
 ## 27.1.0
 
 - Fixed a bug that could remove text between links on the same line when

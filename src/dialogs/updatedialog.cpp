@@ -89,11 +89,13 @@ UpdateDialog::UpdateDialog(QWidget *parent, const QString &changesHtml, const QS
         QIcon::fromTheme("svn-update", QIcon(":/icons/breeze-qownnotes/16x16/svn-update.svg")));
     ui->buttonBox->addButton(_updateButton, QDialogButtonBox::ActionRole);
 
-#ifdef Q_OS_LINUX
+#if defined(Q_OS_LINUX) || (defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64))
     QString release = qApp->property("release").toString();
 
-    // under Linux automatic updates are only available for the AppImage
+    // under Linux automatic updates are only available for the AppImage,
+    // on Windows ARM64 they would install the x64 version
     if (release != "AppImage") {
+        ui->permissionLabel->hide();
         ui->buttonBox->removeButton(_updateButton);
         button->setText(tr("&Download latest"));
         button->setToolTip(tr("Open the download of the new version in your browser"));
