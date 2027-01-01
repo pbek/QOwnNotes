@@ -374,8 +374,15 @@ bool Utils::Git::commitAll(const QString &path, const QString &message) {
         parent_count = parent ? 1 : 0;
     }
 
+#if defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64)
+    // MSVC miscompiles the variadic git_commit_create_v() for Windows ARM64, which then crashes
+    const git_commit *parents[] = {parent};
+    int error = git_commit_create(&commit_oid, repo, "HEAD", sig, sig, nullptr,
+                                  message.toUtf8().constData(), tree, parent_count, parents);
+#else
     int error = git_commit_create_v(&commit_oid, repo, "HEAD", sig, sig, nullptr,
                                     message.toUtf8().constData(), tree, parent_count, parent);
+#endif
 
     git_signature_free(sig);
     git_tree_free(tree);
