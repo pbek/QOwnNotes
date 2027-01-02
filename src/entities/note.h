@@ -34,6 +34,15 @@ struct LinkHit {
     QString text;
 };
 
+struct WikiLinkCompletion {
+    // Text of the suggestion in the popup
+    QString label;
+    // Link target that leads to the note
+    QString target;
+    // Display text of the link, only set if an alias was matched
+    QString alias;
+};
+
 struct NoteSearchTerm {
     QString text;
     QString namePrefix;
@@ -119,6 +128,9 @@ class Note {
                                 const QString &connectionName = QStringLiteral("memory"));
     static Note resolveNoteEmbed(const QString &target, int currentNoteSubFolderId);
     static QRegularExpressionMatch matchNoteEmbedLine(const QString &line);
+    static QVector<WikiLinkCompletion> wikiLinkCompletions(const QString &filterText,
+                                                           int currentNoteSubFolderId,
+                                                           const QString &heading = QString());
     QString wikiEmbedTarget(const Note &source) const;
     QStringList wikiEmbedHeadings();
     static QString wikiHeadingLabel(const QString &markdown);

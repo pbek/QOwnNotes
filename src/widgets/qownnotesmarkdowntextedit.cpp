@@ -466,7 +466,6 @@ static void addMarkdownRangeCandidate(const QString &blockText,
 struct WikiLinkCompletionContext {
     QString filterText;
     int startPosition = -1;
-    int cursorPosition = -1;
 };
 
 static bool currentWikiLinkCompletionContext(const QPlainTextEdit *edit,
@@ -498,7 +497,6 @@ static bool currentWikiLinkCompletionContext(const QPlainTextEdit *edit,
 
     context.filterText = candidate.trimmed();
     context.startPosition = block.position() + openPos + 2;
-    context.cursorPosition = cursor.position();
     return true;
 }
 }    // namespace
@@ -1460,12 +1458,9 @@ void QOwnNotesMarkdownTextEdit::onAutoCompleteRequested() {
         return;
     }
 
-    QString wikiFilterText;
-    int wikiReplaceLength = 0;
-    QStringList wikiResultList;
+    QVector<WikiLinkCompletion> wikiCompletions;
     const bool wikiContextActive =
-        Note::isWikiLinkSupportEnabled() &&
-        wikiLinkAutoComplete(wikiResultList, wikiFilterText, wikiReplaceLength);
+        Note::isWikiLinkSupportEnabled() && wikiLinkAutoComplete(wikiCompletions);
 
     // Don't treat typing inside a wiki-link target as an activation request.
     // This prevents completing the leading "[[" from opening or creating the note.
@@ -1512,9 +1507,12 @@ void QOwnNotesMarkdownTextEdit::onAutoCompleteRequested() {
     QMenu menu;
 
     if (wikiContextActive) {
-        for (const QString &text : Utils::asConst(wikiResultList)) {
-            auto *action = menu.addAction(text);
-            action->setData(text);
+        for (int i = 0; i < wikiCompletions.size(); ++i) {
+            // Ampersands in names and aliases are literal, not menu mnemonics
+            QString label = wikiCompletions.at(i).label;
+            label.replace(QLatin1Char('&'), QStringLiteral("&&"));
+            auto *action = menu.addAction(label);
+            action->setData(i);
             action->setWhatsThis(QStringLiteral("wikilink-autocomplete"));
         }
     }
@@ -1598,18 +1596,9 @@ void QOwnNotesMarkdownTextEdit::onAutoCompleteRequested() {
                     return;
                 }
 
-                QTextCursor c = textCursor();
-                c.setPosition(context.startPosition, QTextCursor::MoveAnchor);
-                c.setPosition(context.cursorPosition, QTextCursor::KeepAnchor);
-                c.insertText(text);
-
-                const QString rightText = toPlainText().mid(c.position(), 2);
-                if (rightText != QStringLiteral("]]")) {
-                    c.insertText(QStringLiteral("]]"));
-                    c.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, 2);
-                }
-
-                setTextCursor(c);
+                const auto &completion = wikiCompletions.at(selectedItem->data().toInt());
+                Utils::MarkdownFormatting::completeWikiLink(this, context.startPosition,
+                                                            completion.target, completion.alias);
             } else if (type == QStringLiteral("autocomplete")) {
                 // overwrite the currently written word
                 insertAutoCompletedText(text);
@@ -1700,39 +1689,18 @@ bool QOwnNotesMarkdownTextEdit::autoComplete(QStringList &resultList) const {
     return true;
 }
 
-bool QOwnNotesMarkdownTextEdit::wikiLinkAutoComplete(QStringList &resultList, QString &filterText,
-                                                     int &replaceLength) const {
+bool QOwnNotesMarkdownTextEdit::wikiLinkAutoComplete(
+    QVector<WikiLinkCompletion> &completions) const {
     WikiLinkCompletionContext context;
     if (!currentWikiLinkCompletionContext(this, context)) {
         return false;
     }
 
-    filterText = context.filterText;
-    replaceLength = context.cursorPosition - context.startPosition;
-
-    QSet<QString> results;
-    const QVector<Note> notes = Note::fetchAll();
-    for (const Note &note : notes) {
-        results.insert(note.getName());
-
-        const QString subfolderPath = note.relativeNoteSubFolderPath();
-        if (!subfolderPath.isEmpty()) {
-            results.insert(subfolderPath + QStringLiteral("/") + note.getName());
-        }
-    }
-
-    resultList = results.values();
-    std::sort(resultList.begin(), resultList.end(),
-              [](const QString &a, const QString &b) { return a.toLower() < b.toLower(); });
-
-    if (!filterText.isEmpty()) {
-        resultList = resultList.filter(QRegularExpression(
-            QRegularExpression::escape(filterText), QRegularExpression::CaseInsensitiveOption));
-    }
-
-    resultList.removeDuplicates();
-    resultList.removeAll(filterText);
-    return !resultList.isEmpty();
+    auto *mainWindow = MainWindow::instance();
+    completions = Note::wikiLinkCompletions(
+        context.filterText, mainWindow ? mainWindow->getCurrentNote().getNoteSubFolderId() : -1,
+        Utils::MarkdownFormatting::wikiLinkHeading(this, context.startPosition));
+    return !completions.isEmpty();
 }
 
 /**

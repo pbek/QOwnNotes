@@ -15,6 +15,7 @@ class QDragMoveEvent;
 class QDropEvent;
 class MarkdownLspIgnoredRules;
 class QOwnSpellChecker;
+struct WikiLinkCompletion;
 
 #ifdef LANGUAGETOOL_ENABLED
 class QAction;
@@ -148,8 +149,7 @@ class QOwnNotesMarkdownTextEdit : public QMarkdownTextEdit {
      * @return
      */
     bool autoComplete(QStringList &resultList) const;
-    bool wikiLinkAutoComplete(QStringList &resultList, QString &filterText,
-                              int &replaceLength) const;
+    bool wikiLinkAutoComplete(QVector<WikiLinkCompletion> &completions) const;
 
     QString currentBlock() const;
 

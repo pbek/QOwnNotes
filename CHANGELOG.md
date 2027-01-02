@@ -2,6 +2,12 @@
 
 ## 27.1.1
 
+- The wiki-link suggestions in the note editor now include the names from an
+  **`aliases` list** in the YAML front matter of your notes. For example, typing
+  `[[AI` can insert `[[Artificial Intelligence|AI]]`
+  (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
+- Choosing a note from the suggestions that open when you type `[[` no longer
+  leaves an extra `]` behind the link if automatic bracket closing is enabled.
 - There now is a native **Windows ARM64** build, `QOwnNotes-arm64.zip`. It opens the
   download page for updates instead of using the in-app updater
   (for [#3922](https://github.com/pbek/QOwnNotes/issues/3922)).
