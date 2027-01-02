@@ -1,5 +1,14 @@
 # QOwnNotes Changelog
 
+## 27.1.1
+
+- The wiki-link suggestions in the note editor now include the names from an
+  **`aliases` list** in the YAML front matter of your notes. For example, typing
+  `[[AI` can insert `[[Artificial Intelligence|AI]]`
+  (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
+- Choosing a note from the suggestions that open when you type `[[` no longer
+  leaves an extra `]` behind the link if automatic bracket closing is enabled.
+
 ## 27.1.0
 
 - Fixed a bug that could remove text between links on the same line when

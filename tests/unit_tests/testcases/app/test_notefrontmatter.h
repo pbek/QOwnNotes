@@ -12,6 +12,8 @@ class TestNoteFrontMatter : public QObject {
     void invalidEdits();
     void unsupportedYaml_data();
     void unsupportedYaml();
+    void aliases_data();
+    void aliases();
     void panelEdits();
     void panelTypedFields();
     void panelListItems();

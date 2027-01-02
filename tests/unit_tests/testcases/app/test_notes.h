@@ -133,6 +133,11 @@ class TestNotes : public QObject {
     void testWikiLinkSupportDisabledLeavesPlainText();
     void testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes();
     void testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks();
+    void testWikiLinkCompletions();
+    void testWikiLinkAliasCompletionsForSharedNames();
+    void testWikiLinkAliasCompletionsInPreview_data();
+    void testWikiLinkAliasCompletionsInPreview();
+    void testWikiLinkAliasCompletionsAfterChanges();
     void testCalloutRendering_data();
     void testCalloutRendering();
     void testCalloutsKeepQuoteStructure_data();

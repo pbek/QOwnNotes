@@ -11,7 +11,9 @@ autocomplete a name used in the current note folder, or pick one from the dropdo
 
 For a **List** property, use **Add item** to create an entry. Select an entry to
 change its type or value, remove it, or move it up or down. Text entries can
-contain commas and quotes without any YAML escaping.
+contain commas and quotes without any YAML escaping. The entries of a list named
+`aliases` are suggested as other names of the note when you
+[insert a wiki link](../getting-started/markdown.md#wiki-link-aliases).
 
 Unlike [Note tags](note-tags.md), these properties are stored in the Markdown
 file itself. The panel does not edit encrypted notes or unsupported YAML

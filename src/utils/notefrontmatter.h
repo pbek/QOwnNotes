@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 #include <QVector>
 
 namespace Utils {
@@ -41,6 +42,9 @@ class NoteFrontMatter {
 
     Status status() const { return _status; }
     const QVector<Property> &properties() const { return _properties; }
+
+    // Return the text entries of the "aliases" list that can be the display text of a wiki link.
+    QStringList aliases() const;
 
     // An empty old key adds a new property. An invalid edit leaves the source untouched.
     Edit setProperty(const QString &oldKey, const Property &property) const;

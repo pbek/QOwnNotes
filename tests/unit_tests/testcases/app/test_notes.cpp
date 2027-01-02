@@ -3879,6 +3879,192 @@ void TestNotes::testResolveWikiLinkPrefersCurrentSubfolderAndFindsNestedNotes() 
     QVERIFY(rootNote.isFetched());
 }
 
+namespace {
+QString textWithAliases(const QStringList &aliases) {
+    return QStringLiteral("---\naliases: [%1]\n---\n\nNote text\n")
+        .arg(aliases.join(QStringLiteral(", ")));
+}
+
+QStringList completionLabels(const QVector<WikiLinkCompletion> &completions) {
+    QStringList labels;
+    for (const WikiLinkCompletion &completion : completions) {
+        labels << completion.label;
+    }
+    return labels;
+}
+}    // namespace
+
+void TestNotes::testWikiLinkCompletions() {
+    const NoteSubFolder folder = createTestNoteSubFolder(uniqueTestName(QStringLiteral("folder")));
+    const QString name = uniqueTestName(QStringLiteral("Artificial Intelligence"));
+    const QString id = name.section(QLatin1Char('-'), 1);
+    const QString alias = QStringLiteral("AI ") + id;
+    const QString secondAlias = QStringLiteral("Machine intelligence ") + id;
+    createTestNote(name, folder.getId(), textWithAliases({secondAlias, alias}));
+
+    // Names and paths are completed as before
+    const QString path = folder.getName() + QLatin1Char('/') + name;
+    auto completions = Note::wikiLinkCompletions(name.toUpper(), 0);
+    QCOMPARE(completionLabels(completions), (QStringList{name, path}));
+    QCOMPARE(completions.at(0).target, name);
+    QCOMPARE(completions.at(1).target, path);
+    QVERIFY(completions.at(0).alias.isEmpty());
+    QCOMPARE(completionLabels(Note::wikiLinkCompletions(name, 0)), QStringList{path});
+
+    // An alias is still suggested if it was typed in full
+    for (const QString &filterText : {alias, alias.toLower()}) {
+        completions = Note::wikiLinkCompletions(filterText, 0);
+        QCOMPARE(completionLabels(completions), QStringList{alias + QStringLiteral(" → ") + name});
+        QCOMPARE(completions.at(0).target, name);
+        QCOMPARE(completions.at(0).alias, alias);
+    }
+    QCOMPARE(completionLabels(Note::wikiLinkCompletions(id, 0)),
+             (QStringList{alias + QStringLiteral(" → ") + name, name, path,
+                          secondAlias + QStringLiteral(" → ") + name}));
+
+    // A wiki link can't address a note with a "#" in its name or with a very long name
+    for (const QString &noteName : {QStringLiteral("C# basics"), QString(101, QLatin1Char('x'))}) {
+        const QString noteAlias = uniqueTestName(QStringLiteral("Alias"));
+        createTestNote(uniqueTestName(noteName), 0, textWithAliases({noteAlias}));
+        QVERIFY(Note::wikiLinkCompletions(noteAlias, 0).isEmpty());
+    }
+}
+
+void TestNotes::testWikiLinkAliasCompletionsForSharedNames() {
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+    const NoteSubFolder folderA = createTestNoteSubFolder(uniqueTestName(QStringLiteral("a")));
+    const NoteSubFolder folderB = createTestNoteSubFolder(uniqueTestName(QStringLiteral("b")));
+    const QString name = uniqueTestName(QStringLiteral("Shared"));
+    const QString alias = uniqueTestName(QStringLiteral("AI"));
+    const Note noteA = createTestNote(name, folderA.getId(), textWithAliases({alias}));
+    const Note noteB = createTestNote(name, folderB.getId(), textWithAliases({alias.toUpper()}));
+
+    const QString pathA = QStringLiteral("/%1/%2").arg(folderA.getName(), name);
+    const QString pathB = QStringLiteral("/%1/%2").arg(folderB.getName(), name);
+    for (const int currentFolderId : {0, folderA.getId(), folderB.getId()}) {
+        const auto completions = Note::wikiLinkCompletions(alias, currentFolderId);
+        QCOMPARE(completionLabels(completions),
+                 (QStringList{alias + QStringLiteral(" → %1/%2.md").arg(folderA.getName(), name),
+                              alias.toUpper() +
+                                  QStringLiteral(" → %1/%2.md").arg(folderB.getName(), name)}));
+        QCOMPARE(Note::resolveWikiLink(completions.at(0).target, currentFolderId).getId(),
+                 noteA.getId());
+        QCOMPARE(Note::resolveWikiLink(completions.at(1).target, currentFolderId).getId(),
+                 noteB.getId());
+    }
+    // Without a path, the link would follow the note that was modified last
+    auto completions = Note::wikiLinkCompletions(alias, 0);
+    QCOMPARE(completions.at(0).target, pathA);
+    QCOMPARE(completions.at(1).target, pathB);
+    completions = Note::wikiLinkCompletions(alias, folderA.getId());
+    QCOMPARE(completions.at(0).target, name);
+    QCOMPARE(completions.at(1).target, pathB);
+
+    // Only the file name tells notes with the same title in one subfolder apart
+    const QString fileName = uniqueTestName(QStringLiteral("draft"));
+    const QString draftAlias = uniqueTestName(QStringLiteral("Draft"));
+    Note draft = createTestNote(fileName, folderA.getId(), textWithAliases({draftAlias}));
+    draft.setName(name);
+    QVERIFY(draft.store());
+    QCOMPARE(Note::wikiLinkCompletions(draftAlias, 0).at(0).target, fileName);
+    createTestNote(fileName, folderB.getId());
+    QCOMPARE(Note::wikiLinkCompletions(draftAlias, folderA.getId()).at(0).target, fileName);
+    QCOMPARE(Note::wikiLinkCompletions(draftAlias, 0).at(0).target,
+             QStringLiteral("/%1/%2").arg(folderA.getName(), fileName));
+
+    // These paths can't be used, but the name leads to the note in the nested subfolder first
+    for (const QString &folderName : {QStringLiteral("c#"), QStringLiteral("a%20b"),
+                                      QStringLiteral("\u00A0a"), QString(100, QLatin1Char('x'))}) {
+        const NoteSubFolder nested =
+            createTestNoteSubFolder(uniqueTestName(folderName), folderB.getId());
+        const QString planName = uniqueTestName(QStringLiteral("Plan"));
+        const QString planAlias = uniqueTestName(QStringLiteral("Roadmap"));
+        createTestNote(planName, folderA.getId());
+        createTestNote(planName, nested.getId(), textWithAliases({planAlias}));
+        QCOMPARE(Note::wikiLinkCompletions(planAlias, folderB.getId()).at(0).target, planName);
+
+        // In the subfolder itself, the file name is enough if the title is too long
+        const QString longAlias = uniqueTestName(QStringLiteral("Long"));
+        Note longTitle = createTestNote(fileName, nested.getId(), textWithAliases({longAlias}));
+        longTitle.setName(QString(101, QLatin1Char('x')));
+        QVERIFY(longTitle.store());
+        QCOMPARE(Note::wikiLinkCompletions(longAlias, nested.getId()).at(0).target, fileName);
+    }
+}
+
+void TestNotes::testWikiLinkAliasCompletionsInPreview_data() {
+    QTest::addColumn<QString>("title");
+    QTest::addColumn<QString>("heading");
+    QTest::addColumn<bool>("isUsable");
+
+    QTest::newRow("100 bytes") << QString(100, QLatin1Char('x')) << "" << true;
+    QTest::newRow("101 bytes") << QString(101, QLatin1Char('x')) << "" << false;
+    QTest::newRow("102 bytes") << QString(51, QChar(0xE9)) << "" << false;
+    QTest::newRow("101 bytes with heading") << QString(96, QLatin1Char('x')) << "#Uses" << false;
+    QTest::newRow("percent sign at the end") << "Up 50%" << "" << true;
+    QTest::newRow("percent sign before a heading") << "Up 50%" << "#Uses" << false;
+    QTest::newRow("percent sign") << "100% sure" << "" << false;
+    QTest::newRow("percent sign in the heading") << "AI" << "#100% sure" << true;
+    QTest::newRow("ampersand") << "R&D" << "" << true;
+    QTest::newRow("entity") << "R&amp;D" << "" << false;
+    QTest::newRow("backslash") << "a\\b" << "" << true;
+    QTest::newRow("escape") << "a\\_b" << "" << false;
+    QTest::newRow("backslash at the end") << "C:\\" << "" << false;
+    QTest::newRow("brackets") << "AI [draft]" << "" << false;
+    QTest::newRow("pipe in code") << "`a | b`" << "" << false;
+    QTest::newRow("angle brackets") << "List<T> <a@example.com>" << "" << true;
+    QTest::newRow("file link") << "Using <stdio.h>" << "" << false;
+}
+
+void TestNotes::testWikiLinkAliasCompletionsInPreview() {
+    QFETCH(QString, title);
+    QFETCH(QString, heading);
+    QFETCH(bool, isUsable);
+    SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
+
+    // The file name is used if the preview can't link to the title
+    const QString fileName = uniqueTestName(QStringLiteral("file"));
+    const QString alias = uniqueTestName(QStringLiteral("Alias"));
+    Note note = createTestNote(fileName, 0, textWithAliases({alias}));
+    note.setName(title);
+    QVERIFY(note.store());
+    const auto completions = Note::wikiLinkCompletions(alias, 0, heading);
+    QCOMPARE(completions.size(), 1);
+    const QString target = completions.at(0).target;
+    QCOMPARE(target, isUsable ? title : fileName);
+
+    Note host;
+    host.setNoteText(QStringLiteral("[[%1%2|%3]]").arg(target, heading, alias));
+    const QString html = host.toMarkdownHtml(QString(), 980, true);
+    QVERIFY(html.contains(QStringLiteral("<a class=\"wikilink\" href=\"wikilink:") +
+                          QString::fromUtf8(QUrl::toPercentEncoding(target))));
+}
+
+void TestNotes::testWikiLinkAliasCompletionsAfterChanges() {
+    const QString name = uniqueTestName(QStringLiteral("Artificial Intelligence"));
+    const QString oldAlias = uniqueTestName(QStringLiteral("AI"));
+    const QString newAlias = uniqueTestName(QStringLiteral("Machine intelligence"));
+    Note note = createTestNote(name, 0, textWithAliases({oldAlias}));
+    const QString link = QStringLiteral("[[%1|%2]]").arg(name, oldAlias);
+    const Note linkingNote = createTestNote(uniqueTestName(QStringLiteral("Linking")), 0, link);
+    QCOMPARE(Note::wikiLinkCompletions(oldAlias, 0).size(), 1);
+
+    QVERIFY(note.storeNewText(textWithAliases({newAlias})));
+    QVERIFY(Note::wikiLinkCompletions(oldAlias, 0).isEmpty());
+    QCOMPARE(Note::wikiLinkCompletions(newAlias, 0).size(), 1);
+    QCOMPARE(Note::fetch(linkingNote.getId()).getNoteText(), link);
+
+    note.setCryptoPassword(QStringLiteral("password"));
+    note.encryptNoteText();
+    QVERIFY(note.store());
+    QVERIFY(Note::wikiLinkCompletions(newAlias, 0).isEmpty());
+
+    QVERIFY(note.storeNewText(textWithAliases({newAlias})));
+    QCOMPARE(Note::wikiLinkCompletions(newAlias, 0).size(), 1);
+    QVERIFY(note.remove());
+    QVERIFY(Note::wikiLinkCompletions(newAlias, 0).isEmpty());
+}
+
 void TestNotes::testWikiLinkHtmlRenderingMarksResolvedAndBrokenLinks() {
     SettingsService().setValue(QStringLiteral("Editor/wikiLinkSupport"), true);
 
