@@ -27,16 +27,13 @@ New-Item -Path '..\release\languages' -ItemType 'Directory' -Force
 # copy the binary to our release path
 Copy-Item build-release\QOwnNotes.exe ..\release
 if (-not $Arm64) {
-    # copy Win64 OpenSSL v1.1.1g DLLs to the release path
-    Copy-Item ..\build-systems\github\windows\libcrypto-1_1-x64.dll ..\release
-    Copy-Item ..\build-systems\github\windows\libssl-1_1-x64.dll ..\release
     # copy unzip application for updater
-    Copy-Item ..\appveyor\unzip.exe ..\release
+    Copy-Item "$PSScriptRoot\unzip.exe" ..\release
     # copy updater script
-    Copy-Item ..\appveyor\update.bat ..\release
+    Copy-Item "$PSScriptRoot\update.bat" ..\release
 }
 # copy portable mode launcher to the release path
-Copy-Item ..\appveyor\QOwnNotesPortable.bat ..\release
+Copy-Item "$PSScriptRoot\QOwnNotesPortable.bat" ..\release
 # copy translation files into languages subdirectory
 Copy-Item build-release\*.qm ..\release\languages
 Set-Location ..\release
