@@ -8,6 +8,9 @@
   (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
 - Choosing a note from the suggestions that open when you type `[[` no longer
   leaves an extra `]` behind the link if automatic bracket closing is enabled.
+- There now is a native **Windows ARM64** build, `QOwnNotes-arm64.zip`. It opens the
+  download page for updates instead of using the in-app updater
+  (for [#3922](https://github.com/pbek/QOwnNotes/issues/3922)).
 
 ## 27.1.0
 

@@ -2,6 +2,13 @@
 # This script builds QOwnNotes and creates a ZIP including all necessary libraries
 ##################################################################################
 
+param(
+    # Create QOwnNotes-arm64.zip for Windows ARM64, without the files of the in-app updater
+    [switch]$Arm64
+)
+
+$ZipName = if ($Arm64) { "QOwnNotes-arm64.zip" } else { "QOwnNotes.zip" }
+
 # Stop on error
 $ErrorActionPreference = "Stop"
 
@@ -19,13 +26,15 @@ if ($LASTEXITCODE -ne 0) { throw "CMake build failed" }
 New-Item -Path '..\release\languages' -ItemType 'Directory' -Force
 # copy the binary to our release path
 Copy-Item build-release\QOwnNotes.exe ..\release
-# copy Win64 OpenSSL v1.1.1g DLLs to the release path
-Copy-Item ..\build-systems\github\windows\libcrypto-1_1-x64.dll ..\release
-Copy-Item ..\build-systems\github\windows\libssl-1_1-x64.dll ..\release
-# copy unzip application for updater
-Copy-Item ..\appveyor\unzip.exe ..\release
-# copy updater script
-Copy-Item ..\appveyor\update.bat ..\release
+if (-not $Arm64) {
+    # copy Win64 OpenSSL v1.1.1g DLLs to the release path
+    Copy-Item ..\build-systems\github\windows\libcrypto-1_1-x64.dll ..\release
+    Copy-Item ..\build-systems\github\windows\libssl-1_1-x64.dll ..\release
+    # copy unzip application for updater
+    Copy-Item ..\appveyor\unzip.exe ..\release
+    # copy updater script
+    Copy-Item ..\appveyor\update.bat ..\release
+}
 # copy portable mode launcher to the release path
 Copy-Item ..\appveyor\QOwnNotesPortable.bat ..\release
 # copy translation files into languages subdirectory
@@ -42,15 +51,16 @@ Remove-Item icuuc.dll
 
 # Create zip archive
 Get-ChildItem
-Compress-Archive -Path * -DestinationPath ..\QOwnNotes.zip
+Compress-Archive -Path * -DestinationPath "..\$ZipName"
 # Get sha256 checksum
-$Checksum = [string] (Get-FileHash -Path '..\QOwnNotes.zip' -Algorithm 'SHA256').'Hash'.ToLower()
+$Checksum = [string] (Get-FileHash -Path "..\$ZipName" -Algorithm 'SHA256').'Hash'.ToLower()
 # Create sha256 file with checksum only
-Out-File -FilePath '..\QOwnNotes.zip.sha256' -Encoding 'utf8' -InputObject $Checksum
+Out-File -FilePath "..\$ZipName.sha256" -Encoding 'utf8' -InputObject $Checksum
 # Create sha256 file with name of file
-Out-File -FilePath '..\QOwnNotes.zip.sha256sum' -Encoding 'utf8' -InputObject (
+Out-File -FilePath "..\$ZipName.sha256sum" -Encoding 'utf8' -InputObject (
     [string]::Format(
-        '{0} *QOwnNotes.zip',
-        $Checksum
+        '{0} *{1}',
+        $Checksum,
+        $ZipName
     )
 )

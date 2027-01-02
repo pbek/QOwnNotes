@@ -60,6 +60,9 @@ jobs:
           - QOwnNotes.zip: Windows ZIP package built with Qt 6
           - QOwnNotes.zip.sha256: SHA-256 checksum for the Qt 6 Windows ZIP package
           - QOwnNotes.zip.sha256sum: Alternative SHA-256 checksum file for the Qt 6 Windows ZIP package
+          - QOwnNotes-arm64.zip: Windows ARM64 ZIP package built with Qt 6
+          - QOwnNotes-arm64.zip.sha256: SHA-256 checksum for the Windows ARM64 ZIP package
+          - QOwnNotes-arm64.zip.sha256sum: Alternative SHA-256 checksum file for the Windows ARM64 ZIP package
           - QOwnNotes.msi: Windows installer built with Qt 6
           - QOwnNotes.msi.sha256sum: SHA-256 checksum for the Qt 6 Windows installer
           - QOwnNotes.dmg: macOS disk image built with Qt 6
@@ -488,6 +491,80 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: QOwnNotes.msi.sha256sum
           asset_name: QOwnNotes.msi.sha256sum
+          tag: ${{ needs.create_release.outputs.tag }}
+          release_id: ${{ needs.create_release.outputs.release_id }}
+          overwrite: true
+
+  #
+  # Windows ARM64 build
+  #
+  build-windows-arm64:
+    name: "🧊 Windows ARM64 Qt6"
+    needs: create_release
+    runs-on: windows-11-arm
+    # The other release assets don't depend on the ARM64 build
+    continue-on-error: true
+    timeout-minutes: 90
+    env:
+      QT_VERSION: 6.10.1
+    steps:
+      - name: "🧰 Checkout"
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: "⚙️ Install Qt"
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{env.QT_VERSION}}
+          modules: ${{env.QT6_MODULES}}
+          cache: true
+
+      - name: "⚙️ Set Env"
+        shell: bash
+        run: |
+          export VERSION=$(cat version.h | sed 's/[^0-9,.]//g')
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+
+      - name: Make sure MSVC is found
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: arm64
+
+      - name: "⚙️ Printenv"
+        shell: bash
+        run: |
+          echo "VERSION=${VERSION}"
+          printenv
+
+      - name: "🚧 Compile application"
+        run: '& ..\build-systems\github\windows\build-zip-qt6.ps1 -Arm64'
+        timeout-minutes: 60
+
+      - name: "📤 Release ZIP"
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: QOwnNotes-arm64.zip
+          asset_name: QOwnNotes-arm64.zip
+          tag: ${{ needs.create_release.outputs.tag }}
+          release_id: ${{ needs.create_release.outputs.release_id }}
+          overwrite: true
+      - name: "📤 Release sha256 sum"
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: QOwnNotes-arm64.zip.sha256
+          asset_name: QOwnNotes-arm64.zip.sha256
+          tag: ${{ needs.create_release.outputs.tag }}
+          release_id: ${{ needs.create_release.outputs.release_id }}
+          overwrite: true
+      - name: "📤 Release clickable sha256 sum"
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: QOwnNotes-arm64.zip.sha256sum
+          asset_name: QOwnNotes-arm64.zip.sha256sum
           tag: ${{ needs.create_release.outputs.tag }}
           release_id: ${{ needs.create_release.outputs.release_id }}
           overwrite: true
