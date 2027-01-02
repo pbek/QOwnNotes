@@ -29,6 +29,9 @@ You can then directly run `QOwnNotes.exe` from your `QOwnNotes` folder, no insta
 For PCs with an ARM processor there is a native archive called `QOwnNotes-arm64.zip`.
 It has no **automatic updater**, the update dialog opens the download page instead.
 
+It needs the **Microsoft Visual C++ Redistributable**. If QOwnNotes doesn't start,
+install the [ARM64 version from Microsoft](https://aka.ms/vc14/vc_redist.arm64.exe) first.
+
 ### Portable mode
 
 Use `QOwnNotesPortable.bat` to run QOwnNotes in **portable mode** where everything (including your notes) will only be

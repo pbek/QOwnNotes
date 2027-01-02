@@ -35,7 +35,7 @@ UpdateDialog::UpdateDialog(QWidget *parent, const QString &changesHtml, const QS
     afterSetupUI();
     ui->downloadProgressBar->hide();
 
-#if !defined(Q_OS_WIN)
+#if !defined(Q_OS_WIN) || defined(Q_PROCESSOR_ARM_64)
     ui->permissionLabel->hide();
 #endif
 
@@ -81,27 +81,28 @@ UpdateDialog::UpdateDialog(QWidget *parent, const QString &changesHtml, const QS
     button->setProperty("ActionRole", Download);
     button->setToolTip(tr("Download the new version without installing it"));
 
-    _updateButton = new QPushButton(tr("&Update"));
-    _updateButton->setProperty("ActionRole", Update);
-    _updateButton->setToolTip(tr("Download and install the new version"));
-    _updateButton->setDefault(true);
-    _updateButton->setIcon(
-        QIcon::fromTheme("svn-update", QIcon(":/icons/breeze-qownnotes/16x16/svn-update.svg")));
-    ui->buttonBox->addButton(_updateButton, QDialogButtonBox::ActionRole);
+    bool canUpdateInApp = true;
+#if defined(Q_OS_LINUX)
+    // under Linux automatic updates are only available for the AppImage
+    canUpdateInApp = qApp->property("release").toString() == QLatin1String("AppImage");
+#elif defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64)
+    // the in-app updater would install the x64 version
+    canUpdateInApp = false;
+#endif
 
-#if defined(Q_OS_LINUX) || (defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64))
-    QString release = qApp->property("release").toString();
-
-    // under Linux automatic updates are only available for the AppImage,
-    // on Windows ARM64 they would install the x64 version
-    if (release != "AppImage") {
-        ui->permissionLabel->hide();
-        ui->buttonBox->removeButton(_updateButton);
+    if (canUpdateInApp) {
+        _updateButton = new QPushButton(tr("&Update"));
+        _updateButton->setProperty("ActionRole", Update);
+        _updateButton->setToolTip(tr("Download and install the new version"));
+        _updateButton->setDefault(true);
+        _updateButton->setIcon(
+            QIcon::fromTheme("svn-update", QIcon(":/icons/breeze-qownnotes/16x16/svn-update.svg")));
+        ui->buttonBox->addButton(_updateButton, QDialogButtonBox::ActionRole);
+    } else {
         button->setText(tr("&Download latest"));
         button->setToolTip(tr("Open the download of the new version in your browser"));
         button->setDefault(true);
     }
-#endif
 
     button->setIcon(QIcon::fromTheme(QStringLiteral("edit-download"),
                                      QIcon(":/icons/breeze-qownnotes/16x16/edit-download.svg")));
