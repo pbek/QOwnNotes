@@ -1,6 +1,15 @@
 # QOwnNotes Changelog
 
-## 26.12.12
+## 27.1.1
+
+- The wiki-link suggestions in the note editor now include the names from an
+  **`aliases` list** in the YAML front matter of your notes. For example, typing
+  `[[AI` can insert `[[Artificial Intelligence|AI]]`
+  (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
+- Choosing a note from the suggestions that open when you type `[[` no longer
+  leaves an extra `]` behind the link if automatic bracket closing is enabled.
+
+## 27.1.0
 
 - Fixed a bug that could remove text between links on the same line when
   moving or copying notes or exporting them as Markdown with attached files.
@@ -10,12 +19,9 @@
 - The note editor’s **List operations** context menu now lets you check (`[x]`),
   uncheck (`[ ]`), or disable (`[-]`) checkboxes on selected lines. You can also
   right-click a single checkbox line without selecting it.
-- The wiki-link suggestions in the note editor now include the names from an
-  **`aliases` list** in the YAML front matter of your notes. For example, typing
-  `[[AI` can insert `[[Artificial Intelligence|AI]]`
-  (for [#3896](https://github.com/pbek/QOwnNotes/issues/3896)).
-- Choosing a note from the suggestions that open when you type `[[` no longer
-  leaves an extra `]` behind the link if automatic bracket closing is enabled.
+- The macOS Qt 6 build now uses Qt 6.10.3, which fixes a crash when pasting
+  images copied from a browser
+  (for [#3920](https://github.com/pbek/QOwnNotes/issues/3920), thank you, @NivMiz0).
 - Added more Swedish, French, Russian, German, Dutch, Italian, Chinese Simplified,
   Spanish, Hungarian, Chinese Traditional, Korean, Croatian translation (thank you,
   yeagersthlm, jd-develop, pbek, VenusGirl, milotype)

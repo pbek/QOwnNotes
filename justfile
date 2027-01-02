@@ -164,27 +164,38 @@ screenshots-vm-interactive:
     echo "Run start_all() to boot Plasma, or test_script() to capture screenshots."
     "$driver/bin/nixos-test-driver"
 
-# Build the application for nix with the nixpkgs of the running system instead of the
-# locked one, so the Qt version matches the desktop environment and its Qt plugins,
-# like the KDE Plasma platform theme, can be loaded
+# Resolve the host's nixpkgs to a direct reference before overriding the flake input.
+# Set QON_NIXPKGS_FLAKE if the registry's nixpkgs does not match the desktop.
+[private]
+nix-system-nixpkgs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    metadata=$(nix flake metadata --json --no-write-lock-file "${QON_NIXPKGS_FLAKE:-nixpkgs}")
+    NIXPKGS_METADATA="$metadata" nix eval --impure --raw --expr '(builtins.fromJSON (builtins.getEnv "NIXPKGS_METADATA")).url'
+
+# Build with the host's nixpkgs so Qt plugins like the KDE Plasma platform theme can load
 [group('nix')]
 nix-build-system:
-    nix build '{{ nixBuildFlake }}#{{ nixBuildPackage }}' --override-input nixpkgs nixpkgs --no-write-lock-file
+    #!/usr/bin/env bash
+    set -euo pipefail
+    nixpkgsUrl=$(just nix-system-nixpkgs)
+    nix build '{{ nixBuildFlake }}#{{ nixBuildPackage }}' --override-input nixpkgs "$nixpkgsUrl" --no-write-lock-file
 
-# Build and run the application for nix with the nixpkgs of the running system
+# Build and run the application with the host's nixpkgs
 [group('nix')]
 nix-build-run: nix-build-system nix-run
 
-# Incrementally build and run the application for nix with the nixpkgs of the running system.
-# The checkpoint is tied to the system nixpkgs, so after a system update a new full build
-# is done once, because object files built against a different Qt must not be reused.
+# Incrementally build and run the application with the host's nixpkgs.
+# Rebuild the checkpoint when nixpkgs changes so object files built against a
+# different Qt version are not reused.
 [group('nix')]
 nix-build-incremental-run:
     #!/usr/bin/env bash
     set -euo pipefail
-    nixpkgsHash=$(nix eval --impure --raw --expr 'builtins.substring 0 16 (builtins.hashString "sha256" (builtins.getFlake "nixpkgs").narHash)')
+    nixpkgsUrl=$(just nix-system-nixpkgs)
+    nixpkgsHash=$(NIXPKGS_URL="$nixpkgsUrl" nix eval --impure --raw --expr 'builtins.substring 0 16 (builtins.hashString "sha256" (builtins.getFlake (builtins.getEnv "NIXPKGS_URL")).narHash)')
     checkpoint=".nix-checkpoint-system-${nixpkgsHash}"
-    flakeArgs=(--override-input nixpkgs nixpkgs --no-write-lock-file)
+    flakeArgs=(--override-input nixpkgs "$nixpkgsUrl" --no-write-lock-file)
     if [ ! -e "${checkpoint}" ]; then
         # Remove checkpoints of older system nixpkgs, so they can be garbage collected
         rm -f .nix-checkpoint-system-*

@@ -501,7 +501,7 @@ jobs:
     runs-on: macos-15
     env:
       # Qt 6.5 doesn't support macOS 10 anymore!
-      QT_VERSION: 6.10.1
+      QT_VERSION: 6.10.3
     steps:
       - name: "🧰 Checkout"
         uses: actions/checkout@v7

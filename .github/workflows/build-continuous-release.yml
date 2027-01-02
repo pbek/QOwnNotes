@@ -313,7 +313,7 @@ jobs:
     name: "🍎 macOS Qt6"
     runs-on: macos-15
     env:
-      QT_VERSION: 6.10.1
+      QT_VERSION: 6.10.3
     steps:
       - name: "🧰 Checkout"
         uses: actions/checkout@v7

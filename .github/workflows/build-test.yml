@@ -63,7 +63,7 @@ jobs:
         include:
           # Match the Qt 6 versions used by the macOS and Windows artifact builds.
           - os: macos-15
-            qt-version: "6.10.1"
+            qt-version: "6.10.3"
             experimental: false
           - os: windows-2025
             qt-version: "6.10.1"
@@ -357,7 +357,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 60
     env:
-      QT_VERSION: 6.10.1
+      QT_VERSION: 6.10.3
     steps:
       - uses: actions/checkout@v7
         with:

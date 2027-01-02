@@ -70,39 +70,4 @@ Unisciti al nostro [gruppo Telegram](https://t.me/QOwnNotes) per discutere, impa
 .v-divider {
   margin: 20px;
 }
-
-.sheet {
-  position: absolute;
-  bottom: 50px;
-  background-color: rgba(0,0,0, 0.5);
-  color: white;
-  text-align: center;
-  display: flex;
-  align-items:center;
-  justify-content:center;
-  height: 50px;
-  width: 100%;
-}
-
-.v-window__next {
-  right: 0;
-}
-
-@media (max-width: 500px) {
-  .v-carousel {
-    height: 400px!important;
-  }
-}
-
-@media (max-width: 350px) {
-  .v-carousel {
-    height: 250px!important;
-  }
-}
-
-@media (max-width: 200px) {
-  .v-carousel {
-    height: 150px!important;
-  }
-}
 </style>
